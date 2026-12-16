@@ -882,5 +882,58 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
       }
     });
   </script>
+
+<div id="ruhanChatModal" style="display:none;position:fixed;inset:0;z-index:999999;background:#090c14;color:#fff;flex-direction:column;font-family:sans-serif;">
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);">
+    <div><b>Ayunshi AI</b> <span style="font-size:12px;color:#34d399;">• Online</span></div>
+    <button id="closeRuhanChat" type="button" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:bold;">Close</button>
+  </div>
+  <div id="ruhanChatMessages" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;">
+    <div style="background:#1f2937;padding:10px 14px;border-radius:12px;max-width:85%;">Hey! Main Ayunshi hoon. Bolo kya baat karni hai?</div>
+  </div>
+  <form id="ruhanChatForm" style="display:flex;gap:8px;padding:10px 12px;background:#111827;border-top:1px solid rgba(255,255,255,.12);">
+    <input id="ruhanChatInput" type="text" placeholder="Message likho..." style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid #374151;background:#090c14;color:#fff;" required />
+    <button type="submit" style="background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:bold;">Send</button>
+  </form>
+</div>
+<script>
+document.addEventListener("click", function(e) {
+  const btn = e.target.closest("#openChatBtn, [data-open-chat], .open-chat-btn");
+  if (btn) {
+    e.preventDefault();
+    const m = document.getElementById("ruhanChatModal");
+    if (m) m.style.display = "flex";
+  }
+  if (e.target && e.target.id === "closeRuhanChat") {
+    const m = document.getElementById("ruhanChatModal");
+    if (m) m.style.display = "none";
+  }
+});
+document.addEventListener("submit", async function(e) {
+  if (e.target && e.target.id === "ruhanChatForm") {
+    e.preventDefault();
+    const inp = document.getElementById("ruhanChatInput");
+    const box = document.getElementById("ruhanChatMessages");
+    const msg = inp.value.trim();
+    if (!msg) return;
+    inp.value = "";
+    box.innerHTML += `<div style="align-self:flex-end;background:#2563eb;padding:10px 14px;border-radius:12px;max-width:85%;">${msg.replace(/</g,"&lt;")}</div>`;
+    box.scrollTop = box.scrollHeight;
+    try {
+      const r = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message: msg})
+      });
+      const d = await r.json();
+      const reply = d.reply || d.response || d.message || JSON.stringify(d);
+      box.innerHTML += `<div style="align-self:flex-start;background:#1f2937;padding:10px 14px;border-radius:12px;max-width:85%;">${String(reply).replace(/</g,"&lt;")}</div>`;
+    } catch (err) {
+      box.innerHTML += `<div style="align-self:flex-start;background:#7f1d1d;padding:10px 14px;border-radius:12px;max-width:85%;">Error: ${err.message}</div>`;
+    }
+    box.scrollTop = box.scrollHeight;
+  }
+});
+</script>
 </body>
 </html>
