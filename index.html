@@ -6,12 +6,14 @@
 <title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
 <style>
   :root {
-    --bg: #060913;
-    --card: rgba(13, 20, 38, 0.9);
-    --card-2: rgba(21, 31, 58, 0.92);
-    --border: rgba(255, 255, 255, 0.12);
+    --bg: #050814;
+    --card: rgba(12, 19, 38, 0.88);
+    --card-2: rgba(20, 30, 58, 0.92);
+    --border: rgba(255, 255, 255, 0.14);
     --text: #f8fafc;
-    --muted: #9fb0d1;
+    --muted: #a4b5d6;
+    --step-color: #ff2a85;
+    --line-color: #00e5ff;
   }
 
   * {
@@ -20,24 +22,24 @@
     font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
   }
 
-  @keyframes rgbBgShift {
+  @keyframes rainbowFlow {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
 
-  @keyframes lightningPulse {
+  @keyframes lightningGlow {
     0%, 100% {
       box-shadow:
-        0 0 14px rgba(255, 0, 128, 0.35),
-        0 0 26px rgba(0, 229, 255, 0.22),
-        inset 0 0 12px rgba(124, 77, 255, 0.14);
+        0 0 14px rgba(255, 42, 133, 0.35),
+        0 0 26px rgba(0, 229, 255, 0.25),
+        inset 0 0 12px rgba(255, 214, 0, 0.12);
     }
     50% {
       box-shadow:
-        0 0 20px rgba(0, 229, 255, 0.45),
-        0 0 34px rgba(168, 85, 247, 0.35),
-        inset 0 0 16px rgba(255, 59, 129, 0.18);
+        0 0 18px rgba(0, 245, 160, 0.42),
+        0 0 32px rgba(168, 85, 247, 0.35),
+        inset 0 0 14px rgba(0, 229, 255, 0.16);
     }
   }
 
@@ -45,25 +47,49 @@
     margin: 0;
     min-height: 100vh;
     color: var(--text);
-    padding: 14px 14px 36px;
-    background: linear-gradient(125deg, #090d1a, #160c29, #081b2e, #1d0c24, #090d1a);
-    background-size: 320% 320%;
-    animation: rgbBgShift 10s ease infinite;
-    position: relative;
+    padding: 16px 14px 40px;
+    background: linear-gradient(135deg, #070b18, #19092b, #061c2e, #24091d, #09241a, #070b18);
+    background-size: 400% 400%;
+    animation: rainbowFlow 12s ease infinite;
     overflow-x: hidden;
+    position: relative;
   }
 
-  /* Pure Home Lightning Overlay */
-  .lightning-layer {
+  /* Ambient Rainbow Lightning Layer */
+  .ambient-lightning {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 0;
+    z-index: 1;
     background:
-      radial-gradient(circle at 18% 18%, rgba(255, 42, 133, 0.16), transparent 36%),
-      radial-gradient(circle at 84% 24%, rgba(0, 229, 255, 0.16), transparent 38%),
-      radial-gradient(circle at 50% 82%, rgba(168, 85, 247, 0.16), transparent 42%);
-    animation: lightningPulse 3.2s ease-in-out infinite;
+      radial-gradient(circle at 15% 15%, rgba(255, 42, 133, 0.18), transparent 35%),
+      radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.18), transparent 38%),
+      radial-gradient(circle at 50% 85%, rgba(255, 200, 0, 0.14), transparent 42%);
+    animation: lightningGlow 3.5s ease-in-out infinite;
+  }
+
+  /* Screen Edge Light Line */
+  .edge-light-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 45;
+    padding: 4px;
+    border-radius: 26px;
+    background: linear-gradient(90deg, #ff2a85, #ff9900, #ffee00, #00f5a0, #00d4ff, #8b5cf6, #ff2a85);
+    background-size: 350% 350%;
+    animation: rainbowFlow 3.2s linear infinite;
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    box-shadow: 0 0 22px var(--line-color);
+    transition: opacity 0.25s ease;
+  }
+
+  .edge-light-overlay.off {
+    opacity: 0;
   }
 
   .app {
@@ -73,26 +99,44 @@
     flex-direction: column;
     gap: 14px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
-  .rgb-btn {
-    background: linear-gradient(90deg, #ff2a85, #7c4dff, #00d4ff, #00f5a0, #ff2a85);
-    background-size: 300% 100%;
-    animation: rgbBgShift 4.5s linear infinite;
-    color: #fff !important;
+  .rainbow-btn {
+    background: linear-gradient(90deg, #ff2a85, #ff8a00, #ffe600, #00f5a0, #00d4ff, #8b5cf6, #ff2a85);
+    background-size: 350% 100%;
+    animation: rainbowFlow 4s linear infinite;
+    color: #080c18 !important;
+    font-weight: 800 !important;
     border: none !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
   }
+
+  .designer-pill {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.16s ease;
+  }
+
+  .designer-pill:active { transform: scale(0.93); }
 
   .header-card {
     background: var(--card);
-    border: 1px solid rgba(0, 229, 255, 0.28);
-    border-radius: 22px;
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 24px;
     padding: 14px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    animation: lightningPulse 3.6s ease-in-out infinite;
+    animation: lightningGlow 3.6s ease-in-out infinite;
   }
 
   .brand {
@@ -101,35 +145,34 @@
     gap: 12px;
   }
 
-  .dp-box {
-    width: 50px;
-    height: 50px;
-    border-radius: 16px;
-    padding: 2px;
-    background: linear-gradient(135deg, #ff2a85, #00e5ff, #7c4dff);
-    background-size: 250% 250%;
-    animation: rgbBgShift 4s linear infinite;
-    flex-shrink: 0;
+  .dp-frame {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    padding: 2.5px;
+    background: linear-gradient(135deg, #ff2a85, #ffe600, #00f5a0, #00d4ff, #8b5cf6);
+    background-size: 300% 300%;
+    animation: rainbowFlow 3.5s linear infinite;
     position: relative;
-    overflow: hidden;
+    flex-shrink: 0;
   }
 
-  .dp-box img {
+  .dp-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 14px;
+    border-radius: 15px;
     display: block;
   }
 
-  .dp-fallback {
+  .dp-badge {
     position: absolute;
-    inset: 2px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+    inset: 2.5px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #00d4ff, #8b5cf6);
     display: none;
     place-items: center;
-    font-weight: 800;
+    font-weight: 900;
     font-size: 20px;
     color: #fff;
   }
@@ -137,12 +180,12 @@
   .brand h1 {
     margin: 0;
     font-size: 19px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .brand p {
     margin: 2px 0 0;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
   }
 
@@ -152,24 +195,8 @@
     gap: 7px;
   }
 
-  .pill-btn {
-    position: relative;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.16s ease;
-  }
-
-  .pill-btn:active { transform: scale(0.92); }
-
   .banner {
-    border-radius: 18px;
+    border-radius: 20px;
     padding: 13px 16px;
     display: flex;
     align-items: center;
@@ -179,23 +206,23 @@
   .banner h2 {
     margin: 0;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
   .banner p {
     margin: 3px 0 0;
     font-size: 11.5px;
-    opacity: 0.95;
+    font-weight: 600;
   }
 
   .card {
     background: var(--card);
-    border: 1px solid rgba(168, 85, 247, 0.28);
-    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
     padding: 18px;
     position: relative;
     overflow: hidden;
-    animation: lightningPulse 4.2s ease-in-out infinite;
+    animation: lightningGlow 4.2s ease-in-out infinite;
   }
 
   .card-title {
@@ -208,16 +235,17 @@
   .card-title h3 {
     margin: 0;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 800;
   }
 
-  .status-dot {
+  .status-pill {
     font-size: 11px;
+    font-weight: 700;
     color: #4ade80;
     background: rgba(74, 222, 128, 0.14);
-    border: 1px solid rgba(74, 222, 128, 0.32);
+    border: 1px solid rgba(74, 222, 128, 0.35);
     padding: 4px 10px;
-    border-radius: 999px;
+    border-radius: 12px;
   }
 
   .mode-scroll {
@@ -225,8 +253,8 @@
     gap: 8px;
     overflow-x: auto;
     padding: 6px;
-    background: rgba(6, 10, 22, 0.85);
-    border-radius: 16px;
+    background: rgba(5, 9, 20, 0.85);
+    border-radius: 18px;
     border: 1px solid var(--border);
     scrollbar-width: none;
     margin-bottom: 14px;
@@ -235,55 +263,53 @@
 
   .mode-tab {
     position: relative;
-    border: none;
-    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
     color: var(--muted);
-    padding: 9px 13px;
-    border-radius: 12px;
+    padding: 9px 14px;
+    border-radius: 13px;
     font-size: 12.5px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
+    transition: transform 0.2s ease;
   }
 
   .mode-tab.active {
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(0, 229, 255, 0.35);
   }
 
-  .ripple {
+  /* Water Wave Animation on Tap */
+  .water-wave {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(0, 229, 255, 0.3));
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    background: radial-gradient(circle, rgba(0, 229, 255, 0.42) 0%, rgba(255, 42, 133, 0.22) 60%, transparent 72%);
     transform: scale(0);
-    animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: waterWaveAnim 0.75s cubic-bezier(0.16, 1, 0.3, 1);
     pointer-events: none;
   }
 
-  @keyframes rippleAnim {
+  @keyframes waterWaveAnim {
     to {
-      transform: scale(3.8);
+      transform: scale(4.2);
       opacity: 0;
     }
   }
 
   .upload-box {
-    border: 1.5px dashed rgba(0, 229, 255, 0.55);
-    background: rgba(8, 14, 29, 0.85);
-    border-radius: 16px;
+    border: 1.5px dashed rgba(0, 229, 255, 0.6);
+    background: rgba(7, 13, 28, 0.85);
+    border-radius: 18px;
     padding: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
-    transition: transform 0.2s;
     margin-bottom: 14px;
   }
-
-  .upload-box:active { transform: scale(0.985); }
 
   .upload-left {
     display: flex;
@@ -294,11 +320,11 @@
 
   .choose-chip {
     background: #f8fafc;
-    color: #0f172a;
-    font-weight: 700;
+    color: #090e1a;
+    font-weight: 800;
     font-size: 12.5px;
     padding: 8px 13px;
-    border-radius: 10px;
+    border-radius: 11px;
     flex-shrink: 0;
   }
 
@@ -314,62 +340,87 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
+  /* Stable Switch Colour Shifting Every 3 Seconds */
   .switch-item {
     background: var(--card-2);
-    border: 1px solid var(--border);
-    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 17px;
     padding: 11px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s ease, border-color 0.25s ease;
+    transition: transform 0.18s ease, border-color 0.4s ease;
   }
 
   .switch-item:active { transform: scale(0.96); }
 
   .toggle-track {
-    width: 42px;
-    height: 23px;
-    background: #243252;
-    border-radius: 999px;
+    width: 44px;
+    height: 24px;
+    background: #23304f;
+    border-radius: 12px;
     position: relative;
-    transition: background 0.3s ease;
+    transition: background-color 0.5s ease;
     flex-shrink: 0;
   }
 
   .toggle-thumb {
-    width: 17px;
-    height: 17px;
-    background: #fff;
-    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    background: #ffffff;
+    border-radius: 9px;
     position: absolute;
     top: 3px;
     left: 3px;
     transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
   }
 
   .switch-item.on .toggle-track {
-    background: linear-gradient(90deg, #ff2a85, #00e5ff);
+    background-color: var(--step-color);
   }
 
   .switch-item.on .toggle-thumb {
-    transform: translateX(19px);
+    transform: translateX(20px);
+  }
+
+  .color-custom-bar {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .color-custom-bar input[type="color"] {
+    width: 34px;
+    height: 26px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
   }
 
   .gen-btn {
     width: 100%;
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 15px;
     font-size: 15.5px;
-    font-weight: 700;
     cursor: pointer;
     position: relative;
     overflow: hidden;
@@ -381,7 +432,7 @@
   .gen-clip {
     display: none;
     margin-top: 14px;
-    background: #080e1d;
+    background: #070d1d;
     border: 1px solid rgba(0, 229, 255, 0.45);
     border-radius: 18px;
     padding: 16px;
@@ -397,7 +448,7 @@
     width: 100%;
     height: 112px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #0f1930, #1f1438);
+    background: linear-gradient(135deg, #0d1730, #23123b);
     position: relative;
     overflow: hidden;
     display: grid;
@@ -410,7 +461,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, transparent, #ff2a85, #00e5ff, #fff, transparent);
+    background: linear-gradient(90deg, transparent, #ff2a85, #00f5a0, #00d4ff, transparent);
     animation: scanMove 1s ease-in-out infinite alternate;
   }
 
@@ -443,14 +494,14 @@
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #ff2a85, #7c4dff, #00e5ff);
+    background: linear-gradient(90deg, #ff2a85, #ffe600, #00f5a0, #00d4ff);
     transition: width 0.25s ease;
   }
 
   .result-box {
     display: none;
     margin-top: 16px;
-    background: #080e1d;
+    background: #070d1d;
     border: 1px solid var(--border);
     border-radius: 18px;
     padding: 12px;
@@ -474,11 +525,12 @@
     position: absolute;
     right: 8px;
     bottom: 8px;
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(0, 0, 0, 0.72);
     color: #fff;
     font-size: 11px;
-    padding: 4px 9px;
-    border-radius: 999px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
     pointer-events: none;
   }
 
@@ -518,7 +570,7 @@
     position: relative;
     overflow: hidden;
     padding: 11px;
-    border-radius: 12px;
+    border-radius: 14px;
     border: 1px solid var(--border);
     background: var(--card-2);
     color: #fff;
@@ -538,7 +590,7 @@
     overflow: hidden;
     background: var(--card-2);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 12px 10px;
     text-align: center;
     cursor: pointer;
@@ -553,7 +605,7 @@
   .ai-note {
     margin-top: 10px;
     padding: 11px 12px;
-    border-radius: 13px;
+    border-radius: 14px;
     background: rgba(124, 77, 255, 0.16);
     border: 1px solid rgba(0, 229, 255, 0.35);
     font-size: 12px;
@@ -565,7 +617,7 @@
   .footer-card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 20px;
+    border-radius: 22px;
     padding: 14px;
     text-align: center;
     font-size: 12px;
@@ -587,7 +639,6 @@
     gap: 5px;
   }
 
-  /* Modals */
   .modal {
     display: none;
     position: fixed;
@@ -621,7 +672,6 @@
     font-size: 13px;
   }
 
-  /* Fullscreen Zoom Viewer */
   .zoom-viewer {
     display: none;
     position: fixed;
@@ -668,20 +718,21 @@
 </style>
 </head>
 <body>
-<div class="lightning-layer"></div>
+<div class="ambient-lightning"></div>
+<div class="edge-light-overlay" id="edgeLightLine"></div>
 
 <div class="app">
 
-  <!-- Header with Ayunshi DP -->
+  <!-- Header -->
   <div class="header-card">
     <div class="brand">
-      <div class="dp-box">
+      <div class="dp-frame">
         <img
           src="/static/ayunshi.jpg"
           alt="Ayunshi AI"
-          onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
+          onerror="this.style.display='none'; document.getElementById('dpBadge').style.display='grid';"
         />
-        <div class="dp-fallback" id="dpFallback">A</div>
+        <div class="dp-badge" id="dpBadge">A</div>
       </div>
       <div>
         <h1>Ayunshi AI</h1>
@@ -689,30 +740,30 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="pill-btn rgb-btn" id="aiKeyBtn">✨ AI Key</button>
-      <span class="pill-btn">By Ruhan</span>
+      <button class="designer-pill rainbow-btn" id="aiKeyBtn">AI Key</button>
+      <span class="designer-pill">By Ruhan</span>
     </div>
   </div>
 
-  <!-- Live Banner -->
-  <div class="banner rgb-btn">
+  <!-- Banner -->
+  <div class="banner rainbow-btn">
     <div>
-      <h2>Live Sketch Tuner Active ✨</h2>
-      <p>RGB Lightning Studio • Real Hand & 3D Sketch • Cute FX</p>
+      <h2>Live Sketch Tuner Active</h2>
+      <p>RGB Rainbow Lightning • Real Hand Sketch • Cute Sound</p>
     </div>
     <span style="font-size: 22px;">⚡</span>
   </div>
 
-  <!-- Main Studio -->
+  <!-- Main Studio Card -->
   <div class="card">
     <div class="card-title">
       <h3>Pencil Shading Studio</h3>
-      <span class="status-dot">● Studio Online</span>
+      <span class="status-pill">● Studio Online</span>
     </div>
 
-    <!-- Mode Tabs (Only updates sketch on Generate click) -->
+    <!-- Mode Tabs -->
     <div class="mode-scroll" id="modeTabs">
-      <button class="mode-tab active rgb-btn" data-mode="3d">3D Pencil</button>
+      <button class="mode-tab active rainbow-btn" data-mode="3d">3D Pencil</button>
       <button class="mode-tab" data-mode="color">Color Sketch</button>
       <button class="mode-tab" data-mode="hand">Hand Sketch</button>
       <button class="mode-tab" data-mode="charcoal">Charcoal Dark</button>
@@ -729,14 +780,14 @@
       <input type="file" id="imageInput" accept="image/*" hidden />
     </label>
 
-    <!-- Smooth Switches -->
+    <!-- Switches -->
     <div class="switch-grid">
       <div class="switch-item on" id="swSound">
         <span>🎵 Cute Sound</span>
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </div>
-      <div class="switch-item on" id="swHatch">
-        <span>✏️ Cross-Hatch</span>
+      <div class="switch-item" id="swHatch">
+        <span>✏️ Sketch Lines</span>
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </div>
       <div class="switch-item" id="swPaper">
@@ -747,26 +798,39 @@
         <span>⚡ HD Boost</span>
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </div>
+      <div class="switch-item on" id="swLightLine" style="grid-column: span 2;">
+        <span>🌈 Screen Light Line</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+
+    <!-- Custom Light & Accent Color Picker -->
+    <div class="color-custom-bar">
+      <span>🎨 Custom Light & Accent Color</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button class="designer-pill" id="resetColorBtn" style="padding:5px 10px;">Auto RGB</button>
+        <input type="color" id="customColorPicker" value="#00e5ff" title="Pick Custom Color" />
+      </div>
     </div>
 
     <!-- Generate Button -->
-    <button class="gen-btn rgb-btn" id="generateBtn">✨ Generate Shading Sketch</button>
+    <button class="gen-btn rainbow-btn" id="generateBtn">✨ Generate Shading Sketch</button>
 
-    <!-- Animated Generating Clip -->
+    <!-- Generating Animation Clip -->
     <div class="gen-clip" id="genClip">
       <div class="sketch-anim-stage">
         <div class="scan-beam"></div>
         <div class="pencil-icon">✏️</div>
       </div>
-      <div id="genStepText" style="font-size: 13px; font-weight: 600; color: #7dd3fc;">
-        Sketching lines & shading depth...
+      <div id="genStepText" style="font-size: 13px; font-weight: 700; color: #7dd3fc;">
+        Rendering pencil strokes...
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
     </div>
 
-    <!-- Result Box (Tap image for Zoom In/Out) -->
+    <!-- Result Box -->
     <div class="result-box" id="resultBox">
       <div class="canvas-wrap" id="openZoomWrap">
         <canvas id="sketchCanvas"></canvas>
@@ -776,15 +840,15 @@
       <div class="tuner-panel">
         <div class="slider-row">
           <div style="display:flex;justify-content:space-between;">
-            <span>Shading Depth & Contrast</span><span id="valContrast">130%</span>
+            <span>Shading Depth & Contrast</span><span id="valContrast">125%</span>
           </div>
-          <input type="range" id="rngContrast" min="70" max="200" value="130" />
+          <input type="range" id="rngContrast" min="75" max="175" value="125" />
         </div>
         <div class="slider-row">
           <div style="display:flex;justify-content:space-between;">
-            <span>Paper Brightness</span><span id="valBright">106%</span>
+            <span>Paper Brightness</span><span id="valBright">105%</span>
           </div>
-          <input type="range" id="rngBright" min="70" max="145" value="106" />
+          <input type="range" id="rngBright" min="80" max="135" value="105" />
         </div>
       </div>
 
@@ -792,7 +856,7 @@
 
       <div class="action-row">
         <button class="btn-sub" id="toggleOrigBtn">👁️ Hold Original</button>
-        <button class="btn-sub rgb-btn" id="downloadBtn">⬇️ Save HD Sketch</button>
+        <button class="btn-sub rainbow-btn" id="downloadBtn">⬇️ Save HD Sketch</button>
       </div>
     </div>
   </div>
@@ -801,7 +865,7 @@
   <div class="card">
     <div class="card-title" style="margin-bottom: 10px;">
       <h3>Quick Studio Presets</h3>
-      <span style="font-size:11px; color:var(--muted);">Select & Tap Generate</span>
+      <span style="font-size:11px; color:var(--muted);">Tap Preset & Generate</span>
     </div>
     <div class="presets-grid">
       <div class="preset-card" data-preset="portrait">
@@ -812,54 +876,54 @@
       <div class="preset-card" data-preset="anime">
         <span>⚡</span>
         <strong>Anime Ink</strong>
-        <small>Sharp dark lines</small>
+        <small>Clean line art</small>
       </div>
-      <div class="preset-card" data-preset="vintage">
-        <span>📜</span>
+      <div class="preset-card" data-preset="hand">
+        <span>✏️</span>
         <strong>Hand Sketch</strong>
-        <small>Real pencil stroke</small>
+        <small>Real pencil strokes</small>
       </div>
     </div>
   </div>
 
-  <!-- Footer with Email Copy + Facebook + Privacy -->
+  <!-- Footer -->
   <div class="footer-card">
     <div class="footer-links">
-      <button class="pill-btn" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
-      <a class="pill-btn rgb-btn fb-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
-      <button class="pill-btn" id="privacyBtn">🛡️ Privacy</button>
+      <button class="designer-pill" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
+      <a class="designer-pill rainbow-btn fb-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
+      <button class="designer-pill" id="privacyBtn">🛡️ Privacy Policy</button>
     </div>
     <div>Ayunshi AI • Built by Ruhan</div>
   </div>
 </div>
 
-<!-- Fullscreen Tap Zoom In / Zoom Out Viewer -->
+<!-- Zoom In / Zoom Out Viewer -->
 <div class="zoom-viewer" id="zoomViewer">
   <div style="display:flex; justify-content:space-between; align-items:center;">
-    <span style="font-weight:700; font-size:14px;">🔍 Sketch Zoom Viewer (<span id="zoomPct">100%</span>)</span>
-    <button class="pill-btn rgb-btn" id="closeZoomBtn">✕ Close</button>
+    <span style="font-weight:700; font-size:14px;">🔍 Sketch Zoom (<span id="zoomPct">100%</span>)</span>
+    <button class="designer-pill rainbow-btn" id="closeZoomBtn">✕ Close</button>
   </div>
   <div class="zoom-stage" id="zoomStage">
     <img id="zoomImg" alt="Zoomed Sketch" />
   </div>
   <div class="zoom-bar">
-    <button class="pill-btn" id="zoomOutBtn">➖ Zoom Out</button>
-    <button class="pill-btn" id="zoomResetBtn">↺ Reset</button>
-    <button class="pill-btn rgb-btn" id="zoomInBtn">➕ Zoom In</button>
+    <button class="designer-pill" id="zoomOutBtn">➖ Zoom Out</button>
+    <button class="designer-pill" id="zoomResetBtn">↺ Reset</button>
+    <button class="designer-pill rainbow-btn" id="zoomInBtn">➕ Zoom In</button>
   </div>
 </div>
 
-<!-- Optional Gemini API Modal -->
+<!-- Gemini API Key Modal -->
 <div class="modal" id="aiModal">
   <div class="modal-card">
     <h3 style="margin:0 0 6px;">✨ Smart Gemini Art Assistant</h3>
     <p style="margin:0; font-size:12px; color:var(--muted);">
-      Optional Gemini API key se sketch ke saath smart caption/tip aayega. Bina key ke bhi sketch studio 100% chalega!
+      Optional Gemini API key adds smart art tips & captions after generating a sketch. Sketch generation works 100% without a key.
     </p>
     <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
     <div class="action-row">
       <button class="btn-sub" id="closeAiModal">Close</button>
-      <button class="btn-sub rgb-btn" id="saveAiKey">Save Key</button>
+      <button class="btn-sub rainbow-btn" id="saveAiKey">Save Key</button>
     </div>
   </div>
 </div>
@@ -869,19 +933,19 @@
   <div class="modal-card">
     <h3 style="margin:0 0 8px;">🛡️ Privacy Policy — Ayunshi AI</h3>
     <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-      Ayunshi AI processes your selected photos directly on your device to create sketches. Your photos are not sold or stored on external servers. Contact: hiyuki146@gmail.com
+      Ayunshi AI processes your photos locally on your device to create sketches. Your photos are not stored or sold on external servers. Contact: hiyuki146@gmail.com
     </p>
-    <button class="btn-sub rgb-btn" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
+    <button class="btn-sub rainbow-btn" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
   </div>
 </div>
 
 <script>
-  // 1. Cute Soft Bubble / Pluck Sound
+  // 1. Cute Soft Bubble Sound
   let soundEnabled = true;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   const audioCtx = AudioContextClass ? new AudioContextClass() : null;
 
-  function playCuteSound(kind = 'pop') {
+  function playCuteSound(type = 'pop') {
     if (!soundEnabled || !audioCtx) return;
     try {
       if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -889,64 +953,103 @@
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      if (kind === 'switch') {
-        osc.frequency.setValueAtTime(640, now);
-        osc.frequency.exponentialRampToValueAtTime(960, now + 0.08);
-      } else if (kind === 'done') {
-        osc.frequency.setValueAtTime(784, now);
-        osc.frequency.exponentialRampToValueAtTime(1174, now + 0.12);
+      if (type === 'switch') {
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(1040, now + 0.085);
+      } else if (type === 'done') {
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(1320, now + 0.13);
       } else {
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(820, now + 0.07);
+        osc.frequency.setValueAtTime(540, now);
+        osc.frequency.exponentialRampToValueAtTime(860, now + 0.075);
       }
       gain.gain.setValueAtTime(0.001, now);
-      gain.gain.linearRampToValueAtTime(0.065, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0007, now + 0.12);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.12);
+      osc.stop(now + 0.13);
     } catch (e) {}
   }
 
-  function addRipple(el, e) {
-    const circle = document.createElement('span');
+  // 2. Water Wave Animation on Tap
+  function triggerWaterWave(el, e) {
+    const wave = document.createElement('span');
     const rect = el.getBoundingClientRect();
-    const size = Math.max(rect.width, rect.height);
-    circle.style.width = circle.style.height = size + 'px';
-    circle.style.left = ((e?.clientX || rect.left + rect.width / 2) - rect.left - size / 2) + 'px';
-    circle.style.top = ((e?.clientY || rect.top + rect.height / 2) - rect.top - size / 2) + 'px';
-    circle.classList.add('ripple');
-    el.appendChild(circle);
-    setTimeout(() => circle.remove(), 550);
+    const size = Math.max(rect.width, rect.height) * 0.85;
+    wave.style.width = wave.style.height = size + 'px';
+    wave.style.left = ((e?.clientX || rect.left + rect.width / 2) - rect.left - size / 2) + 'px';
+    wave.style.top = ((e?.clientY || rect.top + rect.height / 2) - rect.top - size / 2) + 'px';
+    wave.classList.add('water-wave');
+    el.appendChild(wave);
+    setTimeout(() => wave.remove(), 750);
   }
 
+  // 3. Stable Switch Colour Shifting Every 3 Seconds
+  const rainbowSteps = ['#ff2a85', '#ff9900', '#ffee00', '#00f5a0', '#00d4ff', '#8b5cf6'];
+  let stepIdx = 0;
+  let customColorOverride = null;
+
+  function applyStepColor(colorHex) {
+    document.documentElement.style.setProperty('--step-color', colorHex);
+    document.documentElement.style.setProperty('--line-color', colorHex);
+  }
+
+  setInterval(() => {
+    if (customColorOverride) return;
+    stepIdx = (stepIdx + 1) % rainbowSteps.length;
+    applyStepColor(rainbowSteps[stepIdx]);
+  }, 3000);
+
+  const colorPicker = document.getElementById('customColorPicker');
+  const edgeLine = document.getElementById('edgeLightLine');
+
+  colorPicker.addEventListener('input', e => {
+    customColorOverride = e.target.value;
+    applyStepColor(customColorOverride);
+    edgeLine.style.background = customColorOverride;
+  });
+
+  document.getElementById('resetColorBtn').addEventListener('click', e => {
+    triggerWaterWave(e.currentTarget, e);
+    playCuteSound('switch');
+    customColorOverride = null;
+    edgeLine.style.background = '';
+    applyStepColor(rainbowSteps[stepIdx]);
+  });
+
+  // State (Nothing renders automatically unless Generate is clicked)
   let selectedMode = '3d';
   let loadedImage = null;
-  let opts = { hatch: true, paper: false, hd: true };
+  let hasGeneratedOnce = false;
+  let opts = { hatch: false, paper: false, hd: true, lightLine: true };
 
-  // Mode Tabs: ONLY selects mode + RGB style; DOES NOT generate until Generate is clicked!
+  // Mode Tabs
   document.querySelectorAll('.mode-tab').forEach(tab => {
     tab.addEventListener('click', e => {
-      document.querySelectorAll('.mode-tab').forEach(t => {
-        t.classList.remove('active', 'rgb-btn');
-      });
-      tab.classList.add('active', 'rgb-btn');
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active', 'rainbow-btn'));
+      tab.classList.add('active', 'rainbow-btn');
       selectedMode = tab.dataset.mode;
-      addRipple(tab, e);
+      triggerWaterWave(tab, e);
       playCuteSound('pop');
     });
   });
 
-  // Switches: ONLY toggle state + sound/ripple; DOES NOT auto-generate sketch!
+  // Switches
   function bindSwitch(id, key) {
     const el = document.getElementById(id);
     el.addEventListener('click', e => {
       el.classList.toggle('on');
       const isOn = el.classList.contains('on');
       if (key === 'sound') soundEnabled = isOn;
-      else opts[key] = isOn;
-      addRipple(el, e);
+      else if (key === 'lightLine') {
+        opts.lightLine = isOn;
+        edgeLine.classList.toggle('off', !isOn);
+      } else {
+        opts[key] = isOn;
+      }
+      triggerWaterWave(el, e);
       playCuteSound('switch');
     });
   }
@@ -954,6 +1057,7 @@
   bindSwitch('swHatch', 'hatch');
   bindSwitch('swPaper', 'paper');
   bindSwitch('swHd', 'hd');
+  bindSwitch('swLightLine', 'lightLine');
 
   // Image Input
   const imageInput = document.getElementById('imageInput');
@@ -967,7 +1071,6 @@
     playCuteSound('pop');
     fileName.textContent = file.name;
     fileName.style.color = '#f8fafc';
-
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
@@ -977,7 +1080,7 @@
     reader.readAsDataURL(file);
   });
 
-  // Distinct Mode Processing (Real Hand Sketch strokes vs 3D vs Color vs Charcoal vs Anime)
+  // Clean Distinct Sketch Generator (Lines strictly respect opts.hatch!)
   function renderSketch(showOriginal = false) {
     if (!loadedImage) return;
     const maxDim = opts.hd ? 1080 : 720;
@@ -1000,84 +1103,82 @@
     const contrast = Number(document.getElementById('rngContrast').value);
     const bright = Number(document.getElementById('rngBright').value);
 
-    // Layer 1: Base tone by selected mode
+    // Base pass per mode
     ctx.save();
     if (selectedMode === 'color') {
-      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(145%)`;
-      ctx.drawImage(loadedImage, 0, 0, w, h);
+      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(135%)`;
     } else if (selectedMode === 'charcoal') {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 45}%) brightness(${bright - 16}%)`;
-      ctx.drawImage(loadedImage, 0, 0, w, h);
+      ctx.filter = `grayscale(100%) contrast(${contrast + 28}%) brightness(${bright - 12}%)`;
     } else if (selectedMode === 'hand') {
-      // Warm hand-drawn paper base
-      ctx.filter = `sepia(35%) grayscale(75%) contrast(${contrast + 22}%) brightness(${bright + 4}%)`;
-      ctx.drawImage(loadedImage, 0, 0, w, h);
+      ctx.filter = `sepia(22%) grayscale(85%) contrast(${contrast + 12}%) brightness(${bright + 4}%)`;
     } else if (selectedMode === 'anime') {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 55}%) brightness(${bright})`;
-      ctx.drawImage(loadedImage, 0, 0, w, h);
+      ctx.filter = `grayscale(100%) contrast(${contrast + 35}%) brightness(${bright + 3}%)`;
     } else {
-      // 3D Pencil
-      ctx.filter = `grayscale(100%) contrast(${contrast + 12}%) brightness(${bright})`;
-      ctx.drawImage(loadedImage, 0, 0, w, h);
+      ctx.filter = `grayscale(100%) contrast(${contrast}%) brightness(${bright}%)`;
     }
+    ctx.drawImage(loadedImage, 0, 0, w, h);
     ctx.restore();
 
-    // Layer 2: Edge / Dodge Pencil Shading
+    // Pencil edge shading pass
     const off = document.createElement('canvas');
     off.width = w;
     off.height = h;
     const octx = off.getContext('2d');
-    const blurAmt = selectedMode === 'anime' ? 1.5 : selectedMode === 'hand' ? 3 : 5.5;
+    const blurAmt = selectedMode === 'anime' ? 1.8 : selectedMode === 'hand' ? 3.5 : 5;
     octx.filter = `grayscale(100%) invert(100%) blur(${blurAmt}px)`;
     octx.drawImage(loadedImage, 0, 0, w, h);
 
     ctx.save();
     ctx.globalCompositeOperation = selectedMode === 'anime' ? 'multiply' : 'color-dodge';
-    ctx.globalAlpha = selectedMode === 'color' ? 0.45 : selectedMode === 'charcoal' ? 0.78 : 0.95;
+    ctx.globalAlpha = selectedMode === 'color' ? 0.35 : selectedMode === 'charcoal' ? 0.65 : 0.85;
     ctx.drawImage(off, 0, 0);
     ctx.restore();
 
-    // Layer 3: Real Hand-Drawn Pencil Hatching & Strokes
-    if (opts.hatch || selectedMode === 'hand') {
+    // Hand-drawn pencil strokes only on Hand Sketch mode
+    if (selectedMode === 'hand') {
       ctx.save();
-      const step = selectedMode === 'hand' ? 6 : 10;
-      ctx.strokeStyle = selectedMode === 'hand' ? 'rgba(42, 28, 22, 0.16)' : 'rgba(15, 23, 42, 0.08)';
-      ctx.lineWidth = selectedMode === 'hand' ? 1.2 : 0.9;
-      for (let i = -h; i < w + h; i += step) {
+      ctx.strokeStyle = 'rgba(45, 32, 24, 0.14)';
+      ctx.lineWidth = 1.1;
+      for (let y = 0; y < h; y += 8) {
         ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.quadraticCurveTo(i + h * 0.25, h * 0.5, i + h * 0.55, h);
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y + ((y % 16 === 0) ? 3 : -3));
         ctx.stroke();
-      }
-      if (selectedMode === 'hand') {
-        ctx.strokeStyle = 'rgba(42, 28, 22, 0.11)';
-        for (let i = -h; i < w + h; i += step * 1.4) {
-          ctx.beginPath();
-          ctx.moveTo(i + h * 0.5, 0);
-          ctx.lineTo(i, h);
-          ctx.stroke();
-        }
       }
       ctx.restore();
     }
 
-    // Layer 4: Paper Grain
-    if (opts.paper || selectedMode === 'hand') {
+    // Sketch Lines: ONLY drawn when opts.hatch is ON; completely removed when OFF!
+    if (opts.hatch) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(20, 28, 45, 0.16)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w + h; i += 11) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h * 0.65, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Paper Grain
+    if (opts.paper) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = selectedMode === 'hand' ? 'rgba(244, 228, 198, 0.45)' : 'rgba(242, 235, 220, 0.35)';
+      ctx.fillStyle = 'rgba(244, 232, 208, 0.36)';
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
   }
 
-  // Generate Button: Runs animation clip and builds sketch
+  // Generate Button
   document.getElementById('generateBtn').addEventListener('click', e => {
-    addRipple(e.currentTarget, e);
+    triggerWaterWave(e.currentTarget, e);
     playCuteSound('pop');
 
     if (!loadedImage) {
-      fileName.textContent = '⚠️ Pehle koi photo select karo!';
+      fileName.textContent = 'Please select an image first!';
       fileName.style.color = '#fbbf24';
       imageInput.click();
       return;
@@ -1091,42 +1192,43 @@
     resultBox.classList.remove('active');
     clip.classList.add('active');
     fill.style.width = '22%';
-    stepText.textContent = `Applying ${selectedMode.toUpperCase()} sketch strokes...`;
+    stepText.textContent = `Generating ${selectedMode.toUpperCase()} sketch...`;
 
     setTimeout(() => {
       fill.style.width = '65%';
-      stepText.textContent = 'Shading shadows & contours...';
-    }, 360);
+      stepText.textContent = 'Applying shading & tone balance...';
+    }, 350);
 
     setTimeout(() => {
       fill.style.width = '100%';
       clip.classList.remove('active');
       resultBox.classList.add('active');
+      hasGeneratedOnce = true;
       renderSketch(false);
       playCuteSound('done');
       runOptionalGeminiTip();
-    }, 850);
+    }, 800);
   });
 
-  // Live Tuner Sliders (Updates active generated sketch)
+  // Sliders
   document.getElementById('rngContrast').addEventListener('input', e => {
     document.getElementById('valContrast').textContent = e.target.value + '%';
-    if (document.getElementById('resultBox').classList.contains('active')) renderSketch(false);
+    if (hasGeneratedOnce) renderSketch(false);
   });
   document.getElementById('rngBright').addEventListener('input', e => {
     document.getElementById('valBright').textContent = e.target.value + '%';
-    if (document.getElementById('resultBox').classList.contains('active')) renderSketch(false);
+    if (hasGeneratedOnce) renderSketch(false);
   });
 
   // Hold Original
   const origBtn = document.getElementById('toggleOrigBtn');
-  origBtn.addEventListener('pointerdown', () => renderSketch(true));
-  origBtn.addEventListener('pointerup', () => renderSketch(false));
-  origBtn.addEventListener('pointerleave', () => renderSketch(false));
+  origBtn.addEventListener('pointerdown', () => { if (hasGeneratedOnce) renderSketch(true); });
+  origBtn.addEventListener('pointerup', () => { if (hasGeneratedOnce) renderSketch(false); });
+  origBtn.addEventListener('pointerleave', () => { if (hasGeneratedOnce) renderSketch(false); });
 
   // Save HD Sketch
   document.getElementById('downloadBtn').addEventListener('click', e => {
-    addRipple(e.currentTarget, e);
+    triggerWaterWave(e.currentTarget, e);
     playCuteSound('done');
     const link = document.createElement('a');
     link.download = `Ayunshi-AI-${selectedMode}-${Date.now()}.png`;
@@ -1134,65 +1236,61 @@
     link.click();
   });
 
-  // Presets: ONLY set mode & sliders without generating until Generate is clicked
+  // Presets
   document.querySelectorAll('.preset-card').forEach(card => {
     card.addEventListener('click', e => {
-      addRipple(card, e);
+      triggerWaterWave(card, e);
       playCuteSound('pop');
       const p = card.dataset.preset;
       if (p === 'portrait') {
         selectedMode = '3d';
-        document.getElementById('rngContrast').value = 124;
-        document.getElementById('rngBright').value = 108;
+        document.getElementById('rngContrast').value = 122;
+        document.getElementById('rngBright').value = 106;
       } else if (p === 'anime') {
         selectedMode = 'anime';
-        document.getElementById('rngContrast').value = 158;
-        document.getElementById('rngBright').value = 102;
-      } else if (p === 'vintage') {
+        document.getElementById('rngContrast').value = 140;
+        document.getElementById('rngBright').value = 104;
+      } else if (p === 'hand') {
         selectedMode = 'hand';
         opts.paper = true;
-        opts.hatch = true;
         document.getElementById('swPaper').classList.add('on');
-        document.getElementById('swHatch').classList.add('on');
-        document.getElementById('rngContrast').value = 135;
+        document.getElementById('rngContrast').value = 128;
       }
       document.querySelectorAll('.mode-tab').forEach(t => {
         const match = t.dataset.mode === selectedMode;
         t.classList.toggle('active', match);
-        t.classList.toggle('rgb-btn', match);
+        t.classList.toggle('rainbow-btn', match);
       });
       document.getElementById('valContrast').textContent = document.getElementById('rngContrast').value + '%';
       document.getElementById('valBright').textContent = document.getElementById('rngBright').value + '%';
     });
   });
 
-  // Tap Sketch -> Fullscreen Zoom In / Zoom Out Viewer
+  // Zoom Viewer
   const zoomViewer = document.getElementById('zoomViewer');
   const zoomImg = document.getElementById('zoomImg');
   const zoomPct = document.getElementById('zoomPct');
-  let scale = 1;
-  let posX = 0, posY = 0;
+  let scale = 1, posX = 0, posY = 0;
 
-  function updateZoomTransform() {
+  function updateZoom() {
     zoomImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
     zoomPct.textContent = Math.round(scale * 100) + '%';
   }
 
   document.getElementById('openZoomWrap').addEventListener('click', () => {
-    if (!loadedImage) return;
+    if (!hasGeneratedOnce) return;
     playCuteSound('pop');
     scale = 1; posX = 0; posY = 0;
     zoomImg.src = canvas.toDataURL('image/png');
-    updateZoomTransform();
+    updateZoom();
     zoomViewer.classList.add('open');
   });
 
   document.getElementById('closeZoomBtn').onclick = () => { playCuteSound('pop'); zoomViewer.classList.remove('open'); };
-  document.getElementById('zoomInBtn').onclick = () => { scale = Math.min(4, +(scale + 0.35).toFixed(2)); playCuteSound('switch'); updateZoomTransform(); };
-  document.getElementById('zoomOutBtn').onclick = () => { scale = Math.max(0.6, +(scale - 0.35).toFixed(2)); if (scale <= 1) { posX = 0; posY = 0; } playCuteSound('switch'); updateZoomTransform(); };
-  document.getElementById('zoomResetBtn').onclick = () => { scale = 1; posX = 0; posY = 0; playCuteSound('pop'); updateZoomTransform(); };
+  document.getElementById('zoomInBtn').onclick = () => { scale = Math.min(4, +(scale + 0.35).toFixed(2)); playCuteSound('switch'); updateZoom(); };
+  document.getElementById('zoomOutBtn').onclick = () => { scale = Math.max(0.6, +(scale - 0.35).toFixed(2)); if (scale <= 1) { posX = 0; posY = 0; } playCuteSound('switch'); updateZoom(); };
+  document.getElementById('zoomResetBtn').onclick = () => { scale = 1; posX = 0; posY = 0; playCuteSound('pop'); updateZoom(); };
 
-  // Drag to pan when zoomed
   let dragging = false, startX = 0, startY = 0;
   const zoomStage = document.getElementById('zoomStage');
   zoomStage.addEventListener('pointerdown', e => {
@@ -1205,7 +1303,7 @@
     if (!dragging) return;
     posX = e.clientX - startX;
     posY = e.clientY - startY;
-    updateZoomTransform();
+    updateZoom();
   });
   zoomStage.addEventListener('pointerup', () => dragging = false);
   zoomStage.addEventListener('pointerleave', () => dragging = false);
@@ -1215,7 +1313,7 @@
   const keyInput = document.getElementById('geminiKeyInput');
   keyInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
 
-  document.getElementById('aiKeyBtn').onclick = e => { addRipple(e.currentTarget, e); playCuteSound('pop'); aiModal.classList.add('open'); };
+  document.getElementById('aiKeyBtn').onclick = e => { triggerWaterWave(e.currentTarget, e); playCuteSound('pop'); aiModal.classList.add('open'); };
   document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
   document.getElementById('saveAiKey').onclick = () => {
     localStorage.setItem('ayunshi_gemini_key', keyInput.value.trim());
@@ -1228,18 +1326,18 @@
     const note = document.getElementById('aiNote');
     if (!key) { note.style.display = 'none'; return; }
     note.style.display = 'block';
-    note.textContent = '✨ Ayunshi Smart AI analyzing sketch...';
+    note.textContent = 'Analyzing sketch style...';
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `Give a 1-line stylish caption & shading tip for a ${selectedMode} sketch.` }] }]
+          contents: [{ parts: [{ text: `Give a short 1-line art tip and caption for a ${selectedMode} sketch.` }] }]
         })
       });
       const data = await res.json();
       const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (reply) note.textContent = '✨ ' + reply.trim();
+      if (reply) note.textContent = reply.trim();
       else note.style.display = 'none';
     } catch {
       note.style.display = 'none';
@@ -1248,14 +1346,14 @@
 
   // Privacy & Copy Email
   const privacyModal = document.getElementById('privacyModal');
-  document.getElementById('privacyBtn').onclick = e => { addRipple(e.currentTarget, e); playCuteSound('pop'); privacyModal.classList.add('open'); };
+  document.getElementById('privacyBtn').onclick = e => { triggerWaterWave(e.currentTarget, e); playCuteSound('pop'); privacyModal.classList.add('open'); };
   document.getElementById('closePrivacyModal').onclick = () => privacyModal.classList.remove('open');
 
   document.getElementById('copyEmailBtn').onclick = e => {
-    addRipple(e.currentTarget, e);
+    triggerWaterWave(e.currentTarget, e);
     navigator.clipboard?.writeText('hiyuki146@gmail.com');
     playCuteSound('done');
-    e.currentTarget.textContent = '✅ Copied!';
+    e.currentTarget.textContent = 'Copied!';
     setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
   };
 </script>
