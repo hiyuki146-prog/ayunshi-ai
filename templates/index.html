@@ -726,6 +726,7 @@
   </div>
 
   <script>
+window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line " + line + ")"); };
     const studioScreen = document.getElementById("studioScreen");
     const chatRoom = document.getElementById("chatRoom");
     const chatLog = document.getElementById("chatLog");
