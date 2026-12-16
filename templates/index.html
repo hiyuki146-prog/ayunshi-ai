@@ -1,1169 +1,1061 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
-  <title>Ayunshi AI — 3D Sketch Studio</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html, body {
-      height: 100%;
-      width: 100%;
-      overflow: hidden;
-      overscroll-behavior: none;
-      background: #07090f;
-      color: #f8fafc;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
+<style>
+  :root {
+    --bg: #070b16;
+    --card: #0f172a;
+    --card-2: #16213b;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #22b8ff;
+    --accent-2: #7c4dff;
+    --glow: rgba(34, 184, 255, 0.4);
+  }
 
-    #studioScreen {
-      height: 100%;
-      overflow-y: auto;
-      padding: 18px 16px 32px;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.2), transparent 42%),
-        linear-gradient(180deg, #0c101d 0%, #07090f 100%);
-    }
-    .container {
-      max-width: 520px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+  }
 
-    .hero-3d {
-      position: relative;
-      background: linear-gradient(145deg, rgba(30, 38, 58, 0.9), rgba(16, 20, 34, 0.95));
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 24px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(139, 92, 246, 0.18);
-    }
-    .hero-left { display: flex; align-items: center; gap: 12px; }
-    .hero-dp {
-      width: 50px;
-      height: 50px;
-      border-radius: 16px;
-      object-fit: cover;
-      border: 2px solid #c084fc;
-      box-shadow: 0 6px 14px rgba(192, 132, 252, 0.35);
-    }
-    .hero-title h1 {
-      font-size: 1.32rem;
-      font-weight: 800;
-      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-title p { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
-    .creator-pill {
-      background: linear-gradient(180deg, #27314a, #171d2e);
-      color: #7dd3fc;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(125, 211, 252, 0.3);
-      box-shadow: 0 4px 0 #0b0f19;
-      white-space: nowrap;
-    }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(34, 184, 255, 0.18), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.2), transparent 38%),
+      var(--bg);
+    color: var(--text);
+    padding: 14px 14px 36px;
+  }
 
-    .chat-launch-3d {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-      border: none;
-      border-top: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      padding: 15px 18px;
-      border-radius: 20px;
-      font-size: 0.96rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 0 #581c87, 0 14px 26px rgba(168, 85, 247, 0.38);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .chat-launch-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 2px 0 #581c87;
-    }
-    .chat-launch-sub { font-size: 0.75rem; font-weight: 500; opacity: 0.9; display: block; text-align: left; }
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
 
-    .studio-card-3d {
-      background: linear-gradient(155deg, rgba(25, 32, 50, 0.92), rgba(14, 18, 29, 0.96));
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .card-top h2 { font-size: 1.02rem; font-weight: 800; color: #f1f5f9; }
+  .header-card {
+    background: linear-gradient(145deg, rgba(22, 33, 59, 0.94), rgba(13, 20, 38, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
 
-    .switch-3d {
-      display: inline-flex;
-      background: #090c14;
-      padding: 4px;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: inset 0 3px 7px rgba(0,0,0,0.85);
-      flex-wrap: wrap;
-      gap: 2px;
-    }
-    .sw-btn {
-      border: none;
-      background: transparent;
-      color: #94a3b8;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .sw-btn.active {
-      background: linear-gradient(180deg, #06b6d4, #0284c7);
-      color: #fff;
-      box-shadow: 0 3px 0 #075985, 0 4px 10px rgba(6, 182, 212, 0.35);
-    }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
-    .upload-form { display: flex; flex-direction: column; gap: 12px; }
-    .file-drop-3d {
-      background: #0b0f1a;
-      border: 1.5px dashed rgba(56, 189, 248, 0.45);
-      border-radius: 16px;
-      padding: 13px;
-      color: #cbd5e1;
-      width: 100%;
-      box-shadow: inset 0 4px 10px rgba(0,0,0,0.7);
-    }
-    .gen-btn-3d {
-      background: linear-gradient(180deg, #38bdf8, #2563eb);
-      border: none;
-      border-top: 1px solid rgba(255,255,255,0.35);
-      color: #fff;
-      padding: 13px;
-      border-radius: 16px;
-      font-size: 0.95rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #1e40af, 0 12px 22px rgba(37, 99, 235, 0.35);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .gen-btn-3d:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #1e40af;
-    }
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 0 18px var(--glow);
+    flex-shrink: 0;
+  }
 
-    .status { font-size: 0.82rem; color: #fbbf24; margin-top: 9px; font-weight: 600; min-height: 18px; }
-    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 12px; }
-    .img-frame-3d {
-      background: #0b0f1a;
-      padding: 8px;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,0.08);
-      text-align: center;
-      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
-    }
-    .img-frame-3d img { width: 100%; border-radius: 11px; display: block; }
-    .img-frame-3d span { display: block; font-size: 0.74rem; color: #94a3b8; margin-top: 6px; font-weight: 600; }
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+  }
 
-    .dl-btn-3d {
-      display: block;
-      margin-top: 13px;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(180deg, #10b981, #059669);
-      color: #fff;
-      padding: 12px;
-      border-radius: 16px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      box-shadow: 0 5px 0 #047857;
-    }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
 
-    /* LOCKED INSTAGRAM DM ROOM (NO PAGE SHIFT ON KEYBOARD) */
-    #chatRoom {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100dvh;
-      flex-direction: column;
-      overflow: hidden;
-      overscroll-behavior: contain;
-      background-color: #05070c;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('/static/ayunshi_bg.jpg');
-      background-size: cover;
-      background-position: center top;
-      z-index: 999;
-    }
-    .ig-top {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 10px 14px;
-      background: rgba(10, 12, 18, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .ig-back {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-    .ig-ring {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    }
-    .ig-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #000;
-      display: block;
-    }
-    .ig-meta h3 { font-size: 0.96rem; font-weight: 700; color: #fff; }
-    .ig-meta span { font-size: 0.73rem; color: #4ade80; }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
 
-    .ig-feed {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    .ig-row { display: flex; align-items: flex-end; gap: 7px; max-width: 82%; }
-    .ig-row.bot { align-self: flex-start; }
-    .ig-row.user { align-self: flex-end; }
-    .ig-dp-sm { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    .ig-msg {
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      line-height: 1.36;
-      word-break: break-word;
-    }
-    .ig-row.bot .ig-msg {
-      background: rgba(30, 32, 40, 0.92);
-      color: #fff;
-      border-radius: 18px 18px 18px 4px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .ig-row.user .ig-msg {
-      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
-      color: #fff;
-      border-radius: 18px 18px 4px 18px;
-    }
+  .pill-btn {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+  }
 
-    .ig-bottom {
-      flex-shrink: 0;
-      padding: 8px 12px 10px;
-      background: rgba(10, 12, 18, 0.92);
-      backdrop-filter: blur(12px);
-    }
-    .ig-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(32, 36, 48, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 5px 6px 5px 15px;
-    }
-    .ig-pill input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 16px;
-      outline: none;
-    }
-    .ig-send {
-      background: linear-gradient(135deg, #3b82f6, #9333ea);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-  
+  .pill-btn:active {
+    transform: scale(0.92);
+  }
 
-    .badge-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 2px;
-    }
-    .mini-chip {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-    .social-3d {
-      background: linear-gradient(155deg, rgba(26, 34, 54, 0.94), rgba(12, 16, 27, 0.98));
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      border-top: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .tip-box-3d {
-      background: rgba(8, 11, 19, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-    .tip-box-3d strong { color: #38bdf8; }
-    .contact-row-3d {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(145deg, rgba(35, 44, 68, 0.85), rgba(18, 23, 38, 0.95));
-      border: 1px solid rgba(192, 132, 252, 0.32);
-      border-radius: 16px;
-      padding: 10px 13px;
-    }
-    .mail-link-3d {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #f8fafc;
-      min-width: 0;
-      flex: 1;
-    }
-    .mail-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #f43f5e, #a855f7);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(168, 85, 247, 0.35);
-    }
-    .mail-text-wrap { min-width: 0; }
-    .mail-label { font-size: 0.68rem; color: #94a3b8; display: block; font-weight: 600; }
-    .mail-addr {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: #f3e8ff;
-      display: block;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .copy-pill-btn {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .copy-pill-btn:active { transform: scale(0.96); }
-    .fb-compact-3d {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      align-self: center;
-      text-decoration: none;
-      background: linear-gradient(135deg, #1877f2, #0b57c2);
-      border-top: 1px solid rgba(255, 255, 255, 0.32);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 9px 16px;
-      border-radius: 999px;
-      box-shadow: 0 4px 0 #073b82, 0 8px 16px rgba(24, 119, 242, 0.28);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .fb-compact-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #073b82;
-    }
-    .foot-note {
-      text-align: center;
-      font-size: 0.72rem;
-      color: #64748b;
-    }
+  .banner {
+    background: linear-gradient(90deg, #2563eb, #7c4dff);
+    border-radius: 18px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(124, 77, 255, 0.3);
+  }
 
-    #chatRoom {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100dvh;
-      flex-direction: column;
-      overflow: hidden;
-      overscroll-behavior: contain;
-      background-color: #05070c;
-      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('/static/ayunshi_bg.jpg');
-      background-size: cover;
-      background-position: center top;
-      z-index: 999;
-    }
-    .ig-top {
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 10px 14px;
-      background: rgba(10, 12, 18, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .ig-back {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
-    .ig-ring {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    }
-    .ig-ring img {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid #000;
-      display: block;
-    }
-    .ig-meta h3 { font-size: 0.96rem; font-weight: 700; color: #fff; }
-    .ig-meta span { font-size: 0.73rem; color: #4ade80; }
+  .banner h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
 
-    .ig-feed {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow-y: auto;
-      padding: 14px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    .ig-row { display: flex; align-items: flex-end; gap: 7px; max-width: 82%; }
-    .ig-row.bot { align-self: flex-start; }
-    .ig-row.user { align-self: flex-end; }
-    .ig-dp-sm { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-    .ig-msg {
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      line-height: 1.36;
-      word-break: break-word;
-    }
-    .ig-row.bot .ig-msg {
-      background: rgba(30, 32, 40, 0.92);
-      color: #fff;
-      border-radius: 18px 18px 18px 4px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    .ig-row.user .ig-msg {
-      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
-      color: #fff;
-      border-radius: 18px 18px 4px 18px;
-    }
+  .banner p {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    opacity: 0.92;
+  }
 
-    .ig-bottom {
-      flex-shrink: 0;
-      padding: 8px 12px 10px;
-      background: rgba(10, 12, 18, 0.92);
-      backdrop-filter: blur(12px);
-    }
-    .ig-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(32, 36, 48, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 5px 6px 5px 15px;
-    }
-    .ig-pill input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 16px;
-      outline: none;
-    }
-    .ig-send {
-      background: linear-gradient(135deg, #3b82f6, #9333ea);
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-  
-    .social-3d {
-      background: linear-gradient(155deg, rgba(25, 32, 50, 0.92), rgba(14, 18, 29, 0.96));
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 24px;
-      padding: 16px 18px;
-      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.6);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .fb-link-3d {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      background: linear-gradient(135deg, #1877f2, #0c58c2);
-      border-top: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      padding: 13px 16px;
-      border-radius: 18px;
-      box-shadow: 0 5px 0 #083b82, 0 10px 20px rgba(24, 119, 242, 0.32);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
-    }
-    .fb-link-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #083b82;
-    }
-    .fb-left { display: flex; align-items: center; gap: 11px; }
-    .fb-icon-box {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .fb-title { font-size: 0.92rem; font-weight: 800; display: block; }
-    .fb-sub { font-size: 0.74rem; opacity: 0.9; display: block; }
-    .tip-box-3d {
-      background: rgba(9, 12, 20, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 12px 14px;
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-    .tip-box-3d strong { color: #7dd3fc; }
-    .foot-note {
-      text-align: center;
-      font-size: 0.74rem;
-      color: #64748b;
-      padding-top: 2px;
-    }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    position: relative;
+    overflow: hidden;
+  }
 
-  </style>
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .card-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .status-dot {
+    font-size: 11px;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .mode-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px;
+    background: #080e1d;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    scrollbar-width: none;
+    margin-bottom: 14px;
+  }
+  .mode-scroll::-webkit-scrollbar { display: none; }
+
+  .mode-tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, #22b8ff, #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(34, 184, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.65), rgba(34, 184, 255, 0.25));
+    transform: scale(0);
+    animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  @keyframes rippleAnim {
+    to {
+      transform: scale(3.8);
+      opacity: 0;
+    }
+  }
+
+  .upload-box {
+    border: 1.5px dashed rgba(34, 184, 255, 0.45);
+    background: rgba(8, 14, 29, 0.8);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    margin-bottom: 14px;
+  }
+
+  .upload-box:active {
+    transform: scale(0.985);
+    box-shadow: 0 0 18px rgba(34, 184, 255, 0.25);
+  }
+
+  .upload-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .choose-chip {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .file-name {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .switch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .switch-item {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .switch-item:active {
+    transform: scale(0.96);
+  }
+
+  .switch-item.on {
+    border-color: rgba(34, 184, 255, 0.45);
+    box-shadow: 0 4px 14px rgba(34, 184, 255, 0.14);
+  }
+
+  .toggle-track {
+    width: 42px;
+    height: 23px;
+    background: #243252;
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+
+  .toggle-thumb {
+    width: 17px;
+    height: 17px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  .switch-item.on .toggle-track {
+    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+  }
+
+  .switch-item.on .toggle-thumb {
+    transform: translateX(19px);
+  }
+
+  .gen-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #1ea7fd, #3b82f6, #7c4dff);
+    box-shadow: 0 10px 26px rgba(34, 184, 255, 0.38);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .gen-btn:active {
+    transform: scale(0.97);
+  }
+
+  .gen-clip {
+    display: none;
+    margin-top: 14px;
+    background: #080e1d;
+    border: 1px solid rgba(34, 184, 255, 0.4);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .gen-clip.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .sketch-anim-stage {
+    width: 100%;
+    height: 115px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f1930, #1b294d);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #22b8ff, #fff, #7c4dff, transparent);
+    box-shadow: 0 0 18px #22b8ff;
+    animation: scanMove 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes scanMove {
+    0% { top: 10%; }
+    100% { top: 88%; }
+  }
+
+  .stroke-lines {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(34, 184, 255, 0.08) 0px,
+      rgba(34, 184, 255, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+    animation: pulseLines 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseLines {
+    from { opacity: 0.3; }
+    to { opacity: 0.95; }
+  }
+
+  .pencil-icon {
+    font-size: 34px;
+    position: relative;
+    z-index: 2;
+    animation: pencilWrite 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes pencilWrite {
+    0% { transform: translate(-18px, 5px) rotate(-16deg); }
+    100% { transform: translate(18px, -5px) rotate(12deg); }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #1b2847;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22b8ff, #7c4dff);
+    transition: width 0.28s ease;
+  }
+
+  .result-box {
+    display: none;
+    margin-top: 16px;
+    background: #080e1d;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .result-box.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #040710;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tuner-panel {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #22b8ff;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-sub {
+    position: relative;
+    overflow: hidden;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .btn-sub.primary {
+    background: linear-gradient(135deg, #22b8ff, #2563eb);
+    border: none;
+  }
+
+  .presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .preset-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .preset-card:active { transform: scale(0.94); }
+  .preset-card span { font-size: 22px; display: block; margin-bottom: 5px; }
+  .preset-card strong { font-size: 12px; display: block; }
+  .preset-card small { font-size: 10.5px; color: var(--muted); }
+
+  .ai-note {
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: rgba(124, 77, 255, 0.14);
+    border: 1px solid rgba(124, 77, 255, 0.35);
+    font-size: 12px;
+    line-height: 1.45;
+    color: #e2e8f0;
+    display: none;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    place-items: center;
+    padding: 16px;
+  }
+
+  .modal.open { display: grid; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .modal-card input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #080e1d;
+    color: #fff;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+
+  .footer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
 </head>
 <body>
-  <div id="studioScreen">
-    <div class="container">
-      <div class="hero-3d">
-        <div class="hero-left">
-          <img class="hero-dp" src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="Ayunshi" />
-          <div class="hero-title">
-            <h1>Ayunshi AI</h1>
-            <p>3D Pencil Shading & Sketch Studio</p>
-          </div>
-        </div>
-        <span class="creator-pill">By Ruhan</span>
-      </div>
+<div class="app">
 
-      <div style="background:linear-gradient(135deg,#2563eb,#7c3aed);padding:14px 16px;border-radius:16px;margin:12px 0;color:#fff;display:flex;align-items:center;justify-content:space-between;">
+  <div class="header-card">
+    <div class="brand">
+      <div class="avatar">A</div>
       <div>
-        <div style="font-weight:700;font-size:15px;">Live Sketch Tuner Active ✨</div>
-        <div style="font-size:12px;opacity:.9;">Generate sketch & adjust Contrast, Brightness & Tone</div>
+        <h1>Ayunshi AI</h1>
+        <p>3D Pencil Shading & Sketch Studio</p>
       </div>
-      <span style="font-size:18px;">🎨</span>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="aiKeyBtn">✨ AI Key</button>
+      <span class="pill-btn">By Ruhan</span>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <h2>Live Sketch Tuner Active ✨</h2>
+      <p>Zero Server Error • Instant HD Sketch • Tap FX</p>
+    </div>
+    <span style="font-size: 22px;">🎨</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <h3>Pencil Shading Studio</h3>
+      <span class="status-dot">● Studio Online</span>
     </div>
 
-      <div class="studio-card-3d">
-        <div class="card-top">
-          <h2>Pencil Shading Studio</h2>
-          <div class="switch-3d">
-            <button type="button" id="style3d" class="sw-btn active">3D Pencil</button>
-            <button type="button" id="styleColor" class="sw-btn">Color Sketch</button>
-            <button type="button" id="styleHand" class="sw-btn">Hand Sketch</button>
+    <div class="mode-scroll" id="modeTabs">
+      <button class="mode-tab active" data-mode="3d">3D Pencil</button>
+      <button class="mode-tab" data-mode="color">Color Sketch</button>
+      <button class="mode-tab" data-mode="hand">Hand Sketch</button>
+      <button class="mode-tab" data-mode="charcoal">Charcoal Dark</button>
+      <button class="mode-tab" data-mode="anime">Anime Line</button>
+    </div>
+
+    <label class="upload-box" id="uploadLabel">
+      <div class="upload-left">
+        <span class="choose-chip">Choose Image</span>
+        <span class="file-name" id="fileName">Tap to select any photo</span>
+      </div>
+      <span style="font-size: 18px;">🖼️</span>
+      <input type="file" id="imageInput" accept="image/*" hidden />
+    </label>
+
+    <div class="switch-grid">
+      <div class="switch-item on" id="swSound">
+        <span>🔊 Tap Sound</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item on" id="swHatch">
+        <span>✏️ Cross-Hatch</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item" id="swPaper">
+        <span>📜 Paper Grain</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item on" id="swHd">
+        <span>⚡ HD Boost</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+
+    <button class="gen-btn" id="generateBtn">✨ Generate Shading Sketch</button>
+
+    <div class="gen-clip" id="genClip">
+      <div class="sketch-anim-stage">
+        <div class="stroke-lines"></div>
+        <div class="scan-beam"></div>
+        <div class="pencil-icon">✏️</div>
+      </div>
+      <div id="genStepText" style="font-size: 13px; font-weight: 600; color: #7dd3fc;">
+        Scanning facial & edge contours...
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="canvas-wrap">
+        <canvas id="sketchCanvas"></canvas>
+      </div>
+
+      <div class="tuner-panel">
+        <div class="slider-row">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Shading Depth & Contrast</span><span id="valContrast">128%</span>
           </div>
+          <input type="range" id="rngContrast" min="70" max="195" value="128" />
         </div>
-
-        <form id="sketchForm" class="upload-form">
-          <input type="file" id="imageInput" class="file-drop-3d" name="image" accept="image/*" required />
-          <button type="submit" class="gen-btn-3d">Generate Shading Sketch</button>
-        </form>
-
-        <div id="sketchStatus" class="status"></div>
-
-        <div id="resultArea" style="display:none;">
-          <div class="preview-grid">
-            <div class="img-frame-3d">
-              <img id="origImg" src="" alt="Original" />
-              <span>Original</span>
-            </div>
-            <div class="img-frame-3d">
-              <img id="sketchImg" src="" alt="Shading Sketch" />
-              <span>Shading Sketch</span>
-            </div>
+        <div class="slider-row">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Paper Brightness</span><span id="valBright">106%</span>
           </div>
-          
-<div id="sketchTunerBox" style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <span style="font-weight:600;font-size:13px;">Sketch Adjustments</span>
-    <button type="button" id="resetTunerBtn" style="background:#374151;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;">Reset</button>
+          <input type="range" id="rngBright" min="70" max="145" value="106" />
+        </div>
+      </div>
+
+      <div class="ai-note" id="aiNote"></div>
+
+      <div class="action-row">
+        <button class="btn-sub" id="toggleOrigBtn">👁️ Hold Original</button>
+        <button class="btn-sub primary" id="downloadBtn">⬇️ Save HD Sketch</button>
+      </div>
+    </div>
   </div>
-  <label style="display:block;font-size:12px;margin:6px 0 2px;">Contrast: <span id="valContrast">100</span>%</label>
-  <input type="range" id="rangeContrast" min="60" max="180" value="100" style="width:100%;">
-  <label style="display:block;font-size:12px;margin:6px 0 2px;">Brightness: <span id="valBrightness">100</span>%</label>
-  <input type="range" id="rangeBrightness" min="60" max="160" value="100" style="width:100%;">
-  <label style="display:block;font-size:12px;margin:6px 0 2px;">Grayscale / Ink Depth: <span id="valGray">100</span>%</label>
-  <input type="range" id="rangeGray" min="0" max="100" value="100" style="width:100%;">
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 10px;">
+      <h3>Quick Studio Presets</h3>
+      <span style="font-size:11px; color:var(--muted);">1-Tap Auto Tune</span>
+    </div>
+    <div class="presets-grid">
+      <div class="preset-card" data-preset="portrait">
+        <span>🧑</span>
+        <strong>Soft Portrait</strong>
+        <small>Smooth 3D shade</small>
+      </div>
+      <div class="preset-card" data-preset="anime">
+        <span>⚡</span>
+        <strong>Anime Ink</strong>
+        <small>Sharp dark lines</small>
+      </div>
+      <div class="preset-card" data-preset="vintage">
+        <span>📜</span>
+        <strong>Vintage Art</strong>
+        <small>Warm hand grain</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-card">
+    <div class="footer-links">
+      <button class="pill-btn" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
+      <button class="pill-btn" id="privacyBtn">🛡️ Privacy Policy</button>
+    </div>
+    <div>Ayunshi AI • Built by Ruhan</div>
+  </div>
 </div>
 
-<a id="downloadLink" class="dl-btn-3d" href="#" download="ayunshi_shading_sketch.jpg">Download Sketch</a>
-        </div>
-      
-            <div class="social-3d">
-        <div class="tip-box-3d">
-          <strong>Studio Tip:</strong> Use 3D Pencil for clean shading, Color Sketch for vibrant tones, and Hand Sketch for warm paper cross-hatch art.
-        </div>
-
-        <div class="contact-row-3d">
-          <a class="mail-link-3d" href="mailto:hiyuki146@gmail.com">
-            <span class="mail-badge" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
-                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
-              </svg>
-            </span>
-            <span class="mail-text-wrap">
-              <span class="mail-label">Contact Email</span>
-              <span class="mail-addr" id="contactEmailText">hiyuki146@gmail.com</span>
-            </span>
-          </a>
-          <button type="button" class="copy-pill-btn" id="copyEmailBtn">Copy</button>
-        </div>
-
-        <a class="fb-compact-3d" href="https://www.facebook.com/share/1EHncKT3jb/" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
-          </svg>
-          <span>Facebook</span>
-        </a>
-
-        <div class="foot-note">Ayunshi AI • Built by Ruhan</div>
-      </div>
+<div class="modal" id="aiModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px;">✨ Smart Gemini Art Assistant</h3>
+    <p style="margin:0; font-size:12px; color:var(--muted);">
+      Optional: Apni Gemini API key daalne par har sketch ke saath smart shading tip & caption generate hoga. Bina key ke bhi studio 100% chalega!
+    </p>
+    <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
+    <div class="action-row">
+      <button class="btn-sub" id="closeAiModal">Close</button>
+      <button class="btn-sub primary" id="saveAiKey">Save Key</button>
     </div>
   </div>
+</div>
 
-  <div id="chatRoom">
-    <div class="ig-top">
-      <button type="button" id="closeChatBtn" class="ig-back">←</button>
-      <div class="ig-ring">
-        <img src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="Ayunshi" />
-      </div>
-      <div class="ig-meta">
-        <h3>Ayunshi</h3>
-        <span>● Active now</span>
-      </div>
-    </div>
-
-    <div id="chatLog" class="ig-feed">
-      <div class="ig-row bot">
-        <img class="ig-dp-sm" src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="" />
-        <div class="ig-msg">Hey! Main Ayunshi hoon ✨ Bolo kya baat karni hai?</div>
-      </div>
-    </div>
-
-    <div class="ig-bottom">
-      <form id="chatForm" class="ig-pill">
-        <input type="text" id="chatInput" placeholder="Message..." autocomplete="off" />
-        <button type="submit" class="ig-send">Send</button>
-      </form>
-    </div>
+<div class="modal" id="privacyModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 8px;">🛡️ Privacy Policy — Ayunshi AI</h3>
+    <p style="font-size:12px; color:var(--muted); line-height:1.5;">
+      Ayunshi AI processes your selected photos directly on your device to generate pencil and artistic sketches. We do not sell or store your personal photos on external servers. Optional Gemini API keys are stored locally in your device storage only. Contact: hiyuki146@gmail.com
+    </p>
+    <button class="btn-sub primary" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
   </div>
+</div>
 
-  <script>
-window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line " + line + ")"); };
-    const studioScreen = document.getElementById("studioScreen");
-    const chatRoom = document.getElementById("chatRoom");
-    const chatLog = document.getElementById("chatLog");
-    const chatInput = document.getElementById("chatInput");
+<script>
+  let soundEnabled = true;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = AudioContextClass ? new AudioContextClass() : null;
 
-    function syncChatViewport() {
-      if (chatRoom.style.display !== "flex") return;
-      if (window.visualViewport) {
-        chatRoom.style.height = window.visualViewport.height + "px";
-        chatRoom.style.top = window.visualViewport.offsetTop + "px";
-      } else {
-        chatRoom.style.height = window.innerHeight + "px";
-        chatRoom.style.top = "0px";
-      }
-      window.scrollTo(0, 0);
-      chatLog.scrollTop = chatLog.scrollHeight;
-    }
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", syncChatViewport);
-      window.visualViewport.addEventListener("scroll", syncChatViewport);
-    }
-    window.addEventListener("resize", syncChatViewport);
-
-    (document.getElementById("openChatBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
-  try {
-    const ss = document.getElementById("studioScreen");
-    if (ss) ss.style.setProperty("display", "none", "important");
-    const cr = document.getElementById("chatRoom");
-    if (cr) {
-      cr.style.setProperty("display", "flex", "important");
-      cr.style.setProperty("position", "fixed", "important");
-      cr.style.setProperty("inset", "0", "important");
-      cr.style.setProperty("width", "100vw", "important");
-      cr.style.setProperty("height", "100vh", "important");
-      cr.style.setProperty("z-index", "9999", "important");
-      cr.style.setProperty("flex-direction", "column", "important");
-      cr.style.setProperty("opacity", "1", "important");
-      cr.style.setProperty("visibility", "visible", "important");
-      cr.querySelectorAll("*").forEach(el => {
-        el.style.setProperty("opacity", "1", "important");
-        el.style.setProperty("visibility", "visible", "important");
-      });
-      const log = document.getElementById("chatLog");
-      if (log) log.style.setProperty("flex", "1 1 auto", "important");
-    }
-    const ci = document.getElementById("chatInput");
-    if (ci) setTimeout(() => ci.focus(), 120);
-  } catch (e) {
-    alert("Chat error: " + e.message);
+  function playTapSound(freq = 540, type = 'sine') {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.48, audioCtx.currentTime + 0.065);
+      gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.075);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } catch (e) {}
   }
-});
 
-    (document.getElementById("closeChatBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
-      chatInput.blur();
-      chatRoom.style.display = "none";
-      studioScreen.style.display = "block";
-      window.scrollTo(0, 0);
+  function addRipple(el, e) {
+    const circle = document.createElement('span');
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = size + 'px';
+    circle.style.left = ((e?.clientX || rect.left + rect.width / 2) - rect.left - size / 2) + 'px';
+    circle.style.top = ((e?.clientY || rect.top + rect.height / 2) - rect.top - size / 2) + 'px';
+    circle.classList.add('ripple');
+    el.appendChild(circle);
+    setTimeout(() => circle.remove(), 550);
+  }
+
+  let currentMode = '3d';
+  let loadedImage = null;
+  let opts = { hatch: true, paper: false, hd: true };
+
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentMode = tab.dataset.mode;
+      addRipple(tab, e);
+      playTapSound(620, 'triangle');
+      if (loadedImage) renderSketch();
     });
+  });
 
-    let selectedStyle = "3d_graphite";
-    const styleBtns = {
-      "3d_graphite": document.getElementById("style3d"),
-      "color_sketch": document.getElementById("styleColor"),
-      "hand_sketch": document.getElementById("styleHand")
+  function bindSwitch(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', e => {
+      el.classList.toggle('on');
+      const isOn = el.classList.contains('on');
+      if (key === 'sound') soundEnabled = isOn;
+      else opts[key] = isOn;
+      addRipple(el, e);
+      playTapSound(isOn ? 700 : 390, 'sine');
+      if (loadedImage && key !== 'sound') renderSketch();
+    });
+  }
+  bindSwitch('swSound', 'sound');
+  bindSwitch('swHatch', 'hatch');
+  bindSwitch('swPaper', 'paper');
+  bindSwitch('swHd', 'hd');
+
+  const imageInput = document.getElementById('imageInput');
+  const fileName = document.getElementById('fileName');
+  const canvas = document.getElementById('sketchCanvas');
+  const ctx = canvas.getContext('2d');
+
+  imageInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    playTapSound(560);
+    fileName.textContent = file.name;
+    fileName.style.color = '#f8fafc';
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => { loadedImage = img; };
+      img.src = ev.target.result;
     };
+    reader.readAsDataURL(file);
+  });
 
-    Object.entries(styleBtns).forEach(([styleKey, btn]) => {
-      btn.addEventListener("click", () => {
-        selectedStyle = styleKey;
-        Object.values(styleBtns).forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-      });
-    });
+  function renderSketch(showOriginal = false) {
+    if (!loadedImage) return;
+    const maxDim = opts.hd ? 1080 : 720;
+    let w = loadedImage.width;
+    let h = loadedImage.height;
+    if (w > maxDim || h > maxDim) {
+      const ratio = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
+    }
+    canvas.width = w;
+    canvas.height = h;
 
-    const sketchForm = document.getElementById("sketchForm");
-    const sketchStatus = document.getElementById("sketchStatus");
-    const resultArea = document.getElementById("resultArea");
-    const origImg = document.getElementById("origImg");
-    const sketchImg = document.getElementById("sketchImg");
-    const downloadLink = document.getElementById("downloadLink");
-
-    sketchForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const fileInput = document.getElementById("imageInput");
-      if (!fileInput.files.length) return;
-
-      const formData = new FormData();
-      formData.append("image", fileInput.files[0]);
-      formData.append("style", selectedStyle);
-
-      sketchStatus.textContent = "Generating sketch...";
-      resultArea.style.display = "none";
-
-      try {
-        const res = await fetch("/sketch", { method: "POST", body: formData });
-        const data = await res.json();
-        if (!res.ok || data.error) {
-          sketchStatus.textContent = data.error || "Sketch nahi ban paaya.";
-          return;
-        }
-        origImg.src = data.original_url + "?t=" + Date.now();
-        sketchImg.src = data.sketch_url + "?t=" + Date.now();
-        downloadLink.href = data.sketch_url;
-        resultArea.style.display = "block";
-        sketchStatus.textContent = "Ready!";
-      } catch (err) {
-        sketchStatus.textContent = "Server error aaya.";
-      }
-    });
-
-    const chatForm = document.getElementById("chatForm");
-
-    function addBubble(text, isUser) {
-      const row = document.createElement("div");
-      row.className = "ig-row " + (isUser ? "user" : "bot");
-      if (!isUser) {
-        const dp = document.createElement("img");
-        dp.className = "ig-dp-sm";
-        dp.src = "/static/ayunshi_bg.jpg";
-        dp.onerror = () => { dp.style.display = "none"; };
-        row.appendChild(dp);
-      }
-      const bubble = document.createElement("div");
-      bubble.className = "ig-msg";
-      bubble.textContent = text;
-      row.appendChild(bubble);
-      chatLog.appendChild(row);
-      chatLog.scrollTop = chatLog.scrollHeight;
+    if (showOriginal) {
+      ctx.filter = 'none';
+      ctx.drawImage(loadedImage, 0, 0, w, h);
+      return;
     }
 
-    chatForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const text = chatInput.value.trim();
-      if (!text) return;
-      addBubble(text, true);
-      chatInput.value = "";
-      chatInput.focus();
-      syncChatViewport();
+    const contrast = document.getElementById('rngContrast').value;
+    const bright = document.getElementById('rngBright').value;
 
-      try {
-        const res = await fetch("/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ message: text })
-        });
-        const data = await res.json();
-        addBubble(data.reply || "...", false);
-        chatInput.focus();
-        syncChatViewport();
-      } catch (err) {
-        addBubble("Abhi reply nahi aa paaya.", false);
-      }
-    });
-  </script>
-
-
-
-<script>
-(function() {
-  const img = document.getElementById("sketchImg");
-  const cIn = document.getElementById("rangeContrast");
-  const bIn = document.getElementById("rangeBrightness");
-  const gIn = document.getElementById("rangeGray");
-  const rst = document.getElementById("resetTunerBtn");
-  const dl = document.getElementById("downloadLink");
-  if (!img || !cIn || !bIn || !gIn) return;
-
-  function applyFilter() {
-    document.getElementById("valContrast").textContent = cIn.value;
-    document.getElementById("valBrightness").textContent = bIn.value;
-    document.getElementById("valGray").textContent = gIn.value;
-    img.style.filter = `contrast(${cIn.value}%) brightness(${bIn.value}%) grayscale(${gIn.value}%)`;
-  }
-
-  [cIn, bIn, gIn].forEach(el => el.addEventListener("input", applyFilter));
-  if (rst) {
-    rst.addEventListener("click", () => {
-      cIn.value = 100; bIn.value = 100; gIn.value = 100;
-      applyFilter();
-    });
-  }
-
-  if (dl) {
-    dl.addEventListener("click", function(e) {
-      if (cIn.value === "100" && bIn.value === "100" && gIn.value === "100") return;
-      e.preventDefault();
-      const canvas = document.createElement("canvas");
-      canvas.width = img.naturalWidth || img.width;
-      canvas.height = img.naturalHeight || img.height;
-      const ctx = canvas.getContext("2d");
-      ctx.filter = img.style.filter;
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "ayunshi_sketch_tuned.png";
-      a.click();
-    });
-  }
-})();
-</script>
-
-
-<div id="fullSketchModal" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(7,10,18,0.97);color:#fff;flex-direction:column;padding:12px;box-sizing:border-box;">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;">
-    <span style="font-weight:700;font-size:15px;">Full Screen Sketch Tuner</span>
-    <button type="button" id="closeFullSketch" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;">Close ✕</button>
-  </div>
-  <div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b101d;border-radius:14px;border:1px solid rgba(255,255,255,0.1);padding:8px;">
-    <img id="fullSketchImg" src="" alt="Full Sketch" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;" />
-  </div>
-  <div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-      <span style="font-size:12px;font-weight:600;">Live Adjustments</span>
-      <button type="button" id="fullResetBtn" style="background:#374151;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;">Reset</button>
-    </div>
-    <label style="display:block;font-size:11px;margin:4px 0 2px;">Contrast: <span id="fValC">100</span>%</label>
-    <input type="range" id="fRangeC" min="60" max="180" value="100" style="width:100%;">
-    <label style="display:block;font-size:11px;margin:4px 0 2px;">Brightness: <span id="fValB">100</span>%</label>
-    <input type="range" id="fRangeB" min="60" max="160" value="100" style="width:100%;">
-    <label style="display:block;font-size:11px;margin:4px 0 2px;">Grayscale / Ink Depth: <span id="fValG">100</span>%</label>
-    <input type="range" id="fRangeG" min="0" max="100" value="100" style="width:100%;">
-    <button type="button" id="fullDownloadBtn" style="margin-top:10px;width:100%;padding:11px;border:none;border-radius:12px;background:#10b981;color:#fff;font-weight:700;font-size:14px;">Download Tuned Sketch</button>
-  </div>
-</div>
-<script>
-(function() {
-  const sImg = document.getElementById("sketchImg");
-  const modal = document.getElementById("fullSketchModal");
-  const fImg = document.getElementById("fullSketchImg");
-  const closeBtn = document.getElementById("closeFullSketch");
-  const fC = document.getElementById("fRangeC"), fB = document.getElementById("fRangeB"), fG = document.getElementById("fRangeG");
-  const mC = document.getElementById("rangeContrast"), mB = document.getElementById("rangeBrightness"), mG = document.getElementById("rangeGray");
-  if (!sImg || !modal || !fImg) return;
-
-  sImg.style.cursor = "zoom-in";
-  sImg.title = "Tap for Full Screen Tuner";
-
-  function syncFilters(fromFull) {
-    if (fromFull) {
-      if (mC) mC.value = fC.value;
-      if (mB) mB.value = fB.value;
-      if (mG) mG.value = fG.value;
+    ctx.save();
+    if (currentMode === 'color') {
+      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(138%)`;
+    } else if (currentMode === 'charcoal') {
+      ctx.filter = `grayscale(100%) contrast(${Number(contrast) + 38}%) brightness(${Number(bright) - 12}%)`;
     } else {
-      fC.value = mC ? mC.value : 100;
-      fB.value = mB ? mB.value : 100;
-      fG.value = mG ? mG.value : 100;
+      ctx.filter = `grayscale(100%) contrast(${contrast}%) brightness(${bright}%)`;
     }
-    document.getElementById("fValC").textContent = fC.value;
-    document.getElementById("fValB").textContent = fB.value;
-    document.getElementById("fValG").textContent = fG.value;
-    if (mC) mC.dispatchEvent(new Event("input"));
-    const flt = `contrast(${fC.value}%) brightness(${fB.value}%) grayscale(${fG.value}%)`;
-    fImg.style.filter = flt;
-    sImg.style.filter = flt;
+    ctx.drawImage(loadedImage, 0, 0, w, h);
+    ctx.restore();
+
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const octx = off.getContext('2d');
+    const blurAmt = currentMode === 'anime' ? 2 : currentMode === '3d' ? 5 : 4;
+    octx.filter = `grayscale(100%) invert(100%) blur(${blurAmt}px)`;
+    octx.drawImage(loadedImage, 0, 0, w, h);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'color-dodge';
+    ctx.globalAlpha = currentMode === 'charcoal' ? 0.86 : 0.96;
+    ctx.drawImage(off, 0, 0);
+    ctx.restore();
+
+    if (opts.hatch) {
+      ctx.save();
+      ctx.strokeStyle = currentMode === 'hand' ? 'rgba(92, 64, 51, 0.08)' : 'rgba(15, 23, 42, 0.07)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w; i += 10) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h * 0.6, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (opts.paper || currentMode === 'hand') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = 'rgba(245, 232, 208, 0.38)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
   }
 
-  sImg.addEventListener("click", function() {
-    if (!sImg.src) return;
-    fImg.src = sImg.src;
-    syncFilters(false);
-    modal.style.display = "flex";
+  document.getElementById('generateBtn').addEventListener('click', e => {
+    addRipple(e.currentTarget, e);
+    playTapSound(740, 'triangle');
+
+    if (!loadedImage) {
+      fileName.textContent = '⚠️ Pehle koi image select karo!';
+      fileName.style.color = '#fbbf24';
+      imageInput.click();
+      return;
+    }
+
+    const clip = document.getElementById('genClip');
+    const fill = document.getElementById('progressFill');
+    const stepText = document.getElementById('genStepText');
+    const resultBox = document.getElementById('resultBox');
+
+    resultBox.classList.remove('active');
+    clip.classList.add('active');
+    fill.style.width = '20%';
+    stepText.textContent = 'Analyzing edges & 3D shading depth...';
+
+    setTimeout(() => {
+      fill.style.width = '62%';
+      stepText.textContent = 'Drawing graphite pencil strokes...';
+    }, 380);
+
+    setTimeout(() => {
+      fill.style.width = '94%';
+      stepText.textContent = 'Finalizing HD studio render...';
+    }, 760);
+
+    setTimeout(() => {
+      fill.style.width = '100%';
+      clip.classList.remove('active');
+      resultBox.classList.add('active');
+      renderSketch();
+      playTapSound(880, 'sine');
+      runOptionalGeminiTip();
+    }, 1100);
   });
 
-  if (closeBtn) closeBtn.addEventListener("click", () => modal.style.display = "none");
-  [fC, fB, fG].forEach(el => el.addEventListener("input", () => syncFilters(true)));
-
-  const fReset = document.getElementById("fullResetBtn");
-  if (fReset) fReset.addEventListener("click", () => {
-    fC.value = 100; fB.value = 100; fG.value = 100;
-    syncFilters(true);
+  document.getElementById('rngContrast').addEventListener('input', e => {
+    document.getElementById('valContrast').textContent = e.target.value + '%';
+    renderSketch();
+  });
+  document.getElementById('rngBright').addEventListener('input', e => {
+    document.getElementById('valBright').textContent = e.target.value + '%';
+    renderSketch();
   });
 
-  const fDl = document.getElementById("fullDownloadBtn");
-  if (fDl) fDl.addEventListener("click", () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = fImg.naturalWidth || fImg.width;
-    canvas.height = fImg.naturalHeight || fImg.height;
-    const ctx = canvas.getContext("2d");
-    ctx.filter = fImg.style.filter || "none";
-    ctx.drawImage(fImg, 0, 0, canvas.width, canvas.height);
-    const a = document.createElement("a");
-    a.href = canvas.toDataURL("image/png");
-    a.download = "ayunshi_full_sketch.png";
-    a.click();
+  const origBtn = document.getElementById('toggleOrigBtn');
+  origBtn.addEventListener('pointerdown', () => renderSketch(true));
+  origBtn.addEventListener('pointerup', () => renderSketch(false));
+  origBtn.addEventListener('pointerleave', () => renderSketch(false));
+
+  document.getElementById('downloadBtn').addEventListener('click', e => {
+    addRipple(e.currentTarget, e);
+    playTapSound(760);
+    const link = document.createElement('a');
+    link.download = `Ayunshi-AI-${currentMode}-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   });
-})();
+
+  document.querySelectorAll('.preset-card').forEach(card => {
+    card.addEventListener('click', e => {
+      addRipple(card, e);
+      playTapSound(640);
+      const p = card.dataset.preset;
+      if (p === 'portrait') {
+        currentMode = '3d';
+        document.getElementById('rngContrast').value = 122;
+        document.getElementById('rngBright').value = 108;
+      } else if (p === 'anime') {
+        currentMode = 'anime';
+        document.getElementById('rngContrast').value = 158;
+        document.getElementById('rngBright').value = 102;
+      } else if (p === 'vintage') {
+        currentMode = 'hand';
+        opts.paper = true;
+        document.getElementById('swPaper').classList.add('on');
+        document.getElementById('rngContrast').value = 132;
+      }
+      document.querySelectorAll('.mode-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.mode === currentMode);
+      });
+      document.getElementById('valContrast').textContent = document.getElementById('rngContrast').value + '%';
+      document.getElementById('valBright').textContent = document.getElementById('rngBright').value + '%';
+      if (loadedImage) renderSketch();
+    });
+  });
+
+  const aiModal = document.getElementById('aiModal');
+  const keyInput = document.getElementById('geminiKeyInput');
+  keyInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
+
+  document.getElementById('aiKeyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(600); aiModal.classList.add('open'); };
+  document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
+  document.getElementById('saveAiKey').onclick = () => {
+    localStorage.setItem('ayunshi_gemini_key', keyInput.value.trim());
+    playTapSound(820);
+    aiModal.classList.remove('open');
+  };
+
+  async function runOptionalGeminiTip() {
+    const key = localStorage.getItem('ayunshi_gemini_key');
+    const note = document.getElementById('aiNote');
+    if (!key) { note.style.display = 'none'; return; }
+    note.style.display = 'block';
+    note.textContent = '✨ Ayunshi Smart AI analyzing sketch style...';
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Give a 1-line stylish caption & shading tip for a ${currentMode} pencil sketch artwork.` }] }]
+        })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) note.textContent = '✨ ' + reply.trim();
+      else note.style.display = 'none';
+    } catch {
+      note.style.display = 'none';
+    }
+  }
+
+  const privacyModal = document.getElementById('privacyModal');
+  document.getElementById('privacyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(580); privacyModal.classList.add('open'); };
+  document.getElementById('closePrivacyModal').onclick = () => privacyModal.classList.remove('open');
+
+  document.getElementById('copyEmailBtn').onclick = e => {
+    addRipple(e.currentTarget, e);
+    navigator.clipboard?.writeText('hiyuki146@gmail.com');
+    playTapSound(700);
+    e.currentTarget.textContent = '✅ Copied!';
+    setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
+  };
 </script>
-
-
-<script>
-(function() {
-  const sImg = document.getElementById("sketchImg");
-  const origImg = document.getElementById("origImg") || document.querySelector("img[alt*=Original i], img[id*=orig i]");
-  if (!sImg) return;
-
-  let currentMode = "3d";
-  let processing = false;
-  let baseDataUrl = "";
-
-  function detectMode() {
-    const btns = Array.from(document.querySelectorAll("button"));
-    for (const b of btns) {
-      const t = (b.textContent || "").trim().toLowerCase();
-      if (["3d pencil", "color sketch", "hand sketch"].includes(t)) {
-        const bg = getComputedStyle(b).backgroundColor;
-        const cls = b.className || "";
-        if (cls.includes("active") || b.getAttribute("aria-pressed") === "true" || (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent" && !bg.includes("17, 24, 39") && !bg.includes("31, 41, 55"))) {
-          if (t.includes("color")) return "color";
-          if (t.includes("hand")) return "hand";
-          return "3d";
-        }
-      }
-    }
-    return currentMode;
-  }
-
-  function renderModeLook(mode) {
-    if (!sImg.src || processing) return;
-    if (!baseDataUrl || !baseDataUrl.startsWith("data:image")) {
-      if (sImg.src.startsWith("data:image")) baseDataUrl = sImg.src;
-      else return;
-    }
-
-    const tmp = new Image();
-    tmp.crossOrigin = "anonymous";
-    tmp.onload = function() {
-      const w = tmp.naturalWidth || tmp.width;
-      const h = tmp.naturalHeight || tmp.height;
-      if (!w || !h) return;
-
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const ctx = c.getContext("2d");
-
-      if (mode === "color") {
-        // Vibrant colored sketch look on light paper tone (never blacked out)
-        ctx.fillStyle = "#fffdf8";
-        ctx.fillRect(0, 0, w, h);
-        if (origImg && origImg.src) {
-          ctx.save();
-          ctx.globalAlpha = 0.88;
-          ctx.filter = "saturate(155%) contrast(115%) brightness(106%)";
-          ctx.drawImage(origImg, 0, 0, w, h);
-          ctx.restore();
-        }
-        ctx.save();
-        ctx.globalAlpha = 0.35;
-        ctx.globalCompositeOperation = "multiply";
-        ctx.filter = "grayscale(100%) contrast(150%)";
-        ctx.drawImage(tmp, 0, 0, w, h);
-        ctx.restore();
-
-        const gIn = document.getElementById("rangeGray");
-        const fG = document.getElementById("fRangeG");
-        if (gIn) { gIn.value = 0; gIn.dispatchEvent(new Event("input")); }
-        if (fG) { fG.value = 0; }
-      } else if (mode === "hand") {
-        // Warm hand-drawn graphite & crosshatch feel
-        ctx.fillStyle = "#f7f1e3";
-        ctx.fillRect(0, 0, w, h);
-        ctx.save();
-        ctx.filter = "grayscale(100%) contrast(102%) brightness(105%) sepia(22%)";
-        ctx.drawImage(tmp, 0, 0, w, h);
-        ctx.restore();
-
-        const gIn = document.getElementById("rangeGray");
-        const fG = document.getElementById("fRangeG");
-        if (gIn) { gIn.value = 85; gIn.dispatchEvent(new Event("input")); }
-        if (fG) { fG.value = 85; }
-      } else {
-        // Crisp 3D pencil shading look
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, w, h);
-        ctx.save();
-        ctx.filter = "grayscale(100%) contrast(125%) brightness(98%)";
-        ctx.drawImage(tmp, 0, 0, w, h);
-        ctx.restore();
-
-        const gIn = document.getElementById("rangeGray");
-        const fG = document.getElementById("fRangeG");
-        if (gIn) { gIn.value = 100; gIn.dispatchEvent(new Event("input")); }
-        if (fG) { fG.value = 100; }
-      }
-
-      processing = true;
-      const outUrl = c.toDataURL("image/png");
-      sImg.src = outUrl;
-      const fImg = document.getElementById("fullSketchImg");
-      if (fImg && getComputedStyle(document.getElementById("fullSketchModal") || document.body).display !== "none") {
-        fImg.src = outUrl;
-      }
-      setTimeout(() => { processing = false; }, 120);
-    };
-    tmp.src = baseDataUrl;
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const label = (btn.textContent || "").trim().toLowerCase();
-    if (label === "3d pencil" || label === "color sketch" || label === "hand sketch") {
-      currentMode = label.includes("color") ? "color" : (label.includes("hand") ? "hand" : "3d");
-      setTimeout(() => renderModeLook(currentMode), 80);
-    }
-    if (label.includes("generate shading sketch")) {
-      baseDataUrl = "";
-      currentMode = detectMode();
-    }
-  });
-
-  const obs = new MutationObserver(function() {
-    if (processing) return;
-    if (sImg.src && sImg.src.startsWith("data:image")) {
-      baseDataUrl = sImg.src;
-      currentMode = detectMode();
-      setTimeout(() => renderModeLook(currentMode), 80);
-    }
-  });
-  obs.observe(sImg, { attributes: true, attributeFilter: ["src"] });
-})();
-</script>
-
 </body>
 </html>
