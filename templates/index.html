@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
-  <title>Ayunshi AI — 3D Studio & IG Chat</title>
+  <title>Ayunshi AI — 3D Sketch Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     html, body {
@@ -621,19 +621,19 @@
           <img class="hero-dp" src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="Ayunshi" />
           <div class="hero-title">
             <h1>Ayunshi AI</h1>
-            <p>3D Shading Studio & IG Chat</p>
+            <p>3D Pencil Shading & Sketch Studio</p>
           </div>
         </div>
         <span class="creator-pill">By Ruhan</span>
       </div>
 
-      <button type="button" id="openChatBtn" class="chat-launch-3d">
-        <div>
-          <span>Open Ayunshi Chat Room</span>
-          <span class="chat-launch-sub">Instagram DM style • Full screen</span>
-        </div>
-        <span style="font-size:1.3rem;">→</span>
-      </button>
+      <div style="background:linear-gradient(135deg,#2563eb,#7c3aed);padding:14px 16px;border-radius:16px;margin:12px 0;color:#fff;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-weight:700;font-size:15px;">Live Sketch Tuner Active ✨</div>
+        <div style="font-size:12px;opacity:.9;">Generate sketch & adjust Contrast, Brightness & Tone</div>
+      </div>
+      <span style="font-size:18px;">🎨</span>
+    </div>
 
       <div class="studio-card-3d">
         <div class="card-top">
@@ -663,7 +663,21 @@
               <span>Shading Sketch</span>
             </div>
           </div>
-          <a id="downloadLink" class="dl-btn-3d" href="#" download="ayunshi_shading_sketch.jpg">Download Sketch</a>
+          
+<div id="sketchTunerBox" style="margin-top:14px;padding:12px;border-radius:14px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <span style="font-weight:600;font-size:13px;">Sketch Adjustments</span>
+    <button type="button" id="resetTunerBtn" style="background:#374151;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;">Reset</button>
+  </div>
+  <label style="display:block;font-size:12px;margin:6px 0 2px;">Contrast: <span id="valContrast">100</span>%</label>
+  <input type="range" id="rangeContrast" min="60" max="180" value="100" style="width:100%;">
+  <label style="display:block;font-size:12px;margin:6px 0 2px;">Brightness: <span id="valBrightness">100</span>%</label>
+  <input type="range" id="rangeBrightness" min="60" max="160" value="100" style="width:100%;">
+  <label style="display:block;font-size:12px;margin:6px 0 2px;">Grayscale / Ink Depth: <span id="valGray">100</span>%</label>
+  <input type="range" id="rangeGray" min="0" max="100" value="100" style="width:100%;">
+</div>
+
+<a id="downloadLink" class="dl-btn-3d" href="#" download="ayunshi_shading_sketch.jpg">Download Sketch</a>
         </div>
       
             <div class="social-3d">
@@ -883,57 +897,51 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
     });
   </script>
 
-<div id="ruhanChatModal" style="display:none;position:fixed;inset:0;z-index:999999;background:#090c14;color:#fff;flex-direction:column;font-family:sans-serif;">
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#111827;border-bottom:1px solid rgba(255,255,255,.12);">
-    <div><b>Ayunshi AI</b> <span style="font-size:12px;color:#34d399;">• Online</span></div>
-    <button id="closeRuhanChat" type="button" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:bold;">Close</button>
-  </div>
-  <div id="ruhanChatMessages" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;">
-    <div style="background:#1f2937;padding:10px 14px;border-radius:12px;max-width:85%;">Hey! Main Ayunshi hoon. Bolo kya baat karni hai?</div>
-  </div>
-  <form id="ruhanChatForm" style="display:flex;gap:8px;padding:10px 12px;background:#111827;border-top:1px solid rgba(255,255,255,.12);">
-    <input id="ruhanChatInput" type="text" placeholder="Message likho..." style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid #374151;background:#090c14;color:#fff;" required />
-    <button type="submit" style="background:#3b82f6;color:#fff;border:none;border-radius:10px;padding:0 16px;font-weight:bold;">Send</button>
-  </form>
-</div>
+
+
 <script>
-document.addEventListener("click", function(e) {
-  const btn = e.target.closest("#openChatBtn, [data-open-chat], .open-chat-btn");
-  if (btn) {
-    e.preventDefault();
-    const m = document.getElementById("ruhanChatModal");
-    if (m) m.style.display = "flex";
+(function() {
+  const img = document.getElementById("sketchImg");
+  const cIn = document.getElementById("rangeContrast");
+  const bIn = document.getElementById("rangeBrightness");
+  const gIn = document.getElementById("rangeGray");
+  const rst = document.getElementById("resetTunerBtn");
+  const dl = document.getElementById("downloadLink");
+  if (!img || !cIn || !bIn || !gIn) return;
+
+  function applyFilter() {
+    document.getElementById("valContrast").textContent = cIn.value;
+    document.getElementById("valBrightness").textContent = bIn.value;
+    document.getElementById("valGray").textContent = gIn.value;
+    img.style.filter = `contrast(${cIn.value}%) brightness(${bIn.value}%) grayscale(${gIn.value}%)`;
   }
-  if (e.target && e.target.id === "closeRuhanChat") {
-    const m = document.getElementById("ruhanChatModal");
-    if (m) m.style.display = "none";
+
+  [cIn, bIn, gIn].forEach(el => el.addEventListener("input", applyFilter));
+  if (rst) {
+    rst.addEventListener("click", () => {
+      cIn.value = 100; bIn.value = 100; gIn.value = 100;
+      applyFilter();
+    });
   }
-});
-document.addEventListener("submit", async function(e) {
-  if (e.target && e.target.id === "ruhanChatForm") {
-    e.preventDefault();
-    const inp = document.getElementById("ruhanChatInput");
-    const box = document.getElementById("ruhanChatMessages");
-    const msg = inp.value.trim();
-    if (!msg) return;
-    inp.value = "";
-    box.innerHTML += `<div style="align-self:flex-end;background:#2563eb;padding:10px 14px;border-radius:12px;max-width:85%;">${msg.replace(/</g,"&lt;")}</div>`;
-    box.scrollTop = box.scrollHeight;
-    try {
-      const r = await fetch("/chat", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({message: msg})
-      });
-      const d = await r.json();
-      const reply = d.reply || d.response || d.message || JSON.stringify(d);
-      box.innerHTML += `<div style="align-self:flex-start;background:#1f2937;padding:10px 14px;border-radius:12px;max-width:85%;">${String(reply).replace(/</g,"&lt;")}</div>`;
-    } catch (err) {
-      box.innerHTML += `<div style="align-self:flex-start;background:#7f1d1d;padding:10px 14px;border-radius:12px;max-width:85%;">Error: ${err.message}</div>`;
-    }
-    box.scrollTop = box.scrollHeight;
+
+  if (dl) {
+    dl.addEventListener("click", function(e) {
+      if (cIn.value === "100" && bIn.value === "100" && gIn.value === "100") return;
+      e.preventDefault();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext("2d");
+      ctx.filter = img.style.filter;
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "ayunshi_sketch_tuned.png";
+      a.click();
+    });
   }
-});
+})();
 </script>
+
 </body>
 </html>
