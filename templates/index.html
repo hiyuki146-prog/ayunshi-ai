@@ -832,7 +832,7 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
       formData.append("image", fileInput.files[0]);
       formData.append("style", selectedStyle);
 
-      sketchStatus.textContent = "Sketch ban raha hai...";
+      sketchStatus.textContent = "Generating sketch...";
       resultArea.style.display = "none";
 
       try {
@@ -1027,6 +1027,141 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
     a.download = "ayunshi_full_sketch.png";
     a.click();
   });
+})();
+</script>
+
+
+<script>
+(function() {
+  const sImg = document.getElementById("sketchImg");
+  const origImg = document.getElementById("origImg") || document.querySelector("img[alt*=Original i], img[id*=orig i]");
+  if (!sImg) return;
+
+  let currentMode = "3d";
+  let processing = false;
+  let baseDataUrl = "";
+
+  function detectMode() {
+    const btns = Array.from(document.querySelectorAll("button"));
+    for (const b of btns) {
+      const t = (b.textContent || "").trim().toLowerCase();
+      if (["3d pencil", "color sketch", "hand sketch"].includes(t)) {
+        const bg = getComputedStyle(b).backgroundColor;
+        const cls = b.className || "";
+        if (cls.includes("active") || b.getAttribute("aria-pressed") === "true" || (bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent" && !bg.includes("17, 24, 39") && !bg.includes("31, 41, 55"))) {
+          if (t.includes("color")) return "color";
+          if (t.includes("hand")) return "hand";
+          return "3d";
+        }
+      }
+    }
+    return currentMode;
+  }
+
+  function renderModeLook(mode) {
+    if (!sImg.src || processing) return;
+    if (!baseDataUrl || !baseDataUrl.startsWith("data:image")) {
+      if (sImg.src.startsWith("data:image")) baseDataUrl = sImg.src;
+      else return;
+    }
+
+    const tmp = new Image();
+    tmp.crossOrigin = "anonymous";
+    tmp.onload = function() {
+      const w = tmp.naturalWidth || tmp.width;
+      const h = tmp.naturalHeight || tmp.height;
+      if (!w || !h) return;
+
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext("2d");
+
+      if (mode === "color") {
+        // Vibrant colored sketch look on light paper tone (never blacked out)
+        ctx.fillStyle = "#fffdf8";
+        ctx.fillRect(0, 0, w, h);
+        if (origImg && origImg.src) {
+          ctx.save();
+          ctx.globalAlpha = 0.88;
+          ctx.filter = "saturate(155%) contrast(115%) brightness(106%)";
+          ctx.drawImage(origImg, 0, 0, w, h);
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalAlpha = 0.35;
+        ctx.globalCompositeOperation = "multiply";
+        ctx.filter = "grayscale(100%) contrast(150%)";
+        ctx.drawImage(tmp, 0, 0, w, h);
+        ctx.restore();
+
+        const gIn = document.getElementById("rangeGray");
+        const fG = document.getElementById("fRangeG");
+        if (gIn) { gIn.value = 0; gIn.dispatchEvent(new Event("input")); }
+        if (fG) { fG.value = 0; }
+      } else if (mode === "hand") {
+        // Warm hand-drawn graphite & crosshatch feel
+        ctx.fillStyle = "#f7f1e3";
+        ctx.fillRect(0, 0, w, h);
+        ctx.save();
+        ctx.filter = "grayscale(100%) contrast(102%) brightness(105%) sepia(22%)";
+        ctx.drawImage(tmp, 0, 0, w, h);
+        ctx.restore();
+
+        const gIn = document.getElementById("rangeGray");
+        const fG = document.getElementById("fRangeG");
+        if (gIn) { gIn.value = 85; gIn.dispatchEvent(new Event("input")); }
+        if (fG) { fG.value = 85; }
+      } else {
+        // Crisp 3D pencil shading look
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.save();
+        ctx.filter = "grayscale(100%) contrast(125%) brightness(98%)";
+        ctx.drawImage(tmp, 0, 0, w, h);
+        ctx.restore();
+
+        const gIn = document.getElementById("rangeGray");
+        const fG = document.getElementById("fRangeG");
+        if (gIn) { gIn.value = 100; gIn.dispatchEvent(new Event("input")); }
+        if (fG) { fG.value = 100; }
+      }
+
+      processing = true;
+      const outUrl = c.toDataURL("image/png");
+      sImg.src = outUrl;
+      const fImg = document.getElementById("fullSketchImg");
+      if (fImg && getComputedStyle(document.getElementById("fullSketchModal") || document.body).display !== "none") {
+        fImg.src = outUrl;
+      }
+      setTimeout(() => { processing = false; }, 120);
+    };
+    tmp.src = baseDataUrl;
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const label = (btn.textContent || "").trim().toLowerCase();
+    if (label === "3d pencil" || label === "color sketch" || label === "hand sketch") {
+      currentMode = label.includes("color") ? "color" : (label.includes("hand") ? "hand" : "3d");
+      setTimeout(() => renderModeLook(currentMode), 80);
+    }
+    if (label.includes("generate shading sketch")) {
+      baseDataUrl = "";
+      currentMode = detectMode();
+    }
+  });
+
+  const obs = new MutationObserver(function() {
+    if (processing) return;
+    if (sImg.src && sImg.src.startsWith("data:image")) {
+      baseDataUrl = sImg.src;
+      currentMode = detectMode();
+      setTimeout(() => renderModeLook(currentMode), 80);
+    }
+  });
+  obs.observe(sImg, { attributes: true, attributeFilter: ["src"] });
 })();
 </script>
 
