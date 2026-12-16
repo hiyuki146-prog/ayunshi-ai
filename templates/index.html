@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, interactive-widget=resizes-content" />
+  <title>Ayunshi AI — 3D Studio & IG Chat</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #07090f;
+      color: #f8fafc;
+    }
+
+    #studioScreen {
+      height: 100%;
+      overflow-y: auto;
+      padding: 18px 16px 32px;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.2), transparent 42%),
+        linear-gradient(180deg, #0c101d 0%, #07090f 100%);
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero-3d {
+      position: relative;
+      background: linear-gradient(145deg, rgba(30, 38, 58, 0.9), rgba(16, 20, 34, 0.95));
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.65), 0 0 22px rgba(139, 92, 246, 0.18);
+    }
+    .hero-left { display: flex; align-items: center; gap: 12px; }
+    .hero-dp {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid #c084fc;
+      box-shadow: 0 6px 14px rgba(192, 132, 252, 0.35);
+    }
+    .hero-title h1 {
+      font-size: 1.32rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-title p { font-size: 0.78rem; color: #94a3b8; margin-top: 2px; }
+    .creator-pill {
+      background: linear-gradient(180deg, #27314a, #171d2e);
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.3);
+      box-shadow: 0 4px 0 #0b0f19;
+      white-space: nowrap;
+    }
+
+    .chat-launch-3d {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 15px 18px;
+      border-radius: 20px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #581c87, 0 14px 26px rgba(168, 85, 247, 0.38);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .chat-launch-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #581c87;
+    }
+    .chat-launch-sub { font-size: 0.75rem; font-weight: 500; opacity: 0.9; display: block; text-align: left; }
+
+    .studio-card-3d {
+      background: linear-gradient(155deg, rgba(25, 32, 50, 0.92), rgba(14, 18, 29, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.65);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .card-top h2 { font-size: 1.02rem; font-weight: 800; color: #f1f5f9; }
+
+    .switch-3d {
+      display: inline-flex;
+      background: #090c14;
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 3px 7px rgba(0,0,0,0.85);
+      flex-wrap: wrap;
+      gap: 2px;
+    }
+    .sw-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .sw-btn.active {
+      background: linear-gradient(180deg, #06b6d4, #0284c7);
+      color: #fff;
+      box-shadow: 0 3px 0 #075985, 0 4px 10px rgba(6, 182, 212, 0.35);
+    }
+
+    .upload-form { display: flex; flex-direction: column; gap: 12px; }
+    .file-drop-3d {
+      background: #0b0f1a;
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      border-radius: 16px;
+      padding: 13px;
+      color: #cbd5e1;
+      width: 100%;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.7);
+    }
+    .gen-btn-3d {
+      background: linear-gradient(180deg, #38bdf8, #2563eb);
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      padding: 13px;
+      border-radius: 16px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #1e40af, 0 12px 22px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .gen-btn-3d:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #1e40af;
+    }
+
+    .status { font-size: 0.82rem; color: #fbbf24; margin-top: 9px; font-weight: 600; min-height: 18px; }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 12px; }
+    .img-frame-3d {
+      background: #0b0f1a;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    }
+    .img-frame-3d img { width: 100%; border-radius: 11px; display: block; }
+    .img-frame-3d span { display: block; font-size: 0.74rem; color: #94a3b8; margin-top: 6px; font-weight: 600; }
+
+    .dl-btn-3d {
+      display: block;
+      margin-top: 13px;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(180deg, #10b981, #059669);
+      color: #fff;
+      padding: 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 0 5px 0 #047857;
+    }
+
+    /* LOCKED INSTAGRAM DM ROOM (NO PAGE SHIFT ON KEYBOARD) */
+    #chatRoom {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100dvh;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: #05070c;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('/static/ayunshi_bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      z-index: 999;
+    }
+    .ig-top {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      background: rgba(10, 12, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ig-back {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .ig-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    .ig-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #000;
+      display: block;
+    }
+    .ig-meta h3 { font-size: 0.96rem; font-weight: 700; color: #fff; }
+    .ig-meta span { font-size: 0.73rem; color: #4ade80; }
+
+    .ig-feed {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .ig-row { display: flex; align-items: flex-end; gap: 7px; max-width: 82%; }
+    .ig-row.bot { align-self: flex-start; }
+    .ig-row.user { align-self: flex-end; }
+    .ig-dp-sm { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .ig-msg {
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      line-height: 1.36;
+      word-break: break-word;
+    }
+    .ig-row.bot .ig-msg {
+      background: rgba(30, 32, 40, 0.92);
+      color: #fff;
+      border-radius: 18px 18px 18px 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ig-row.user .ig-msg {
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      color: #fff;
+      border-radius: 18px 18px 4px 18px;
+    }
+
+    .ig-bottom {
+      flex-shrink: 0;
+      padding: 8px 12px 10px;
+      background: rgba(10, 12, 18, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .ig-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(32, 36, 48, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 5px 6px 5px 15px;
+    }
+    .ig-pill input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+    .ig-send {
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  
+
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .mini-chip {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .social-3d {
+      background: linear-gradient(155deg, rgba(26, 34, 54, 0.94), rgba(12, 16, 27, 0.98));
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .tip-box-3d {
+      background: rgba(8, 11, 19, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .tip-box-3d strong { color: #38bdf8; }
+    .contact-row-3d {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(145deg, rgba(35, 44, 68, 0.85), rgba(18, 23, 38, 0.95));
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 16px;
+      padding: 10px 13px;
+    }
+    .mail-link-3d {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #f8fafc;
+      min-width: 0;
+      flex: 1;
+    }
+    .mail-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f43f5e, #a855f7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(168, 85, 247, 0.35);
+    }
+    .mail-text-wrap { min-width: 0; }
+    .mail-label { font-size: 0.68rem; color: #94a3b8; display: block; font-weight: 600; }
+    .mail-addr {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f3e8ff;
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .copy-pill-btn {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-pill-btn:active { transform: scale(0.96); }
+    .fb-compact-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      align-self: center;
+      text-decoration: none;
+      background: linear-gradient(135deg, #1877f2, #0b57c2);
+      border-top: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #073b82, 0 8px 16px rgba(24, 119, 242, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .fb-compact-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #073b82;
+    }
+    .foot-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    #chatRoom {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100dvh;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: contain;
+      background-color: #05070c;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55)), url('/static/ayunshi_bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      z-index: 999;
+    }
+    .ig-top {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      background: rgba(10, 12, 18, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .ig-back {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .ig-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    }
+    .ig-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #000;
+      display: block;
+    }
+    .ig-meta h3 { font-size: 0.96rem; font-weight: 700; color: #fff; }
+    .ig-meta span { font-size: 0.73rem; color: #4ade80; }
+
+    .ig-feed {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .ig-row { display: flex; align-items: flex-end; gap: 7px; max-width: 82%; }
+    .ig-row.bot { align-self: flex-start; }
+    .ig-row.user { align-self: flex-end; }
+    .ig-dp-sm { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .ig-msg {
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      line-height: 1.36;
+      word-break: break-word;
+    }
+    .ig-row.bot .ig-msg {
+      background: rgba(30, 32, 40, 0.92);
+      color: #fff;
+      border-radius: 18px 18px 18px 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ig-row.user .ig-msg {
+      background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+      color: #fff;
+      border-radius: 18px 18px 4px 18px;
+    }
+
+    .ig-bottom {
+      flex-shrink: 0;
+      padding: 8px 12px 10px;
+      background: rgba(10, 12, 18, 0.92);
+      backdrop-filter: blur(12px);
+    }
+    .ig-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(32, 36, 48, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 999px;
+      padding: 5px 6px 5px 15px;
+    }
+    .ig-pill input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+    .ig-send {
+      background: linear-gradient(135deg, #3b82f6, #9333ea);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  
+    .social-3d {
+      background: linear-gradient(155deg, rgba(25, 32, 50, 0.92), rgba(14, 18, 29, 0.96));
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 16px 18px;
+      box-shadow: 0 14px 26px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .fb-link-3d {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #1877f2, #0c58c2);
+      border-top: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      padding: 13px 16px;
+      border-radius: 18px;
+      box-shadow: 0 5px 0 #083b82, 0 10px 20px rgba(24, 119, 242, 0.32);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .fb-link-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #083b82;
+    }
+    .fb-left { display: flex; align-items: center; gap: 11px; }
+    .fb-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fb-title { font-size: 0.92rem; font-weight: 800; display: block; }
+    .fb-sub { font-size: 0.74rem; opacity: 0.9; display: block; }
+    .tip-box-3d {
+      background: rgba(9, 12, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .tip-box-3d strong { color: #7dd3fc; }
+    .foot-note {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      padding-top: 2px;
+    }
+
+  </style>
+</head>
+<body>
+  <div id="studioScreen">
+    <div class="container">
+      <div class="hero-3d">
+        <div class="hero-left">
+          <img class="hero-dp" src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="Ayunshi" />
+          <div class="hero-title">
+            <h1>Ayunshi AI</h1>
+            <p>3D Shading Studio & IG Chat</p>
+          </div>
+        </div>
+        <span class="creator-pill">By Ruhan</span>
+      </div>
+
+      <button type="button" id="openChatBtn" class="chat-launch-3d">
+        <div>
+          <span>Open Ayunshi Chat Room</span>
+          <span class="chat-launch-sub">Instagram DM style • Full screen</span>
+        </div>
+        <span style="font-size:1.3rem;">→</span>
+      </button>
+
+      <div class="studio-card-3d">
+        <div class="card-top">
+          <h2>Pencil Shading Studio</h2>
+          <div class="switch-3d">
+            <button type="button" id="style3d" class="sw-btn active">3D Pencil</button>
+            <button type="button" id="styleColor" class="sw-btn">Color Sketch</button>
+            <button type="button" id="styleHand" class="sw-btn">Hand Sketch</button>
+          </div>
+        </div>
+
+        <form id="sketchForm" class="upload-form">
+          <input type="file" id="imageInput" class="file-drop-3d" name="image" accept="image/*" required />
+          <button type="submit" class="gen-btn-3d">Generate Shading Sketch</button>
+        </form>
+
+        <div id="sketchStatus" class="status"></div>
+
+        <div id="resultArea" style="display:none;">
+          <div class="preview-grid">
+            <div class="img-frame-3d">
+              <img id="origImg" src="" alt="Original" />
+              <span>Original</span>
+            </div>
+            <div class="img-frame-3d">
+              <img id="sketchImg" src="" alt="Shading Sketch" />
+              <span>Shading Sketch</span>
+            </div>
+          </div>
+          <a id="downloadLink" class="dl-btn-3d" href="#" download="ayunshi_shading_sketch.jpg">Download Sketch</a>
+        </div>
+      
+            <div class="social-3d">
+        <div class="tip-box-3d">
+          <strong>Studio Tip:</strong> Use 3D Pencil for clean shading, Color Sketch for vibrant tones, and Hand Sketch for warm paper cross-hatch art.
+        </div>
+
+        <div class="contact-row-3d">
+          <a class="mail-link-3d" href="mailto:hiyuki146@gmail.com">
+            <span class="mail-badge" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </span>
+            <span class="mail-text-wrap">
+              <span class="mail-label">Contact Email</span>
+              <span class="mail-addr" id="contactEmailText">hiyuki146@gmail.com</span>
+            </span>
+          </a>
+          <button type="button" class="copy-pill-btn" id="copyEmailBtn">Copy</button>
+        </div>
+
+        <a class="fb-compact-3d" href="https://www.facebook.com/share/1EHncKT3jb/" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+
+        <div class="foot-note">Ayunshi AI • Built by Ruhan</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="chatRoom">
+    <div class="ig-top">
+      <button type="button" id="closeChatBtn" class="ig-back">←</button>
+      <div class="ig-ring">
+        <img src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="Ayunshi" />
+      </div>
+      <div class="ig-meta">
+        <h3>Ayunshi</h3>
+        <span>● Active now</span>
+      </div>
+    </div>
+
+    <div id="chatLog" class="ig-feed">
+      <div class="ig-row bot">
+        <img class="ig-dp-sm" src="/static/ayunshi_bg.jpg" onerror="this.style.display='none'" alt="" />
+        <div class="ig-msg">Hey! Main Ayunshi hoon ✨ Bolo kya baat karni hai?</div>
+      </div>
+    </div>
+
+    <div class="ig-bottom">
+      <form id="chatForm" class="ig-pill">
+        <input type="text" id="chatInput" placeholder="Message..." autocomplete="off" />
+        <button type="submit" class="ig-send">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const studioScreen = document.getElementById("studioScreen");
+    const chatRoom = document.getElementById("chatRoom");
+    const chatLog = document.getElementById("chatLog");
+    const chatInput = document.getElementById("chatInput");
+
+    function syncChatViewport() {
+      if (chatRoom.style.display !== "flex") return;
+      if (window.visualViewport) {
+        chatRoom.style.height = window.visualViewport.height + "px";
+        chatRoom.style.top = window.visualViewport.offsetTop + "px";
+      } else {
+        chatRoom.style.height = window.innerHeight + "px";
+        chatRoom.style.top = "0px";
+      }
+      window.scrollTo(0, 0);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncChatViewport);
+      window.visualViewport.addEventListener("scroll", syncChatViewport);
+    }
+    window.addEventListener("resize", syncChatViewport);
+
+    document.getElementById("openChatBtn").addEventListener("click", () => {
+      studioScreen.style.display = "none";
+      chatRoom.style.display = "flex";
+      syncChatViewport();
+    });
+
+    document.getElementById("closeChatBtn").addEventListener("click", () => {
+      chatInput.blur();
+      chatRoom.style.display = "none";
+      studioScreen.style.display = "block";
+      window.scrollTo(0, 0);
+    });
+
+    let selectedStyle = "3d_graphite";
+    const styleBtns = {
+      "3d_graphite": document.getElementById("style3d"),
+      "color_sketch": document.getElementById("styleColor"),
+      "hand_sketch": document.getElementById("styleHand")
+    };
+
+    Object.entries(styleBtns).forEach(([styleKey, btn]) => {
+      btn.addEventListener("click", () => {
+        selectedStyle = styleKey;
+        Object.values(styleBtns).forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+
+    const sketchForm = document.getElementById("sketchForm");
+    const sketchStatus = document.getElementById("sketchStatus");
+    const resultArea = document.getElementById("resultArea");
+    const origImg = document.getElementById("origImg");
+    const sketchImg = document.getElementById("sketchImg");
+    const downloadLink = document.getElementById("downloadLink");
+
+    sketchForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fileInput = document.getElementById("imageInput");
+      if (!fileInput.files.length) return;
+
+      const formData = new FormData();
+      formData.append("image", fileInput.files[0]);
+      formData.append("style", selectedStyle);
+
+      sketchStatus.textContent = "Sketch ban raha hai...";
+      resultArea.style.display = "none";
+
+      try {
+        const res = await fetch("/sketch", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          sketchStatus.textContent = data.error || "Sketch nahi ban paaya.";
+          return;
+        }
+        origImg.src = data.original_url + "?t=" + Date.now();
+        sketchImg.src = data.sketch_url + "?t=" + Date.now();
+        downloadLink.href = data.sketch_url;
+        resultArea.style.display = "block";
+        sketchStatus.textContent = "Ready!";
+      } catch (err) {
+        sketchStatus.textContent = "Server error aaya.";
+      }
+    });
+
+    const chatForm = document.getElementById("chatForm");
+
+    function addBubble(text, isUser) {
+      const row = document.createElement("div");
+      row.className = "ig-row " + (isUser ? "user" : "bot");
+      if (!isUser) {
+        const dp = document.createElement("img");
+        dp.className = "ig-dp-sm";
+        dp.src = "/static/ayunshi_bg.jpg";
+        dp.onerror = () => { dp.style.display = "none"; };
+        row.appendChild(dp);
+      }
+      const bubble = document.createElement("div");
+      bubble.className = "ig-msg";
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      chatLog.appendChild(row);
+      chatLog.scrollTop = chatLog.scrollHeight;
+    }
+
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      addBubble(text, true);
+      chatInput.value = "";
+      chatInput.focus();
+      syncChatViewport();
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+        addBubble(data.reply || "...", false);
+        chatInput.focus();
+        syncChatViewport();
+      } catch (err) {
+        addBubble("Abhi reply nahi aa paaya.", false);
+      }
+    });
+  </script>
+</body>
+</html>
