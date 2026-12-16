@@ -578,6 +578,17 @@
     animation: fadeUp 0.32s ease;
   }
 
+  .active-style-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7c3aed;
+    background: #f3e8ff;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
   .canvas-box {
     width: 100%;
     border-radius: 16px;
@@ -799,7 +810,7 @@
     <div class="brand">
       <div class="dp-wrap">
         <img
-          src="/static/ayunshi.jpg"
+          src="/static/ayunshi.png"
           alt="Ayunshi AI"
           onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
         />
@@ -913,6 +924,7 @@
     </div>
 
     <div class="output-box" id="outputBox">
+      <div class="active-style-badge" id="activeStyleBadge">Style: 3D Pencil</div>
       <div class="canvas-box" id="zoomTrigger">
         <canvas id="sketchCanvas"></canvas>
         <span class="zoom-tag">🤏 Pinch to Zoom</span>
@@ -945,7 +957,7 @@
   <div class="box-3d">
     <div class="card-head" style="margin-bottom: 10px;">
       <h3>Quick Studio Presets</h3>
-      <span style="font-size:11px; color:var(--muted);">Tap & Generate</span>
+      <span style="font-size:11px; color:var(--muted);">Select & Tap Generate</span>
     </div>
     <div class="preset-row">
       <div class="preset-tile" data-preset="portrait">
@@ -1110,7 +1122,6 @@
     document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
   });
 
-  // Song Switch (people.jpg.mp3)
   const bgSong = document.getElementById('bgSongAudio');
   const swSong = document.getElementById('swSong');
   const songStatusText = document.getElementById('songStatusText');
@@ -1142,19 +1153,32 @@
     playCutePop('switch');
   });
 
-  let mode = '3d';
+  const modeNames = {
+    '3d': '3D Pencil',
+    color: 'Color Sketch',
+    hand: 'Hand Sketch',
+    charcoal: 'Charcoal',
+    anime: 'Anime Line'
+  };
+
+  let selectedMode = '3d';
+  let renderedMode = '3d';
   let loadedImg = null;
   let generated = false;
   let state = { lines: false, paper: false, hd: true, edge: true };
 
+  function selectModeOnly(newMode) {
+    selectedMode = newMode;
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === newMode);
+    });
+  }
+
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', e => {
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      mode = btn.dataset.mode;
+      selectModeOnly(btn.dataset.mode);
       addWaterWave(btn, e);
       playCutePop('pop');
-      if (generated) renderSketch(false);
     });
   });
 
@@ -1169,7 +1193,6 @@
         perimeterLight.classList.toggle('off', !isOn);
       } else {
         state[key] = isOn;
-        if (generated) renderSketch(false);
       }
       addWaterWave(el, e);
       playCutePop('switch');
@@ -1192,6 +1215,8 @@
     playCutePop('pop');
     fileLabel.textContent = file.name;
     fileLabel.style.color = '#1b2236';
+    generated = false;
+    document.getElementById('outputBox').classList.remove('active');
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
@@ -1200,6 +1225,98 @@
     };
     reader.readAsDataURL(file);
   });
+
+  function applyDistinctSketchAlgorithm(imgData, modeName, contrastFactor, brightFactor) {
+    const d = imgData.data;
+    const len = d.length;
+
+    if (modeName === 'color') {
+      for (let i = 0; i < len; i += 4) {
+        let r = d[i];
+        let g = d[i + 1];
+        let b = d[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        r = lum + (r - lum) * 1.48;
+        g = lum + (g - lum) * 1.42;
+        b = lum + (b - lum) * 1.52;
+        r = ((r - 128) * contrastFactor + 128) * brightFactor;
+        g = ((g - 128) * contrastFactor + 128) * brightFactor;
+        b = ((b - 128) * contrastFactor + 128) * brightFactor;
+        d[i] = Math.max(0, Math.min(255, r));
+        d[i + 1] = Math.max(0, Math.min(255, g));
+        d[i + 2] = Math.max(0, Math.min(255, b));
+      }
+      return;
+    }
+
+    if (modeName === 'charcoal') {
+      for (let i = 0; i < len; i += 4) {
+        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        let norm = Math.pow(gray / 255, 1.35);
+        gray = ((norm * 255 - 120) * (contrastFactor * 1.22) + 115) * (brightFactor * 0.92);
+        gray = Math.max(0, Math.min(255, gray));
+        d[i] = d[i + 1] = d[i + 2] = gray;
+      }
+      return;
+    }
+
+    if (modeName === 'anime') {
+      for (let i = 0; i < len; i += 4) {
+        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        gray = ((gray - 128) * (contrastFactor * 1.15) + 128) * brightFactor;
+        const levels = 5;
+        const step = 255 / (levels - 1);
+        const cel = Math.round(Math.max(0, Math.min(255, gray)) / step) * step;
+        const blended = gray * 0.35 + cel * 0.65;
+        d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, blended));
+      }
+      return;
+    }
+
+    if (modeName === 'hand') {
+      for (let i = 0; i < len; i += 4) {
+        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        gray = ((gray - 128) * (contrastFactor * 1.08) + 136) * brightFactor;
+        d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, gray));
+      }
+      return;
+    }
+
+    for (let i = 0; i < len; i += 4) {
+      let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+      const x = gray / 255;
+      const smooth3d = x * x * (3 - 2 * x) * 255;
+      gray = ((smooth3d - 128) * contrastFactor + 128) * brightFactor;
+      d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, gray));
+    }
+  }
+
+  function buildEdgeOverlay(w, h, modeName) {
+    const work = document.createElement('canvas');
+    work.width = w;
+    work.height = h;
+    const wctx = work.getContext('2d');
+    wctx.filter = 'grayscale(100%)';
+    wctx.drawImage(loadedImg, 0, 0, w, h);
+
+    const inv = document.createElement('canvas');
+    inv.width = w;
+    inv.height = h;
+    const ictx = inv.getContext('2d');
+    const blurPx = modeName === 'anime' ? 1.4 : modeName === 'hand' ? 2.5 : modeName === 'charcoal' ? 3.5 : 5.0;
+    ictx.filter = `grayscale(100%) invert(100%) blur(${blurPx}px)`;
+    ictx.drawImage(loadedImg, 0, 0, w, h);
+
+    const edgeCan = document.createElement('canvas');
+    edgeCan.width = w;
+    edgeCan.height = h;
+    const ectx = edgeCan.getContext('2d');
+    ectx.drawImage(work, 0, 0);
+    ectx.globalCompositeOperation = 'color-dodge';
+    ectx.drawImage(inv, 0, 0);
+
+    return edgeCan;
+  }
 
   function renderSketch(showOriginal = false) {
     if (!loadedImg) return;
@@ -1221,46 +1338,50 @@
       return;
     }
 
-    const contrast = Number(document.getElementById('contrastSlider').value);
-    const bright = Number(document.getElementById('brightSlider').value);
+    const contrastFactor = Number(document.getElementById('contrastSlider').value) / 100;
+    const brightFactor = Number(document.getElementById('brightSlider').value) / 100;
 
+    const temp = document.createElement('canvas');
+    temp.width = w;
+    temp.height = h;
+    const tctx = temp.getContext('2d');
+    tctx.drawImage(loadedImg, 0, 0, w, h);
+
+    const imgData = tctx.getImageData(0, 0, w, h);
+    applyDistinctSketchAlgorithm(imgData, renderedMode, contrastFactor, brightFactor);
+    tctx.putImageData(imgData, 0, 0);
+
+    ctx.drawImage(temp, 0, 0);
+
+    const edgeCan = buildEdgeOverlay(w, h, renderedMode);
     ctx.save();
-    if (mode === 'color') {
-      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(128%)`;
-    } else if (mode === 'charcoal') {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 26}%) brightness(${bright - 10}%)`;
-    } else if (mode === 'hand') {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 12}%) brightness(${bright - 2}%)`;
-    } else if (mode === 'anime') {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 30}%) brightness(${bright}%)`;
+    if (renderedMode === 'anime') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.65;
+    } else if (renderedMode === 'hand') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.55;
+    } else if (renderedMode === 'charcoal') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.42;
+    } else if (renderedMode === 'color') {
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.28;
     } else {
-      ctx.filter = `grayscale(100%) contrast(${contrast + 6}%) brightness(${bright - 1}%)`;
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.globalAlpha = 0.34;
     }
-    ctx.drawImage(loadedImg, 0, 0, w, h);
-    ctx.restore();
-
-    const edgeCan = document.createElement('canvas');
-    edgeCan.width = w;
-    edgeCan.height = h;
-    const ectx = edgeCan.getContext('2d');
-    const blurAmt = mode === 'anime' ? 1.5 : mode === 'hand' ? 3.2 : 4.2;
-    ectx.filter = `grayscale(100%) contrast(140%) blur(${blurAmt}px)`;
-    ectx.drawImage(loadedImg, 0, 0, w, h);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'multiply';
-    ctx.globalAlpha = mode === 'color' ? 0.25 : mode === 'charcoal' ? 0.52 : 0.36;
     ctx.drawImage(edgeCan, 0, 0);
     ctx.restore();
 
     if (state.lines) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(30, 41, 59, 0.16)';
-      ctx.lineWidth = 1;
-      for (let i = -h; i < w + h; i += 12) {
+      ctx.strokeStyle = renderedMode === 'color' ? 'rgba(15, 23, 42, 0.2)' : 'rgba(30, 41, 59, 0.22)';
+      ctx.lineWidth = 1.1;
+      for (let i = -h; i < w + h; i += 11) {
         ctx.beginPath();
         ctx.moveTo(i, 0);
-        ctx.lineTo(i + h * 0.6, h);
+        ctx.lineTo(i + h * 0.55, h);
         ctx.stroke();
       }
       ctx.restore();
@@ -1269,14 +1390,16 @@
     if (state.paper) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = 'rgba(246, 236, 216, 0.32)';
+      ctx.fillStyle = 'rgba(246, 236, 216, 0.35)';
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
+
+    document.getElementById('activeStyleBadge').textContent = 'Style: ' + (modeNames[renderedMode] || renderedMode);
   }
 
-  document.getElementById('generateBtn').addEventListener('click', e => {
-    addWaterWave(e.currentTarget, e);
+  function triggerGenerate(e) {
+    if (e) addWaterWave(e.currentTarget, e);
     playCutePop('pop');
 
     if (!loadedImg) {
@@ -1286,6 +1409,7 @@
       return;
     }
 
+    renderedMode = selectedMode;
     const clip = document.getElementById('clipBox');
     const bar = document.getElementById('meterBar');
     const txt = document.getElementById('clipText');
@@ -1294,12 +1418,12 @@
     out.classList.remove('active');
     clip.classList.add('active');
     bar.style.width = '25%';
-    txt.textContent = `Creating ${mode.toUpperCase()} sketch...`;
+    txt.textContent = `Creating ${modeNames[renderedMode]} sketch...`;
 
     setTimeout(() => {
       bar.style.width = '68%';
-      txt.textContent = 'Balancing graphite tones & details...';
-    }, 340);
+      txt.textContent = `Applying ${modeNames[renderedMode]} shading & details...`;
+    }, 320);
 
     setTimeout(() => {
       bar.style.width = '100%';
@@ -1309,16 +1433,16 @@
       renderSketch(false);
       playCutePop('done');
       runGeminiNote();
-    }, 780);
-  });
+    }, 720);
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', triggerGenerate);
 
   document.getElementById('contrastSlider').addEventListener('input', e => {
     document.getElementById('contrastVal').textContent = e.target.value + '%';
-    if (generated) renderSketch(false);
   });
   document.getElementById('brightSlider').addEventListener('input', e => {
     document.getElementById('brightVal').textContent = e.target.value + '%';
-    if (generated) renderSketch(false);
   });
 
   const holdBtn = document.getElementById('holdOrigBtn');
@@ -1330,7 +1454,7 @@
     addWaterWave(e.currentTarget, e);
     playCutePop('done');
     const a = document.createElement('a');
-    a.download = `Ayunshi-AI-${mode}-${Date.now()}.png`;
+    a.download = `Ayunshi-AI-${renderedMode}-${Date.now()}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
   });
@@ -1341,22 +1465,20 @@
       playCutePop('pop');
       const p = tile.dataset.preset;
       if (p === 'portrait') {
-        mode = '3d';
+        selectModeOnly('3d');
         document.getElementById('contrastSlider').value = 115;
         document.getElementById('brightSlider').value = 102;
       } else if (p === 'anime') {
-        mode = 'anime';
+        selectModeOnly('anime');
         document.getElementById('contrastSlider').value = 128;
         document.getElementById('brightSlider').value = 101;
       } else if (p === 'hand') {
-        mode = 'hand';
+        selectModeOnly('hand');
         document.getElementById('contrastSlider').value = 120;
         document.getElementById('brightSlider').value = 100;
       }
-      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
       document.getElementById('contrastVal').textContent = document.getElementById('contrastSlider').value + '%';
       document.getElementById('brightVal').textContent = document.getElementById('brightSlider').value + '%';
-      if (generated) renderSketch(false);
     });
   });
 
@@ -1466,7 +1588,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `Write a short 1-line caption and shading note for a ${mode} sketch.` }] }]
+          contents: [{ parts: [{ text: `Write a short 1-line caption and shading note for a ${modeNames[renderedMode]} sketch.` }] }]
         })
       });
       const data = await res.json();
