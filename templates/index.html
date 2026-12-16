@@ -763,6 +763,14 @@
       cr.style.setProperty("height", "100vh", "important");
       cr.style.setProperty("z-index", "9999", "important");
       cr.style.setProperty("flex-direction", "column", "important");
+      cr.style.setProperty("opacity", "1", "important");
+      cr.style.setProperty("visibility", "visible", "important");
+      cr.querySelectorAll("*").forEach(el => {
+        el.style.setProperty("opacity", "1", "important");
+        el.style.setProperty("visibility", "visible", "important");
+      });
+      const log = document.getElementById("chatLog");
+      if (log) log.style.setProperty("flex", "1 1 auto", "important");
     }
     const ci = document.getElementById("chatInput");
     if (ci) setTimeout(() => ci.focus(), 120);
