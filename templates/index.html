@@ -765,7 +765,7 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
     }
     window.addEventListener("resize", syncChatViewport);
 
-    document.getElementById("openChatBtn").addEventListener("click", () => {
+    (document.getElementById("openChatBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
   try {
     const ss = document.getElementById("studioScreen");
     if (ss) ss.style.setProperty("display", "none", "important");
@@ -794,7 +794,7 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
   }
 });
 
-    document.getElementById("closeChatBtn").addEventListener("click", () => {
+    (document.getElementById("closeChatBtn")||{addEventListener:function(){}}).addEventListener("click", () => {
       chatInput.blur();
       chatRoom.style.display = "none";
       studioScreen.style.display = "block";
