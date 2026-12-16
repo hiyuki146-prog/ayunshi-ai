@@ -943,5 +943,92 @@ window.onerror = function(msg, src, line) { alert("JS Error: " + msg + " (Line "
 })();
 </script>
 
+
+<div id="fullSketchModal" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(7,10,18,0.97);color:#fff;flex-direction:column;padding:12px;box-sizing:border-box;">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;">
+    <span style="font-weight:700;font-size:15px;">Full Screen Sketch Tuner</span>
+    <button type="button" id="closeFullSketch" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:6px 12px;font-weight:700;">Close ✕</button>
+  </div>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b101d;border-radius:14px;border:1px solid rgba(255,255,255,0.1);padding:8px;">
+    <img id="fullSketchImg" src="" alt="Full Sketch" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;" />
+  </div>
+  <div style="margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:12px;font-weight:600;">Live Adjustments</span>
+      <button type="button" id="fullResetBtn" style="background:#374151;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:12px;">Reset</button>
+    </div>
+    <label style="display:block;font-size:11px;margin:4px 0 2px;">Contrast: <span id="fValC">100</span>%</label>
+    <input type="range" id="fRangeC" min="60" max="180" value="100" style="width:100%;">
+    <label style="display:block;font-size:11px;margin:4px 0 2px;">Brightness: <span id="fValB">100</span>%</label>
+    <input type="range" id="fRangeB" min="60" max="160" value="100" style="width:100%;">
+    <label style="display:block;font-size:11px;margin:4px 0 2px;">Grayscale / Ink Depth: <span id="fValG">100</span>%</label>
+    <input type="range" id="fRangeG" min="0" max="100" value="100" style="width:100%;">
+    <button type="button" id="fullDownloadBtn" style="margin-top:10px;width:100%;padding:11px;border:none;border-radius:12px;background:#10b981;color:#fff;font-weight:700;font-size:14px;">Download Tuned Sketch</button>
+  </div>
+</div>
+<script>
+(function() {
+  const sImg = document.getElementById("sketchImg");
+  const modal = document.getElementById("fullSketchModal");
+  const fImg = document.getElementById("fullSketchImg");
+  const closeBtn = document.getElementById("closeFullSketch");
+  const fC = document.getElementById("fRangeC"), fB = document.getElementById("fRangeB"), fG = document.getElementById("fRangeG");
+  const mC = document.getElementById("rangeContrast"), mB = document.getElementById("rangeBrightness"), mG = document.getElementById("rangeGray");
+  if (!sImg || !modal || !fImg) return;
+
+  sImg.style.cursor = "zoom-in";
+  sImg.title = "Tap for Full Screen Tuner";
+
+  function syncFilters(fromFull) {
+    if (fromFull) {
+      if (mC) mC.value = fC.value;
+      if (mB) mB.value = fB.value;
+      if (mG) mG.value = fG.value;
+    } else {
+      fC.value = mC ? mC.value : 100;
+      fB.value = mB ? mB.value : 100;
+      fG.value = mG ? mG.value : 100;
+    }
+    document.getElementById("fValC").textContent = fC.value;
+    document.getElementById("fValB").textContent = fB.value;
+    document.getElementById("fValG").textContent = fG.value;
+    if (mC) mC.dispatchEvent(new Event("input"));
+    const flt = `contrast(${fC.value}%) brightness(${fB.value}%) grayscale(${fG.value}%)`;
+    fImg.style.filter = flt;
+    sImg.style.filter = flt;
+  }
+
+  sImg.addEventListener("click", function() {
+    if (!sImg.src) return;
+    fImg.src = sImg.src;
+    syncFilters(false);
+    modal.style.display = "flex";
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", () => modal.style.display = "none");
+  [fC, fB, fG].forEach(el => el.addEventListener("input", () => syncFilters(true)));
+
+  const fReset = document.getElementById("fullResetBtn");
+  if (fReset) fReset.addEventListener("click", () => {
+    fC.value = 100; fB.value = 100; fG.value = 100;
+    syncFilters(true);
+  });
+
+  const fDl = document.getElementById("fullDownloadBtn");
+  if (fDl) fDl.addEventListener("click", () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = fImg.naturalWidth || fImg.width;
+    canvas.height = fImg.naturalHeight || fImg.height;
+    const ctx = canvas.getContext("2d");
+    ctx.filter = fImg.style.filter || "none";
+    ctx.drawImage(fImg, 0, 0, canvas.width, canvas.height);
+    const a = document.createElement("a");
+    a.href = canvas.toDataURL("image/png");
+    a.download = "ayunshi_full_sketch.png";
+    a.click();
+  });
+})();
+</script>
+
 </body>
 </html>
