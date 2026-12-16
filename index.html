@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
+<style>
+  :root {
+    --bg: #070b16;
+    --card: #0f172a;
+    --card-2: #16213b;
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #22b8ff;
+    --accent-2: #7c4dff;
+    --glow: rgba(34, 184, 255, 0.4);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 12% 6%, rgba(34, 184, 255, 0.18), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.2), transparent 38%),
+      var(--bg);
+    color: var(--text);
+    padding: 14px 14px 36px;
+  }
+
+  .app {
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .header-card {
+    background: linear-gradient(145deg, rgba(22, 33, 59, 0.94), rgba(13, 20, 38, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 0 18px var(--glow);
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .pill-btn {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .pill-btn:active {
+    transform: scale(0.92);
+  }
+
+  .banner {
+    background: linear-gradient(90deg, #2563eb, #7c4dff);
+    border-radius: 18px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 10px 24px rgba(124, 77, 255, 0.3);
+  }
+
+  .banner h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .banner p {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    opacity: 0.92;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .card-title h3 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .status-dot {
+    font-size: 11px;
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.12);
+    border: 1px solid rgba(74, 222, 128, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .mode-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 5px;
+    background: #080e1d;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    scrollbar-width: none;
+    margin-bottom: 14px;
+  }
+  .mode-scroll::-webkit-scrollbar { display: none; }
+
+  .mode-tab {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow: hidden;
+  }
+
+  .mode-tab.active {
+    background: linear-gradient(135deg, #22b8ff, #2563eb);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(34, 184, 255, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.65), rgba(34, 184, 255, 0.25));
+    transform: scale(0);
+    animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+
+  @keyframes rippleAnim {
+    to {
+      transform: scale(3.8);
+      opacity: 0;
+    }
+  }
+
+  .upload-box {
+    border: 1.5px dashed rgba(34, 184, 255, 0.45);
+    background: rgba(8, 14, 29, 0.8);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    margin-bottom: 14px;
+  }
+
+  .upload-box:active {
+    transform: scale(0.985);
+    box-shadow: 0 0 18px rgba(34, 184, 255, 0.25);
+  }
+
+  .upload-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .choose-chip {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 12.5px;
+    padding: 8px 13px;
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .file-name {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .switch-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .switch-item {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  }
+
+  .switch-item:active {
+    transform: scale(0.96);
+  }
+
+  .switch-item.on {
+    border-color: rgba(34, 184, 255, 0.45);
+    box-shadow: 0 4px 14px rgba(34, 184, 255, 0.14);
+  }
+
+  .toggle-track {
+    width: 42px;
+    height: 23px;
+    background: #243252;
+    border-radius: 999px;
+    position: relative;
+    transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    flex-shrink: 0;
+  }
+
+  .toggle-thumb {
+    width: 17px;
+    height: 17px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  .switch-item.on .toggle-track {
+    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+  }
+
+  .switch-item.on .toggle-thumb {
+    transform: translateX(19px);
+  }
+
+  .gen-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 15px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #1ea7fd, #3b82f6, #7c4dff);
+    box-shadow: 0 10px 26px rgba(34, 184, 255, 0.38);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+  }
+
+  .gen-btn:active {
+    transform: scale(0.97);
+  }
+
+  .gen-clip {
+    display: none;
+    margin-top: 14px;
+    background: #080e1d;
+    border: 1px solid rgba(34, 184, 255, 0.4);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .gen-clip.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .sketch-anim-stage {
+    width: 100%;
+    height: 115px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0f1930, #1b294d);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .scan-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #22b8ff, #fff, #7c4dff, transparent);
+    box-shadow: 0 0 18px #22b8ff;
+    animation: scanMove 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes scanMove {
+    0% { top: 10%; }
+    100% { top: 88%; }
+  }
+
+  .stroke-lines {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgba(34, 184, 255, 0.08) 0px,
+      rgba(34, 184, 255, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+    animation: pulseLines 1.2s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseLines {
+    from { opacity: 0.3; }
+    to { opacity: 0.95; }
+  }
+
+  .pencil-icon {
+    font-size: 34px;
+    position: relative;
+    z-index: 2;
+    animation: pencilWrite 0.55s ease-in-out infinite alternate;
+  }
+
+  @keyframes pencilWrite {
+    0% { transform: translate(-18px, 5px) rotate(-16deg); }
+    100% { transform: translate(18px, -5px) rotate(12deg); }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #1b2847;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22b8ff, #7c4dff);
+    transition: width 0.28s ease;
+  }
+
+  .result-box {
+    display: none;
+    margin-top: 16px;
+    background: #080e1d;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+  }
+
+  .result-box.active {
+    display: block;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .canvas-wrap {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #040710;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .tuner-panel {
+    margin-top: 12px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .slider-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .slider-row input[type="range"] {
+    width: 100%;
+    accent-color: #22b8ff;
+  }
+
+  .action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-sub {
+    position: relative;
+    overflow: hidden;
+    padding: 11px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .btn-sub.primary {
+    background: linear-gradient(135deg, #22b8ff, #2563eb);
+    border: none;
+  }
+
+  .presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .preset-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .preset-card:active { transform: scale(0.94); }
+  .preset-card span { font-size: 22px; display: block; margin-bottom: 5px; }
+  .preset-card strong { font-size: 12px; display: block; }
+  .preset-card small { font-size: 10.5px; color: var(--muted); }
+
+  .ai-note {
+    margin-top: 10px;
+    padding: 11px 12px;
+    border-radius: 13px;
+    background: rgba(124, 77, 255, 0.14);
+    border: 1px solid rgba(124, 77, 255, 0.35);
+    font-size: 12px;
+    line-height: 1.45;
+    color: #e2e8f0;
+    display: none;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 6, 15, 0.82);
+    backdrop-filter: blur(6px);
+    z-index: 50;
+    place-items: center;
+    padding: 16px;
+  }
+
+  .modal.open { display: grid; }
+
+  .modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 18px;
+  }
+
+  .modal-card input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: #080e1d;
+    color: #fff;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+
+  .footer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header-card">
+    <div class="brand">
+      <div class="avatar">A</div>
+      <div>
+        <h1>Ayunshi AI</h1>
+        <p>3D Pencil Shading & Sketch Studio</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="pill-btn" id="aiKeyBtn">✨ AI Key</button>
+      <span class="pill-btn">By Ruhan</span>
+    </div>
+  </div>
+
+  <div class="banner">
+    <div>
+      <h2>Live Sketch Tuner Active ✨</h2>
+      <p>Zero Server Error • Instant HD Sketch • Tap FX</p>
+    </div>
+    <span style="font-size: 22px;">🎨</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <h3>Pencil Shading Studio</h3>
+      <span class="status-dot">● Studio Online</span>
+    </div>
+
+    <div class="mode-scroll" id="modeTabs">
+      <button class="mode-tab active" data-mode="3d">3D Pencil</button>
+      <button class="mode-tab" data-mode="color">Color Sketch</button>
+      <button class="mode-tab" data-mode="hand">Hand Sketch</button>
+      <button class="mode-tab" data-mode="charcoal">Charcoal Dark</button>
+      <button class="mode-tab" data-mode="anime">Anime Line</button>
+    </div>
+
+    <label class="upload-box" id="uploadLabel">
+      <div class="upload-left">
+        <span class="choose-chip">Choose Image</span>
+        <span class="file-name" id="fileName">Tap to select any photo</span>
+      </div>
+      <span style="font-size: 18px;">🖼️</span>
+      <input type="file" id="imageInput" accept="image/*" hidden />
+    </label>
+
+    <div class="switch-grid">
+      <div class="switch-item on" id="swSound">
+        <span>🔊 Tap Sound</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item on" id="swHatch">
+        <span>✏️ Cross-Hatch</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item" id="swPaper">
+        <span>📜 Paper Grain</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+      <div class="switch-item on" id="swHd">
+        <span>⚡ HD Boost</span>
+        <div class="toggle-track"><div class="toggle-thumb"></div></div>
+      </div>
+    </div>
+
+    <button class="gen-btn" id="generateBtn">✨ Generate Shading Sketch</button>
+
+    <div class="gen-clip" id="genClip">
+      <div class="sketch-anim-stage">
+        <div class="stroke-lines"></div>
+        <div class="scan-beam"></div>
+        <div class="pencil-icon">✏️</div>
+      </div>
+      <div id="genStepText" style="font-size: 13px; font-weight: 600; color: #7dd3fc;">
+        Scanning facial & edge contours...
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="canvas-wrap">
+        <canvas id="sketchCanvas"></canvas>
+      </div>
+
+      <div class="tuner-panel">
+        <div class="slider-row">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Shading Depth & Contrast</span><span id="valContrast">128%</span>
+          </div>
+          <input type="range" id="rngContrast" min="70" max="195" value="128" />
+        </div>
+        <div class="slider-row">
+          <div style="display:flex;justify-content:space-between;">
+            <span>Paper Brightness</span><span id="valBright">106%</span>
+          </div>
+          <input type="range" id="rngBright" min="70" max="145" value="106" />
+        </div>
+      </div>
+
+      <div class="ai-note" id="aiNote"></div>
+
+      <div class="action-row">
+        <button class="btn-sub" id="toggleOrigBtn">👁️ Hold Original</button>
+        <button class="btn-sub primary" id="downloadBtn">⬇️ Save HD Sketch</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title" style="margin-bottom: 10px;">
+      <h3>Quick Studio Presets</h3>
+      <span style="font-size:11px; color:var(--muted);">1-Tap Auto Tune</span>
+    </div>
+    <div class="presets-grid">
+      <div class="preset-card" data-preset="portrait">
+        <span>🧑</span>
+        <strong>Soft Portrait</strong>
+        <small>Smooth 3D shade</small>
+      </div>
+      <div class="preset-card" data-preset="anime">
+        <span>⚡</span>
+        <strong>Anime Ink</strong>
+        <small>Sharp dark lines</small>
+      </div>
+      <div class="preset-card" data-preset="vintage">
+        <span>📜</span>
+        <strong>Vintage Art</strong>
+        <small>Warm hand grain</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-card">
+    <div class="footer-links">
+      <button class="pill-btn" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
+      <button class="pill-btn" id="privacyBtn">🛡️ Privacy Policy</button>
+    </div>
+    <div>Ayunshi AI • Built by Ruhan</div>
+  </div>
+</div>
+
+<div class="modal" id="aiModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 6px;">✨ Smart Gemini Art Assistant</h3>
+    <p style="margin:0; font-size:12px; color:var(--muted);">
+      Optional: Apni Gemini API key daalne par har sketch ke saath smart shading tip & caption generate hoga. Bina key ke bhi studio 100% chalega!
+    </p>
+    <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
+    <div class="action-row">
+      <button class="btn-sub" id="closeAiModal">Close</button>
+      <button class="btn-sub primary" id="saveAiKey">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="privacyModal">
+  <div class="modal-card">
+    <h3 style="margin:0 0 8px;">🛡️ Privacy Policy — Ayunshi AI</h3>
+    <p style="font-size:12px; color:var(--muted); line-height:1.5;">
+      Ayunshi AI processes your selected photos directly on your device to generate pencil and artistic sketches. We do not sell or store your personal photos on external servers. Optional Gemini API keys are stored locally in your device storage only. Contact: hiyuki146@gmail.com
+    </p>
+    <button class="btn-sub primary" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
+  </div>
+</div>
+
+<script>
+  let soundEnabled = true;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+  function playTapSound(freq = 540, type = 'sine') {
+    if (!soundEnabled || !audioCtx) return;
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.48, audioCtx.currentTime + 0.065);
+      gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.075);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } catch (e) {}
+  }
+
+  function addRipple(el, e) {
+    const circle = document.createElement('span');
+    const rect = el.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    circle.style.width = circle.style.height = size + 'px';
+    circle.style.left = ((e?.clientX || rect.left + rect.width / 2) - rect.left - size / 2) + 'px';
+    circle.style.top = ((e?.clientY || rect.top + rect.height / 2) - rect.top - size / 2) + 'px';
+    circle.classList.add('ripple');
+    el.appendChild(circle);
+    setTimeout(() => circle.remove(), 550);
+  }
+
+  let currentMode = '3d';
+  let loadedImage = null;
+  let opts = { hatch: true, paper: false, hd: true };
+
+  document.querySelectorAll('.mode-tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      currentMode = tab.dataset.mode;
+      addRipple(tab, e);
+      playTapSound(620, 'triangle');
+      if (loadedImage) renderSketch();
+    });
+  });
+
+  function bindSwitch(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', e => {
+      el.classList.toggle('on');
+      const isOn = el.classList.contains('on');
+      if (key === 'sound') soundEnabled = isOn;
+      else opts[key] = isOn;
+      addRipple(el, e);
+      playTapSound(isOn ? 700 : 390, 'sine');
+      if (loadedImage && key !== 'sound') renderSketch();
+    });
+  }
+  bindSwitch('swSound', 'sound');
+  bindSwitch('swHatch', 'hatch');
+  bindSwitch('swPaper', 'paper');
+  bindSwitch('swHd', 'hd');
+
+  const imageInput = document.getElementById('imageInput');
+  const fileName = document.getElementById('fileName');
+  const canvas = document.getElementById('sketchCanvas');
+  const ctx = canvas.getContext('2d');
+
+  imageInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    playTapSound(560);
+    fileName.textContent = file.name;
+    fileName.style.color = '#f8fafc';
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => { loadedImage = img; };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function renderSketch(showOriginal = false) {
+    if (!loadedImage) return;
+    const maxDim = opts.hd ? 1080 : 720;
+    let w = loadedImage.width;
+    let h = loadedImage.height;
+    if (w > maxDim || h > maxDim) {
+      const ratio = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
+    }
+    canvas.width = w;
+    canvas.height = h;
+
+    if (showOriginal) {
+      ctx.filter = 'none';
+      ctx.drawImage(loadedImage, 0, 0, w, h);
+      return;
+    }
+
+    const contrast = document.getElementById('rngContrast').value;
+    const bright = document.getElementById('rngBright').value;
+
+    ctx.save();
+    if (currentMode === 'color') {
+      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(138%)`;
+    } else if (currentMode === 'charcoal') {
+      ctx.filter = `grayscale(100%) contrast(${Number(contrast) + 38}%) brightness(${Number(bright) - 12}%)`;
+    } else {
+      ctx.filter = `grayscale(100%) contrast(${contrast}%) brightness(${bright}%)`;
+    }
+    ctx.drawImage(loadedImage, 0, 0, w, h);
+    ctx.restore();
+
+    const off = document.createElement('canvas');
+    off.width = w;
+    off.height = h;
+    const octx = off.getContext('2d');
+    const blurAmt = currentMode === 'anime' ? 2 : currentMode === '3d' ? 5 : 4;
+    octx.filter = `grayscale(100%) invert(100%) blur(${blurAmt}px)`;
+    octx.drawImage(loadedImage, 0, 0, w, h);
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'color-dodge';
+    ctx.globalAlpha = currentMode === 'charcoal' ? 0.86 : 0.96;
+    ctx.drawImage(off, 0, 0);
+    ctx.restore();
+
+    if (opts.hatch) {
+      ctx.save();
+      ctx.strokeStyle = currentMode === 'hand' ? 'rgba(92, 64, 51, 0.08)' : 'rgba(15, 23, 42, 0.07)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w; i += 10) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h * 0.6, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (opts.paper || currentMode === 'hand') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = 'rgba(245, 232, 208, 0.38)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', e => {
+    addRipple(e.currentTarget, e);
+    playTapSound(740, 'triangle');
+
+    if (!loadedImage) {
+      fileName.textContent = '⚠️ Pehle koi image select karo!';
+      fileName.style.color = '#fbbf24';
+      imageInput.click();
+      return;
+    }
+
+    const clip = document.getElementById('genClip');
+    const fill = document.getElementById('progressFill');
+    const stepText = document.getElementById('genStepText');
+    const resultBox = document.getElementById('resultBox');
+
+    resultBox.classList.remove('active');
+    clip.classList.add('active');
+    fill.style.width = '20%';
+    stepText.textContent = 'Analyzing edges & 3D shading depth...';
+
+    setTimeout(() => {
+      fill.style.width = '62%';
+      stepText.textContent = 'Drawing graphite pencil strokes...';
+    }, 380);
+
+    setTimeout(() => {
+      fill.style.width = '94%';
+      stepText.textContent = 'Finalizing HD studio render...';
+    }, 760);
+
+    setTimeout(() => {
+      fill.style.width = '100%';
+      clip.classList.remove('active');
+      resultBox.classList.add('active');
+      renderSketch();
+      playTapSound(880, 'sine');
+      runOptionalGeminiTip();
+    }, 1100);
+  });
+
+  document.getElementById('rngContrast').addEventListener('input', e => {
+    document.getElementById('valContrast').textContent = e.target.value + '%';
+    renderSketch();
+  });
+  document.getElementById('rngBright').addEventListener('input', e => {
+    document.getElementById('valBright').textContent = e.target.value + '%';
+    renderSketch();
+  });
+
+  const origBtn = document.getElementById('toggleOrigBtn');
+  origBtn.addEventListener('pointerdown', () => renderSketch(true));
+  origBtn.addEventListener('pointerup', () => renderSketch(false));
+  origBtn.addEventListener('pointerleave', () => renderSketch(false));
+
+  document.getElementById('downloadBtn').addEventListener('click', e => {
+    addRipple(e.currentTarget, e);
+    playTapSound(760);
+    const link = document.createElement('a');
+    link.download = `Ayunshi-AI-${currentMode}-${Date.now()}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
+
+  document.querySelectorAll('.preset-card').forEach(card => {
+    card.addEventListener('click', e => {
+      addRipple(card, e);
+      playTapSound(640);
+      const p = card.dataset.preset;
+      if (p === 'portrait') {
+        currentMode = '3d';
+        document.getElementById('rngContrast').value = 122;
+        document.getElementById('rngBright').value = 108;
+      } else if (p === 'anime') {
+        currentMode = 'anime';
+        document.getElementById('rngContrast').value = 158;
+        document.getElementById('rngBright').value = 102;
+      } else if (p === 'vintage') {
+        currentMode = 'hand';
+        opts.paper = true;
+        document.getElementById('swPaper').classList.add('on');
+        document.getElementById('rngContrast').value = 132;
+      }
+      document.querySelectorAll('.mode-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.mode === currentMode);
+      });
+      document.getElementById('valContrast').textContent = document.getElementById('rngContrast').value + '%';
+      document.getElementById('valBright').textContent = document.getElementById('rngBright').value + '%';
+      if (loadedImage) renderSketch();
+    });
+  });
+
+  const aiModal = document.getElementById('aiModal');
+  const keyInput = document.getElementById('geminiKeyInput');
+  keyInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
+
+  document.getElementById('aiKeyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(600); aiModal.classList.add('open'); };
+  document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
+  document.getElementById('saveAiKey').onclick = () => {
+    localStorage.setItem('ayunshi_gemini_key', keyInput.value.trim());
+    playTapSound(820);
+    aiModal.classList.remove('open');
+  };
+
+  async function runOptionalGeminiTip() {
+    const key = localStorage.getItem('ayunshi_gemini_key');
+    const note = document.getElementById('aiNote');
+    if (!key) { note.style.display = 'none'; return; }
+    note.style.display = 'block';
+    note.textContent = '✨ Ayunshi Smart AI analyzing sketch style...';
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Give a 1-line stylish caption & shading tip for a ${currentMode} pencil sketch artwork.` }] }]
+        })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (reply) note.textContent = '✨ ' + reply.trim();
+      else note.style.display = 'none';
+    } catch {
+      note.style.display = 'none';
+    }
+  }
+
+  const privacyModal = document.getElementById('privacyModal');
+  document.getElementById('privacyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(580); privacyModal.classList.add('open'); };
+  document.getElementById('closePrivacyModal').onclick = () => privacyModal.classList.remove('open');
+
+  document.getElementById('copyEmailBtn').onclick = e => {
+    addRipple(e.currentTarget, e);
+    navigator.clipboard?.writeText('hiyuki146@gmail.com');
+    playTapSound(700);
+    e.currentTarget.textContent = '✅ Copied!';
+    setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
+  };
+</script>
+</body>
+</html>
