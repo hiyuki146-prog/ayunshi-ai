@@ -751,10 +751,25 @@
     window.addEventListener("resize", syncChatViewport);
 
     document.getElementById("openChatBtn").addEventListener("click", () => {
-      studioScreen.style.display = "none";
-      chatRoom.style.display = "flex";
-      syncChatViewport();
-    });
+  try {
+    const ss = document.getElementById("studioScreen");
+    if (ss) ss.style.setProperty("display", "none", "important");
+    const cr = document.getElementById("chatRoom");
+    if (cr) {
+      cr.style.setProperty("display", "flex", "important");
+      cr.style.setProperty("position", "fixed", "important");
+      cr.style.setProperty("inset", "0", "important");
+      cr.style.setProperty("width", "100vw", "important");
+      cr.style.setProperty("height", "100vh", "important");
+      cr.style.setProperty("z-index", "9999", "important");
+      cr.style.setProperty("flex-direction", "column", "important");
+    }
+    const ci = document.getElementById("chatInput");
+    if (ci) setTimeout(() => ci.focus(), 120);
+  } catch (e) {
+    alert("Chat error: " + e.message);
+  }
+});
 
     document.getElementById("closeChatBtn").addEventListener("click", () => {
       chatInput.blur();
