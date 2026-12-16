@@ -426,6 +426,20 @@
     background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--orb-color) 68%, #334155 100%);
   }
 
+  .song-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7c3aed;
+    background: #f5f3ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .custom-box {
     background: #fcfaff;
     border: 1px solid rgba(168, 85, 247, 0.1);
@@ -777,6 +791,8 @@
 </div>
 <div class="perimeter-light" id="perimeterLight"></div>
 
+<audio id="bgSongAudio" src="/static/people.jpg.mp3" loop preload="auto"></audio>
+
 <div class="app">
 
   <div class="header-card">
@@ -832,6 +848,10 @@
     </label>
 
     <div class="switch-list">
+      <div class="switch-tile" id="swSong">
+        <span>🎶 Song</span>
+        <div class="pill-switch"><div class="gloss-orb"></div></div>
+      </div>
       <div class="switch-tile on" id="swSound">
         <span>🎵 Cute Sound</span>
         <div class="pill-switch"><div class="gloss-orb"></div></div>
@@ -848,10 +868,15 @@
         <span>⚡ HD Boost</span>
         <div class="pill-switch"><div class="gloss-orb"></div></div>
       </div>
-      <div class="switch-tile on" id="swEdge" style="grid-column: span 2;">
-        <span>🌈 Screen Edge Light</span>
+      <div class="switch-tile on" id="swEdge">
+        <span>🌈 Edge Light</span>
         <div class="pill-switch"><div class="gloss-orb"></div></div>
       </div>
+    </div>
+
+    <div class="song-status" id="songStatusBar">
+      <span>🎧 people.jpg.mp3</span>
+      <span id="songStatusText">OFF</span>
     </div>
 
     <div class="custom-box">
@@ -1083,6 +1108,38 @@
     shapeIdx = (shapeIdx + 1) % shapes.length;
     e.currentTarget.textContent = 'Shape: ' + shapes[shapeIdx].label;
     document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
+  });
+
+  // Song Switch (people.jpg.mp3)
+  const bgSong = document.getElementById('bgSongAudio');
+  const swSong = document.getElementById('swSong');
+  const songStatusText = document.getElementById('songStatusText');
+  let songOn = false;
+
+  bgSong.addEventListener('error', () => {
+    songStatusText.textContent = 'File not found (/static/people.jpg.mp3)';
+  });
+
+  swSong.addEventListener('click', async e => {
+    addWaterWave(swSong, e);
+    if (!songOn) {
+      try {
+        await bgSong.play();
+        songOn = true;
+        swSong.classList.add('on');
+        songStatusText.textContent = 'Playing ♪';
+      } catch (err) {
+        songOn = false;
+        swSong.classList.remove('on');
+        songStatusText.textContent = 'Check /static/people.jpg.mp3';
+      }
+    } else {
+      bgSong.pause();
+      songOn = false;
+      swSong.classList.remove('on');
+      songStatusText.textContent = 'OFF';
+    }
+    playCutePop('switch');
   });
 
   let mode = '3d';
