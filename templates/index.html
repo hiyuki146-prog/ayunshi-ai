@@ -6,15 +6,12 @@
 <title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
 <style>
   :root {
-    --bg: #070b16;
-    --card: #0f172a;
-    --card-2: #16213b;
-    --border: rgba(255, 255, 255, 0.09);
+    --bg: #060913;
+    --card: rgba(13, 20, 38, 0.9);
+    --card-2: rgba(21, 31, 58, 0.92);
+    --border: rgba(255, 255, 255, 0.12);
     --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #22b8ff;
-    --accent-2: #7c4dff;
-    --glow: rgba(34, 184, 255, 0.4);
+    --muted: #9fb0d1;
   }
 
   * {
@@ -23,15 +20,50 @@
     font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
   }
 
+  @keyframes rgbBgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  @keyframes lightningPulse {
+    0%, 100% {
+      box-shadow:
+        0 0 14px rgba(255, 0, 128, 0.35),
+        0 0 26px rgba(0, 229, 255, 0.22),
+        inset 0 0 12px rgba(124, 77, 255, 0.14);
+    }
+    50% {
+      box-shadow:
+        0 0 20px rgba(0, 229, 255, 0.45),
+        0 0 34px rgba(168, 85, 247, 0.35),
+        inset 0 0 16px rgba(255, 59, 129, 0.18);
+    }
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
-    background:
-      radial-gradient(circle at 12% 6%, rgba(34, 184, 255, 0.18), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(124, 77, 255, 0.2), transparent 38%),
-      var(--bg);
     color: var(--text);
     padding: 14px 14px 36px;
+    background: linear-gradient(125deg, #090d1a, #160c29, #081b2e, #1d0c24, #090d1a);
+    background-size: 320% 320%;
+    animation: rgbBgShift 10s ease infinite;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Pure Home Lightning Overlay */
+  .lightning-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(255, 42, 133, 0.16), transparent 36%),
+      radial-gradient(circle at 84% 24%, rgba(0, 229, 255, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 82%, rgba(168, 85, 247, 0.16), transparent 42%);
+    animation: lightningPulse 3.2s ease-in-out infinite;
   }
 
   .app {
@@ -40,17 +72,27 @@
     display: flex;
     flex-direction: column;
     gap: 14px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .rgb-btn {
+    background: linear-gradient(90deg, #ff2a85, #7c4dff, #00d4ff, #00f5a0, #ff2a85);
+    background-size: 300% 100%;
+    animation: rgbBgShift 4.5s linear infinite;
+    color: #fff !important;
+    border: none !important;
   }
 
   .header-card {
-    background: linear-gradient(145deg, rgba(22, 33, 59, 0.94), rgba(13, 20, 38, 0.96));
-    border: 1px solid var(--border);
+    background: var(--card);
+    border: 1px solid rgba(0, 229, 255, 0.28);
     border-radius: 22px;
     padding: 14px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    animation: lightningPulse 3.6s ease-in-out infinite;
   }
 
   .brand {
@@ -59,18 +101,37 @@
     gap: 12px;
   }
 
-  .avatar {
-    width: 48px;
-    height: 48px;
-    border-radius: 15px;
+  .dp-box {
+    width: 50px;
+    height: 50px;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, #ff2a85, #00e5ff, #7c4dff);
+    background-size: 250% 250%;
+    animation: rgbBgShift 4s linear infinite;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dp-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+  }
+
+  .dp-fallback {
+    position: absolute;
+    inset: 2px;
+    border-radius: 14px;
     background: linear-gradient(135deg, #22b8ff, #7c4dff);
-    display: grid;
+    display: none;
     place-items: center;
     font-weight: 800;
     font-size: 20px;
     color: #fff;
-    box-shadow: 0 0 18px var(--glow);
-    flex-shrink: 0;
   }
 
   .brand h1 {
@@ -94,7 +155,7 @@
   .pill-btn {
     position: relative;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border);
     color: var(--text);
     border-radius: 999px;
@@ -102,21 +163,17 @@
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
-    transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.16s ease;
   }
 
-  .pill-btn:active {
-    transform: scale(0.92);
-  }
+  .pill-btn:active { transform: scale(0.92); }
 
   .banner {
-    background: linear-gradient(90deg, #2563eb, #7c4dff);
     border-radius: 18px;
     padding: 13px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 10px 24px rgba(124, 77, 255, 0.3);
   }
 
   .banner h2 {
@@ -128,17 +185,17 @@
   .banner p {
     margin: 3px 0 0;
     font-size: 11.5px;
-    opacity: 0.92;
+    opacity: 0.95;
   }
 
   .card {
     background: var(--card);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(168, 85, 247, 0.28);
     border-radius: 24px;
     padding: 18px;
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.38);
     position: relative;
     overflow: hidden;
+    animation: lightningPulse 4.2s ease-in-out infinite;
   }
 
   .card-title {
@@ -157,8 +214,8 @@
   .status-dot {
     font-size: 11px;
     color: #4ade80;
-    background: rgba(74, 222, 128, 0.12);
-    border: 1px solid rgba(74, 222, 128, 0.28);
+    background: rgba(74, 222, 128, 0.14);
+    border: 1px solid rgba(74, 222, 128, 0.32);
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -167,8 +224,8 @@
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding: 5px;
-    background: #080e1d;
+    padding: 6px;
+    background: rgba(6, 10, 22, 0.85);
     border-radius: 16px;
     border: 1px solid var(--border);
     scrollbar-width: none;
@@ -181,27 +238,25 @@
     border: none;
     background: transparent;
     color: var(--muted);
-    padding: 9px 14px;
+    padding: 9px 13px;
     border-radius: 12px;
     font-size: 12.5px;
-    font-weight: 600;
+    font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     overflow: hidden;
   }
 
   .mode-tab.active {
-    background: linear-gradient(135deg, #22b8ff, #2563eb);
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(34, 184, 255, 0.45);
     transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(0, 229, 255, 0.35);
   }
 
   .ripple {
     position: absolute;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.65), rgba(34, 184, 255, 0.25));
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.7), rgba(0, 229, 255, 0.3));
     transform: scale(0);
     animation: rippleAnim 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
@@ -215,8 +270,8 @@
   }
 
   .upload-box {
-    border: 1.5px dashed rgba(34, 184, 255, 0.45);
-    background: rgba(8, 14, 29, 0.8);
+    border: 1.5px dashed rgba(0, 229, 255, 0.55);
+    background: rgba(8, 14, 29, 0.85);
     border-radius: 16px;
     padding: 14px;
     display: flex;
@@ -224,14 +279,11 @@
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
-    transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+    transition: transform 0.2s;
     margin-bottom: 14px;
   }
 
-  .upload-box:active {
-    transform: scale(0.985);
-    box-shadow: 0 0 18px rgba(34, 184, 255, 0.25);
-  }
+  .upload-box:active { transform: scale(0.985); }
 
   .upload-left {
     display: flex;
@@ -278,17 +330,10 @@
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: border-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    transition: transform 0.2s ease, border-color 0.25s ease;
   }
 
-  .switch-item:active {
-    transform: scale(0.96);
-  }
-
-  .switch-item.on {
-    border-color: rgba(34, 184, 255, 0.45);
-    box-shadow: 0 4px 14px rgba(34, 184, 255, 0.14);
-  }
+  .switch-item:active { transform: scale(0.96); }
 
   .toggle-track {
     width: 42px;
@@ -296,7 +341,7 @@
     background: #243252;
     border-radius: 999px;
     position: relative;
-    transition: background 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: background 0.3s ease;
     flex-shrink: 0;
   }
 
@@ -308,12 +353,11 @@
     position: absolute;
     top: 3px;
     left: 3px;
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .switch-item.on .toggle-track {
-    background: linear-gradient(135deg, #22b8ff, #7c4dff);
+    background: linear-gradient(90deg, #ff2a85, #00e5ff);
   }
 
   .switch-item.on .toggle-thumb {
@@ -322,29 +366,23 @@
 
   .gen-btn {
     width: 100%;
-    border: none;
     border-radius: 16px;
     padding: 15px;
     font-size: 15.5px;
     font-weight: 700;
-    color: #fff;
-    background: linear-gradient(90deg, #1ea7fd, #3b82f6, #7c4dff);
-    box-shadow: 0 10px 26px rgba(34, 184, 255, 0.38);
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    transition: transform 0.18s ease;
   }
 
-  .gen-btn:active {
-    transform: scale(0.97);
-  }
+  .gen-btn:active { transform: scale(0.97); }
 
   .gen-clip {
     display: none;
     margin-top: 14px;
     background: #080e1d;
-    border: 1px solid rgba(34, 184, 255, 0.4);
+    border: 1px solid rgba(0, 229, 255, 0.45);
     border-radius: 18px;
     padding: 16px;
     text-align: center;
@@ -357,15 +395,14 @@
 
   .sketch-anim-stage {
     width: 100%;
-    height: 115px;
+    height: 112px;
     border-radius: 14px;
-    background: linear-gradient(135deg, #0f1930, #1b294d);
+    background: linear-gradient(135deg, #0f1930, #1f1438);
     position: relative;
     overflow: hidden;
     display: grid;
     place-items: center;
     margin-bottom: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
   }
 
   .scan-beam {
@@ -373,32 +410,13 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, transparent, #22b8ff, #fff, #7c4dff, transparent);
-    box-shadow: 0 0 18px #22b8ff;
+    background: linear-gradient(90deg, transparent, #ff2a85, #00e5ff, #fff, transparent);
     animation: scanMove 1s ease-in-out infinite alternate;
   }
 
   @keyframes scanMove {
     0% { top: 10%; }
     100% { top: 88%; }
-  }
-
-  .stroke-lines {
-    position: absolute;
-    inset: 0;
-    background-image: repeating-linear-gradient(
-      -45deg,
-      rgba(34, 184, 255, 0.08) 0px,
-      rgba(34, 184, 255, 0.08) 2px,
-      transparent 2px,
-      transparent 10px
-    );
-    animation: pulseLines 1.2s ease-in-out infinite alternate;
-  }
-
-  @keyframes pulseLines {
-    from { opacity: 0.3; }
-    to { opacity: 0.95; }
   }
 
   .pencil-icon {
@@ -425,8 +443,8 @@
   .progress-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, #22b8ff, #7c4dff);
-    transition: width 0.28s ease;
+    background: linear-gradient(90deg, #ff2a85, #7c4dff, #00e5ff);
+    transition: width 0.25s ease;
   }
 
   .result-box {
@@ -448,6 +466,20 @@
     border-radius: 14px;
     overflow: hidden;
     background: #040710;
+    cursor: zoom-in;
+    position: relative;
+  }
+
+  .zoom-hint {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    pointer-events: none;
   }
 
   canvas {
@@ -472,7 +504,7 @@
 
   .slider-row input[type="range"] {
     width: 100%;
-    accent-color: #22b8ff;
+    accent-color: #00e5ff;
   }
 
   .action-row {
@@ -490,14 +522,9 @@
     border: 1px solid var(--border);
     background: var(--card-2);
     color: #fff;
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
     cursor: pointer;
-  }
-
-  .btn-sub.primary {
-    background: linear-gradient(135deg, #22b8ff, #2563eb);
-    border: none;
   }
 
   .presets-grid {
@@ -515,7 +542,7 @@
     padding: 12px 10px;
     text-align: center;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease;
   }
 
   .preset-card:active { transform: scale(0.94); }
@@ -527,21 +554,47 @@
     margin-top: 10px;
     padding: 11px 12px;
     border-radius: 13px;
-    background: rgba(124, 77, 255, 0.14);
-    border: 1px solid rgba(124, 77, 255, 0.35);
+    background: rgba(124, 77, 255, 0.16);
+    border: 1px solid rgba(0, 229, 255, 0.35);
     font-size: 12px;
     line-height: 1.45;
-    color: #e2e8f0;
+    color: #f1f5f9;
     display: none;
   }
 
+  .footer-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .fb-link {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Modals */
   .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(3, 6, 15, 0.82);
+    background: rgba(3, 6, 15, 0.86);
     backdrop-filter: blur(6px);
-    z-index: 50;
+    z-index: 60;
     place-items: center;
     padding: 16px;
   }
@@ -568,22 +621,44 @@
     font-size: 13px;
   }
 
-  .footer-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+  /* Fullscreen Zoom Viewer */
+  .zoom-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 5, 13, 0.96);
+    z-index: 80;
+    flex-direction: column;
+    justify-content: space-between;
     padding: 14px;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
   }
 
-  .footer-links {
+  .zoom-viewer.open { display: flex; }
+
+  .zoom-stage {
+    flex: 1;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    position: relative;
+  }
+
+  .zoom-stage img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 12px;
+    transform-origin: center center;
+    transition: transform 0.12s ease-out;
+    user-select: none;
+  }
+
+  .zoom-bar {
     display: flex;
+    gap: 8px;
     justify-content: center;
-    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    padding-top: 10px;
   }
 
   @keyframes fadeIn {
@@ -593,44 +668,58 @@
 </style>
 </head>
 <body>
+<div class="lightning-layer"></div>
+
 <div class="app">
 
+  <!-- Header with Ayunshi DP -->
   <div class="header-card">
     <div class="brand">
-      <div class="avatar">A</div>
+      <div class="dp-box">
+        <img
+          src="/static/ayunshi.jpg"
+          alt="Ayunshi AI"
+          onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
+        />
+        <div class="dp-fallback" id="dpFallback">A</div>
+      </div>
       <div>
         <h1>Ayunshi AI</h1>
         <p>3D Pencil Shading & Sketch Studio</p>
       </div>
     </div>
     <div class="header-actions">
-      <button class="pill-btn" id="aiKeyBtn">✨ AI Key</button>
+      <button class="pill-btn rgb-btn" id="aiKeyBtn">✨ AI Key</button>
       <span class="pill-btn">By Ruhan</span>
     </div>
   </div>
 
-  <div class="banner">
+  <!-- Live Banner -->
+  <div class="banner rgb-btn">
     <div>
       <h2>Live Sketch Tuner Active ✨</h2>
-      <p>Zero Server Error • Instant HD Sketch • Tap FX</p>
+      <p>RGB Lightning Studio • Real Hand & 3D Sketch • Cute FX</p>
     </div>
-    <span style="font-size: 22px;">🎨</span>
+    <span style="font-size: 22px;">⚡</span>
   </div>
 
+  <!-- Main Studio -->
   <div class="card">
     <div class="card-title">
       <h3>Pencil Shading Studio</h3>
       <span class="status-dot">● Studio Online</span>
     </div>
 
+    <!-- Mode Tabs (Only updates sketch on Generate click) -->
     <div class="mode-scroll" id="modeTabs">
-      <button class="mode-tab active" data-mode="3d">3D Pencil</button>
+      <button class="mode-tab active rgb-btn" data-mode="3d">3D Pencil</button>
       <button class="mode-tab" data-mode="color">Color Sketch</button>
       <button class="mode-tab" data-mode="hand">Hand Sketch</button>
       <button class="mode-tab" data-mode="charcoal">Charcoal Dark</button>
       <button class="mode-tab" data-mode="anime">Anime Line</button>
     </div>
 
+    <!-- Image Picker -->
     <label class="upload-box" id="uploadLabel">
       <div class="upload-left">
         <span class="choose-chip">Choose Image</span>
@@ -640,9 +729,10 @@
       <input type="file" id="imageInput" accept="image/*" hidden />
     </label>
 
+    <!-- Smooth Switches -->
     <div class="switch-grid">
       <div class="switch-item on" id="swSound">
-        <span>🔊 Tap Sound</span>
+        <span>🎵 Cute Sound</span>
         <div class="toggle-track"><div class="toggle-thumb"></div></div>
       </div>
       <div class="switch-item on" id="swHatch">
@@ -659,33 +749,36 @@
       </div>
     </div>
 
-    <button class="gen-btn" id="generateBtn">✨ Generate Shading Sketch</button>
+    <!-- Generate Button -->
+    <button class="gen-btn rgb-btn" id="generateBtn">✨ Generate Shading Sketch</button>
 
+    <!-- Animated Generating Clip -->
     <div class="gen-clip" id="genClip">
       <div class="sketch-anim-stage">
-        <div class="stroke-lines"></div>
         <div class="scan-beam"></div>
         <div class="pencil-icon">✏️</div>
       </div>
       <div id="genStepText" style="font-size: 13px; font-weight: 600; color: #7dd3fc;">
-        Scanning facial & edge contours...
+        Sketching lines & shading depth...
       </div>
       <div class="progress-bar">
         <div class="progress-fill" id="progressFill"></div>
       </div>
     </div>
 
+    <!-- Result Box (Tap image for Zoom In/Out) -->
     <div class="result-box" id="resultBox">
-      <div class="canvas-wrap">
+      <div class="canvas-wrap" id="openZoomWrap">
         <canvas id="sketchCanvas"></canvas>
+        <span class="zoom-hint">🔍 Tap to Zoom</span>
       </div>
 
       <div class="tuner-panel">
         <div class="slider-row">
           <div style="display:flex;justify-content:space-between;">
-            <span>Shading Depth & Contrast</span><span id="valContrast">128%</span>
+            <span>Shading Depth & Contrast</span><span id="valContrast">130%</span>
           </div>
-          <input type="range" id="rngContrast" min="70" max="195" value="128" />
+          <input type="range" id="rngContrast" min="70" max="200" value="130" />
         </div>
         <div class="slider-row">
           <div style="display:flex;justify-content:space-between;">
@@ -699,15 +792,16 @@
 
       <div class="action-row">
         <button class="btn-sub" id="toggleOrigBtn">👁️ Hold Original</button>
-        <button class="btn-sub primary" id="downloadBtn">⬇️ Save HD Sketch</button>
+        <button class="btn-sub rgb-btn" id="downloadBtn">⬇️ Save HD Sketch</button>
       </div>
     </div>
   </div>
 
+  <!-- Quick Presets -->
   <div class="card">
     <div class="card-title" style="margin-bottom: 10px;">
       <h3>Quick Studio Presets</h3>
-      <span style="font-size:11px; color:var(--muted);">1-Tap Auto Tune</span>
+      <span style="font-size:11px; color:var(--muted);">Select & Tap Generate</span>
     </div>
     <div class="presets-grid">
       <div class="preset-card" data-preset="portrait">
@@ -722,65 +816,96 @@
       </div>
       <div class="preset-card" data-preset="vintage">
         <span>📜</span>
-        <strong>Vintage Art</strong>
-        <small>Warm hand grain</small>
+        <strong>Hand Sketch</strong>
+        <small>Real pencil stroke</small>
       </div>
     </div>
   </div>
 
+  <!-- Footer with Email Copy + Facebook + Privacy -->
   <div class="footer-card">
     <div class="footer-links">
       <button class="pill-btn" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
-      <button class="pill-btn" id="privacyBtn">🛡️ Privacy Policy</button>
+      <a class="pill-btn rgb-btn fb-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
+      <button class="pill-btn" id="privacyBtn">🛡️ Privacy</button>
     </div>
     <div>Ayunshi AI • Built by Ruhan</div>
   </div>
 </div>
 
+<!-- Fullscreen Tap Zoom In / Zoom Out Viewer -->
+<div class="zoom-viewer" id="zoomViewer">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span style="font-weight:700; font-size:14px;">🔍 Sketch Zoom Viewer (<span id="zoomPct">100%</span>)</span>
+    <button class="pill-btn rgb-btn" id="closeZoomBtn">✕ Close</button>
+  </div>
+  <div class="zoom-stage" id="zoomStage">
+    <img id="zoomImg" alt="Zoomed Sketch" />
+  </div>
+  <div class="zoom-bar">
+    <button class="pill-btn" id="zoomOutBtn">➖ Zoom Out</button>
+    <button class="pill-btn" id="zoomResetBtn">↺ Reset</button>
+    <button class="pill-btn rgb-btn" id="zoomInBtn">➕ Zoom In</button>
+  </div>
+</div>
+
+<!-- Optional Gemini API Modal -->
 <div class="modal" id="aiModal">
   <div class="modal-card">
     <h3 style="margin:0 0 6px;">✨ Smart Gemini Art Assistant</h3>
     <p style="margin:0; font-size:12px; color:var(--muted);">
-      Optional: Apni Gemini API key daalne par har sketch ke saath smart shading tip & caption generate hoga. Bina key ke bhi studio 100% chalega!
+      Optional Gemini API key se sketch ke saath smart caption/tip aayega. Bina key ke bhi sketch studio 100% chalega!
     </p>
     <input type="password" id="geminiKeyInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
     <div class="action-row">
       <button class="btn-sub" id="closeAiModal">Close</button>
-      <button class="btn-sub primary" id="saveAiKey">Save Key</button>
+      <button class="btn-sub rgb-btn" id="saveAiKey">Save Key</button>
     </div>
   </div>
 </div>
 
+<!-- Privacy Modal -->
 <div class="modal" id="privacyModal">
   <div class="modal-card">
     <h3 style="margin:0 0 8px;">🛡️ Privacy Policy — Ayunshi AI</h3>
     <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-      Ayunshi AI processes your selected photos directly on your device to generate pencil and artistic sketches. We do not sell or store your personal photos on external servers. Optional Gemini API keys are stored locally in your device storage only. Contact: hiyuki146@gmail.com
+      Ayunshi AI processes your selected photos directly on your device to create sketches. Your photos are not sold or stored on external servers. Contact: hiyuki146@gmail.com
     </p>
-    <button class="btn-sub primary" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
+    <button class="btn-sub rgb-btn" style="width:100%; margin-top:8px;" id="closePrivacyModal">Got It</button>
   </div>
 </div>
 
 <script>
+  // 1. Cute Soft Bubble / Pluck Sound
   let soundEnabled = true;
   const AudioContextClass = window.AudioContext || window.webkitAudioContext;
   const audioCtx = AudioContextClass ? new AudioContextClass() : null;
 
-  function playTapSound(freq = 540, type = 'sine') {
+  function playCuteSound(kind = 'pop') {
     if (!soundEnabled || !audioCtx) return;
     try {
       if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.48, audioCtx.currentTime + 0.065);
-      gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.075);
+      osc.type = 'sine';
+      if (kind === 'switch') {
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(960, now + 0.08);
+      } else if (kind === 'done') {
+        osc.frequency.setValueAtTime(784, now);
+        osc.frequency.exponentialRampToValueAtTime(1174, now + 0.12);
+      } else {
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(820, now + 0.07);
+      }
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.065, now + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.12);
     } catch (e) {}
   }
 
@@ -796,21 +921,24 @@
     setTimeout(() => circle.remove(), 550);
   }
 
-  let currentMode = '3d';
+  let selectedMode = '3d';
   let loadedImage = null;
   let opts = { hatch: true, paper: false, hd: true };
 
+  // Mode Tabs: ONLY selects mode + RGB style; DOES NOT generate until Generate is clicked!
   document.querySelectorAll('.mode-tab').forEach(tab => {
     tab.addEventListener('click', e => {
-      document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      currentMode = tab.dataset.mode;
+      document.querySelectorAll('.mode-tab').forEach(t => {
+        t.classList.remove('active', 'rgb-btn');
+      });
+      tab.classList.add('active', 'rgb-btn');
+      selectedMode = tab.dataset.mode;
       addRipple(tab, e);
-      playTapSound(620, 'triangle');
-      if (loadedImage) renderSketch();
+      playCuteSound('pop');
     });
   });
 
+  // Switches: ONLY toggle state + sound/ripple; DOES NOT auto-generate sketch!
   function bindSwitch(id, key) {
     const el = document.getElementById(id);
     el.addEventListener('click', e => {
@@ -819,8 +947,7 @@
       if (key === 'sound') soundEnabled = isOn;
       else opts[key] = isOn;
       addRipple(el, e);
-      playTapSound(isOn ? 700 : 390, 'sine');
-      if (loadedImage && key !== 'sound') renderSketch();
+      playCuteSound('switch');
     });
   }
   bindSwitch('swSound', 'sound');
@@ -828,6 +955,7 @@
   bindSwitch('swPaper', 'paper');
   bindSwitch('swHd', 'hd');
 
+  // Image Input
   const imageInput = document.getElementById('imageInput');
   const fileName = document.getElementById('fileName');
   const canvas = document.getElementById('sketchCanvas');
@@ -836,7 +964,7 @@
   imageInput.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    playTapSound(560);
+    playCuteSound('pop');
     fileName.textContent = file.name;
     fileName.style.color = '#f8fafc';
 
@@ -849,6 +977,7 @@
     reader.readAsDataURL(file);
   });
 
+  // Distinct Mode Processing (Real Hand Sketch strokes vs 3D vs Color vs Charcoal vs Anime)
   function renderSketch(showOriginal = false) {
     if (!loadedImage) return;
     const maxDim = opts.hd ? 1080 : 720;
@@ -868,62 +997,87 @@
       return;
     }
 
-    const contrast = document.getElementById('rngContrast').value;
-    const bright = document.getElementById('rngBright').value;
+    const contrast = Number(document.getElementById('rngContrast').value);
+    const bright = Number(document.getElementById('rngBright').value);
 
+    // Layer 1: Base tone by selected mode
     ctx.save();
-    if (currentMode === 'color') {
-      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(138%)`;
-    } else if (currentMode === 'charcoal') {
-      ctx.filter = `grayscale(100%) contrast(${Number(contrast) + 38}%) brightness(${Number(bright) - 12}%)`;
+    if (selectedMode === 'color') {
+      ctx.filter = `contrast(${contrast}%) brightness(${bright}%) saturate(145%)`;
+      ctx.drawImage(loadedImage, 0, 0, w, h);
+    } else if (selectedMode === 'charcoal') {
+      ctx.filter = `grayscale(100%) contrast(${contrast + 45}%) brightness(${bright - 16}%)`;
+      ctx.drawImage(loadedImage, 0, 0, w, h);
+    } else if (selectedMode === 'hand') {
+      // Warm hand-drawn paper base
+      ctx.filter = `sepia(35%) grayscale(75%) contrast(${contrast + 22}%) brightness(${bright + 4}%)`;
+      ctx.drawImage(loadedImage, 0, 0, w, h);
+    } else if (selectedMode === 'anime') {
+      ctx.filter = `grayscale(100%) contrast(${contrast + 55}%) brightness(${bright})`;
+      ctx.drawImage(loadedImage, 0, 0, w, h);
     } else {
-      ctx.filter = `grayscale(100%) contrast(${contrast}%) brightness(${bright}%)`;
+      // 3D Pencil
+      ctx.filter = `grayscale(100%) contrast(${contrast + 12}%) brightness(${bright})`;
+      ctx.drawImage(loadedImage, 0, 0, w, h);
     }
-    ctx.drawImage(loadedImage, 0, 0, w, h);
     ctx.restore();
 
+    // Layer 2: Edge / Dodge Pencil Shading
     const off = document.createElement('canvas');
     off.width = w;
     off.height = h;
     const octx = off.getContext('2d');
-    const blurAmt = currentMode === 'anime' ? 2 : currentMode === '3d' ? 5 : 4;
+    const blurAmt = selectedMode === 'anime' ? 1.5 : selectedMode === 'hand' ? 3 : 5.5;
     octx.filter = `grayscale(100%) invert(100%) blur(${blurAmt}px)`;
     octx.drawImage(loadedImage, 0, 0, w, h);
 
     ctx.save();
-    ctx.globalCompositeOperation = 'color-dodge';
-    ctx.globalAlpha = currentMode === 'charcoal' ? 0.86 : 0.96;
+    ctx.globalCompositeOperation = selectedMode === 'anime' ? 'multiply' : 'color-dodge';
+    ctx.globalAlpha = selectedMode === 'color' ? 0.45 : selectedMode === 'charcoal' ? 0.78 : 0.95;
     ctx.drawImage(off, 0, 0);
     ctx.restore();
 
-    if (opts.hatch) {
+    // Layer 3: Real Hand-Drawn Pencil Hatching & Strokes
+    if (opts.hatch || selectedMode === 'hand') {
       ctx.save();
-      ctx.strokeStyle = currentMode === 'hand' ? 'rgba(92, 64, 51, 0.08)' : 'rgba(15, 23, 42, 0.07)';
-      ctx.lineWidth = 1;
-      for (let i = -h; i < w; i += 10) {
+      const step = selectedMode === 'hand' ? 6 : 10;
+      ctx.strokeStyle = selectedMode === 'hand' ? 'rgba(42, 28, 22, 0.16)' : 'rgba(15, 23, 42, 0.08)';
+      ctx.lineWidth = selectedMode === 'hand' ? 1.2 : 0.9;
+      for (let i = -h; i < w + h; i += step) {
         ctx.beginPath();
         ctx.moveTo(i, 0);
-        ctx.lineTo(i + h * 0.6, h);
+        ctx.quadraticCurveTo(i + h * 0.25, h * 0.5, i + h * 0.55, h);
         ctx.stroke();
+      }
+      if (selectedMode === 'hand') {
+        ctx.strokeStyle = 'rgba(42, 28, 22, 0.11)';
+        for (let i = -h; i < w + h; i += step * 1.4) {
+          ctx.beginPath();
+          ctx.moveTo(i + h * 0.5, 0);
+          ctx.lineTo(i, h);
+          ctx.stroke();
+        }
       }
       ctx.restore();
     }
 
-    if (opts.paper || currentMode === 'hand') {
+    // Layer 4: Paper Grain
+    if (opts.paper || selectedMode === 'hand') {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = 'rgba(245, 232, 208, 0.38)';
+      ctx.fillStyle = selectedMode === 'hand' ? 'rgba(244, 228, 198, 0.45)' : 'rgba(242, 235, 220, 0.35)';
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
   }
 
+  // Generate Button: Runs animation clip and builds sketch
   document.getElementById('generateBtn').addEventListener('click', e => {
     addRipple(e.currentTarget, e);
-    playTapSound(740, 'triangle');
+    playCuteSound('pop');
 
     if (!loadedImage) {
-      fileName.textContent = '⚠️ Pehle koi image select karo!';
+      fileName.textContent = '⚠️ Pehle koi photo select karo!';
       fileName.style.color = '#fbbf24';
       imageInput.click();
       return;
@@ -936,89 +1090,136 @@
 
     resultBox.classList.remove('active');
     clip.classList.add('active');
-    fill.style.width = '20%';
-    stepText.textContent = 'Analyzing edges & 3D shading depth...';
+    fill.style.width = '22%';
+    stepText.textContent = `Applying ${selectedMode.toUpperCase()} sketch strokes...`;
 
     setTimeout(() => {
-      fill.style.width = '62%';
-      stepText.textContent = 'Drawing graphite pencil strokes...';
-    }, 380);
-
-    setTimeout(() => {
-      fill.style.width = '94%';
-      stepText.textContent = 'Finalizing HD studio render...';
-    }, 760);
+      fill.style.width = '65%';
+      stepText.textContent = 'Shading shadows & contours...';
+    }, 360);
 
     setTimeout(() => {
       fill.style.width = '100%';
       clip.classList.remove('active');
       resultBox.classList.add('active');
-      renderSketch();
-      playTapSound(880, 'sine');
+      renderSketch(false);
+      playCuteSound('done');
       runOptionalGeminiTip();
-    }, 1100);
+    }, 850);
   });
 
+  // Live Tuner Sliders (Updates active generated sketch)
   document.getElementById('rngContrast').addEventListener('input', e => {
     document.getElementById('valContrast').textContent = e.target.value + '%';
-    renderSketch();
+    if (document.getElementById('resultBox').classList.contains('active')) renderSketch(false);
   });
   document.getElementById('rngBright').addEventListener('input', e => {
     document.getElementById('valBright').textContent = e.target.value + '%';
-    renderSketch();
+    if (document.getElementById('resultBox').classList.contains('active')) renderSketch(false);
   });
 
+  // Hold Original
   const origBtn = document.getElementById('toggleOrigBtn');
   origBtn.addEventListener('pointerdown', () => renderSketch(true));
   origBtn.addEventListener('pointerup', () => renderSketch(false));
   origBtn.addEventListener('pointerleave', () => renderSketch(false));
 
+  // Save HD Sketch
   document.getElementById('downloadBtn').addEventListener('click', e => {
     addRipple(e.currentTarget, e);
-    playTapSound(760);
+    playCuteSound('done');
     const link = document.createElement('a');
-    link.download = `Ayunshi-AI-${currentMode}-${Date.now()}.png`;
+    link.download = `Ayunshi-AI-${selectedMode}-${Date.now()}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
   });
 
+  // Presets: ONLY set mode & sliders without generating until Generate is clicked
   document.querySelectorAll('.preset-card').forEach(card => {
     card.addEventListener('click', e => {
       addRipple(card, e);
-      playTapSound(640);
+      playCuteSound('pop');
       const p = card.dataset.preset;
       if (p === 'portrait') {
-        currentMode = '3d';
-        document.getElementById('rngContrast').value = 122;
+        selectedMode = '3d';
+        document.getElementById('rngContrast').value = 124;
         document.getElementById('rngBright').value = 108;
       } else if (p === 'anime') {
-        currentMode = 'anime';
+        selectedMode = 'anime';
         document.getElementById('rngContrast').value = 158;
         document.getElementById('rngBright').value = 102;
       } else if (p === 'vintage') {
-        currentMode = 'hand';
+        selectedMode = 'hand';
         opts.paper = true;
+        opts.hatch = true;
         document.getElementById('swPaper').classList.add('on');
-        document.getElementById('rngContrast').value = 132;
+        document.getElementById('swHatch').classList.add('on');
+        document.getElementById('rngContrast').value = 135;
       }
       document.querySelectorAll('.mode-tab').forEach(t => {
-        t.classList.toggle('active', t.dataset.mode === currentMode);
+        const match = t.dataset.mode === selectedMode;
+        t.classList.toggle('active', match);
+        t.classList.toggle('rgb-btn', match);
       });
       document.getElementById('valContrast').textContent = document.getElementById('rngContrast').value + '%';
       document.getElementById('valBright').textContent = document.getElementById('rngBright').value + '%';
-      if (loadedImage) renderSketch();
     });
   });
 
+  // Tap Sketch -> Fullscreen Zoom In / Zoom Out Viewer
+  const zoomViewer = document.getElementById('zoomViewer');
+  const zoomImg = document.getElementById('zoomImg');
+  const zoomPct = document.getElementById('zoomPct');
+  let scale = 1;
+  let posX = 0, posY = 0;
+
+  function updateZoomTransform() {
+    zoomImg.style.transform = `translate(${posX}px, ${posY}px) scale(${scale})`;
+    zoomPct.textContent = Math.round(scale * 100) + '%';
+  }
+
+  document.getElementById('openZoomWrap').addEventListener('click', () => {
+    if (!loadedImage) return;
+    playCuteSound('pop');
+    scale = 1; posX = 0; posY = 0;
+    zoomImg.src = canvas.toDataURL('image/png');
+    updateZoomTransform();
+    zoomViewer.classList.add('open');
+  });
+
+  document.getElementById('closeZoomBtn').onclick = () => { playCuteSound('pop'); zoomViewer.classList.remove('open'); };
+  document.getElementById('zoomInBtn').onclick = () => { scale = Math.min(4, +(scale + 0.35).toFixed(2)); playCuteSound('switch'); updateZoomTransform(); };
+  document.getElementById('zoomOutBtn').onclick = () => { scale = Math.max(0.6, +(scale - 0.35).toFixed(2)); if (scale <= 1) { posX = 0; posY = 0; } playCuteSound('switch'); updateZoomTransform(); };
+  document.getElementById('zoomResetBtn').onclick = () => { scale = 1; posX = 0; posY = 0; playCuteSound('pop'); updateZoomTransform(); };
+
+  // Drag to pan when zoomed
+  let dragging = false, startX = 0, startY = 0;
+  const zoomStage = document.getElementById('zoomStage');
+  zoomStage.addEventListener('pointerdown', e => {
+    if (scale <= 1) return;
+    dragging = true;
+    startX = e.clientX - posX;
+    startY = e.clientY - posY;
+  });
+  zoomStage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    posX = e.clientX - startX;
+    posY = e.clientY - startY;
+    updateZoomTransform();
+  });
+  zoomStage.addEventListener('pointerup', () => dragging = false);
+  zoomStage.addEventListener('pointerleave', () => dragging = false);
+
+  // Optional Gemini API Key
   const aiModal = document.getElementById('aiModal');
   const keyInput = document.getElementById('geminiKeyInput');
   keyInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
 
-  document.getElementById('aiKeyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(600); aiModal.classList.add('open'); };
+  document.getElementById('aiKeyBtn').onclick = e => { addRipple(e.currentTarget, e); playCuteSound('pop'); aiModal.classList.add('open'); };
   document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
   document.getElementById('saveAiKey').onclick = () => {
     localStorage.setItem('ayunshi_gemini_key', keyInput.value.trim());
-    playTapSound(820);
+    playCuteSound('done');
     aiModal.classList.remove('open');
   };
 
@@ -1027,13 +1228,13 @@
     const note = document.getElementById('aiNote');
     if (!key) { note.style.display = 'none'; return; }
     note.style.display = 'block';
-    note.textContent = '✨ Ayunshi Smart AI analyzing sketch style...';
+    note.textContent = '✨ Ayunshi Smart AI analyzing sketch...';
     try {
       const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: `Give a 1-line stylish caption & shading tip for a ${currentMode} pencil sketch artwork.` }] }]
+          contents: [{ parts: [{ text: `Give a 1-line stylish caption & shading tip for a ${selectedMode} sketch.` }] }]
         })
       });
       const data = await res.json();
@@ -1045,14 +1246,15 @@
     }
   }
 
+  // Privacy & Copy Email
   const privacyModal = document.getElementById('privacyModal');
-  document.getElementById('privacyBtn').onclick = e => { addRipple(e.currentTarget, e); playTapSound(580); privacyModal.classList.add('open'); };
+  document.getElementById('privacyBtn').onclick = e => { addRipple(e.currentTarget, e); playCuteSound('pop'); privacyModal.classList.add('open'); };
   document.getElementById('closePrivacyModal').onclick = () => privacyModal.classList.remove('open');
 
   document.getElementById('copyEmailBtn').onclick = e => {
     addRipple(e.currentTarget, e);
     navigator.clipboard?.writeText('hiyuki146@gmail.com');
-    playTapSound(700);
+    playCuteSound('done');
     e.currentTarget.textContent = '✅ Copied!';
     setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
   };
