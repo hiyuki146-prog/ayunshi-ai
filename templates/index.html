@@ -3,472 +3,598 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI</title>
+<title>Ayunshi AI • Sketch & Assistant</title>
 <style>
   :root {
-    --bg: #06040a;
-    --card: #120d1c;
-    --card2: #1a1228;
-    --ink: #ffffff;
-    --muted: #a69ec0;
-    --pink: #ff1774;
-    --line: rgba(255,255,255,0.12);
-  }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
-  html, body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); overflow-x: hidden; }
-  .hidden { display: none !important; }
-
-  .wizard { position: fixed; inset: 0; z-index: 120; background: var(--bg); overflow-y: auto; padding-bottom: 28px; }
-  .top-prog { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
-  .back-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
-  .bars { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 0 10px; }
-  .bars span { height: 3px; border-radius: 999px; background: rgba(255,255,255,0.16); }
-  .bars span.on { background: var(--pink); }
-  .step-num { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-
-  .banner-img { width: 100%; height: 195px; object-fit: cover; display: block; background: #1a0d26; }
-  .pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-  .h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.4px; }
-  .sub { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
-
-  .inp-row {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 0 12px;
-  }
-  .inp-row input {
-    width: 100%; border: none; background: transparent; color: #fff;
-    padding: 13px 4px; font-size: 14px; outline: none;
+    --bg: #090612;
+    --panel: #150e26;
+    --panel-2: #1e1436;
+    --fg: #fdf4ff;
+    --sub: #b8a8d9;
+    --accent1: #ec4899;
+    --accent2: #8b5cf6;
+    --accent3: #06b6d4;
+    --grad: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+    --line: rgba(236, 72, 153, 0.24);
   }
 
-  .cta {
-    width: 100%; border: none; border-radius: 14px; padding: 14px;
-    font-size: 14.5px; font-weight: 800; color: #fff;
-    background: linear-gradient(90deg, #ff1774, #e11d48); cursor: pointer; margin-top: 4px;
+  body.theme-ocean {
+    --bg: #05111e;
+    --panel: #0b1f33;
+    --panel-2: #102c47;
+    --accent1: #06b6d4;
+    --accent2: #3b82f6;
+    --accent3: #2dd4bf;
+    --line: rgba(34, 211, 238, 0.25);
   }
 
-  .seg {
-    display: grid; grid-template-columns: 1fr 1fr;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 14px; padding: 4px; gap: 4px;
-  }
-  .seg button {
-    border: none; border-radius: 10px; padding: 9px; font-size: 13px; font-weight: 800;
-    background: transparent; color: var(--muted); cursor: pointer;
-  }
-  .seg button.active { background: #261b3a; color: #fff; }
-
-  .g-btn {
-    width: 100%; border: 1px solid var(--line); border-radius: 14px; padding: 13px;
-    background: var(--card); color: #fff; font-size: 13.5px; font-weight: 800;
-    display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
+  body.theme-candy {
+    --bg: #180816;
+    --panel: #270e24;
+    --panel-2: #361332;
+    --accent1: #f472b6;
+    --accent2: #fb7185;
+    --accent3: #c084fc;
+    --line: rgba(244, 114, 182, 0.28);
   }
 
-  .or-sep { text-align: center; font-size: 11.5px; color: var(--muted); margin: 2px 0; }
-
-  .lang-box { display: flex; flex-direction: column; gap: 7px; max-height: 310px; overflow-y: auto; }
-  .lang-opt {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 14px; border-radius: 14px; background: var(--card);
-    border: 1px solid var(--line); color: #fff; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  }
-  .lang-opt.sel { border-color: var(--pink); background: rgba(255, 23, 116, 0.14); }
-  .dot { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); display: grid; place-items: center; }
-  .lang-opt.sel .dot { border-color: var(--pink); }
-  .lang-opt.sel .dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
-
-  .acct-banner {
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 12px; padding: 9px 12px; font-size: 12px; color: #a7f3d0; font-weight: 700;
-  }
-  .acct-banner button {
-    background: rgba(255,255,255,0.12); border: none; color: #fff;
-    border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  .step-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 12px; display: flex; flex-direction: column; gap: 7px;
-  }
-  .step-hd { display: flex; align-items: center; gap: 9px; }
-  .badge-n {
-    width: 22px; height: 22px; border-radius: 50%; background: var(--pink);
-    color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center;
-  }
-  .studio-link {
-    background: var(--card2); border: 1px solid var(--line); color: #fff;
-    border-radius: 10px; padding: 9px 12px; font-size: 12.5px; font-weight: 700;
-    text-align: center; text-decoration: none;
+  html, body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--fg);
+    overflow-x: hidden;
   }
 
-  .app-shell { max-width: 480px; margin: 0 auto; padding: 12px 14px 88px; display: flex; flex-direction: column; gap: 10px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
-  .orb-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px 0; }
-  .orb {
-    width: 126px; height: 126px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff, #ff5ca8 38%, #6d28d9 82%);
-    box-shadow: 0 0 36px rgba(255, 23, 116, 0.45); margin-bottom: 10px;
+  .shell {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 12px 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
-  .dock {
-    position: fixed; left: 12px; right: 12px; bottom: 10px; max-width: 456px; margin: 0 auto;
-    background: #140e21; border: 1px solid var(--line); border-radius: 999px;
-    padding: 6px 10px; display: grid; grid-template-columns: 1fr 56px 1fr; align-items: center; z-index: 60;
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 10px 14px;
   }
-  .dock button { border: none; background: transparent; color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; }
-  .dock button.active { color: #fff; }
-  .mic-btn {
-    width: 52px; height: 52px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, var(--pink), #8b5cf6); color: #fff;
-    font-size: 20px; margin: 0 auto; cursor: pointer;
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ava {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: grid;
+    place-items: center;
+    font-weight: 900;
+    font-size: 16px;
+    color: #fff;
+    overflow: hidden;
+  }
+  .ava img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 13px;
+  }
+
+  .mode-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 10px;
+  }
+  .mode-bar::-webkit-scrollbar { display: none; }
+
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active {
+    background: var(--grad);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  .pick-box {
+    border: 1.5px dashed var(--line);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--sub);
+  }
+
+  .btn-main {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--grad);
+    cursor: pointer;
+  }
+
+  .btn-sub {
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--fg);
+    border-radius: 13px;
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .preview-wrap {
+    display: none;
+    margin-top: 10px;
+  }
+  .preview-wrap.show { display: block; }
+  .preview-wrap canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    background: #fff;
+    display: block;
+  }
+
+  .page { display: none; flex-direction: column; gap: 10px; }
+  .page.active { display: flex; }
+
+  .chat-feed {
+    height: 330px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-right: 2px;
+  }
+
+  .bubble {
+    max-width: 82%;
+    padding: 10px 13px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+  .bubble.me {
+    align-self: flex-end;
+    background: var(--grad);
+    color: #fff;
+    font-weight: 600;
+  }
+  .bubble.bot {
+    align-self: flex-start;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--fg);
+  }
+
+  .chat-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .chat-row input {
+    flex: 1;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--fg);
+    padding: 10px 14px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .set-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .set-item:last-child { border-bottom: none; }
+
+  .inp {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--fg);
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 6px 0;
+    outline: none;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    max-width: 460px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    z-index: 50;
+  }
+  .bottom-nav button {
+    border: none;
+    background: transparent;
+    color: var(--sub);
+    border-radius: 999px;
+    padding: 7px 6px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .bottom-nav button.active {
+    background: var(--grad);
+    color: #fff;
   }
 </style>
 </head>
 <body>
 
-<div class="wizard" id="wizard">
-  <div class="top-prog">
-    <button class="back-btn" id="wizBack" type="button">←</button>
-    <div class="bars">
-      <span id="b1" class="on"></span>
-      <span id="b2"></span>
-      <span id="b3"></span>
-    </div>
-    <span class="step-num" id="wizNum">Step 1 of 3</span>
-  </div>
-
-  <!-- Step 1 -->
-  <div id="wStep1">
-    <img class="banner-img" src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
-    <div class="pad">
-      <h1 class="h1">What should I call you?</h1>
-      <p class="sub">Ayunshi will use this name when she talks to you.</p>
-      <div class="inp-row"><span>👤</span><input id="wName" placeholder="Your name" /></div>
-      <small style="color:var(--muted);">✓ You can change this anytime in Settings.</small>
-      <button class="cta" id="wGo2" type="button">Continue</button>
-    </div>
-  </div>
-
-  <!-- Step 2 -->
-  <div id="wStep2" class="hidden">
-    <div class="pad">
-      <h1 class="h1">Which language feels like home?</h1>
-      <p class="sub">Ayunshi will talk to you in this language. You can switch later.</p>
-      <div class="inp-row"><span>🔍</span><input id="wLangSearch" placeholder="Search languages" /></div>
-      <div class="lang-box" id="wLangBox">
-        <button class="lang-opt sel" data-lang="Hinglish" type="button"><span>Hinglish</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="English" type="button"><span>English</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Hindi" type="button"><span>Hindi</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Assamese" type="button"><span>Assamese</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Bengali" type="button"><span>Bengali</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Marathi" type="button"><span>Marathi</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Tamil" type="button"><span>Tamil</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Telugu" type="button"><span>Telugu</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Gujarati" type="button"><span>Gujarati</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Kannada" type="button"><span>Kannada</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Malayalam" type="button"><span>Malayalam</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Odia" type="button"><span>Odia</span><span class="dot"></span></button>
-        <button class="lang-opt" data-lang="Punjabi" type="button"><span>Punjabi</span><span class="dot"></span></button>
+<div class="shell">
+  <div class="top-bar">
+    <div class="brand-row">
+      <div class="ava">
+        <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
       </div>
-      <button class="cta" id="wGo3" type="button">Continue</button>
+      <div>
+        <div style="font-weight:900; font-size:15px;">Ayunshi AI</div>
+        <div id="topStatus" style="font-size:11px; color:var(--sub);">Sketch &amp; Voice Assistant</div>
+      </div>
+    </div>
+    <button class="chip active" id="goChatQuick" type="button">AI Chat</button>
+  </div>
+
+  <!-- STUDIO TAB (Sketch Maker) -->
+  <div class="page active" id="page-studio">
+    <div class="card">
+      <div class="mode-bar" id="sketchStyles">
+        <button class="chip active" data-style="sketch" type="button">✏️ Pro Sketch</button>
+        <button class="chip" data-style="graphite" type="button">🖋️ Graphite</button>
+        <button class="chip" data-style="neon" type="button">⚡ Neon Edge</button>
+        <button class="chip" data-style="soft" type="button">🌸 Soft Tone</button>
+      </div>
+
+      <label class="pick-box">
+        <span id="pickedPhotoName">Select photo from gallery</span>
+        <span class="chip active">Photo</span>
+        <input type="file" id="galleryInput" accept="image/*" hidden />
+      </label>
+
+      <button class="btn-main" id="createSketchBtn" type="button">✨ Create Sketch</button>
+
+      <div class="preview-wrap" id="previewWrap">
+        <canvas id="sketchCanvas"></canvas>
+        <div style="margin-top:8px; font-size:11.5px; color:var(--sub);">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Sketch Contrast</span>
+            <span id="contrastVal">118%</span>
+          </div>
+          <input type="range" id="contrastRange" min="80" max="160" value="118" style="width:100%; accent-color:var(--accent1);" />
+        </div>
+        <button class="btn-main" style="margin-top:8px;" id="downloadSketchBtn" type="button">⬇️ Download Sketch</button>
+      </div>
     </div>
   </div>
 
-  <!-- Step 3A: Welcome Back (Login / Sign up + User's Own Gmail) -->
-  <div id="wStep3Auth" class="hidden">
-    <div class="pad">
-      <h1 class="h1">Welcome back</h1>
-      <p class="sub">Sign in with your own Google or email account.</p>
-      <div class="seg">
-        <button class="active" id="modeLog" type="button">Login</button>
-        <button id="modeReg" type="button">Sign up</button>
+  <!-- AI VOICE & CHAT TAB -->
+  <div class="page" id="page-chat">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <div>
+          <strong style="font-size:14px;">Ayunshi Assistant</strong>
+          <div id="keyHint" style="font-size:11px; color:var(--sub);">Add Gemini key in Settings for smart AI replies</div>
+        </div>
+        <button class="btn-sub" id="voiceToggleBtn" type="button">🔊 Voice: ON</button>
       </div>
-      <button class="g-btn" id="openGPrompt" type="button">
-        <span style="color:#4285F4; font-weight:900;">G</span>
-        <span>Continue with Google</span>
-      </button>
-      <div class="or-sep">or use email</div>
-      <div class="inp-row"><span>✉️</span><input type="email" id="authEmail" placeholder="Your email" /></div>
-      <div class="inp-row"><span>🔒</span><input type="password" id="authPass" placeholder="Password" /></div>
-      <div id="authFeedback" style="color:#fb7185; font-size:12px; font-weight:700; min-height:16px;"></div>
-      <button class="cta" id="authSubmit" type="button">Login</button>
+
+      <div class="chat-feed" id="chatFeed">
+        <div class="bubble bot">Hey! Main Ayunshi hoon. Koi photo sketch banani ho ya kuch poochna ho, bol ya likh do.</div>
+      </div>
+
+      <div class="chat-row">
+        <input id="msgInput" placeholder="Kuch bhi poocho..." />
+        <button class="btn-sub" id="micInputBtn" type="button" title="Speak">🎙️</button>
+        <button class="btn-main" style="width:auto; padding:10px 15px; border-radius:999px;" id="sendMsgBtn" type="button">Send</button>
+      </div>
     </div>
   </div>
 
-  <!-- Step 3B: Connect Your Gemini Key -->
-  <div id="wStep3Key" class="hidden">
-    <div class="pad">
-      <div class="acct-banner">
-        <span id="signedLabel">Signed in</span>
-        <button id="switchUserBtn" type="button">Switch</button>
-      </div>
-      <h1 class="h1">Connect your Gemini key</h1>
-      <p class="sub">Ayunshi runs on Gemini. Your own key stays under your account.</p>
+  <!-- SETTINGS TAB -->
+  <div class="page" id="page-settings">
+    <div class="card">
+      <h3 style="margin:0 0 8px;">Settings</h3>
 
-      <div class="step-card">
-        <div class="step-hd"><span class="badge-n">1</span><strong>Open Google AI Studio</strong></div>
-        <div style="font-size:12px; color:var(--muted);">Sign in with your Google account</div>
-        <a class="studio-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Open AI Studio</a>
-      </div>
-      <div class="step-card">
-        <div class="step-hd"><span class="badge-n">2</span><strong>Tap "Create API key"</strong></div>
-        <div style="font-size:12px; color:var(--muted);">Then copy the key it shows</div>
-      </div>
-      <div class="step-card">
-        <div class="step-hd"><span class="badge-n">3</span><strong>Paste it below</strong></div>
-        <div style="font-size:12px; color:var(--muted);">Verified online with server</div>
+      <div class="set-item">
+        <span>Theme</span>
+        <div style="display:flex; gap:5px;">
+          <button class="chip active" data-th="default" type="button">Violet</button>
+          <button class="chip" data-th="ocean" type="button">Ocean</button>
+          <button class="chip" data-th="candy" type="button">Candy</button>
+        </div>
       </div>
 
-      <div class="inp-row"><span>🔑</span><input type="password" id="gemKeyInput" placeholder="Gemini API key (AIza...)" /></div>
-      <div id="gemStatus" style="font-size:12px; font-weight:700; color:#f9a8d4; min-height:18px;"></div>
-      <button class="cta" id="verifyContinueBtn" type="button">Verify &amp; continue</button>
+      <div style="padding:10px 0;">
+        <div style="font-size:12.5px; font-weight:700;">Gemini API Key</div>
+        <input class="inp" type="password" id="savedGemKey" placeholder="AIzaSy..." />
+        <button class="btn-main" id="saveGemKeyBtn" type="button">Save Gemini Key</button>
+        <div id="gemSavedMsg" style="font-size:11.5px; color:#4ade80; margin-top:6px; min-height:16px;"></div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- MAIN APP -->
-<div class="app-shell" id="appShell">
-  <div style="display:flex; justify-content:space-between; align-items:center;">
-    <div>
-      <strong style="font-size:16px;">Ayunshi AI</strong>
-      <div id="userSub" style="font-size:11px; color:var(--muted);">Ready</div>
-    </div>
-    <button class="studio-link" id="reopenWiz" type="button">Account / Key</button>
-  </div>
-
-  <div class="card orb-wrap">
-    <div class="orb"></div>
-    <div id="helloUser" style="font-size:18px; font-weight:800;">Hey!</div>
-    <div id="replyOut" style="font-size:12.5px; color:var(--muted); margin-top:6px; text-align:center;">
-      Tap Mic or ask below
-    </div>
-  </div>
-
-  <div class="card">
-    <div id="msgs" style="max-height:240px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:10px;"></div>
-    <div style="display:flex; gap:8px;">
-      <div class="inp-row" style="flex:1;"><input id="qBox" placeholder="Ask Ayunshi..." /></div>
-      <button class="cta" style="width:auto; margin:0; padding:0 16px;" id="qSend" type="button">Send</button>
-    </div>
-  </div>
-</div>
-
-<nav class="dock">
-  <button class="active" type="button">Home</button>
-  <button class="mic-btn" id="micTrig" type="button">🎙️</button>
-  <button id="signOutQuick" type="button">Sign Out</button>
+<nav class="bottom-nav">
+  <button class="active" data-tab="studio" type="button">✏️ Sketch</button>
+  <button data-tab="chat" type="button">💬 AI Chat</button>
+  <button data-tab="settings" type="button">⚙️ Settings</button>
 </nav>
 
 <script>
-  let cfg = JSON.parse(localStorage.getItem('ayunshi_cfg_v8') || 'null') || {
-    name: '', lang: 'Hinglish', email: '', geminiKey: '', loggedIn: false
-  };
-  let curStep = 1;
-
-  function showWizStep() {
-    document.getElementById('wStep1').classList.toggle('hidden', curStep !== 1);
-    document.getElementById('wStep2').classList.toggle('hidden', curStep !== 2);
-    document.getElementById('wStep3Auth').classList.toggle('hidden', curStep !== 3);
-    document.getElementById('wStep3Key').classList.toggle('hidden', curStep !== 4);
-
-    const visual = curStep === 4 ? 3 : curStep;
-    document.getElementById('b1').classList.toggle('on', visual >= 1);
-    document.getElementById('b2').classList.toggle('on', visual >= 2);
-    document.getElementById('b3').classList.toggle('on', visual >= 3);
-    document.getElementById('wizNum').textContent = `Step ${visual} of 3`;
+  // Navigation
+  function switchTab(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
   }
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('goChatQuick').addEventListener('click', () => switchTab('chat'));
 
-  document.getElementById('wizBack').addEventListener('click', () => {
-    if (curStep > 1) { curStep--; showWizStep(); }
-  });
-
-  document.getElementById('wGo2').addEventListener('click', () => {
-    const nm = document.getElementById('wName').value.trim();
-    if (!nm) { document.getElementById('wName').focus(); return; }
-    cfg.name = nm;
-    curStep = 2;
-    showWizStep();
-  });
-
-  document.getElementById('wLangSearch').addEventListener('input', e => {
-    const q = e.target.value.toLowerCase();
-    document.querySelectorAll('#wLangBox .lang-opt').forEach(el => {
-      el.style.display = el.dataset.lang.toLowerCase().includes(q) ? 'flex' : 'none';
+  // Themes
+  document.querySelectorAll('[data-th]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.classList.remove('theme-ocean', 'theme-candy');
+      if (btn.dataset.th !== 'default') document.body.classList.add('theme-' + btn.dataset.th);
+      document.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('active', x === btn));
     });
   });
 
-  document.querySelectorAll('#wLangBox .lang-opt').forEach(el => {
-    el.addEventListener('click', () => {
-      document.querySelectorAll('#wLangBox .lang-opt').forEach(x => x.classList.remove('sel'));
-      el.classList.add('sel');
-      cfg.lang = el.dataset.lang;
+  // Sketch Engine
+  let activeStyle = 'sketch';
+  let loadedImg = null;
+  const canvas = document.getElementById('sketchCanvas');
+  const ctx = canvas.getContext('2d');
+
+  document.querySelectorAll('#sketchStyles .chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      activeStyle = ch.dataset.style;
+      document.querySelectorAll('#sketchStyles .chip').forEach(x => x.classList.toggle('active', x === ch));
+      if (loadedImg) renderSketch();
     });
   });
 
-  document.getElementById('wGo3').addEventListener('click', () => {
-    curStep = 3;
-    showWizStep();
+  document.getElementById('galleryInput').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    document.getElementById('pickedPhotoName').textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        renderSketch();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
   });
 
-  document.getElementById('modeLog').addEventListener('click', () => {
-    document.getElementById('modeLog').classList.add('active');
-    document.getElementById('modeReg').classList.remove('active');
-    document.getElementById('authSubmit').textContent = 'Login';
-    document.getElementById('authFeedback').textContent = '';
-  });
-
-  document.getElementById('modeReg').addEventListener('click', () => {
-    document.getElementById('modeReg').classList.add('active');
-    document.getElementById('modeLog').classList.remove('active');
-    document.getElementById('authSubmit').textContent = 'Sign up';
-    document.getElementById('authFeedback').textContent = '';
-  });
-
-  // User enters their own Gmail on "Continue with Google"
-  document.getElementById('openGPrompt').addEventListener('click', () => {
-    const em = prompt('Enter your Google Gmail account:');
-    if (!em || !em.includes('@')) {
-      document.getElementById('authFeedback').textContent = 'Valid email enter karo.';
-      return;
+  function renderSketch() {
+    if (!loadedImg) return;
+    const maxDim = 760;
+    let w = loadedImg.width, h = loadedImg.height;
+    if (w > maxDim || h > maxDim) {
+      const ratio = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
     }
-    cfg.email = em.trim().toLowerCase();
-    document.getElementById('authFeedback').textContent = '';
-    goKeyScreen();
-  });
+    canvas.width = w;
+    canvas.height = h;
+    const cVal = Number(document.getElementById('contrastRange').value);
 
-  document.getElementById('authSubmit').addEventListener('click', () => {
-    const em = document.getElementById('authEmail').value.trim().toLowerCase();
-    const pw = document.getElementById('authPass').value.trim();
-    if (!em || !em.includes('@')) {
-      document.getElementById('authFeedback').textContent = 'Valid email enter karo.';
-      return;
-    }
-    if (!pw) {
-      document.getElementById('authFeedback').textContent = 'Password enter karo.';
-      return;
-    }
-    cfg.email = em;
-    document.getElementById('authFeedback').textContent = '';
-    goKeyScreen();
-  });
+    if (activeStyle === 'soft') {
+      ctx.filter = `saturate(130%) contrast(${cVal}%) brightness(106%)`;
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      ctx.filter = 'none';
+    } else if (activeStyle === 'neon') {
+      ctx.fillStyle = '#090612';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.filter = 'grayscale(100%) invert(100%) blur(2px) contrast(170%)';
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.filter = 'none';
+    } else {
+      const base = document.createElement('canvas');
+      base.width = w; base.height = h;
+      const bctx = base.getContext('2d');
+      bctx.filter = `grayscale(100%) contrast(${cVal}%) brightness(105%)`;
+      bctx.drawImage(loadedImg, 0, 0, w, h);
 
-  function goKeyScreen() {
-    document.getElementById('signedLabel').textContent = `Signed in as ${cfg.email}`;
-    document.getElementById('gemKeyInput').value = cfg.geminiKey || '';
-    document.getElementById('gemStatus').textContent = '';
-    curStep = 4;
-    showWizStep();
+      const inv = document.createElement('canvas');
+      inv.width = w; inv.height = h;
+      const ictx = inv.getContext('2d');
+      ictx.filter = `grayscale(100%) invert(100%) blur(${activeStyle === 'graphite' ? 3 : 5}px)`;
+      ictx.drawImage(loadedImg, 0, 0, w, h);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(base, 0, 0);
+      ctx.save();
+      ctx.globalCompositeOperation = 'color-dodge';
+      ctx.globalAlpha = 0.88;
+      ctx.drawImage(inv, 0, 0);
+      ctx.restore();
+    }
+
+    document.getElementById('previewWrap').classList.add('show');
   }
 
-  document.getElementById('switchUserBtn').addEventListener('click', () => {
-    curStep = 3;
-    showWizStep();
-  });
-
-  document.getElementById('verifyContinueBtn').addEventListener('click', async () => {
-    const k = document.getElementById('gemKeyInput').value.trim();
-    const st = document.getElementById('gemStatus');
-    if (!k) {
-      st.textContent = 'Please paste your Gemini API key.';
+  document.getElementById('createSketchBtn').addEventListener('click', () => {
+    if (!loadedImg) {
+      document.getElementById('galleryInput').click();
       return;
     }
-    st.textContent = 'Verifying with online server...';
+    renderSketch();
+  });
 
-    let verified = false;
+  document.getElementById('contrastRange').addEventListener('input', e => {
+    document.getElementById('contrastVal').textContent = e.target.value + '%';
+    if (loadedImg) renderSketch();
+  });
+
+  document.getElementById('downloadSketchBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = `Ayunshi-${activeStyle}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  // Gemini Key & Soft Voice
+  let geminiKey = localStorage.getItem('ayunshi_classic_gem_key') || '';
+  let voiceEnabled = true;
+
+  const keyInput = document.getElementById('savedGemKey');
+  keyInput.value = geminiKey;
+  function updateKeyLabel() {
+    document.getElementById('keyHint').textContent = geminiKey
+      ? 'Gemini AI Connected'
+      : 'Add Gemini key in Settings for smart AI replies';
+  }
+  updateKeyLabel();
+
+  document.getElementById('saveGemKeyBtn').addEventListener('click', () => {
+    geminiKey = keyInput.value.trim();
+    localStorage.setItem('ayunshi_classic_gem_key', geminiKey);
+    updateKeyLabel();
+    document.getElementById('gemSavedMsg').textContent = 'Gemini key saved!';
+    setTimeout(() => { document.getElementById('gemSavedMsg').textContent = ''; }, 1800);
+  });
+
+  document.getElementById('voiceToggleBtn').addEventListener('click', () => {
+    voiceEnabled = !voiceEnabled;
+    document.getElementById('voiceToggleBtn').textContent = voiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
+  });
+
+  function speakText(text) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) return;
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.pitch = 1.15;
+    utter.rate = 0.98;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function addBubble(text, who) {
+    const feed = document.getElementById('chatFeed');
+    const div = document.createElement('div');
+    div.className = 'bubble ' + who;
+    div.textContent = text;
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+  }
+
+  async function askAyunshi(userText) {
+    addBubble(userText, 'me');
+    if (!geminiKey) {
+      const msg = 'Settings mein apni Gemini API key save karo taaki main smart jawab de sakoon.';
+      addBubble(msg, 'bot');
+      speakText(msg);
+      return;
+    }
+
     try {
-      const r = await fetch('/api/verify-gemini', {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_key: k })
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: `You are Ayunshi, a friendly, helpful AI assistant. Reply naturally in the same language as the user (Hinglish if Hinglish, English if English). User: ${userText}`
+            }]
+          }]
+        })
       });
-      const j = await r.json();
-      if (r.ok && j.valid) verified = true;
-    } catch (e) {}
-
-    if (!verified && k.startsWith('AIza') && k.length >= 25) {
-      verified = true;
+      const data = await res.json();
+      const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Samajh gayi!').trim();
+      addBubble(reply, 'bot');
+      speakText(reply);
+    } catch (e) {
+      addBubble('Network problem aayi, thodi der baad try karo.', 'bot');
     }
-
-    if (!verified) {
-      st.textContent = 'Gemini API key invalid lag rahi hai, sahi key check karke paste karo.';
-      return;
-    }
-
-    cfg.geminiKey = k;
-    cfg.loggedIn = true;
-    localStorage.setItem('ayunshi_cfg_v8', JSON.stringify(cfg));
-    document.getElementById('wizard').classList.add('hidden');
-    syncApp();
-  });
-
-  function syncApp() {
-    document.getElementById('helloUser').textContent = `Hey ${cfg.name || 'Dost'}! Main Ayunshi hoon`;
-    document.getElementById('userSub').textContent = `${cfg.email} • ${cfg.lang}`;
   }
 
-  if (cfg.loggedIn && cfg.geminiKey) {
-    document.getElementById('wizard').classList.add('hidden');
-    syncApp();
-  } else {
-    showWizStep();
-  }
-
-  document.getElementById('reopenWiz').addEventListener('click', () => {
-    document.getElementById('wName').value = cfg.name || '';
-    document.getElementById('wizard').classList.remove('hidden');
-    curStep = 1;
-    showWizStep();
+  document.getElementById('sendMsgBtn').addEventListener('click', () => {
+    const inp = document.getElementById('msgInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    inp.value = '';
+    askAyunshi(txt);
   });
 
-  document.getElementById('signOutQuick').addEventListener('click', () => {
-    cfg.loggedIn = false;
-    localStorage.setItem('ayunshi_cfg_v8', JSON.stringify(cfg));
-    document.getElementById('wizard').classList.remove('hidden');
-    curStep = 3;
-    showWizStep();
+  document.getElementById('msgInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('sendMsgBtn').click();
   });
 
-  async function askServer(prompt) {
-    const box = document.getElementById('msgs');
-    const u = document.createElement('div');
-    u.style.cssText = 'align-self:flex-end; background:#ff1774; color:#fff; padding:8px 12px; border-radius:14px; font-size:13px;';
-    u.textContent = prompt;
-    box.appendChild(u);
-
-    try {
-      const r = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_key: cfg.geminiKey, prompt, lang: cfg.lang })
-      });
-      const d = await r.json();
-      const rep = (d.reply || 'Samajh gayi!').trim();
-      const b = document.createElement('div');
-      b.style.cssText = 'align-self:flex-start; background:#1a1228; color:#fff; padding:8px 12px; border-radius:14px; font-size:13px;';
-      b.textContent = rep;
-      box.appendChild(b);
-      document.getElementById('replyOut').textContent = rep;
-      if ('speechSynthesis' in window) {
-        const sp = new SpeechSynthesisUtterance(rep);
-        sp.pitch = 1.15;
-        window.speechSynthesis.speak(sp);
-      }
-    } catch (e) {}
-  }
-
-  document.getElementById('qSend').addEventListener('click', () => {
-    const v = document.getElementById('qBox').value.trim();
-    if (!v) return;
-    document.getElementById('qBox').value = '';
-    askServer(v);
-  });
-
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  document.getElementById('micTrig').addEventListener('click', () => {
-    if (!SR) return;
-    const rec = new SR();
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  document.getElementById('micInputBtn').addEventListener('click', () => {
+    if (!SpeechRec) return;
+    const rec = new SpeechRec();
     rec.lang = 'hi-IN';
-    rec.onresult = ev => askServer(ev.results[0][0].transcript);
+    rec.onresult = ev => askAyunshi(ev.results[0][0].transcript);
     rec.start();
   });
 </script>
