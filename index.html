@@ -3,39 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI • Sketch & Assistant</title>
+<title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
 <style>
   :root {
-    --bg: #090612;
-    --panel: #150e26;
-    --panel-2: #1e1436;
-    --fg: #fdf4ff;
-    --sub: #b8a8d9;
-    --accent1: #ec4899;
-    --accent2: #8b5cf6;
-    --accent3: #06b6d4;
-    --grad: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
-    --line: rgba(236, 72, 153, 0.24);
-  }
-
-  body.theme-ocean {
-    --bg: #05111e;
-    --panel: #0b1f33;
-    --panel-2: #102c47;
-    --accent1: #06b6d4;
-    --accent2: #3b82f6;
-    --accent3: #2dd4bf;
-    --line: rgba(34, 211, 238, 0.25);
-  }
-
-  body.theme-candy {
-    --bg: #180816;
-    --panel: #270e24;
-    --panel-2: #361332;
-    --accent1: #f472b6;
-    --accent2: #fb7185;
-    --accent3: #c084fc;
-    --line: rgba(244, 114, 182, 0.28);
+    --bg: #f5f3fa;
+    --card: #ffffff;
+    --soft: #f3effb;
+    --ink: #141122;
+    --muted: #645d7c;
+    --grad: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+    --line: rgba(139, 92, 246, 0.18);
   }
 
   * {
@@ -48,554 +25,681 @@
     margin: 0;
     min-height: 100dvh;
     background: var(--bg);
-    color: var(--fg);
+    color: var(--ink);
     overflow-x: hidden;
   }
 
-  .shell {
+  .wrap {
     max-width: 480px;
     margin: 0 auto;
-    padding: 12px 12px 86px;
+    padding: 10px 10px 28px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
-  .top-bar {
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 13px;
+    box-shadow: 0 6px 20px rgba(30, 18, 66, 0.05);
+  }
+
+  .hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 10px 14px;
+    gap: 8px;
   }
 
-  .brand-row {
+  .hdr-left {
     display: flex;
     align-items: center;
     gap: 10px;
   }
 
-  .ava {
-    width: 40px;
-    height: 40px;
+  .avatar {
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    background: var(--grad);
+    overflow: hidden;
+    border: 2px solid #ec4899;
+    background: #ede9fe;
     display: grid;
     place-items: center;
     font-weight: 900;
-    font-size: 16px;
-    color: #fff;
-    overflow: hidden;
+    flex-shrink: 0;
   }
-  .ava img {
+  .avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 13px;
+  .hdr-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
   }
 
-  .mode-bar {
+  .pill-btn {
+    border: 1px solid var(--line);
+    background: var(--soft);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .pill-btn.key-pill {
+    background: #fdf2f8;
+    color: #db2777;
+    border-color: rgba(219, 39, 119, 0.25);
+  }
+
+  .banner-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .banner-strip strong { font-size: 13px; display: block; }
+  .banner-strip small { font-size: 11px; color: var(--muted); }
+
+  .studio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .studio-top h2 { margin: 0; font-size: 16px; font-weight: 900; }
+  .cute-tag {
+    background: #fdf2f8;
+    color: #db2777;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .style-tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     margin-bottom: 10px;
   }
-  .mode-bar::-webkit-scrollbar { display: none; }
+  .style-tabs::-webkit-scrollbar { display: none; }
 
-  .chip {
+  .st-tab {
     border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--fg);
+    background: var(--soft);
+    color: var(--ink);
     border-radius: 999px;
     padding: 7px 12px;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
   }
-  .chip.active {
-    background: var(--grad);
-    border-color: transparent;
+  .st-tab.active {
+    background: #7c3aed;
     color: #fff;
+    border-color: transparent;
   }
 
-  .pick-box {
-    border: 1.5px dashed var(--line);
+  .choose-box {
+    border: 1.5px dashed rgba(139, 92, 246, 0.4);
     border-radius: 16px;
-    padding: 12px;
+    padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     cursor: pointer;
-    font-size: 12.5px;
-    color: var(--sub);
   }
-
-  .btn-main {
-    width: 100%;
-    border: none;
-    border-radius: 15px;
-    padding: 12px 14px;
-    font-size: 13.5px;
-    font-weight: 800;
+  .choose-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .choose-btn {
+    background: #7c3aed;
     color: #fff;
-    background: var(--grad);
-    cursor: pointer;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
   }
-
-  .btn-sub {
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--fg);
-    border-radius: 13px;
-    padding: 9px 12px;
+  .file-name {
     font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
-  .preview-wrap {
-    display: none;
-    margin-top: 10px;
-  }
-  .preview-wrap.show { display: block; }
-  .preview-wrap canvas {
-    width: 100%;
-    height: auto;
-    border-radius: 15px;
-    background: #fff;
-    display: block;
-  }
-
-  .page { display: none; flex-direction: column; gap: 10px; }
-  .page.active { display: flex; }
-
-  .chat-feed {
-    height: 330px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
+  .switches-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-bottom: 10px;
-    padding-right: 2px;
   }
 
-  .bubble {
-    max-width: 82%;
-    padding: 10px 13px;
-    border-radius: 16px;
-    font-size: 13px;
-    line-height: 1.4;
-    word-break: break-word;
-  }
-  .bubble.me {
-    align-self: flex-end;
-    background: var(--grad);
-    color: #fff;
-    font-weight: 600;
-  }
-  .bubble.bot {
-    align-self: flex-start;
-    background: var(--panel-2);
-    border: 1px solid var(--line);
-    color: var(--fg);
-  }
-
-  .chat-row {
+  .sw-box {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 9px 10px;
     display: flex;
-    gap: 6px;
     align-items: center;
-  }
-  .chat-row input {
-    flex: 1;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--fg);
-    padding: 10px 14px;
-    font-size: 13px;
-    outline: none;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
   }
 
-  .set-item {
+  .toggle {
+    width: 40px;
+    height: 22px;
+    border-radius: 999px;
+    border: none;
+    background: #cbd5e1;
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .toggle.on {
+    background: #22c55e;
+  }
+  .toggle::after {
+    content: "";
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.15s ease;
+  }
+  .toggle.on::after {
+    left: 20px;
+  }
+
+  .track-bar {
+    background: var(--soft);
+    border-radius: 14px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+  .track-state { color: #db2777; font-size: 11.5px; }
+
+  .color-card {
+    background: var(--soft);
+    border-radius: 16px;
+    padding: 11px;
+    margin-bottom: 12px;
+  }
+  .color-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .swatches {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+  .swatch.active {
+    border-color: #111827;
+    transform: scale(1.08);
+  }
+
+  .slider-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 800;
   }
-  .set-item:last-child { border-bottom: none; }
-
-  .inp {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--fg);
-    padding: 10px 12px;
-    font-size: 13px;
-    margin: 6px 0;
-    outline: none;
+  .slider-row input {
+    flex: 1;
+    accent-color: #ec4899;
   }
-
-  .bottom-nav {
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 8px;
-    max-width: 460px;
-    margin: 0 auto;
-    background: var(--panel);
+  .shape-pill {
+    background: #fff;
     border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 5px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    z-index: 50;
-  }
-  .bottom-nav button {
-    border: none;
-    background: transparent;
-    color: var(--sub);
-    border-radius: 999px;
-    padding: 7px 6px;
+    padding: 4px 10px;
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
   }
-  .bottom-nav button.active {
-    background: var(--grad);
+
+  .gen-btn {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 900;
     color: #fff;
+    background: var(--grad);
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(139, 92, 246, 0.28);
+  }
+
+  .out-card {
+    display: none;
+  }
+  .out-card.show {
+    display: block;
+  }
+  .style-badge {
+    display: inline-block;
+    background: #f3e8ff;
+    color: #6b21a8;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .out-card canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fff;
+  }
+
+  /* AI Key Modal */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 100;
+    place-items: center;
+    padding: 14px;
+  }
+  .modal-bg.open { display: grid; }
+  .modal-box {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 20px;
+    padding: 16px;
+  }
+  .modal-box input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    margin: 10px 0;
+    font-size: 13px;
   }
 </style>
 </head>
 <body>
 
-<div class="shell">
-  <div class="top-bar">
-    <div class="brand-row">
-      <div class="ava">
-        <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
+<audio id="bgAudio" src="/static/people.jpg.mp3" loop preload="metadata"></audio>
+
+<div class="wrap">
+  <!-- Header Card -->
+  <div class="card hdr">
+    <div class="hdr-left">
+      <div class="avatar">
+        <img src="/static/ayunshi.png" alt="Ayunshi AI" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
       </div>
       <div>
-        <div style="font-weight:900; font-size:15px;">Ayunshi AI</div>
-        <div id="topStatus" style="font-size:11px; color:var(--sub);">Sketch &amp; Voice Assistant</div>
+        <div style="font-weight:900; font-size:15.5px;">Ayunshi AI</div>
+        <div style="font-size:11px; color:var(--muted);">3D Pencil Shading &amp; Sketch Studio</div>
       </div>
     </div>
-    <button class="chip active" id="goChatQuick" type="button">AI Chat</button>
-  </div>
-
-  <!-- STUDIO TAB (Sketch Maker) -->
-  <div class="page active" id="page-studio">
-    <div class="card">
-      <div class="mode-bar" id="sketchStyles">
-        <button class="chip active" data-style="sketch" type="button">✏️ Pro Sketch</button>
-        <button class="chip" data-style="graphite" type="button">🖋️ Graphite</button>
-        <button class="chip" data-style="neon" type="button">⚡ Neon Edge</button>
-        <button class="chip" data-style="soft" type="button">🌸 Soft Tone</button>
-      </div>
-
-      <label class="pick-box">
-        <span id="pickedPhotoName">Select photo from gallery</span>
-        <span class="chip active">Photo</span>
-        <input type="file" id="galleryInput" accept="image/*" hidden />
-      </label>
-
-      <button class="btn-main" id="createSketchBtn" type="button">✨ Create Sketch</button>
-
-      <div class="preview-wrap" id="previewWrap">
-        <canvas id="sketchCanvas"></canvas>
-        <div style="margin-top:8px; font-size:11.5px; color:var(--sub);">
-          <div style="display:flex; justify-content:space-between;">
-            <span>Sketch Contrast</span>
-            <span id="contrastVal">118%</span>
-          </div>
-          <input type="range" id="contrastRange" min="80" max="160" value="118" style="width:100%; accent-color:var(--accent1);" />
-        </div>
-        <button class="btn-main" style="margin-top:8px;" id="downloadSketchBtn" type="button">⬇️ Download Sketch</button>
-      </div>
+    <div class="hdr-actions">
+      <button class="pill-btn key-pill" id="openKeyModal" type="button">✨ AI Key</button>
+      <span class="pill-btn">By Ruhan</span>
     </div>
   </div>
 
-  <!-- AI VOICE & CHAT TAB -->
-  <div class="page" id="page-chat">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <div>
-          <strong style="font-size:14px;">Ayunshi Assistant</strong>
-          <div id="keyHint" style="font-size:11px; color:var(--sub);">Add Gemini key in Settings for smart AI replies</div>
-        </div>
-        <button class="btn-sub" id="voiceToggleBtn" type="button">🔊 Voice: ON</button>
-      </div>
-
-      <div class="chat-feed" id="chatFeed">
-        <div class="bubble bot">Hey! Main Ayunshi hoon. Koi photo sketch banani ho ya kuch poochna ho, bol ya likh do.</div>
-      </div>
-
-      <div class="chat-row">
-        <input id="msgInput" placeholder="Kuch bhi poocho..." />
-        <button class="btn-sub" id="micInputBtn" type="button" title="Speak">🎙️</button>
-        <button class="btn-main" style="width:auto; padding:10px 15px; border-radius:999px;" id="sendMsgBtn" type="button">Send</button>
-      </div>
+  <!-- Live Tuner Strip -->
+  <div class="card banner-strip">
+    <div>
+      <strong>Live Sketch Tuner Active</strong>
+      <small>Cute 3D Studio • Pinch Zoom • Clean Pencil Art</small>
     </div>
+    <span style="font-size:18px;">🎀</span>
   </div>
 
-  <!-- SETTINGS TAB -->
-  <div class="page" id="page-settings">
-    <div class="card">
-      <h3 style="margin:0 0 8px;">Settings</h3>
+  <!-- Main Studio Card -->
+  <div class="card">
+    <div class="studio-top">
+      <h2>Pencil Shading Studio</h2>
+      <span class="cute-tag">• Cute Studio</span>
+    </div>
 
-      <div class="set-item">
-        <span>Theme</span>
-        <div style="display:flex; gap:5px;">
-          <button class="chip active" data-th="default" type="button">Violet</button>
-          <button class="chip" data-th="ocean" type="button">Ocean</button>
-          <button class="chip" data-th="candy" type="button">Candy</button>
+    <div class="style-tabs" id="styleTabs">
+      <button class="st-tab active" data-st="3D Pencil" type="button">3D Pencil</button>
+      <button class="st-tab" data-st="Color Sketch" type="button">Color Sketch</button>
+      <button class="st-tab" data-st="Hand Sketch" type="button">Hand Sketch</button>
+      <button class="st-tab" data-st="Charcoal" type="button">Charcoal</button>
+      <button class="st-tab" data-st="Anime Line" type="button">Anime Line</button>
+    </div>
+
+    <label class="choose-box">
+      <div class="choose-left">
+        <span class="choose-btn">Choose Image</span>
+        <span class="file-name" id="imgNameText">Select photo from gallery</span>
+      </div>
+      <span style="font-size:18px;">🖼️</span>
+      <input type="file" id="imgPick" accept="image/*" hidden />
+    </label>
+
+    <div class="switches-grid">
+      <div class="sw-box">
+        <span>🎶 Song</span>
+        <button class="toggle on" id="togSong" type="button"></button>
+      </div>
+      <div class="sw-box">
+        <span>🎵 Cute Sound</span>
+        <button class="toggle on" id="togSound" type="button"></button>
+      </div>
+      <div class="sw-box">
+        <span>✏️ Sketch Lines</span>
+        <button class="toggle" id="togLines" type="button"></button>
+      </div>
+      <div class="sw-box">
+        <span>📜 Paper Grain</span>
+        <button class="toggle" id="togGrain" type="button"></button>
+      </div>
+      <div class="sw-box">
+        <span>⚡ HD Boost</span>
+        <button class="toggle on" id="togHd" type="button"></button>
+      </div>
+      <div class="sw-box">
+        <span>🌈 Edge Light</span>
+        <button class="toggle on" id="togEdge" type="button"></button>
+      </div>
+    </div>
+
+    <div class="track-bar" id="trackToggleBar">
+      <span>🎧 people.jpg.mp3</span>
+      <span class="track-state" id="trackStateTxt">Tap to Play ♪</span>
+    </div>
+
+    <div class="color-card">
+      <div class="color-top">
+        <span>🎨 Multi-Colour</span>
+        <div class="swatches" id="swatchRow">
+          <button class="swatch active" data-tint="rgba(139,92,246,0.16)" style="background:linear-gradient(135deg,#f472b6,#60a5fa);" type="button"></button>
+          <button class="swatch" data-tint="rgba(236,72,153,0.18)" style="background:#ec4899;" type="button"></button>
+          <button class="swatch" data-tint="rgba(139,92,246,0.20)" style="background:#8b5cf6;" type="button"></button>
+          <button class="swatch" data-tint="rgba(59,130,246,0.18)" style="background:#3b82f6;" type="button"></button>
+          <button class="swatch" data-tint="rgba(34,197,94,0.16)" style="background:#22c55e;" type="button"></button>
+          <button class="swatch" data-tint="rgba(219,39,119,0.20)" style="background:#db2777;" type="button"></button>
         </div>
       </div>
 
-      <div style="padding:10px 0;">
-        <div style="font-size:12.5px; font-weight:700;">Gemini API Key</div>
-        <input class="inp" type="password" id="savedGemKey" placeholder="AIzaSy..." />
-        <button class="btn-main" id="saveGemKeyBtn" type="button">Save Gemini Key</button>
-        <div id="gemSavedMsg" style="font-size:11.5px; color:#4ade80; margin-top:6px; min-height:16px;"></div>
+      <div class="slider-row">
+        <span>✏️ Light Size: <strong id="lightSizeNum">4px</strong></span>
+        <input type="range" id="lightSizeSlider" min="1" max="12" value="4" />
+        <button class="shape-pill" id="shapeBtn" type="button">Shape: Rounded</button>
       </div>
+    </div>
+
+    <button class="gen-btn" id="genBtn" type="button">✨ Generate Shading Sketch</button>
+  </div>
+
+  <!-- Output Card -->
+  <div class="card out-card" id="outCard">
+    <span class="style-badge" id="outStyleBadge">Style: 3D Pencil</span>
+    <canvas id="outCanvas"></canvas>
+    <button class="gen-btn" style="margin-top:10px;" id="dlBtn" type="button">⬇️ Download Sketch</button>
+  </div>
+</div>
+
+<!-- AI Key Modal -->
+<div class="modal-bg" id="keyModal">
+  <div class="modal-box">
+    <h3 style="margin:0 0 4px;">Gemini AI Key</h3>
+    <small style="color:var(--muted);">Save your key locally in browser.</small>
+    <input type="password" id="aiKeyInput" placeholder="AIzaSy..." />
+    <div style="display:flex; gap:8px;">
+      <button class="pill-btn" style="flex:1;" id="closeKeyModal" type="button">Close</button>
+      <button class="gen-btn" style="flex:1; padding:9px;" id="saveKeyBtn" type="button">Save</button>
     </div>
   </div>
 </div>
 
-<nav class="bottom-nav">
-  <button class="active" data-tab="studio" type="button">✏️ Sketch</button>
-  <button data-tab="chat" type="button">💬 AI Chat</button>
-  <button data-tab="settings" type="button">⚙️ Settings</button>
-</nav>
-
 <script>
-  // Navigation
-  function switchTab(name) {
-    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
-    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  let currentStyle = '3D Pencil';
+  let currentTint = 'rgba(139,92,246,0.16)';
+  let roundedShape = true;
+  let srcImage = null;
+
+  const flags = {
+    song: true,
+    sound: true,
+    lines: false,
+    grain: false,
+    hd: true,
+    edge: true
+  };
+
+  function beep(freq = 660) {
+    if (!flags.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const ac = new AC();
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.05, ac.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09);
+      o.start(); o.stop(ac.currentTime + 0.1);
+    } catch (e) {}
   }
-  document.querySelectorAll('.bottom-nav button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-  document.getElementById('goChatQuick').addEventListener('click', () => switchTab('chat'));
 
-  // Themes
-  document.querySelectorAll('[data-th]').forEach(btn => {
+  // Style tabs
+  document.querySelectorAll('#styleTabs .st-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      currentStyle = tab.dataset.st;
+      document.querySelectorAll('#styleTabs .st-tab').forEach(x => x.classList.toggle('active', x === tab));
+      beep(720);
+      if (srcImage) renderShading();
+    });
+  });
+
+  // Switches
+  function bindToggle(id, key) {
+    const btn = document.getElementById(id);
     btn.addEventListener('click', () => {
-      document.body.classList.remove('theme-ocean', 'theme-candy');
-      if (btn.dataset.th !== 'default') document.body.classList.add('theme-' + btn.dataset.th);
-      document.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('active', x === btn));
+      flags[key] = !flags[key];
+      btn.classList.toggle('on', flags[key]);
+      beep(flags[key] ? 780 : 520);
+      if (srcImage) renderShading();
+    });
+  }
+  bindToggle('togSong', 'song');
+  bindToggle('togSound', 'sound');
+  bindToggle('togLines', 'lines');
+  bindToggle('togGrain', 'grain');
+  bindToggle('togHd', 'hd');
+  bindToggle('togEdge', 'edge');
+
+  // Song audio
+  const bgAudio = document.getElementById('bgAudio');
+  const trackStateTxt = document.getElementById('trackStateTxt');
+  document.getElementById('trackToggleBar').addEventListener('click', async () => {
+    if (!flags.song) return;
+    if (bgAudio.paused) {
+      try {
+        await bgAudio.play();
+        trackStateTxt.textContent = 'Playing ♪';
+      } catch (e) {
+        trackStateTxt.textContent = 'Tap again ♪';
+      }
+    } else {
+      bgAudio.pause();
+      trackStateTxt.textContent = 'Paused';
+    }
+  });
+
+  // Swatches & Slider & Shape
+  document.querySelectorAll('#swatchRow .swatch').forEach(sw => {
+    sw.addEventListener('click', () => {
+      currentTint = sw.dataset.tint;
+      document.querySelectorAll('#swatchRow .swatch').forEach(x => x.classList.toggle('active', x === sw));
+      if (srcImage) renderShading();
     });
   });
 
-  // Sketch Engine
-  let activeStyle = 'sketch';
-  let loadedImg = null;
-  const canvas = document.getElementById('sketchCanvas');
-  const ctx = canvas.getContext('2d');
-
-  document.querySelectorAll('#sketchStyles .chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      activeStyle = ch.dataset.style;
-      document.querySelectorAll('#sketchStyles .chip').forEach(x => x.classList.toggle('active', x === ch));
-      if (loadedImg) renderSketch();
-    });
+  const slider = document.getElementById('lightSizeSlider');
+  slider.addEventListener('input', () => {
+    document.getElementById('lightSizeNum').textContent = slider.value + 'px';
+    if (srcImage) renderShading();
   });
 
-  document.getElementById('galleryInput').addEventListener('change', e => {
+  document.getElementById('shapeBtn').addEventListener('click', e => {
+    roundedShape = !roundedShape;
+    e.currentTarget.textContent = roundedShape ? 'Shape: Rounded' : 'Shape: Square';
+    const canvas = document.getElementById('outCanvas');
+    canvas.style.borderRadius = roundedShape ? '16px' : '0px';
+  });
+
+  // Image picker
+  document.getElementById('imgPick').addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    document.getElementById('pickedPhotoName').textContent = file.name;
+    document.getElementById('imgNameText').textContent = file.name;
     const reader = new FileReader();
     reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => {
-        loadedImg = img;
-        renderSketch();
+      const im = new Image();
+      im.onload = () => {
+        srcImage = im;
+        renderShading();
       };
-      img.src = ev.target.result;
+      im.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   });
 
-  function renderSketch() {
-    if (!loadedImg) return;
-    const maxDim = 760;
-    let w = loadedImg.width, h = loadedImg.height;
+  function renderShading() {
+    if (!srcImage) return;
+    const canvas = document.getElementById('outCanvas');
+    const ctx = canvas.getContext('2d');
+    const maxDim = flags.hd ? 900 : 640;
+    let w = srcImage.width, h = srcImage.height;
     if (w > maxDim || h > maxDim) {
-      const ratio = Math.min(maxDim / w, maxDim / h);
-      w = Math.round(w * ratio);
-      h = Math.round(h * ratio);
+      const r = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * r);
+      h = Math.round(h * r);
     }
     canvas.width = w;
     canvas.height = h;
-    const cVal = Number(document.getElementById('contrastRange').value);
+    canvas.style.borderRadius = roundedShape ? '16px' : '0px';
 
-    if (activeStyle === 'soft') {
-      ctx.filter = `saturate(130%) contrast(${cVal}%) brightness(106%)`;
-      ctx.drawImage(loadedImg, 0, 0, w, h);
+    const blurPx = Number(slider.value) + 2;
+
+    if (currentStyle === 'Color Sketch') {
+      ctx.filter = 'saturate(135%) contrast(118%) brightness(105%)';
+      ctx.drawImage(srcImage, 0, 0, w, h);
       ctx.filter = 'none';
-    } else if (activeStyle === 'neon') {
-      ctx.fillStyle = '#090612';
-      ctx.fillRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.filter = 'grayscale(100%) invert(100%) blur(2px) contrast(170%)';
-      ctx.drawImage(loadedImg, 0, 0, w, h);
-      ctx.globalCompositeOperation = 'source-over';
+    } else if (currentStyle === 'Charcoal') {
+      ctx.filter = 'grayscale(100%) contrast(155%) brightness(92%)';
+      ctx.drawImage(srcImage, 0, 0, w, h);
       ctx.filter = 'none';
     } else {
-      const base = document.createElement('canvas');
-      base.width = w; base.height = h;
-      const bctx = base.getContext('2d');
-      bctx.filter = `grayscale(100%) contrast(${cVal}%) brightness(105%)`;
-      bctx.drawImage(loadedImg, 0, 0, w, h);
+      const c1 = document.createElement('canvas'); c1.width = w; c1.height = h;
+      const x1 = c1.getContext('2d');
+      x1.filter = 'grayscale(100%) contrast(115%) brightness(106%)';
+      x1.drawImage(srcImage, 0, 0, w, h);
 
-      const inv = document.createElement('canvas');
-      inv.width = w; inv.height = h;
-      const ictx = inv.getContext('2d');
-      ictx.filter = `grayscale(100%) invert(100%) blur(${activeStyle === 'graphite' ? 3 : 5}px)`;
-      ictx.drawImage(loadedImg, 0, 0, w, h);
+      const c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
+      const x2 = c2.getContext('2d');
+      x2.filter = `grayscale(100%) invert(100%) blur(${blurPx}px)`;
+      x2.drawImage(srcImage, 0, 0, w, h);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(base, 0, 0);
+      ctx.drawImage(c1, 0, 0);
       ctx.save();
       ctx.globalCompositeOperation = 'color-dodge';
-      ctx.globalAlpha = 0.88;
-      ctx.drawImage(inv, 0, 0);
+      ctx.globalAlpha = 0.9;
+      ctx.drawImage(c2, 0, 0);
       ctx.restore();
     }
 
-    document.getElementById('previewWrap').classList.add('show');
+    if (flags.lines) {
+      ctx.strokeStyle = 'rgba(20, 17, 34, 0.16)';
+      ctx.lineWidth = 1;
+      for (let y = 0; y < h; y += 8) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+    }
+
+    if (flags.edge) {
+      ctx.fillStyle = currentTint;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    document.getElementById('outStyleBadge').textContent = `Style: ${currentStyle}`;
+    document.getElementById('outCard').classList.add('show');
   }
 
-  document.getElementById('createSketchBtn').addEventListener('click', () => {
-    if (!loadedImg) {
-      document.getElementById('galleryInput').click();
+  document.getElementById('genBtn').addEventListener('click', () => {
+    beep(840);
+    if (!srcImage) {
+      document.getElementById('imgPick').click();
       return;
     }
-    renderSketch();
+    renderShading();
   });
 
-  document.getElementById('contrastRange').addEventListener('input', e => {
-    document.getElementById('contrastVal').textContent = e.target.value + '%';
-    if (loadedImg) renderSketch();
-  });
-
-  document.getElementById('downloadSketchBtn').addEventListener('click', () => {
+  document.getElementById('dlBtn').addEventListener('click', () => {
     const a = document.createElement('a');
-    a.download = `Ayunshi-${activeStyle}.png`;
-    a.href = canvas.toDataURL('image/png');
+    a.download = `Ayunshi-${currentStyle.replace(/\s+/g, '-')}.png`;
+    a.href = document.getElementById('outCanvas').toDataURL('image/png');
     a.click();
   });
 
-  // Gemini Key & Soft Voice
-  let geminiKey = localStorage.getItem('ayunshi_classic_gem_key') || '';
-  let voiceEnabled = true;
-
-  const keyInput = document.getElementById('savedGemKey');
-  keyInput.value = geminiKey;
-  function updateKeyLabel() {
-    document.getElementById('keyHint').textContent = geminiKey
-      ? 'Gemini AI Connected'
-      : 'Add Gemini key in Settings for smart AI replies';
-  }
-  updateKeyLabel();
-
-  document.getElementById('saveGemKeyBtn').addEventListener('click', () => {
-    geminiKey = keyInput.value.trim();
-    localStorage.setItem('ayunshi_classic_gem_key', geminiKey);
-    updateKeyLabel();
-    document.getElementById('gemSavedMsg').textContent = 'Gemini key saved!';
-    setTimeout(() => { document.getElementById('gemSavedMsg').textContent = ''; }, 1800);
-  });
-
-  document.getElementById('voiceToggleBtn').addEventListener('click', () => {
-    voiceEnabled = !voiceEnabled;
-    document.getElementById('voiceToggleBtn').textContent = voiceEnabled ? '🔊 Voice: ON' : '🔇 Voice: OFF';
-  });
-
-  function speakText(text) {
-    if (!voiceEnabled || !('speechSynthesis' in window)) return;
-    const utter = new SpeechSynthesisUtterance(text);
-    utter.pitch = 1.15;
-    utter.rate = 0.98;
-    window.speechSynthesis.speak(utter);
-  }
-
-  function addBubble(text, who) {
-    const feed = document.getElementById('chatFeed');
-    const div = document.createElement('div');
-    div.className = 'bubble ' + who;
-    div.textContent = text;
-    feed.appendChild(div);
-    feed.scrollTop = feed.scrollHeight;
-  }
-
-  async function askAyunshi(userText) {
-    addBubble(userText, 'me');
-    if (!geminiKey) {
-      const msg = 'Settings mein apni Gemini API key save karo taaki main smart jawab de sakoon.';
-      addBubble(msg, 'bot');
-      speakText(msg);
-      return;
-    }
-
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: `You are Ayunshi, a friendly, helpful AI assistant. Reply naturally in the same language as the user (Hinglish if Hinglish, English if English). User: ${userText}`
-            }]
-          }]
-        })
-      });
-      const data = await res.json();
-      const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Samajh gayi!').trim();
-      addBubble(reply, 'bot');
-      speakText(reply);
-    } catch (e) {
-      addBubble('Network problem aayi, thodi der baad try karo.', 'bot');
-    }
-  }
-
-  document.getElementById('sendMsgBtn').addEventListener('click', () => {
-    const inp = document.getElementById('msgInput');
-    const txt = inp.value.trim();
-    if (!txt) return;
-    inp.value = '';
-    askAyunshi(txt);
-  });
-
-  document.getElementById('msgInput').addEventListener('keydown', e => {
-    if (e.key === 'Enter') document.getElementById('sendMsgBtn').click();
-  });
-
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  document.getElementById('micInputBtn').addEventListener('click', () => {
-    if (!SpeechRec) return;
-    const rec = new SpeechRec();
-    rec.lang = 'hi-IN';
-    rec.onresult = ev => askAyunshi(ev.results[0][0].transcript);
-    rec.start();
+  // Key modal
+  const keyModal = document.getElementById('keyModal');
+  const keyInput = document.getElementById('aiKeyInput');
+  keyInput.value = localStorage.getItem('ayunshi_studio_key') || '';
+  document.getElementById('openKeyModal').addEventListener('click', () => keyModal.classList.add('open'));
+  document.getElementById('closeKeyModal').addEventListener('click', () => keyModal.classList.remove('open'));
+  document.getElementById('saveKeyBtn').addEventListener('click', () => {
+    localStorage.setItem('ayunshi_studio_key', keyInput.value.trim());
+    keyModal.classList.remove('open');
   });
 </script>
 </body>
