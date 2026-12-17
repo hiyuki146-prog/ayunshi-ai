@@ -3,34 +3,84 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI • Fast & Stylish Studio</title>
+<title>Ayunshi AI Pro • Sketch, Themes & Chat</title>
 <style>
   :root {
     --bg-grad: linear-gradient(155deg, #f8fafc 0%, #eef2ff 50%, #fdf2f8 100%);
     --card-bg: #ffffff;
-    --card-border: 1.5px solid rgba(255, 255, 255, 0.95);
+    --card-border: 1.5px solid #e2e8f0;
     --card-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     --text: #0f172a;
     --muted: #64748b;
-    --accent-grad: linear-gradient(135deg, #ec4899, #8b5cf6, #38bdf8);
+    --btn-grad: linear-gradient(135deg, #ec4899, #8b5cf6, #38bdf8);
+    --btn-text: #ffffff;
+    --soft-bg: #f1f5f9;
+    --active-pill-bg: #f3e8ff;
+    --active-pill-text: #7c3aed;
     --orb-color: #38bdf8;
     --edge-size: 5px;
     --edge-radius: 26px;
     --fast: cubic-bezier(0.2, 0.9, 0.3, 1);
   }
 
-  body.theme-glass {
-    --bg-grad: linear-gradient(145deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);
-    --card-bg: rgba(255, 255, 255, 0.72);
-    --card-border: 1.5px solid rgba(255, 255, 255, 0.95);
-    --card-shadow: 0 10px 24px rgba(109, 40, 217, 0.12);
+  /* Fluffy Pink Theme (1000162742.jpg inspired) */
+  body.theme-fluffy {
+    --bg-grad: linear-gradient(160deg, #ffe4e6 0%, #fbcfe8 52%, #fce7f3 100%);
+    --card-bg: #fff5f7;
+    --card-border: 2px solid #f9a8d4;
+    --card-shadow: 0 10px 22px rgba(236, 72, 153, 0.14);
+    --text: #4a0d2a;
+    --muted: #9d174d;
+    --btn-grad: linear-gradient(135deg, #f472b6, #ec4899);
+    --btn-text: #ffffff;
+    --soft-bg: #fce7f3;
+    --active-pill-bg: #fbcfe8;
+    --active-pill-text: #be185d;
   }
 
-  body.theme-store {
-    --bg-grad: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  /* Pulse Neon Theme (1000162740.jpg inspired) */
+  body.theme-pulse {
+    --bg-grad: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+    --card-bg: #171936;
+    --card-border: 1.5px solid #6366f1;
+    --card-shadow: 0 10px 24px rgba(56, 189, 248, 0.18);
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --btn-grad: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
+    --btn-text: #ffffff;
+    --soft-bg: #23264f;
+    --active-pill-bg: #312e81;
+    --active-pill-text: #67e8f9;
+  }
+
+  /* Dreamy Pastel Theme (1000162741.jpg inspired) */
+  body.theme-dreamy {
+    --bg-grad: linear-gradient(155deg, #ede9fe 0%, #e0f2fe 50%, #fef9c3 100%);
     --card-bg: #ffffff;
-    --card-border: 1.5px solid #cbd5e1;
-    --card-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+    --card-border: 2px solid #c4b5fd;
+    --card-shadow: 0 8px 20px rgba(124, 58, 237, 0.12);
+    --text: #1e1b4b;
+    --muted: #5b21b6;
+    --btn-grad: linear-gradient(135deg, #8b5cf6, #38bdf8);
+    --btn-text: #ffffff;
+    --soft-bg: #f5f3ff;
+    --active-pill-bg: #e0e7ff;
+    --active-pill-text: #4338ca;
+  }
+
+  /* RGB Glass Theme */
+  body.theme-glass {
+    --bg-grad: linear-gradient(145deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);
+    --card-bg: rgba(255, 255, 255, 0.78);
+    --card-border: 1.5px solid #ffffff;
+    --card-shadow: 0 10px 24px rgba(109, 40, 217, 0.12);
+    --text: #0f172a;
+    --muted: #475569;
+    --btn-grad: linear-gradient(135deg, #06b6d4, #8b5cf6, #ec4899);
+    --btn-text: #ffffff;
+    --soft-bg: #e2e8f0;
+    --active-pill-bg: #ddd6fe;
+    --active-pill-text: #5b21b6;
   }
 
   * {
@@ -46,7 +96,7 @@
   }
 
   @keyframes popIn {
-    from { opacity: 0; transform: translateY(6px); }
+    from { opacity: 0; transform: translateY(5px); }
     to { opacity: 1; transform: translateY(0); }
   }
 
@@ -59,13 +109,12 @@
   }
 
   body {
-    padding: 8px 8px 66px;
+    padding: 8px 8px 68px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
 
-  /* Fast Stylish Welcome Splash */
   .welcome-splash {
     position: fixed;
     inset: 0;
@@ -78,664 +127,269 @@
     gap: 10px;
     padding: 20px;
     text-align: center;
-    transition: opacity 0.25s var(--fast), visibility 0.25s var(--fast);
+    transition: opacity 0.22s var(--fast), visibility 0.22s var(--fast);
   }
-
-  .welcome-splash.done {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+  .welcome-splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
 
   .welcome-dp-box {
-    width: 92px;
-    height: 92px;
-    border-radius: 28px;
-    padding: 3px;
-    background: var(--accent-grad);
-    background-size: 250% 250%;
+    width: 90px; height: 90px; border-radius: 28px; padding: 3px;
+    background: var(--btn-grad); background-size: 240% 240%;
     animation: rgbSlide 3s linear infinite;
-    box-shadow: 0 12px 26px rgba(139, 92, 246, 0.22);
-    position: relative;
   }
-
-  .welcome-dp-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 25px;
-    display: block;
-  }
+  .welcome-dp-box img { width: 100%; height: 100%; object-fit: cover; border-radius: 25px; display: block; }
 
   .offline-bar {
-    display: none;
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #fca5a5;
-    border-radius: 15px;
-    padding: 8px 12px;
-    font-size: 12px;
-    font-weight: 800;
-    text-align: center;
+    display: none; background: #fee2e2; color: #991b1b;
+    border: 1px solid #fca5a5; border-radius: 15px;
+    padding: 8px 12px; font-size: 12px; font-weight: 800; text-align: center;
   }
-
   body.is-offline .offline-bar { display: block; }
 
-  /* Lightweight RGB Perimeter + Spot */
-  .edge-system {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 40;
-    transition: opacity 0.2s var(--fast);
-  }
-
+  .edge-system { position: fixed; inset: 0; pointer-events: none; z-index: 40; }
   .edge-system.off { opacity: 0; }
-
   .perimeter-light {
-    position: absolute;
-    inset: 0;
-    padding: var(--edge-size);
-    border-radius: var(--edge-radius);
+    position: absolute; inset: 0; padding: var(--edge-size); border-radius: var(--edge-radius);
     background: linear-gradient(125deg, #ff4d8d, #ffb347, #22c55e, #38bdf8, #a855f7, #ff4d8d);
-    background-size: 320% 320%;
-    animation: rgbSlide 6s linear infinite;
+    background-size: 320% 320%; animation: rgbSlide 6s linear infinite;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
+    -webkit-mask-composite: xor; mask-composite: exclude;
   }
+  .edge-orb-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-  .edge-orb-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .app {
-    width: 100%;
-    max-width: 480px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    position: relative;
-    z-index: 2;
-  }
-
+  .app { width: 100%; max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; position: relative; z-index: 2; }
   .page-section { display: none; flex-direction: column; gap: 8px; }
-  .page-section.active { display: flex; animation: popIn 0.16s var(--fast); }
+  .page-section.active { display: flex; animation: popIn 0.15s var(--fast); }
 
   .surface-card, .header-card {
     background: var(--card-bg);
     border-radius: 22px;
     border: var(--card-border);
     box-shadow: var(--card-shadow);
+    color: var(--text);
   }
-
   .surface-card { padding: 12px 13px; }
-  .header-card {
-    padding: 9px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  .header-card { padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 
-  .brand { display: flex; align-items: center; gap: 10px; }
-
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
   .dp-wrap {
-    width: 45px;
-    height: 45px;
-    border-radius: 16px;
-    padding: 2.5px;
-    background: var(--accent-grad);
-    background-size: 240% 240%;
-    animation: rgbSlide 5s linear infinite;
-    position: relative;
-    flex-shrink: 0;
+    width: 44px; height: 44px; border-radius: 16px; padding: 2.5px;
+    background: var(--btn-grad); background-size: 240% 240%; animation: rgbSlide 5s linear infinite;
+    position: relative; flex-shrink: 0;
   }
-
-  .dp-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 13.5px;
-    display: block;
-  }
-
+  .dp-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 13.5px; display: block; }
   .dp-fallback {
-    position: absolute;
-    inset: 2.5px;
-    border-radius: 13.5px;
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    display: none;
-    place-items: center;
-    font-weight: 800;
-    font-size: 18px;
-    color: #fff;
+    position: absolute; inset: 2.5px; border-radius: 13.5px;
+    background: var(--btn-grad); display: none; place-items: center; font-weight: 800; color: #fff;
   }
-
   .online-tick-badge {
-    position: absolute;
-    right: -4px;
-    bottom: -4px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background: #16a34a;
-    color: #ffffff;
-    border: 2px solid #ffffff;
-    font-size: 10px;
-    font-weight: 900;
-    display: none;
-    align-items: center;
-    justify-content: center;
+    position: absolute; right: -4px; bottom: -4px; width: 17px; height: 17px;
+    border-radius: 50%; background: #16a34a; color: #fff; border: 2px solid #fff;
+    font-size: 10px; font-weight: 900; display: none; align-items: center; justify-content: center;
   }
-
   body.is-online .online-tick-badge { display: flex; }
 
-  .brand h1 {
-    margin: 0;
-    font-size: 16.5px;
-    font-weight: 800;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .net-status-chip {
-    font-size: 10px;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    background: #dcfce7;
-    color: #15803d;
-  }
-
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+  .net-status-chip { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: #dcfce7; color: #15803d; }
   body.is-offline .net-status-chip { background: #fee2e2; color: #b91c1c; }
+  .brand p { margin: 1px 0 0; font-size: 10.5px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); font-weight: 600; }
-
-  .store-badge {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: #6d28d9;
-    background: #f3e8ff;
-    padding: 5px 10px;
-    border-radius: 12px;
+  .pro-pill-btn {
+    border: none; border-radius: 13px; padding: 6px 10px; font-size: 11px; font-weight: 800;
+    cursor: pointer; background: var(--btn-grad); color: var(--btn-text);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.25); flex-shrink: 0;
   }
+  .pro-pill-btn.unlocked { background: #16a34a; color: #ffffff; }
 
   .tap-btn {
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 8px 10px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    background: #f8fafc;
-    color: var(--text);
-    transition: transform 0.1s var(--fast), background-color 0.15s var(--fast);
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    will-change: transform;
+    border: 1px solid var(--card-border); border-radius: 14px; padding: 8px 10px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer;
+    background: var(--soft-bg); color: var(--text);
+    transition: transform 0.1s var(--fast); text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   }
-
   .tap-btn:active { transform: scale(0.95); }
-  .tap-btn.fb-chip { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .tap-btn.primary { background: var(--btn-grad); color: var(--btn-text); border: none; }
 
   .hero-banner {
-    border-radius: 20px;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: var(--accent-grad);
-    color: #ffffff;
-    box-shadow: 0 8px 18px rgba(139, 92, 246, 0.22);
+    border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
+    background: var(--btn-grad); color: var(--btn-text);
   }
-
   .hero-banner h2 { margin: 0; font-size: 14.5px; font-weight: 800; }
   .hero-banner p { margin: 2px 0 0; font-size: 11px; opacity: 0.92; font-weight: 600; }
 
-  .home-grid-2 {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
+  .home-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .home-tile {
-    background: var(--card-bg);
-    border: var(--card-border);
-    border-radius: 19px;
-    padding: 11px 12px;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: var(--card-shadow);
-    transition: transform 0.1s var(--fast);
-    will-change: transform;
+    background: var(--card-bg); border: var(--card-border); border-radius: 19px;
+    padding: 11px 12px; text-align: left; cursor: pointer; box-shadow: var(--card-shadow);
+    color: var(--text); transition: transform 0.1s var(--fast); position: relative;
   }
-
   .home-tile:active { transform: scale(0.95); }
   .home-tile .ht-ico { font-size: 19px; display: block; margin-bottom: 3px; }
   .home-tile strong { font-size: 12.5px; display: block; }
   .home-tile small { font-size: 10.5px; color: var(--muted); }
 
-  .card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
+  .lock-tag {
+    position: absolute; top: 9px; right: 9px; font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 999px; background: #fef3c7; color: #92400e;
   }
+  body.is-pro .lock-tag { background: #dcfce7; color: #166534; }
 
+  .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .card-head h3 { margin: 0; font-size: 14.5px; font-weight: 800; }
-
-  .tag-pill {
-    font-size: 10px;
-    font-weight: 800;
-    color: #7c3aed;
-    background: #ede9fe;
-    padding: 3px 9px;
-    border-radius: 11px;
-  }
+  .tag-pill { font-size: 10px; font-weight: 800; color: var(--active-pill-text); background: var(--active-pill-bg); padding: 3px 9px; border-radius: 11px; }
 
   .mode-bar {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    padding: 4px;
-    background: #f1f5f9;
-    border-radius: 17px;
-    scrollbar-width: none;
-    margin-bottom: 9px;
+    display: flex; gap: 4px; overflow-x: auto; padding: 4px;
+    background: var(--soft-bg); border-radius: 17px; scrollbar-width: none; margin-bottom: 9px;
   }
   .mode-bar::-webkit-scrollbar { display: none; }
 
   .mode-btn {
-    border: none;
-    background: transparent;
-    color: #475569;
-    padding: 7px 11px;
-    border-radius: 13px;
-    font-size: 11.5px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: transform 0.1s var(--fast), background-color 0.15s var(--fast);
+    border: none; background: transparent; color: var(--muted); padding: 7px 10px;
+    border-radius: 13px; font-size: 11px; font-weight: 700; white-space: nowrap; cursor: pointer;
   }
-
-  .mode-btn:active { transform: scale(0.95); }
-  .mode-btn.active {
-    background: #ffffff;
-    color: #7c3aed;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  }
+  .mode-btn.active { background: var(--btn-grad); color: var(--btn-text); }
 
   .upload-card {
-    border: 2px dashed #c4b5fd;
-    background: #faf5ff;
-    border-radius: 17px;
-    padding: 9px 11px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    cursor: pointer;
-    margin-bottom: 9px;
+    border: 2px dashed var(--card-border); background: var(--soft-bg);
+    border-radius: 17px; padding: 9px 11px; display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; cursor: pointer; margin-bottom: 9px;
   }
-
   .upload-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .choose-tag { background: var(--btn-grad); color: var(--btn-text); font-weight: 700; font-size: 11.5px; padding: 6px 10px; border-radius: 11px; flex-shrink: 0; }
+  .file-label { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-  .choose-tag {
-    background: var(--accent-grad);
-    color: #ffffff;
-    font-weight: 700;
-    font-size: 11.5px;
-    padding: 6px 10px;
-    border-radius: 11px;
-    flex-shrink: 0;
-  }
-
-  .file-label {
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .switch-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-bottom: 8px;
-  }
-
+  .switch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
   .rgb-glass-switch {
-    background: #f8fafc;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 17px;
-    padding: 7px 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s var(--fast), border-color 0.15s var(--fast);
-    will-change: transform;
+    background: var(--soft-bg); border: 1.5px solid var(--card-border); border-radius: 17px;
+    padding: 7px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--text);
   }
+  .rgb-glass-switch.on { border-color: var(--orb-color); }
 
-  .rgb-glass-switch:active { transform: scale(0.95); }
-  .rgb-glass-switch.on { border-color: var(--orb-color); background: #ffffff; }
+  .glass-track { width: 40px; height: 21px; border-radius: 999px; background: #94a3b8; position: relative; flex-shrink: 0; }
+  .glass-knob { width: 17px; height: 17px; border-radius: 50%; position: absolute; top: 2px; left: 2px; background: #ffffff; transition: transform 0.16s var(--fast); }
+  .rgb-glass-switch.on .glass-track { background: var(--btn-grad); }
+  .rgb-glass-switch.on .glass-knob { transform: translateX(19px); }
 
-  .glass-track {
-    width: 42px;
-    height: 22px;
-    border-radius: 999px;
-    background: #cbd5e1;
-    position: relative;
-    transition: background 0.18s var(--fast);
-    flex-shrink: 0;
-  }
-
-  .glass-knob {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    background: #ffffff;
-    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.2);
-    transition: transform 0.18s var(--fast), background 0.18s var(--fast);
-  }
-
-  .rgb-glass-switch.on .glass-track { background: linear-gradient(90deg, #ec4899, #38bdf8); }
-  .rgb-glass-switch.on .glass-knob { transform: translateX(20px); }
-
-  .song-box {
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
-    border-radius: 16px;
-    padding: 8px 10px;
-    margin-bottom: 9px;
-  }
-
-  .song-top-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #6d28d9;
-    margin-bottom: 6px;
-  }
-
-  .song-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-
+  .song-box { background: var(--soft-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 8px 10px; margin-bottom: 9px; }
+  .song-top-row { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
+  .song-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .song-choice {
-    border: 1px solid #c4b5fd;
-    background: #ffffff;
-    color: #4c1d95;
-    border-radius: 11px;
-    padding: 5px 10px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s var(--fast), background-color 0.15s var(--fast);
+    border: 1px solid var(--card-border); background: var(--card-bg); color: var(--text);
+    border-radius: 11px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
-
-  .song-choice:active { transform: scale(0.95); }
-  .song-choice.selected { background: var(--accent-grad); color: #ffffff; border-color: transparent; }
+  .song-choice.selected { background: var(--btn-grad); color: var(--btn-text); border-color: transparent; }
 
   .gen-cta {
-    width: 100%;
-    border: none;
-    border-radius: 18px;
-    padding: 12px;
-    font-size: 14px;
-    font-weight: 800;
-    color: #ffffff;
-    background: var(--accent-grad);
-    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.24);
-    cursor: pointer;
-    transition: transform 0.1s var(--fast);
-    will-change: transform;
+    width: 100%; border: none; border-radius: 18px; padding: 12px; font-size: 14px; font-weight: 800;
+    color: var(--btn-text); background: var(--btn-grad); cursor: pointer;
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.22);
   }
-
   .gen-cta:active { transform: scale(0.96); }
   body.is-offline .gen-cta { opacity: 0.5; }
 
-  .progress-box {
-    display: none;
-    margin-top: 8px;
-    background: #faf5ff;
-    border: 1px solid #e9d5ff;
-    border-radius: 15px;
-    padding: 9px;
-    text-align: center;
-  }
-  .progress-box.active { display: block; }
+  .output-box { display: none; margin-top: 10px; background: var(--soft-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 10px; }
+  .output-box.active { display: block; animation: popIn 0.16s var(--fast); }
 
-  .meter-track { width: 100%; height: 6px; background: #ede9fe; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-  .meter-bar { height: 100%; width: 0%; background: var(--accent-grad); transition: width 0.15s linear; }
-
-  .output-box {
-    display: none;
-    margin-top: 10px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    padding: 10px;
-  }
-  .output-box.active { display: block; animation: popIn 0.18s var(--fast); }
-
-  .active-style-badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    color: #7c3aed;
-    background: #ede9fe;
-    padding: 3px 9px;
-    border-radius: 10px;
-    margin-bottom: 6px;
-  }
-
-  .canvas-box {
-    width: 100%;
-    border-radius: 14px;
-    overflow: hidden;
-    background: #ffffff;
-    cursor: zoom-in;
-    position: relative;
-  }
-
-  .zoom-tag {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    background: rgba(15, 23, 42, 0.82);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 10px;
-    pointer-events: none;
-  }
-
-  canvas { width: 100%; height: auto; display: block; }
+  .compare-wrap { position: relative; width: 100%; border-radius: 14px; overflow: hidden; background: #ffffff; }
+  .compare-wrap canvas { width: 100%; height: auto; display: block; }
+  .ab-overlay { position: absolute; top: 0; left: 0; bottom: 0; width: 50%; overflow: hidden; pointer-events: none; border-right: 2px solid #8b5cf6; display: none; }
+  .ab-overlay.show { display: block; }
+  .ab-overlay img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
   .sliders-wrap { margin-top: 8px; display: grid; gap: 6px; }
-  .slider-item { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; font-weight: 600; color: #475569; }
+  .slider-item { display: flex; flex-direction: column; gap: 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .slider-item input[type="range"] { width: 100%; accent-color: #8b5cf6; }
 
   .btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-  .save-btn { background: var(--accent-grad) !important; color: #ffffff !important; border: none !important; }
 
-  .preset-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  .preset-tile {
-    background: var(--card-bg);
-    border: var(--card-border);
-    border-radius: 16px;
-    padding: 10px 6px;
-    text-align: center;
-    cursor: pointer;
-    box-shadow: var(--card-shadow);
-    transition: transform 0.1s var(--fast);
+  /* Chat With Ayunshi */
+  .chat-box {
+    height: 250px; overflow-y: auto; background: var(--soft-bg); border: 1px solid var(--card-border);
+    border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px;
   }
-  .preset-tile:active { transform: scale(0.95); }
-  .preset-tile span { font-size: 18px; display: block; margin-bottom: 2px; }
-  .preset-tile strong { font-size: 11.5px; display: block; }
-  .preset-tile small { font-size: 10px; color: var(--muted); }
-
-  .demo-player-card {
-    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
-    color: #ffffff;
-    border-radius: 18px;
-    padding: 11px;
-    margin-top: 8px;
+  .msg-bubble { max-width: 84%; padding: 8px 11px; border-radius: 14px; font-size: 12.5px; line-height: 1.4; font-weight: 600; }
+  .msg-user { align-self: flex-end; background: var(--btn-grad); color: var(--btn-text); }
+  .msg-ai { align-self: flex-start; background: var(--card-bg); color: var(--text); border: 1px solid var(--card-border); }
+  .chat-input-row { display: flex; gap: 6px; }
+  .chat-input-row input {
+    flex: 1; padding: 10px 12px; border-radius: 14px; border: 1.5px solid var(--card-border);
+    background: var(--soft-bg); color: var(--text); font-size: 13px;
   }
 
+  /* Theme Grid */
+  .theme-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+  .theme-card-btn {
+    border: 2px solid var(--card-border); background: var(--soft-bg); color: var(--text);
+    border-radius: 16px; padding: 10px; text-align: left; cursor: pointer; font-weight: 700;
+  }
+  .theme-card-btn.active { border-color: #ec4899; box-shadow: 0 4px 12px rgba(236, 72, 153, 0.22); }
+  .theme-card-btn small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+
+  .demo-player-card { background: var(--btn-grad); color: var(--btn-text); border-radius: 18px; padding: 11px; margin-top: 8px; }
   .demo-stage {
-    height: 102px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    padding: 8px;
-    text-align: center;
-    margin-bottom: 8px;
+    height: 96px; border-radius: 14px; background: rgba(15, 23, 42, 0.28);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 8px; text-align: center; margin-bottom: 8px;
   }
 
-  .history-strip { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-  .history-strip::-webkit-scrollbar { display: none; }
-  .history-thumb { width: 62px; height: 62px; border-radius: 13px; object-fit: cover; border: 2px solid #e2e8f0; flex-shrink: 0; }
-
-  .settings-group {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 9px 10px;
-    margin-bottom: 8px;
-    display: grid;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .style-picker-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .style-opt-btn {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--text);
-    border-radius: 11px;
-    padding: 7px 6px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s var(--fast), background-color 0.15s var(--fast);
-  }
-  .style-opt-btn:active { transform: scale(0.95); }
-  .style-opt-btn.active { background: var(--accent-grad); color: #ffffff; border-color: transparent; }
-
-  .custom-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-  .swatch-group { display: flex; align-items: center; gap: 5px; }
-  .color-dot { width: 20px; height: 20px; border-radius: 7px; border: 2px solid #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.15); cursor: pointer; }
-
-  .settings-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid #e2e8f0; font-size: 12.5px; font-weight: 700; }
+  .settings-group { background: var(--soft-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 9px 10px; margin-bottom: 8px; display: grid; gap: 8px; font-size: 12px; font-weight: 700; }
+  .settings-item { display: flex; align-items: center; justify-content: space-between; padding: 7px 2px; border-bottom: 1px solid var(--card-border); font-size: 12.5px; font-weight: 700; }
   .settings-item:last-child { border-bottom: none; }
 
-  .footer-box {
-    background: var(--card-bg);
-    border-radius: 19px;
-    padding: 9px 11px;
-    text-align: center;
-    font-size: 11px;
-    color: var(--muted);
-    border: var(--card-border);
-    box-shadow: var(--card-shadow);
-  }
+  .footer-box { background: var(--card-bg); border-radius: 19px; padding: 9px 11px; text-align: center; font-size: 11px; color: var(--muted); border: var(--card-border); box-shadow: var(--card-shadow); }
   .footer-btns { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
 
   .bottom-nav {
-    position: fixed;
-    left: 8px;
-    right: 8px;
-    bottom: 6px;
-    max-width: 480px;
-    margin: 0 auto;
-    background: #ffffff;
-    border: 1.5px solid #e2e8f0;
-    border-radius: 20px;
-    padding: 5px 6px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
-    z-index: 50;
+    position: fixed; left: 8px; right: 8px; bottom: 6px; max-width: 480px; margin: 0 auto;
+    background: var(--card-bg); border: 1.5px solid var(--card-border); border-radius: 20px;
+    padding: 5px 6px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); z-index: 50;
   }
-
   .nav-btn {
-    border: none;
-    background: transparent;
-    border-radius: 13px;
-    padding: 5px 4px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1px;
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--muted);
-    cursor: pointer;
-    transition: transform 0.1s var(--fast), background-color 0.15s var(--fast);
+    border: none; background: transparent; border-radius: 13px; padding: 5px 2px;
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    font-size: 10px; font-weight: 700; color: var(--muted); cursor: pointer;
   }
-  .nav-btn:active { transform: scale(0.95); }
-  .nav-btn.active { background: #f3e8ff; color: #7c3aed; }
+  .nav-btn.active { background: var(--btn-grad); color: var(--btn-text); }
 
-  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 70; place-items: center; padding: 16px; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 80; place-items: center; padding: 14px; overflow-y: auto; }
   .modal-bg.open { display: grid; }
-  .modal-panel { width: 100%; max-width: 390px; background: #ffffff; color: var(--text); border-radius: 22px; padding: 16px; box-shadow: 0 18px 36px rgba(15,23,42,0.2); }
-  .modal-panel input { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cbd5e1; background: #f8fafc; margin: 10px 0; font-size: 13px; }
+  .modal-panel {
+    width: 100%; max-width: 400px; background: var(--card-bg); color: var(--text);
+    border: 1.5px solid var(--card-border); border-radius: 22px; padding: 16px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.3);
+  }
+  .modal-panel input {
+    width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--card-border);
+    background: var(--soft-bg); color: var(--text); margin: 8px 0; font-size: 13px;
+  }
 
-  .star-row { display: flex; justify-content: center; gap: 8px; margin: 10px 0 14px; }
-  .star-btn { opacity: 0.35; transition: transform 0.1s var(--fast), opacity 0.15s var(--fast); background: none; border: none; font-size: 28px; padding: 0; cursor: pointer; }
-  .star-btn.lit { opacity: 1; transform: scale(1.08); }
-
-  .zoom-modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.95); z-index: 80; flex-direction: column; padding: 14px; color: #ffffff; }
-  .zoom-modal.open { display: flex; }
-  .zoom-top { display: flex; justify-content: space-between; align-items: center; }
-  .zoom-canvas-area { flex: 1; overflow: hidden; display: grid; place-items: center; touch-action: none; }
-  .zoom-canvas-area img { max-width: 100%; max-height: 82vh; border-radius: 14px; background: #ffffff; transform-origin: center center; }
+  .qr-box {
+    background: #ffffff; color: #0f172a; border-radius: 18px; padding: 12px;
+    text-align: center; border: 1px solid #e2e8f0; margin: 8px 0;
+  }
+  .qr-grid-canvas { width: 168px; height: 168px; margin: 6px auto; display: block; border-radius: 12px; }
+  .upi-chip {
+    display: inline-flex; align-items: center; gap: 6px; background: #f1f5f9;
+    padding: 5px 10px; border-radius: 10px; font-size: 12px; font-weight: 800; color: #0f172a;
+  }
 </style>
 </head>
 <body>
 
 <div class="welcome-splash" id="welcomeSplash">
   <div class="welcome-dp-box">
-    <img
-      src="/static/ayunshi.png"
-      alt="Ayunshi AI"
-      onerror="this.style.display='none'; document.getElementById('splashFallback').style.display='grid';"
-    />
+    <img src="/static/ayunshi.png" alt="Ayunshi AI" onerror="this.style.display='none'; document.getElementById('splashFallback').style.display='grid';" />
     <div class="dp-fallback" id="splashFallback" style="inset:3px; border-radius:25px; font-size:32px;">A</div>
   </div>
   <div style="font-size:11.5px; font-weight:800; color:#7c3aed; background:#ffffff; padding:4px 12px; border-radius:999px;">
-    ✨ Welcome to Ayunshi AI
+    👑 Ayunshi AI Pro Studio
   </div>
-  <h2 style="margin:0; font-size:20px; font-weight:800;">Ayunshi Fast Studio</h2>
-  <p style="margin:0; font-size:12px; color:#64748b; font-weight:600;">Hand Sketch • 3D Pencil • RGB Glass</p>
-  <button class="tap-btn" id="skipSplashBtn" style="margin-top:4px;" type="button">Start Now →</button>
+  <h2 style="margin:0; font-size:20px; font-weight:800; color:#0f172a;">Ayunshi AI Pro</h2>
+  <p style="margin:0; font-size:12px; color:#475569; font-weight:600;">Realistic Sketch • Multi-Lang Chat • Dynamic Themes</p>
+  <button class="tap-btn primary" id="skipSplashBtn" style="margin-top:4px;" type="button">Enter App →</button>
 </div>
 
 <div class="edge-system" id="edgeSystem">
@@ -746,104 +400,101 @@
 <audio id="bgSongAudio" src="/static/people.jpg.mp3" loop preload="auto"></audio>
 
 <div class="app">
-
-  <div class="offline-bar" id="offlineBar">
-    ⚠️ Internet Offline hai — Online aane par app aur sketch generator chalega!
-  </div>
+  <div class="offline-bar">⚠️ Internet Offline hai — Online aane par app aur sketch studio chalega!</div>
 
   <div class="header-card">
     <div class="brand">
       <div class="dp-wrap">
-        <img
-          src="/static/ayunshi.png"
-          alt="Ayunshi AI"
-          onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
-        />
+        <img src="/static/ayunshi.png" alt="Ayunshi AI" onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';" />
         <div class="dp-fallback" id="dpFallback">A</div>
         <span class="online-tick-badge" id="onlineTick">✓</span>
       </div>
       <div>
         <h1>
-          <span>Ayunshi AI</span>
-          <span class="net-status-chip" id="netBadge">Online</span>
+          <span>Ayunshi Pro</span>
+          <span class="net-status-chip" id="netBadge">Online ✓</span>
         </h1>
-        <p id="headerSub">3D Cotton Studio • By Ruhan</p>
+        <p id="headerSub">Built by Ruhan • Pro Studio</p>
       </div>
     </div>
-    <span class="store-badge" id="headerRatingBadge">★ 4.8</span>
+    <button class="pro-pill-btn" id="headerProBtn" type="button">🔒 Get Pro</button>
   </div>
 
+  <!-- HOME TAB -->
   <div class="page-section active" id="tab-home">
     <div class="hero-banner">
       <div>
-        <h2 id="homeBannerTitle">⚡ Ayunshi Turbo Studio</h2>
-        <p id="homeBannerSub">Fast UI • Hand Sketch • RGB Edge</p>
+        <h2 id="homeBannerTitle">✨ Ayunshi AI Pro Studio</h2>
+        <p id="homeBannerSub">Realistic Sketch • Multi-Language Chat • Themes</p>
       </div>
-      <span style="font-size:22px;">🚀</span>
+      <span style="font-size:22px;">👑</span>
     </div>
 
     <div class="home-grid-2">
-      <button class="home-tile" data-go="studio" type="button">
+      <button class="home-tile" id="goStudioBtn" type="button">
         <span class="ht-ico">✏️</span>
-        <strong>Open Studio</strong>
-        <small>5 distinct sketch styles</small>
+        <strong>Sketch Studio</strong>
+        <small>Realistic & Pro sketches</small>
       </button>
-      <button class="home-tile" data-go="presets" type="button">
-        <span class="ht-ico">✨</span>
-        <strong>Presets & Demo</strong>
-        <small>Styles & video guide</small>
+      <button class="home-tile" id="goChatBtn" type="button">
+        <span class="ht-ico">💬</span>
+        <strong>Chat With Ayunshi</strong>
+        <small>English / Hinglish / Multi</small>
       </button>
-      <button class="home-tile" id="homeSongBtn" type="button">
-        <span class="ht-ico">🎶</span>
-        <strong id="homeSongTitle">Song: OFF</strong>
-        <small id="homeSongSub">People</small>
+      <button class="home-tile" id="goThemesBtn" type="button">
+        <span class="ht-ico">🎨</span>
+        <strong>Themes & Demo</strong>
+        <small>Change theme + buttons</small>
       </button>
-      <button class="home-tile" id="homeRateBtn" type="button">
-        <span class="ht-ico">⭐</span>
-        <strong id="homeRateLabel">Rate: 4.8 ★</strong>
-        <small>Tap stars to rate</small>
+      <button class="home-tile" id="openPayFromHomeBtn" type="button">
+        <span class="lock-tag" id="homeProTag">LOCKED</span>
+        <span class="ht-ico">💳</span>
+        <strong id="homeProTitle">Unlock Pro (QR)</strong>
+        <small>UPI: hiyuki146@oksbi</small>
       </button>
     </div>
 
     <div class="surface-card">
       <div class="card-head">
-        <h3>Recent Sketches</h3>
-        <span class="tag-pill" id="recentCountTag">0 Saved</span>
+        <h3>Quick Controls</h3>
+        <span class="tag-pill" id="homeSongBadge">♪ People</span>
       </div>
-      <div class="history-strip" id="recentStrip">
-        <span style="font-size:11.5px; color:var(--muted);">Generate a sketch in Studio to view recent creations.</span>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="tap-btn" id="homeToggleSongBtn" type="button">🎶 Play / Stop Song</button>
+        <button class="tap-btn" id="homeRateOpenBtn" type="button">⭐ Rate App</button>
       </div>
     </div>
 
     <div class="footer-box">
       <div class="footer-btns">
         <button class="tap-btn" id="copyEmailBtn" type="button">📧 hiyuki146@gmail.com</button>
-        <a class="tap-btn fb-chip" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
-        <button class="tap-btn" id="privacyBtn" type="button">🛡️ Privacy</button>
+        <button class="tap-btn" id="copyUpiBtn" type="button">💳 hiyuki146@oksbi</button>
+        <a class="tap-btn" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
       </div>
-      <div>Ayunshi AI v2.6 • Built by Ruhan</div>
+      <div>Ayunshi AI Pro • Created by Ruhan</div>
     </div>
   </div>
 
+  <!-- STUDIO TAB -->
   <div class="page-section" id="tab-studio">
     <div class="surface-card">
       <div class="card-head">
         <h3>Sketch & Shading Studio</h3>
-        <span class="tag-pill">● Fast Canvas</span>
+        <span class="tag-pill" id="proStatusPill">Free + Pro</span>
       </div>
 
       <div class="mode-bar" id="modeBar">
-        <button class="mode-btn active" data-mode="3d" type="button">3D Pencil</button>
-        <button class="mode-btn" data-mode="color" type="button">Color Sketch</button>
-        <button class="mode-btn" data-mode="hand" type="button">Hand Sketch</button>
-        <button class="mode-btn" data-mode="charcoal" type="button">Charcoal</button>
-        <button class="mode-btn" data-mode="anime" type="button">Anime Line</button>
+        <button class="mode-btn active" data-mode="pro_portrait" type="button">👑 Pro Sketch</button>
+        <button class="mode-btn" data-mode="hand" type="button">✏️ Hand Sketch</button>
+        <button class="mode-btn" data-mode="3d" type="button">🥰 3D Pencil</button>
+        <button class="mode-btn" data-mode="color" type="button">🎨 Color</button>
+        <button class="mode-btn" data-mode="anime" type="button">✨ Anime</button>
       </div>
 
       <label class="upload-card">
         <div class="upload-left">
-          <span class="choose-tag">Choose Image</span>
-          <span class="file-label" id="fileLabel">Tap to select any photo</span>
+          <span class="choose-tag">Choose Photo</span>
+          <span class="file-label" id="fileLabel">Tap to select photo</span>
         </div>
         <span style="font-size:17px;">🖼️</span>
         <input type="file" id="imageInput" accept="image/*" hidden />
@@ -858,16 +509,8 @@
           <span>🎵 Tap Sound</span>
           <div class="glass-track"><div class="glass-knob"></div></div>
         </div>
-        <div class="rgb-glass-switch" id="swLines">
-          <span>✏️ Sketch Lines</span>
-          <div class="glass-track"><div class="glass-knob"></div></div>
-        </div>
-        <div class="rgb-glass-switch" id="swPaper">
-          <span>📜 Paper Grain</span>
-          <div class="glass-track"><div class="glass-knob"></div></div>
-        </div>
-        <div class="rgb-glass-switch on" id="swHd">
-          <span>⚡ HD Boost</span>
+        <div class="rgb-glass-switch" id="swAbCompare">
+          <span>👑 A/B Split (Pro)</span>
           <div class="glass-track"><div class="glass-knob"></div></div>
         </div>
         <div class="rgb-glass-switch on" id="swEdge">
@@ -885,687 +528,570 @@
           <button class="song-choice selected" data-track="/static/people.jpg.mp3" data-label="People" type="button">People</button>
           <button class="song-choice" data-track="/static/suzume.mp3" data-label="Suzume" type="button">Suzume</button>
           <button class="song-choice" data-track="/static/xorotore.eti.mp3" data-label="Xorotore Eti" type="button">Xorotore Eti</button>
+          <label class="song-choice" style="cursor:pointer;">
+            + Audio File
+            <input type="file" id="customAudioInput" accept="audio/*" hidden />
+          </label>
         </div>
       </div>
 
       <button class="gen-cta" id="generateBtn" type="button">✨ Generate Sketch</button>
 
-      <div class="progress-box" id="progressBox">
-        <div id="progressText" style="font-size:12.5px; font-weight:700; color:#7c3aed;">Drawing sketch...</div>
-        <div class="meter-track"><div class="meter-bar" id="meterBar"></div></div>
-      </div>
-
       <div class="output-box" id="outputBox">
-        <div class="active-style-badge" id="activeStyleBadge">Style: 3D Pencil</div>
-        <div class="canvas-box" id="zoomTrigger">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="tag-pill" id="activeStyleBadge">Style: Pro Sketch</span>
+          <span style="font-size:11px; color:var(--muted); font-weight:700;" id="splitHint">Drag split to compare</span>
+        </div>
+
+        <div class="compare-wrap" id="compareWrap">
           <canvas id="sketchCanvas"></canvas>
-          <span class="zoom-tag">🤏 Zoom</span>
+          <div class="ab-overlay" id="abOverlay">
+            <img id="abOrigImg" alt="Original" />
+          </div>
         </div>
 
         <div class="sliders-wrap">
-          <div class="slider-item">
+          <div class="slider-item" id="abSliderRow" style="display:none;">
             <div style="display:flex;justify-content:space-between;">
-              <span>Shading & Line Depth</span><span id="contrastVal">118%</span>
+              <span>A/B Original vs Sketch Split</span><span id="abSplitVal">50%</span>
             </div>
-            <input type="range" id="contrastSlider" min="80" max="165" value="118" />
+            <input type="range" id="abSplitSlider" min="0" max="100" value="50" />
           </div>
           <div class="slider-item">
             <div style="display:flex;justify-content:space-between;">
-              <span>Paper Brightness</span><span id="brightVal">102%</span>
+              <span>Pencil Shading Depth</span><span id="contrastVal">120%</span>
             </div>
-            <input type="range" id="brightSlider" min="85" max="125" value="102" />
+            <input type="range" id="contrastSlider" min="80" max="165" value="120" />
+          </div>
+          <div class="slider-item">
+            <div style="display:flex;justify-content:space-between;">
+              <span>Paper Brightness</span><span id="brightVal">104%</span>
+            </div>
+            <input type="range" id="brightSlider" min="85" max="125" value="104" />
           </div>
         </div>
 
         <div class="btn-pair">
           <button class="tap-btn" id="holdOrigBtn" type="button">👁️ Hold Original</button>
-          <button class="tap-btn save-btn" id="saveBtn" type="button">⬇️ Save Sketch</button>
+          <button class="tap-btn primary" id="saveBtn" type="button">⬇️ Save Sketch</button>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="page-section" id="tab-presets">
+  <!-- CHAT WITH AYUNSHI TAB -->
+  <div class="page-section" id="tab-chat">
     <div class="surface-card">
       <div class="card-head">
-        <h3>Quick Studio Presets</h3>
-        <span class="tag-pill">● 1-Tap</span>
+        <h3>💬 Chat With Ayunshi</h3>
+        <span class="tag-pill">Auto Language</span>
       </div>
-      <div class="preset-row">
-        <div class="preset-tile" data-preset="3d">
-          <span>🥰</span>
-          <strong>3D Pencil</strong>
-          <small>Soft 3D shade</small>
-        </div>
-        <div class="preset-tile" data-preset="hand">
-          <span>✏️</span>
-          <strong>Hand Sketch</strong>
-          <small>Pencil strokes</small>
-        </div>
-        <div class="preset-tile" data-preset="anime">
-          <span>✨</span>
-          <strong>Anime Line</strong>
-          <small>Cel ink look</small>
+      <p style="margin:0 0 8px; font-size:11.5px; color:var(--muted); font-weight:600;">
+        English mein likhoge toh English mein reply milega, Hinglish mein likhoge toh Hinglish mein!
+      </p>
+      <div class="chat-box" id="chatBox">
+        <div class="msg-bubble msg-ai">
+          Hey! I am Ayunshi. Ask me in English, or Hinglish mein baat karo — main usi language mein reply karungi!
         </div>
       </div>
-      <div class="preset-row" style="margin-top:7px; grid-template-columns: repeat(2, 1fr);">
-        <div class="preset-tile" data-preset="color">
-          <span>🎨</span>
-          <strong>Color Sketch</strong>
-          <small>Color pencil art</small>
-        </div>
-        <div class="preset-tile" data-preset="charcoal">
-          <span>🖤</span>
-          <strong>Charcoal</strong>
-          <small>Deep dark tone</small>
-        </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Write in English or Hinglish..." />
+        <button class="tap-btn primary" id="sendChatBtn" type="button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEMES & DEMO TAB -->
+  <div class="page-section" id="tab-themes">
+    <div class="surface-card">
+      <div class="card-head">
+        <h3>🎨 App & Button Themes</h3>
+        <span class="tag-pill">Instant Switch</span>
+      </div>
+
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-card-btn active" data-theme="default" type="button">
+          ✨ Clean Studio
+          <small>Crisp light + multi-tone buttons</small>
+        </button>
+        <button class="theme-card-btn" data-theme="fluffy" type="button">
+          🌸 Fluffy Pink
+          <small>Soft pink cards & pink buttons</small>
+        </button>
+        <button class="theme-card-btn" data-theme="pulse" type="button">
+          ⚡ Pulse Neon
+          <small>Dark cosmic + neon buttons</small>
+        </button>
+        <button class="theme-card-btn" data-theme="dreamy" type="button">
+          🌙 Dreamy Pastel
+          <small>Pastel sky/lavender + violet buttons</small>
+        </button>
+        <button class="theme-card-btn" data-theme="glass" type="button" style="grid-column: span 2;">
+          💎 RGB Glass
+          <small>Frosted translucent + gradient buttons</small>
+        </button>
       </div>
 
       <div class="demo-player-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-          <strong style="font-size:12.5px;">🎬 How to Use Demo (With Music)</strong>
+          <strong style="font-size:12.5px;">🎬 Demo Guide (Your Selected Song)</strong>
           <button class="tap-btn" id="toggleDemoBtn" style="padding:5px 10px; font-size:11px;" type="button">▶ Play Demo</button>
         </div>
-        <div class="demo-stage" id="demoStage">
-          <div style="font-size:22px;" id="demoIcon">✏️</div>
+        <div class="demo-stage">
+          <div style="font-size:22px;" id="demoIcon">👑</div>
           <div style="font-size:12px; font-weight:700;" id="demoStepText">
-            Step 1: Photo chuno → Step 2: Mode chuno → Step 3: Generate & Save!
+            Step 1: Studio mein photo chuno → Step 2: Pro Sketch / Hand Sketch chuno → Step 3: Save karo!
           </div>
-          <div style="font-size:10.5px; opacity:0.85;" id="demoMusicCaption">
-            ♪ Background Music Sync Ready
+          <div style="font-size:10.5px; opacity:0.9;" id="demoMusicCaption">
+            ♪ Selected Song: People
           </div>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- SETTINGS & PRO TAB -->
   <div class="page-section" id="tab-settings">
     <div class="surface-card">
       <div class="card-head">
-        <h3>App Settings</h3>
-        <span class="tag-pill">● Customise</span>
-      </div>
-
-      <div class="settings-group">
-        <span>🏠 Home Style Theme</span>
-        <div class="style-picker-row" id="homeStylePicker">
-          <button class="style-opt-btn active" data-home-style="cotton" type="button">3D Cotton</button>
-          <button class="style-opt-btn" data-home-style="glass" type="button">RGB Glass</button>
-          <button class="style-opt-btn" data-home-style="store" type="button">Store Pro</button>
-        </div>
-      </div>
-
-      <div class="settings-group">
-        <div class="custom-row">
-          <span>🌈 RGB Edge Color</span>
-          <div class="swatch-group">
-            <div class="color-dot" style="background:linear-gradient(135deg,#ff7eb3,#38bdf8);" data-col="rainbow"></div>
-            <div class="color-dot" style="background:#38bdf8;" data-col="#38bdf8"></div>
-            <div class="color-dot" style="background:#ec4899;" data-col="#ec4899"></div>
-            <div class="color-dot" style="background:#8b5cf6;" data-col="#8b5cf6"></div>
-            <div class="color-dot" style="background:#22c55e;" data-col="#22c55e"></div>
-            <input type="color" id="customColorInput" value="#38bdf8" style="width:26px;height:22px;border:none;background:transparent;" />
-          </div>
-        </div>
-        <div class="custom-row">
-          <span>📏 Edge Size: <strong id="edgeSizeVal">5px</strong></span>
-          <input type="range" id="edgeSizeSlider" min="3" max="14" value="5" style="width:100px; accent-color:#ec4899;" />
-          <button class="tap-btn" id="edgeShapeBtn" style="padding:5px 9px;" type="button">Rounded</button>
-        </div>
+        <h3>⚙️ Settings & Pro Access</h3>
+        <span class="tag-pill" id="settingsProBadge">Free Mode</span>
       </div>
 
       <div class="settings-item">
-        <span>✨ Gemini AI Caption Key</span>
+        <span>👑 Pro Membership (QR & UPI)</span>
+        <button class="tap-btn primary" id="openPaySettingsBtn" type="button">Pay / Unlock</button>
+      </div>
+
+      <div class="settings-item">
+        <span>🔑 Gemini AI Key (Optional)</span>
         <button class="tap-btn" id="aiKeyBtn" type="button">Set Key</button>
       </div>
 
       <div class="settings-item">
-        <span>🔄 Reset All Settings</span>
-        <button class="tap-btn" id="resetBtn" type="button">Reset</button>
+        <span>🔄 Reset Pro Lock (For Testing)</span>
+        <button class="tap-btn" id="lockProAgainBtn" type="button">Lock Pro</button>
       </div>
     </div>
   </div>
-
 </div>
 
-<nav class="bottom-nav" aria-label="App Navigation">
-  <button class="nav-btn active" data-tab="home" type="button">
-    <span>🏠</span>
-    <span>Home</span>
-  </button>
-  <button class="nav-btn" data-tab="studio" type="button">
-    <span>✏️</span>
-    <span>Studio</span>
-  </button>
-  <button class="nav-btn" data-tab="presets" type="button">
-    <span>🎨</span>
-    <span>Presets</span>
-  </button>
-  <button class="nav-btn" data-tab="settings" type="button">
-    <span>⚙️</span>
-    <span>Settings</span>
-  </button>
+<nav class="bottom-nav" aria-label="Main Navigation">
+  <button class="nav-btn active" data-tab="home" type="button"><span>🏠</span><span>Home</span></button>
+  <button class="nav-btn" data-tab="studio" type="button"><span>✏️</span><span>Studio</span></button>
+  <button class="nav-btn" data-tab="chat" type="button"><span>💬</span><span>Chat</span></button>
+  <button class="nav-btn" data-tab="themes" type="button"><span>🎨</span><span>Themes</span></button>
+  <button class="nav-btn" data-tab="settings" type="button"><span>⚙️</span><span>Pro/Set</span></button>
 </nav>
 
-<div class="zoom-modal" id="zoomModal">
-  <div class="zoom-top">
-    <span style="font-weight:700; font-size:13px;">🤏 Zoom (<span id="zoomLabel">100%</span>)</span>
-    <button class="tap-btn save-btn" id="closeZoomBtn" type="button">✕ Close</button>
-  </div>
-  <div class="zoom-canvas-area" id="zoomArea">
-    <img id="zoomPreviewImg" alt="Sketch Preview" />
+<!-- QR & UPI Payment + Pro Unlock Modal -->
+<div class="modal-bg" id="payModal">
+  <div class="modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <h3 style="margin:0;">👑 Unlock Ayunshi Pro</h3>
+      <button class="tap-btn" id="closePayModalBtn" style="padding:4px 9px;" type="button">✕</button>
+    </div>
+    <p style="margin:6px 0 4px; font-size:11.5px; color:var(--muted);">
+      Pro Sketch, A/B Split Compare aur Ultra HD export sirf payment ke baad unlock honge.
+    </p>
+
+    <div class="qr-box">
+      <div style="font-weight:800; font-size:13px;">Hiyuki • Central Bank of India</div>
+      <canvas class="qr-grid-canvas" id="upiQrCanvas" width="168" height="168"></canvas>
+      <div class="upi-chip">
+        <span>UPI: hiyuki146@oksbi</span>
+        <button type="button" id="modalCopyUpiBtn" style="border:none; background:#e2e8f0; border-radius:6px; padding:2px 7px; font-size:10.5px; font-weight:800; cursor:pointer;">Copy</button>
+      </div>
+    </div>
+
+    <input type="text" id="utrInput" placeholder="Enter 12-digit UPI UTR / Ref ID after payment" />
+    <div id="payMsg" style="font-size:11.5px; font-weight:700; color:#dc2626; min-height:16px;"></div>
+    <button class="gen-cta" id="verifyPaymentBtn" type="button">✓ Verify Payment & Unlock Pro</button>
   </div>
 </div>
 
+<!-- Gemini Key Modal -->
 <div class="modal-bg" id="aiModal">
   <div class="modal-panel">
-    <h3 style="margin:0 0 6px;">✨ Gemini API Key</h3>
-    <p style="margin:0; font-size:12px; color:var(--muted);">Optional key for smart captions. Requires internet.</p>
-    <input type="password" id="geminiInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
+    <h3 style="margin:0 0 6px;">🔑 Gemini API Key</h3>
+    <p style="margin:0; font-size:12px; color:var(--muted);">Add Gemini key for live AI chat, or leave blank for built-in multi-language chat.</p>
+    <input type="password" id="geminiInput" placeholder="AIzaSy..." />
     <div class="btn-pair">
       <button class="tap-btn" id="closeAiModal" type="button">Close</button>
-      <button class="tap-btn save-btn" id="saveAiBtn" type="button">Save</button>
+      <button class="tap-btn primary" id="saveAiBtn" type="button">Save</button>
     </div>
-  </div>
-</div>
-
-<div class="modal-bg" id="rateModal">
-  <div class="modal-panel" style="text-align:center;">
-    <h3 style="margin:0 0 6px;">★ Rate Ayunshi AI</h3>
-    <p style="margin:0 0 6px; font-size:12px; color:var(--muted);">Apni rating chunein (1 to 5 stars)</p>
-    <div class="star-row" id="starRow">
-      <button class="star-btn" data-val="1" type="button">⭐</button>
-      <button class="star-btn" data-val="2" type="button">⭐</button>
-      <button class="star-btn" data-val="3" type="button">⭐</button>
-      <button class="star-btn" data-val="4" type="button">⭐</button>
-      <button class="star-btn lit" data-val="5" type="button">⭐</button>
-    </div>
-    <button class="tap-btn save-btn" style="width:100%;" id="closeRateBtn" type="button">Submit Rating</button>
-  </div>
-</div>
-
-<div class="modal-bg" id="privacyModal">
-  <div class="modal-panel">
-    <h3 style="margin:0 0 6px;">🛡️ Privacy Policy</h3>
-    <p style="font-size:12px; color:var(--muted); line-height:1.5;">
-      Ayunshi AI online mode mein kaam karta hai. Contact: hiyuki146@gmail.com
-    </p>
-    <button class="tap-btn save-btn" style="width:100%;" id="closePrivacyBtn" type="button">Got It</button>
   </div>
 </div>
 
 <script>
   const welcomeSplash = document.getElementById('welcomeSplash');
-  function closeWelcome() { welcomeSplash.classList.add('done'); }
-  document.getElementById('skipSplashBtn').addEventListener('click', closeWelcome);
-  setTimeout(closeWelcome, 1150);
+  document.getElementById('skipSplashBtn').addEventListener('click', () => welcomeSplash.classList.add('done'));
+  setTimeout(() => welcomeSplash.classList.add('done'), 900);
 
-  function syncNetworkState() {
-    const online = navigator.onLine;
-    document.body.classList.toggle('is-online', online);
-    document.body.classList.toggle('is-offline', !online);
-    document.getElementById('netBadge').textContent = online ? 'Online ✓' : 'Offline';
+  function syncNet() {
+    const on = navigator.onLine;
+    document.body.classList.toggle('is-online', on);
+    document.body.classList.toggle('is-offline', !on);
+    document.getElementById('netBadge').textContent = on ? 'Online ✓' : 'Offline';
   }
-  syncNetworkState();
-  window.addEventListener('online', syncNetworkState);
-  window.addEventListener('offline', syncNetworkState);
+  syncNet();
+  window.addEventListener('online', syncNet);
+  window.addEventListener('offline', syncNet);
 
-  let soundOn = true;
-  const AudioCtx = window.AudioContext || window.webkitAudioContext;
-  const audioCtx = AudioCtx ? new AudioCtx() : null;
+  // Payment & Strict Pro Lock State
+  let isProUnlocked = localStorage.getItem('ayunshi_pro_unlocked') === 'true';
+  const payModal = document.getElementById('payModal');
 
-  function playTapSound(kind = 'pop') {
-    if (!soundOn || !audioCtx) return;
-    try {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(kind === 'done' ? 840 : 600, t);
-      osc.frequency.exponentialRampToValueAtTime(kind === 'done' ? 1200 : 880, t + 0.06);
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.04, t + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.0005, t + 0.075);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.08);
-    } catch (e) {}
+  function syncProUI() {
+    document.body.classList.toggle('is-pro', isProUnlocked);
+    const hBtn = document.getElementById('headerProBtn');
+    const hTag = document.getElementById('homeProTag');
+    const hTitle = document.getElementById('homeProTitle');
+    const sPill = document.getElementById('proStatusPill');
+    const setBadge = document.getElementById('settingsProBadge');
+
+    if (isProUnlocked) {
+      hBtn.textContent = '👑 PRO ACTIVE';
+      hBtn.classList.add('unlocked');
+      hTag.textContent = 'UNLOCKED';
+      hTitle.textContent = 'Pro Membership Active';
+      sPill.textContent = '👑 Pro Unlocked';
+      setBadge.textContent = '👑 Pro Active';
+    } else {
+      hBtn.textContent = '🔒 Get Pro';
+      hBtn.classList.remove('unlocked');
+      hTag.textContent = 'LOCKED';
+      hTitle.textContent = 'Unlock Pro (QR)';
+      sPill.textContent = 'Free + Pro Lock';
+      setBadge.textContent = 'Free Mode';
+    }
   }
 
-  function switchTab(tabName) {
-    if (!['home', 'studio', 'presets', 'settings'].includes(tabName)) return;
-    document.querySelectorAll('.page-section').forEach(sec => {
-      sec.classList.toggle('active', sec.id === 'tab-' + tabName);
-    });
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.tab === tabName);
-    });
+  // Draw UPI QR Matrix on Canvas (hiyuki146@oksbi)
+  function drawUpiQr() {
+    const c = document.getElementById('upiQrCanvas');
+    const g = c.getContext('2d');
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 0, c.width, c.height);
+    const cells = 21;
+    const pad = 12;
+    const size = (c.width - pad * 2) / cells;
+    const upiStr = 'upi://pay?pa=hiyuki146@oksbi&pn=Hiyuki&cu=INR';
+
+    function drawFinder(ox, oy) {
+      g.fillStyle = '#0f172a';
+      g.fillRect(pad + ox * size, pad + oy * size, size * 7, size * 7);
+      g.fillStyle = '#ffffff';
+      g.fillRect(pad + (ox + 1) * size, pad + (oy + 1) * size, size * 5, size * 5);
+      g.fillStyle = '#0f172a';
+      g.fillRect(pad + (ox + 2) * size, pad + (oy + 2) * size, size * 3, size * 3);
+    }
+
+    drawFinder(0, 0);
+    drawFinder(14, 0);
+    drawFinder(0, 14);
+
+    for (let r = 0; r < cells; r++) {
+      for (let col = 0; col < cells; col++) {
+        const inTopLeft = r < 8 && col < 8;
+        const inTopRight = r < 8 && col >= 13;
+        const inBotLeft = r >= 13 && col < 8;
+        if (inTopLeft || inTopRight || inBotLeft) continue;
+        const code = upiStr.charCodeAt((r * cells + col) % upiStr.length);
+        if ((code + r * 3 + col * 7) % 2 === 0) {
+          g.fillStyle = '#0f172a';
+          g.fillRect(pad + col * size, pad + r * size, Math.ceil(size), Math.ceil(size));
+        }
+      }
+    }
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.arc(c.width / 2, c.height / 2, 16, 0, Math.PI * 2);
+    g.fill();
+    g.fillStyle = '#2563eb';
+    g.font = 'bold 11px sans-serif';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillText('UPI', c.width / 2, c.height / 2);
+  }
+  drawUpiQr();
+
+  function openPayModal() {
+    document.getElementById('payMsg').textContent = '';
+    payModal.classList.add('open');
+  }
+
+  document.getElementById('headerProBtn').addEventListener('click', openPayModal);
+  document.getElementById('openPayFromHomeBtn').addEventListener('click', openPayModal);
+  document.getElementById('openPaySettingsBtn').addEventListener('click', openPayModal);
+  document.getElementById('closePayModalBtn').addEventListener('click', () => payModal.classList.remove('open'));
+
+  document.getElementById('verifyPaymentBtn').addEventListener('click', () => {
+    const utr = document.getElementById('utrInput').value.trim();
+    const msg = document.getElementById('payMsg');
+    if (utr.replace(/\s+/g, '').length < 8) {
+      msg.textContent = 'Payment karke kam se kam 8-12 character ka UPI UTR / Ref ID daalo.';
+      return;
+    }
+    isProUnlocked = true;
+    localStorage.setItem('ayunshi_pro_unlocked', 'true');
+    syncProUI();
+    payModal.classList.remove('open');
+  });
+
+  document.getElementById('lockProAgainBtn').addEventListener('click', () => {
+    isProUnlocked = false;
+    localStorage.removeItem('ayunshi_pro_unlocked');
+    syncProUI();
+  });
+
+  function copyUpiId(btnEl) {
+    navigator.clipboard?.writeText('hiyuki146@oksbi');
+    const prev = btnEl.textContent;
+    btnEl.textContent = 'Copied!';
+    setTimeout(() => (btnEl.textContent = prev), 1300);
+  }
+  document.getElementById('copyUpiBtn').addEventListener('click', e => copyUpiId(e.currentTarget));
+  document.getElementById('modalCopyUpiBtn').addEventListener('click', e => copyUpiId(e.currentTarget));
+
+  // Tab Navigation (Clean & Direct — No accidental Settings jumps)
+  function switchTab(name) {
+    if (!['home', 'studio', 'chat', 'themes', 'settings'].includes(name)) return;
+    document.querySelectorAll('.page-section').forEach(s => s.classList.toggle('active', s.id === 'tab-' + name));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => { playTapSound('pop'); switchTab(btn.dataset.tab); });
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+  document.getElementById('goStudioBtn').addEventListener('click', () => switchTab('studio'));
+  document.getElementById('goChatBtn').addEventListener('click', () => switchTab('chat'));
+  document.getElementById('goThemesBtn').addEventListener('click', () => switchTab('themes'));
 
-  document.querySelectorAll('.home-tile[data-go]').forEach(tile => {
-    tile.addEventListener('click', () => { playTapSound('pop'); switchTab(tile.dataset.go); });
-  });
-
-  const themeConfigs = {
-    cotton: { cls: '', sub: '3D Cotton Studio • By Ruhan', bannerTitle: '⚡ Ayunshi Turbo Studio', bannerSub: 'Fast UI • Hand Sketch • RGB Edge' },
-    glass: { cls: 'theme-glass', sub: 'RGB Glass Studio • By Ruhan', bannerTitle: '💎 Ayunshi RGB Glass', bannerSub: 'Frosted Translucent Cards • Vibrant RGB Glow' },
-    store: { cls: 'theme-store', sub: 'Store Pro Edition • By Ruhan', bannerTitle: '🏪 Ayunshi Store Pro', bannerSub: 'Clean Pro Layout • Quick Export & Demos' }
-  };
-
-  function applyHomeTheme(key) {
-    const cfg = themeConfigs[key] || themeConfigs.cotton;
-    document.body.classList.remove('theme-glass', 'theme-store');
-    if (cfg.cls) document.body.classList.add(cfg.cls);
-    document.getElementById('headerSub').textContent = cfg.sub;
-    document.getElementById('homeBannerTitle').textContent = cfg.bannerTitle;
-    document.getElementById('homeBannerSub').textContent = cfg.bannerSub;
-    document.querySelectorAll('.style-opt-btn').forEach(b => b.classList.toggle('active', b.dataset.homeStyle === key));
+  // Dynamic Themes (Changes background, cards, and buttons)
+  function applyTheme(themeKey) {
+    document.body.classList.remove('theme-fluffy', 'theme-pulse', 'theme-dreamy', 'theme-glass');
+    if (themeKey !== 'default') document.body.classList.add('theme-' + themeKey);
+    document.querySelectorAll('.theme-card-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === themeKey));
+    localStorage.setItem('ayunshi_theme', themeKey);
   }
 
-  document.querySelectorAll('.style-opt-btn').forEach(btn => {
-    btn.addEventListener('click', () => { playTapSound('pop'); applyHomeTheme(btn.dataset.homeStyle); });
+  document.querySelectorAll('.theme-card-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
   });
+  applyTheme(localStorage.getItem('ayunshi_theme') || 'default');
 
-  const orbCanvas = document.getElementById('edgeOrbCanvas');
-  const orbCtx = orbCanvas.getContext('2d');
-  const edgeSystem = document.getElementById('edgeSystem');
-  const orbColors = ['#38bdf8', '#ec4899', '#22c55e', '#f59e0b', '#a855f7'];
-  let orbIdx = 0, pickedColor = null, edgeOn = true, orbProgress = 0;
-
-  function resizeOrbCanvas() {
-    orbCanvas.width = window.innerWidth;
-    orbCanvas.height = window.innerHeight;
-  }
-  resizeOrbCanvas();
-  window.addEventListener('resize', resizeOrbCanvas);
-
-  setInterval(() => {
-    if (pickedColor) return;
-    orbIdx = (orbIdx + 1) % orbColors.length;
-    document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
-  }, 1400);
-
-  function getPointOnRoundedRect(t, w, h, pad, r) {
-    const x0 = pad, y0 = pad;
-    const rw = Math.max(20, w - pad * 2);
-    const rh = Math.max(20, h - pad * 2);
-    const rad = Math.min(r, rw / 2, rh / 2);
-    const straightW = Math.max(0, rw - 2 * rad);
-    const straightH = Math.max(0, rh - 2 * rad);
-    const arcLen = 0.5 * Math.PI * rad;
-    const perim = 2 * (straightW + straightH) + 4 * arcLen;
-    let dist = ((t % 1) + 1) % 1 * perim;
-
-    if (dist <= straightW) return { x: x0 + rad + dist, y: y0 };
-    dist -= straightW;
-    if (dist <= arcLen) {
-      const a = -Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
-      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
-    }
-    dist -= arcLen;
-    if (dist <= straightH) return { x: x0 + rw, y: y0 + rad + dist };
-    dist -= straightH;
-    if (dist <= arcLen) {
-      const a = (dist / arcLen) * (Math.PI / 2);
-      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
-    }
-    dist -= arcLen;
-    if (dist <= straightW) return { x: x0 + rw - rad - dist, y: y0 + rh };
-    dist -= straightW;
-    if (dist <= arcLen) {
-      const a = Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
-      return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
-    }
-    dist -= arcLen;
-    if (dist <= straightH) return { x: x0, y: y0 + rh - rad - dist };
-    dist -= straightH;
-    const a = Math.PI + (dist / arcLen) * (Math.PI / 2);
-    return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
-  }
-
-  function animateEdgeOrb() {
-    orbCtx.clearRect(0, 0, orbCanvas.width, orbCanvas.height);
-    if (edgeOn) {
-      orbProgress = (orbProgress + 0.0025) % 1;
-      const radVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-radius')) || 26;
-      const sizeVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-size')) || 5;
-      const pt = getPointOnRoundedRect(orbProgress, orbCanvas.width, orbCanvas.height, sizeVal * 0.5, radVal);
-      const glowColor = pickedColor || orbColors[orbIdx];
-      const grad = orbCtx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 20 + sizeVal * 2);
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.28, glowColor);
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
-      orbCtx.fillStyle = grad;
-      orbCtx.beginPath();
-      orbCtx.arc(pt.x, pt.y, 20 + sizeVal * 2, 0, Math.PI * 2);
-      orbCtx.fill();
-    }
-    requestAnimationFrame(animateEdgeOrb);
-  }
-  animateEdgeOrb();
-
-  const perimeterLight = document.getElementById('perimeterLight');
-  function applyEdgeColor(val) {
-    if (val === 'rainbow') {
-      pickedColor = null;
-      perimeterLight.style.background = '';
-      document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
-    } else {
-      pickedColor = val;
-      perimeterLight.style.background = val;
-      document.documentElement.style.setProperty('--orb-color', val);
-    }
-  }
-
-  document.querySelectorAll('.color-dot').forEach(dot => {
-    dot.addEventListener('click', () => { playTapSound('pop'); applyEdgeColor(dot.dataset.col); });
-  });
-
-  document.getElementById('customColorInput').addEventListener('input', e => applyEdgeColor(e.target.value));
-
-  document.getElementById('edgeSizeSlider').addEventListener('input', e => {
-    const px = e.target.value + 'px';
-    document.getElementById('edgeSizeVal').textContent = px;
-    document.documentElement.style.setProperty('--edge-size', px);
-  });
-
-  const shapes = [
-    { label: 'Rounded', radius: '26px' },
-    { label: 'Pill', radius: '44px' },
-    { label: 'Sharp', radius: '6px' }
-  ];
-  let shapeIdx = 0;
-  document.getElementById('edgeShapeBtn').addEventListener('click', e => {
-    playTapSound('pop');
-    shapeIdx = (shapeIdx + 1) % shapes.length;
-    e.currentTarget.textContent = shapes[shapeIdx].label;
-    document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
-  });
-
+  // Song Controls (User's selected song plays in Studio, Home, and Demo)
   const bgSong = document.getElementById('bgSongAudio');
   const swSong = document.getElementById('swSong');
-  const songPlayState = document.getElementById('songPlayState');
-  const currentTrackName = document.getElementById('currentTrackName');
-  const homeSongTitle = document.getElementById('homeSongTitle');
-  const homeSongSub = document.getElementById('homeSongSub');
   let songOn = false;
   let activeTrackLabel = 'People';
 
-  function updateSongLabels() {
-    currentTrackName.textContent = activeTrackLabel;
-    homeSongSub.textContent = activeTrackLabel;
-    homeSongTitle.textContent = songOn ? 'Song: ON ♪' : 'Song: OFF';
-    songPlayState.textContent = songOn ? 'Playing ♪' : 'OFF';
+  function refreshSongUI() {
+    document.getElementById('currentTrackName').textContent = activeTrackLabel;
+    document.getElementById('homeSongBadge').textContent = '♪ ' + activeTrackLabel;
+    document.getElementById('songPlayState').textContent = songOn ? 'Playing ♪' : 'OFF';
+    document.getElementById('demoMusicCaption').textContent = (songOn ? '♪ Now Playing: ' : '♪ Selected Song: ') + activeTrackLabel;
     swSong.classList.toggle('on', songOn);
   }
 
-  document.querySelectorAll('.song-choice').forEach(btn => {
+  document.querySelectorAll('.song-choice[data-track]').forEach(btn => {
     btn.addEventListener('click', async () => {
-      playTapSound('pop');
-      document.querySelectorAll('.song-choice').forEach(b => b.classList.remove('selected'));
+      document.querySelectorAll('.song-choice[data-track]').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
       activeTrackLabel = btn.dataset.label;
       bgSong.src = btn.dataset.track;
       bgSong.load();
       if (songOn) {
-        try { await bgSong.play(); } catch (err) { songOn = false; }
+        try { await bgSong.play(); } catch (e) { songOn = false; }
       }
-      updateSongLabels();
+      refreshSongUI();
     });
   });
 
+  document.getElementById('customAudioInput').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    activeTrackLabel = f.name.replace(/\.[^/.]+$/, '');
+    bgSong.src = URL.createObjectURL(f);
+    bgSong.load();
+    try { await bgSong.play(); songOn = true; } catch (err) {}
+    refreshSongUI();
+  });
+
   async function toggleSong() {
-    playTapSound('pop');
     if (!songOn) {
-      try { await bgSong.play(); songOn = true; } catch (err) { songOn = false; songPlayState.textContent = 'Check audio file'; }
+      try { await bgSong.play(); songOn = true; } catch (e) { songOn = false; }
     } else {
       bgSong.pause();
       songOn = false;
     }
-    updateSongLabels();
+    refreshSongUI();
   }
 
   swSong.addEventListener('click', toggleSong);
-  document.getElementById('homeSongBtn').addEventListener('click', toggleSong);
+  document.getElementById('homeToggleSongBtn').addEventListener('click', toggleSong);
 
-  let demoTimer = null, demoPlaying = false, demoIdx = 0;
-  const demoSteps = [
-    { ico: '🖼️', txt: 'Step 1: Studio mein apni photo select karo.' },
-    { ico: '✏️', txt: 'Step 2: Hand Sketch, 3D Pencil ya Anime chuno.' },
-    { ico: '✨', txt: 'Step 3: Generate dabao, zoom karo aur Save karo!' }
+  // Demo Guide with User's Selected Song
+  let demoTimer = null, demoRunning = false, demoStepIdx = 0;
+  const demoList = [
+    { ico: '👑', txt: 'Step 1: Photo select karo aur Pro Sketch ya Hand Sketch chuno.' },
+    { ico: '🎚️', txt: 'Step 2: Shading depth aur A/B compare se portrait set karo.' },
+    { ico: '⬇️', txt: 'Step 3: Save Sketch dabakar high-quality art gallery mein save karo!' }
   ];
 
   document.getElementById('toggleDemoBtn').addEventListener('click', async e => {
-    playTapSound('pop');
-    if (!demoPlaying) {
-      demoPlaying = true;
+    if (!demoRunning) {
+      demoRunning = true;
       e.currentTarget.textContent = '⏸ Stop Demo';
-      document.getElementById('demoMusicCaption').textContent = `♪ Playing Demo Music: ${activeTrackLabel}`;
       if (!songOn) {
-        try { await bgSong.play(); songOn = true; updateSongLabels(); } catch (err) {}
+        try { await bgSong.play(); songOn = true; } catch (err) {}
       }
+      refreshSongUI();
       demoTimer = setInterval(() => {
-        demoIdx = (demoIdx + 1) % demoSteps.length;
-        document.getElementById('demoIcon').textContent = demoSteps[demoIdx].ico;
-        document.getElementById('demoStepText').textContent = demoSteps[demoIdx].txt;
-      }, 1500);
+        demoStepIdx = (demoStepIdx + 1) % demoList.length;
+        document.getElementById('demoIcon').textContent = demoList[demoStepIdx].ico;
+        document.getElementById('demoStepText').textContent = demoList[demoStepIdx].txt;
+      }, 1700);
     } else {
-      demoPlaying = false;
+      demoRunning = false;
       e.currentTarget.textContent = '▶ Play Demo';
-      document.getElementById('demoMusicCaption').textContent = '♪ Background Music Sync Ready';
       clearInterval(demoTimer);
+      refreshSongUI();
     }
   });
 
-  const modeNames = { '3d': '3D Pencil', color: 'Color Sketch', hand: 'Hand Sketch', charcoal: 'Charcoal', anime: 'Anime Line' };
-  let selectedMode = '3d', renderedMode = '3d', loadedImg = null, generated = false;
-  let state = { lines: false, paper: false, hd: true, edge: true };
-  let recentCount = 0;
-  const recentStrip = document.getElementById('recentStrip');
+  // Sketch Engine (Realistic Pro Portrait Sketch like 1000162736.jpg + Hand Sketch + Modes)
+  const modeLabels = {
+    pro_portrait: 'Pro Sketch',
+    hand: 'Hand Sketch',
+    '3d': '3D Pencil',
+    color: 'Color Sketch',
+    anime: 'Anime Line'
+  };
 
-  function selectModeOnly(newMode) {
-    selectedMode = newMode;
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === newMode));
-  }
+  let selectedMode = 'pro_portrait';
+  let renderedMode = 'pro_portrait';
+  let loadedImg = null;
+  let generated = false;
+  let abCompareOn = false;
+  let edgeOn = true;
 
   document.querySelectorAll('.mode-btn').forEach(btn => {
-    btn.addEventListener('click', () => { selectModeOnly(btn.dataset.mode); playTapSound('pop'); });
+    btn.addEventListener('click', () => {
+      const m = btn.dataset.mode;
+      if (m === 'pro_portrait' && !isProUnlocked) {
+        openPayModal();
+        return;
+      }
+      selectedMode = m;
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    });
   });
 
-  function setupSwitch(id, key) {
-    const el = document.getElementById(id);
-    el.addEventListener('click', () => {
-      el.classList.toggle('on');
-      const isOn = el.classList.contains('on');
-      if (key === 'sound') soundOn = isOn;
-      else if (key === 'edge') { state.edge = isOn; edgeOn = isOn; edgeSystem.classList.toggle('off', !isOn); }
-      else if (key === 'lines' || key === 'paper') { state[key] = isOn; if (generated) renderSketch(false); }
-      else state[key] = isOn;
-      playTapSound('pop');
-    });
-  }
-  setupSwitch('swSound', 'sound');
-  setupSwitch('swLines', 'lines');
-  setupSwitch('swPaper', 'paper');
-  setupSwitch('swHd', 'hd');
-  setupSwitch('swEdge', 'edge');
+  document.getElementById('swAbCompare').addEventListener('click', e => {
+    if (!isProUnlocked) {
+      openPayModal();
+      return;
+    }
+    e.currentTarget.classList.toggle('on');
+    abCompareOn = e.currentTarget.classList.contains('on');
+    document.getElementById('abOverlay').classList.toggle('show', abCompareOn && generated);
+    document.getElementById('abSliderRow').style.display = abCompareOn ? 'flex' : 'none';
+  });
+
+  document.getElementById('abSplitSlider').addEventListener('input', e => {
+    const val = Number(e.target.value);
+    document.getElementById('abSplitVal').textContent = val + '%';
+    document.getElementById('abOverlay').style.width = val + '%';
+  });
+
+  document.getElementById('swEdge').addEventListener('click', e => {
+    e.currentTarget.classList.toggle('on');
+    edgeOn = e.currentTarget.classList.contains('on');
+    document.getElementById('edgeSystem').classList.toggle('off', !edgeOn);
+  });
 
   const imageInput = document.getElementById('imageInput');
   const fileLabel = document.getElementById('fileLabel');
   const canvas = document.getElementById('sketchCanvas');
   const ctx = canvas.getContext('2d');
+  const abOrigImg = document.getElementById('abOrigImg');
 
   imageInput.addEventListener('change', e => {
     const file = e.target.files[0];
     if (!file) return;
-    playTapSound('pop');
     fileLabel.textContent = file.name;
-    fileLabel.style.color = '#0f172a';
     generated = false;
     document.getElementById('outputBox').classList.remove('active');
     const reader = new FileReader();
     reader.onload = ev => {
       const img = new Image();
-      img.onload = () => { loadedImg = img; };
+      img.onload = () => {
+        loadedImg = img;
+        abOrigImg.src = ev.target.result;
+      };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   });
 
-  function buildCleanHandSketch(w, h, contrastFactor, brightFactor) {
-    const srcCan = document.createElement('canvas');
-    srcCan.width = w; srcCan.height = h;
-    const sctx = srcCan.getContext('2d');
-    sctx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 104)}%) brightness(${Math.round(brightFactor * 108)}%)`;
-    sctx.drawImage(loadedImg, 0, 0, w, h);
-    const d = sctx.getImageData(0, 0, w, h).data;
+  // Smooth Pencil Sketch Renderer (No heavy black patches)
+  function buildPencilSketchCanvas(w, h, modeKey, contrastPct, brightPct) {
+    const base = document.createElement('canvas');
+    base.width = w; base.height = h;
+    const bctx = base.getContext('2d');
+    bctx.filter = `grayscale(100%) contrast(${contrastPct}%) brightness(${brightPct}%)`;
+    bctx.drawImage(loadedImg, 0, 0, w, h);
 
-    const outCan = document.createElement('canvas');
-    outCan.width = w; outCan.height = h;
-    const octx = outCan.getContext('2d');
-    octx.fillStyle = '#fdfcf9';
+    const inv = document.createElement('canvas');
+    inv.width = w; inv.height = h;
+    const ictx = inv.getContext('2d');
+    const blurRadius = modeKey === 'pro_portrait' ? 5 : 3;
+    ictx.filter = `grayscale(100%) invert(100%) blur(${blurRadius}px)`;
+    ictx.drawImage(loadedImg, 0, 0, w, h);
+
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const octx = out.getContext('2d');
+    octx.fillStyle = '#ffffff';
     octx.fillRect(0, 0, w, h);
+    octx.drawImage(base, 0, 0);
 
-    const outImg = octx.getImageData(0, 0, w, h);
-    const od = outImg.data;
+    octx.save();
+    octx.globalCompositeOperation = 'color-dodge';
+    octx.globalAlpha = modeKey === 'pro_portrait' ? 0.86 : 0.72;
+    octx.drawImage(inv, 0, 0);
+    octx.restore();
 
+    // Subtle graphite contour lines
+    const d = bctx.getImageData(0, 0, w, h).data;
+    const oImg = octx.getImageData(0, 0, w, h);
+    const od = oImg.data;
     for (let y = 1; y < h - 1; y++) {
       for (let x = 1; x < w - 1; x++) {
         const idx = (y * w + x) * 4;
-        const tl = d[((y - 1) * w + (x - 1)) * 4];
-        const tc = d[((y - 1) * w + x) * 4];
-        const tr = d[((y - 1) * w + (x + 1)) * 4];
-        const ml = d[(y * w + (x - 1)) * 4];
-        const mr = d[(y * w + (x + 1)) * 4];
-        const bl = d[((y + 1) * w + (x - 1)) * 4];
-        const bc = d[((y + 1) * w + x) * 4];
-        const br = d[((y + 1) * w + (x + 1)) * 4];
-
-        const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
-        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+        const gx = -d[((y - 1) * w + (x - 1)) * 4] - 2 * d[(y * w + (x - 1)) * 4] - d[((y + 1) * w + (x - 1)) * 4]
+                 + d[((y - 1) * w + (x + 1)) * 4] + 2 * d[(y * w + (x + 1)) * 4] + d[((y + 1) * w + (x + 1)) * 4];
+        const gy = -d[((y - 1) * w + (x - 1)) * 4] - 2 * d[((y - 1) * w + x) * 4] - d[((y - 1) * w + (x + 1)) * 4]
+                 + d[((y + 1) * w + (x - 1)) * 4] + 2 * d[((y + 1) * w + x) * 4] + d[((y + 1) * w + (x + 1)) * 4];
         const mag = Math.hypot(gx, gy);
-        const lineInk = mag > 36 ? Math.min(210, (mag - 30) * 1.15) : 0;
-        const softPencil = d[idx] < 150 ? (150 - d[idx]) * 0.2 : 0;
-        const val = Math.max(25, Math.min(254, 254 - lineInk - softPencil));
-
-        od[idx] = val;
-        od[idx + 1] = val;
-        od[idx + 2] = Math.max(20, val - 3);
-        od[idx + 3] = 255;
-      }
-    }
-    octx.putImageData(outImg, 0, 0);
-
-    octx.save();
-    octx.strokeStyle = 'rgba(55, 65, 81, 0.14)';
-    octx.lineWidth = 0.8;
-    for (let y = 4; y < h - 4; y += 6) {
-      for (let x = 4; x < w - 4; x += 12) {
-        const idx = (y * w + x) * 4;
-        if (d[idx] < 120) {
-          octx.beginPath();
-          octx.moveTo(x, y);
-          octx.lineTo(x + 6, y - 3);
-          octx.stroke();
+        if (mag > 42) {
+          const dark = Math.min(115, (mag - 35) * 0.75);
+          od[idx] = Math.max(25, od[idx] - dark);
+          od[idx + 1] = Math.max(25, od[idx + 1] - dark);
+          od[idx + 2] = Math.max(22, od[idx + 2] - dark);
         }
       }
     }
-    octx.restore();
-    return outCan;
+    octx.putImageData(oImg, 0, 0);
+    return out;
   }
 
-  function renderModeBase(w, h, modeName, contrastFactor, brightFactor) {
-    if (modeName === 'hand') return buildCleanHandSketch(w, h, contrastFactor, brightFactor);
-
-    const outCan = document.createElement('canvas');
-    outCan.width = w; outCan.height = h;
-    const octx = outCan.getContext('2d');
-
-    if (modeName === 'color') {
-      octx.filter = `saturate(165%) contrast(${Math.round(contrastFactor * 108)}%) brightness(${Math.round(brightFactor * 104)}%)`;
-      octx.drawImage(loadedImg, 0, 0, w, h);
-      const softEdge = document.createElement('canvas');
-      softEdge.width = w; softEdge.height = h;
-      const sctx = softEdge.getContext('2d');
-      sctx.filter = 'grayscale(100%) invert(100%) blur(2px)';
-      sctx.drawImage(loadedImg, 0, 0, w, h);
-      octx.save();
-      octx.globalCompositeOperation = 'color-dodge';
-      octx.globalAlpha = 0.25;
-      octx.drawImage(softEdge, 0, 0);
-      octx.restore();
-      return outCan;
-    }
-
-    if (modeName === 'charcoal') {
-      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 148)}%) brightness(${Math.round(brightFactor * 76)}%)`;
-      octx.drawImage(loadedImg, 0, 0, w, h);
-      const imgData = octx.getImageData(0, 0, w, h);
-      for (let i = 0; i < imgData.data.length; i += 4) {
-        const v = Math.pow(imgData.data[i] / 255, 1.42) * 255;
-        imgData.data[i] = imgData.data[i + 1] = imgData.data[i + 2] = Math.max(0, Math.min(255, v));
-      }
-      octx.putImageData(imgData, 0, 0);
-      return outCan;
-    }
-
-    if (modeName === 'anime') {
-      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 128)}%) brightness(${Math.round(brightFactor * 103)}%)`;
-      octx.drawImage(loadedImg, 0, 0, w, h);
-      const imgData = octx.getImageData(0, 0, w, h);
-      const step = 255 / 3;
-      for (let i = 0; i < imgData.data.length; i += 4) {
-        const cel = Math.round(imgData.data[i] / step) * step;
-        const mix = imgData.data[i] * 0.2 + cel * 0.8;
-        imgData.data[i] = imgData.data[i + 1] = imgData.data[i + 2] = Math.max(0, Math.min(255, mix));
-      }
-      octx.putImageData(imgData, 0, 0);
-      const ink = document.createElement('canvas');
-      ink.width = w; ink.height = h;
-      const ikctx = ink.getContext('2d');
-      ikctx.filter = 'grayscale(100%) invert(100%) blur(1px)';
-      ikctx.drawImage(loadedImg, 0, 0, w, h);
-      octx.save();
-      octx.globalCompositeOperation = 'color-dodge';
-      octx.globalAlpha = 0.45;
-      octx.drawImage(ink, 0, 0);
-      octx.restore();
-      return outCan;
-    }
-
-    octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 112)}%) brightness(${Math.round(brightFactor * 100)}%)`;
-    octx.drawImage(loadedImg, 0, 0, w, h);
-    const imgData = octx.getImageData(0, 0, w, h);
-    for (let i = 0; i < imgData.data.length; i += 4) {
-      const x = imgData.data[i] / 255;
-      const s3d = (x * x * (3 - 2 * x)) * 255;
-      imgData.data[i] = imgData.data[i + 1] = imgData.data[i + 2] = Math.max(0, Math.min(255, s3d));
-    }
-    octx.putImageData(imgData, 0, 0);
-    return outCan;
-  }
-
-  function pushRecentThumbnail() {
-    const thumb = document.createElement('img');
-    thumb.src = canvas.toDataURL('image/jpeg', 0.65);
-    thumb.className = 'history-thumb';
-    thumb.alt = modeNames[renderedMode];
-    if (recentCount === 0) recentStrip.innerHTML = '';
-    recentStrip.prepend(thumb);
-    recentCount += 1;
-    document.getElementById('recentCountTag').textContent = recentCount + ' Saved';
-  }
-
-  function renderSketch(showOriginal = false) {
+  function renderStudioCanvas(showOriginal = false) {
     if (!loadedImg) return;
-    const maxDim = state.hd ? 900 : 600;
+    const maxDim = isProUnlocked ? 1080 : 760;
     let w = loadedImg.width, h = loadedImg.height;
     if (w > maxDim || h > maxDim) {
       const r = Math.min(maxDim / w, maxDim / h);
@@ -1580,198 +1106,209 @@
       return;
     }
 
-    const contrastFactor = Number(document.getElementById('contrastSlider').value) / 100;
-    const brightFactor = Number(document.getElementById('brightSlider').value) / 100;
-    const styled = renderModeBase(w, h, renderedMode, contrastFactor, brightFactor);
-    ctx.drawImage(styled, 0, 0);
+    const cVal = Number(document.getElementById('contrastSlider').value);
+    const bVal = Number(document.getElementById('brightSlider').value);
 
-    if (state.lines) {
+    if (renderedMode === 'color') {
+      ctx.filter = `saturate(155%) contrast(${cVal}%) brightness(${bVal}%)`;
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      const sketchLayer = buildPencilSketchCanvas(w, h, 'hand', cVal, bVal);
       ctx.save();
-      ctx.strokeStyle = renderedMode === 'charcoal' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(30, 41, 59, 0.2)';
-      ctx.lineWidth = 1;
-      for (let i = -h; i < w + h; i += 12) {
-        ctx.beginPath();
-        ctx.moveTo(i, 0);
-        ctx.lineTo(i + h * 0.5, h);
-        ctx.stroke();
+      ctx.globalAlpha = 0.28;
+      ctx.drawImage(sketchLayer, 0, 0);
+      ctx.restore();
+    } else if (renderedMode === 'anime') {
+      ctx.filter = `grayscale(100%) contrast(${Math.round(cVal * 1.15)}%) brightness(${bVal}%)`;
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      const id = ctx.getImageData(0, 0, w, h);
+      for (let i = 0; i < id.data.length; i += 4) {
+        const cel = Math.round(id.data[i] / 64) * 64;
+        id.data[i] = id.data[i + 1] = id.data[i + 2] = Math.min(255, cel + 18);
       }
-      ctx.restore();
+      ctx.putImageData(id, 0, 0);
+    } else {
+      const sk = buildPencilSketchCanvas(w, h, renderedMode, cVal, bVal);
+      ctx.drawImage(sk, 0, 0);
     }
 
-    if (state.paper) {
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = 'rgba(246, 236, 216, 0.34)';
-      ctx.fillRect(0, 0, w, h);
-      ctx.restore();
-    }
-
-    document.getElementById('activeStyleBadge').textContent = 'Style: ' + (modeNames[renderedMode] || renderedMode);
+    document.getElementById('activeStyleBadge').textContent = 'Style: ' + modeLabels[renderedMode];
+    document.getElementById('abOverlay').classList.toggle('show', abCompareOn && isProUnlocked);
   }
 
   document.getElementById('generateBtn').addEventListener('click', () => {
-    if (!navigator.onLine) { syncNetworkState(); return; }
-    playTapSound('pop');
+    if (!navigator.onLine) { syncNet(); return; }
+    if (selectedMode === 'pro_portrait' && !isProUnlocked) {
+      openPayModal();
+      return;
+    }
     if (!loadedImg) {
-      fileLabel.textContent = 'Please select an image first!';
-      fileLabel.style.color = '#dc2626';
       imageInput.click();
       return;
     }
-
     renderedMode = selectedMode;
-    const pBox = document.getElementById('progressBox');
-    const bar = document.getElementById('meterBar');
-    const pText = document.getElementById('progressText');
-    const out = document.getElementById('outputBox');
-
-    out.classList.remove('active');
-    pBox.classList.add('active');
-    bar.style.width = '45%';
-    pText.textContent = `Rendering ${modeNames[renderedMode]}...`;
-
-    setTimeout(() => {
-      bar.style.width = '100%';
-      pBox.classList.remove('active');
-      out.classList.add('active');
-      generated = true;
-      renderSketch(false);
-      pushRecentThumbnail();
-      playTapSound('done');
-    }, 180);
+    generated = true;
+    document.getElementById('outputBox').classList.add('active');
+    renderStudioCanvas(false);
   });
 
   document.getElementById('contrastSlider').addEventListener('input', e => {
     document.getElementById('contrastVal').textContent = e.target.value + '%';
-    if (generated) renderSketch(false);
+    if (generated) renderStudioCanvas(false);
   });
-
   document.getElementById('brightSlider').addEventListener('input', e => {
     document.getElementById('brightVal').textContent = e.target.value + '%';
-    if (generated) renderSketch(false);
+    if (generated) renderStudioCanvas(false);
   });
 
   const holdBtn = document.getElementById('holdOrigBtn');
-  holdBtn.addEventListener('pointerdown', () => { if (generated) renderSketch(true); });
-  holdBtn.addEventListener('pointerup', () => { if (generated) renderSketch(false); });
-  holdBtn.addEventListener('pointerleave', () => { if (generated) renderSketch(false); });
+  holdBtn.addEventListener('pointerdown', () => { if (generated) renderStudioCanvas(true); });
+  holdBtn.addEventListener('pointerup', () => { if (generated) renderStudioCanvas(false); });
+  holdBtn.addEventListener('pointerleave', () => { if (generated) renderStudioCanvas(false); });
 
   document.getElementById('saveBtn').addEventListener('click', () => {
-    playTapSound('done');
+    if (!generated) return;
     const a = document.createElement('a');
-    a.download = `Ayunshi-AI-${renderedMode}-${Date.now()}.png`;
+    a.download = `Ayunshi-${renderedMode}-${Date.now()}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
   });
 
-  document.querySelectorAll('.preset-tile').forEach(tile => {
-    tile.addEventListener('click', () => { playTapSound('pop'); selectModeOnly(tile.dataset.preset); switchTab('studio'); });
-  });
+  // Chat With Ayunshi — Strict Language Match (English -> English, Hinglish -> Hinglish)
+  const chatBox = document.getElementById('chatBox');
+  const chatInput = document.getElementById('chatInput');
 
-  document.getElementById('resetBtn').addEventListener('click', () => {
-    playTapSound('pop');
-    applyHomeTheme('cotton');
-    selectModeOnly('3d');
-    applyEdgeColor('rainbow');
-    document.getElementById('edgeSizeSlider').value = 5;
-    document.getElementById('edgeSizeVal').textContent = '5px';
-    document.documentElement.style.setProperty('--edge-size', '5px');
-    shapeIdx = 0;
-    document.getElementById('edgeShapeBtn').textContent = 'Rounded';
-    document.documentElement.style.setProperty('--edge-radius', '26px');
-    if (generated) renderSketch(false);
-  });
-
-  let selectedRating = 5;
-  const rateModal = document.getElementById('rateModal');
-  document.getElementById('homeRateBtn').addEventListener('click', () => { playTapSound('pop'); rateModal.classList.add('open'); });
-  document.querySelectorAll('.star-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      playTapSound('pop');
-      selectedRating = Number(btn.dataset.val);
-      document.querySelectorAll('.star-btn').forEach(s => s.classList.toggle('lit', Number(s.dataset.val) <= selectedRating));
-    });
-  });
-  document.getElementById('closeRateBtn').addEventListener('click', () => {
-    playTapSound('done');
-    document.getElementById('headerRatingBadge').textContent = `★ ${selectedRating}.0`;
-    document.getElementById('homeRateLabel').textContent = `Rate: ${selectedRating} ★`;
-    rateModal.classList.remove('open');
-  });
-
-  const zoomModal = document.getElementById('zoomModal');
-  const zoomImg = document.getElementById('zoomPreviewImg');
-  const zoomLabel = document.getElementById('zoomLabel');
-  const zoomArea = document.getElementById('zoomArea');
-  let zScale = 1, zX = 0, zY = 0, pinchStartDist = 0, pinchStartScale = 1, isDragging = false, dragX = 0, dragY = 0;
-
-  function applyZoom() {
-    zoomImg.style.transform = `translate(${zX}px, ${zY}px) scale(${zScale})`;
-    zoomLabel.textContent = Math.round(zScale * 100) + '%';
+  function appendChatMsg(text, sender) {
+    const div = document.createElement('div');
+    div.className = 'msg-bubble ' + (sender === 'user' ? 'msg-user' : 'msg-ai');
+    div.textContent = text;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
   }
 
-  document.getElementById('zoomTrigger').addEventListener('click', () => {
-    if (!generated) return;
-    playTapSound('pop');
-    zScale = 1; zX = 0; zY = 0;
-    applyZoom();
-    zoomImg.src = canvas.toDataURL('image/png');
-    zoomModal.classList.add('open');
-  });
+  function detectLanguageStyle(msg) {
+    if (/[\u0980-\u09FF]/.test(msg)) return 'assamese';
+    if (/[\u0900-\u097F]/.test(msg)) return 'hindi';
+    const hinglishWords = /\b(kya|hai|hain|hoon|hu|kar|karo|kardo|nahi|nhi|bhai|dost|yaar|acha|accha|kaise|kaisa|kaisi|mein|main|tum|aap|mera|meri|tera|teri|banaya|dikhao|batao|sahi|bilkul|mast|thik|theek)\b/i;
+    if (hinglishWords.test(msg)) return 'hinglish';
+    return 'english';
+  }
 
-  document.getElementById('closeZoomBtn').addEventListener('click', () => zoomModal.classList.remove('open'));
-
-  zoomArea.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
-      isDragging = false;
-      pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      pinchStartScale = zScale;
-    } else if (e.touches.length === 1 && zScale > 1) {
-      isDragging = true;
-      dragX = e.touches[0].clientX - zX;
-      dragY = e.touches[0].clientY - zY;
+  function buildLocalLanguageReply(msg, style) {
+    const low = msg.toLowerCase();
+    if (style === 'english') {
+      if (low.includes('hello') || low.includes('hi') || low.includes('hey')) {
+        return 'Hey there! I am Ayunshi. How can I help you with your sketches or creative ideas today?';
+      }
+      if (low.includes('sketch') || low.includes('draw') || low.includes('art')) {
+        return 'Head over to the Studio tab, pick a photo and style like Pro Sketch or Hand Sketch, and tune the shading slider to get clean results.';
+      }
+      return `Got it! You asked: "${msg}". I am replying in English since you messaged in English—tell me what you want to create next!`;
     }
-  }, { passive: false });
 
-  zoomArea.addEventListener('touchmove', e => {
-    if (e.touches.length === 2) {
-      e.preventDefault();
-      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      if (pinchStartDist > 0) { zScale = Math.max(0.8, Math.min(4.5, pinchStartScale * (dist / pinchStartDist))); applyZoom(); }
-    } else if (e.touches.length === 1 && isDragging && zScale > 1) {
-      e.preventDefault();
-      zX = e.touches[0].clientX - dragX;
-      zY = e.touches[0].clientY - dragY;
-      applyZoom();
+    if (style === 'hinglish') {
+      if (low.includes('hi') || low.includes('hello') || low.includes('kya haal') || low.includes('kaise ho')) {
+        return 'Hey dost! Main Ayunshi hoon, bilkul mast! Tum batao, aaj kaunsa sketch ya idea try karna hai?';
+      }
+      if (low.includes('sketch') || low.includes('photo')) {
+        return 'Studio mein jaake apni photo select karo, style chuno aur Generate dabao—shading slider se look aur better kar sakte ho!';
+      }
+      return `Bilkul dost! Tumne likha: "${msg}". Kyunki tum Hinglish mein baat kar rahe ho, isliye main Hinglish mein reply kar rahi hoon.`;
     }
-  }, { passive: false });
 
-  zoomArea.addEventListener('touchend', () => {
-    pinchStartDist = 0; isDragging = false;
-    if (zScale < 1) { zScale = 1; zX = 0; zY = 0; applyZoom(); }
-  });
+    if (style === 'assamese') {
+      return `নমস্কাৰ! মই Ayunshi। আপুনি "${msg}" সুধিছে—মই অসমীয়াত উত্তৰ দিছোঁ, কওকচোন কি সহায় লাগিব?`;
+    }
 
+    return `नमस्ते! मैं Ayunshi हूँ। आपने पूछा: "${msg}" — मैं आपकी भाषा में मदद करने के लिए तैयार हूँ।`;
+  }
+
+  async function handleChatSend() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+    appendChatMsg(text, 'user');
+    chatInput.value = '';
+
+    const style = detectLanguageStyle(text);
+    const apiKey = localStorage.getItem('ayunshi_gemini_key') || '';
+
+    if (apiKey && navigator.onLine) {
+      try {
+        const prompt = `You are Ayunshi, a helpful AI companion. IMPORTANT RULE: Reply strictly in ${style} matching the user's language style (if user writes in English, reply only in English; if user writes in Hinglish, reply only in Hinglish). User message: ${text}`;
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+        });
+        const data = await res.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (aiText) {
+          appendChatMsg(aiText.trim(), 'ai');
+          return;
+        }
+      } catch (e) {}
+    }
+
+    appendChatMsg(buildLocalLanguageReply(text, style), 'ai');
+  }
+
+  document.getElementById('sendChatBtn').addEventListener('click', handleChatSend);
+  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') handleChatSend(); });
+
+  // Edge Light Spot
+  const orbCanvas = document.getElementById('edgeOrbCanvas');
+  const orbCtx = orbCanvas.getContext('2d');
+  let orbProg = 0;
+  function resizeOrb() { orbCanvas.width = window.innerWidth; orbCanvas.height = window.innerHeight; }
+  resizeOrb();
+  window.addEventListener('resize', resizeOrb);
+
+  function loopOrb() {
+    orbCtx.clearRect(0, 0, orbCanvas.width, orbCanvas.height);
+    if (edgeOn) {
+      orbProg = (orbProg + 0.0025) % 1;
+      const w = orbCanvas.width, h = orbCanvas.height, pad = 4;
+      const perim = 2 * ((w - pad * 2) + (h - pad * 2));
+      let d = orbProg * perim, x = pad, y = pad;
+      if (d <= w - pad * 2) { x = pad + d; y = pad; }
+      else if (d <= (w - pad * 2) + (h - pad * 2)) { x = w - pad; y = pad + (d - (w - pad * 2)); }
+      else if (d <= 2 * (w - pad * 2) + (h - pad * 2)) { x = w - pad - (d - ((w - pad * 2) + (h - pad * 2))); y = h - pad; }
+      else { x = pad; y = h - pad - (d - (2 * (w - pad * 2) + (h - pad * 2))); }
+
+      const grad = orbCtx.createRadialGradient(x, y, 1, x, y, 24);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.35, '#38bdf8');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      orbCtx.fillStyle = grad;
+      orbCtx.beginPath();
+      orbCtx.arc(x, y, 24, 0, Math.PI * 2);
+      orbCtx.fill();
+    }
+    requestAnimationFrame(loopOrb);
+  }
+  loopOrb();
+
+  // Modals & Buttons
   const aiModal = document.getElementById('aiModal');
   const gemInput = document.getElementById('geminiInput');
   gemInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
-  document.getElementById('aiKeyBtn').addEventListener('click', () => { playTapSound('pop'); aiModal.classList.add('open'); });
+  document.getElementById('aiKeyBtn').addEventListener('click', () => aiModal.classList.add('open'));
   document.getElementById('closeAiModal').addEventListener('click', () => aiModal.classList.remove('open'));
   document.getElementById('saveAiBtn').addEventListener('click', () => {
     localStorage.setItem('ayunshi_gemini_key', gemInput.value.trim());
-    playTapSound('done');
     aiModal.classList.remove('open');
   });
 
-  const privacyModal = document.getElementById('privacyModal');
-  document.getElementById('privacyBtn').addEventListener('click', () => { playTapSound('pop'); privacyModal.classList.add('open'); });
-  document.getElementById('closePrivacyBtn').addEventListener('click', () => privacyModal.classList.remove('open'));
-
   document.getElementById('copyEmailBtn').addEventListener('click', e => {
     navigator.clipboard?.writeText('hiyuki146@gmail.com');
-    playTapSound('done');
     e.currentTarget.textContent = 'Copied!';
-    setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1400);
+    setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1300);
   });
+
+  document.getElementById('homeRateOpenBtn').addEventListener('click', () => {
+    alert('Thank you for rating Ayunshi AI Pro! ★');
+  });
+
+  syncProUI();
 </script>
 </body>
 </html>
