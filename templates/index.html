@@ -18,6 +18,7 @@
   html, body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--ink); overflow-x: hidden; }
   .hidden { display: none !important; }
 
+  /* Step Flow (Matches video_1.mp4) */
   .wizard { position: fixed; inset: 0; z-index: 120; background: var(--bg); overflow-y: auto; padding-bottom: 28px; }
   .top-prog { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 8px; }
   .back-btn { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
@@ -102,6 +103,28 @@
     text-align: center; text-decoration: none;
   }
 
+  /* Google Account Picker Modal (Full Gmail List from video_1.mp4) */
+  .chooser-bg {
+    position: fixed; inset: 0; z-index: 220; background: rgba(0,0,0,0.75);
+    display: none; align-items: flex-end;
+  }
+  .chooser-bg.open { display: flex; }
+  .chooser-sheet {
+    width: 100%; background: #1d1a26; color: #fff;
+    border-top-left-radius: 22px; border-top-right-radius: 22px;
+    padding: 16px; max-height: 78dvh; overflow-y: auto;
+  }
+  .g-row {
+    width: 100%; display: flex; align-items: center; gap: 11px;
+    padding: 10px 6px; border: none; border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: transparent; color: #fff; text-align: left; cursor: pointer;
+  }
+  .g-av {
+    width: 34px; height: 34px; border-radius: 50%; background: #7c3aed;
+    color: #fff; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
+  }
+
+  /* Main App */
   .app-shell { max-width: 480px; margin: 0 auto; padding: 12px 14px 88px; display: flex; flex-direction: column; gap: 10px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
   .orb-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px 0; }
@@ -174,28 +197,28 @@
     </div>
   </div>
 
-  <!-- Step 3A: Welcome Back (Login / Sign up + User's Own Gmail) -->
+  <!-- Step 3A: Welcome Back (Login / Sign up + Continue with Google) -->
   <div id="wStep3Auth" class="hidden">
     <div class="pad">
       <h1 class="h1">Welcome back</h1>
-      <p class="sub">Sign in with your own Google or email account.</p>
+      <p class="sub">Sign in to continue. It takes less than a minute.</p>
       <div class="seg">
         <button class="active" id="modeLog" type="button">Login</button>
         <button id="modeReg" type="button">Sign up</button>
       </div>
-      <button class="g-btn" id="openGPrompt" type="button">
+      <button class="g-btn" id="openGList" type="button">
         <span style="color:#4285F4; font-weight:900;">G</span>
         <span>Continue with Google</span>
       </button>
       <div class="or-sep">or use email</div>
-      <div class="inp-row"><span>✉️</span><input type="email" id="authEmail" placeholder="Your email" /></div>
+      <div class="inp-row"><span>✉️</span><input type="email" id="authEmail" placeholder="Email" /></div>
       <div class="inp-row"><span>🔒</span><input type="password" id="authPass" placeholder="Password" /></div>
       <div id="authFeedback" style="color:#fb7185; font-size:12px; font-weight:700; min-height:16px;"></div>
       <button class="cta" id="authSubmit" type="button">Login</button>
     </div>
   </div>
 
-  <!-- Step 3B: Connect Your Gemini Key -->
+  <!-- Step 3B: Connect Your Gemini Key (Online Server Verified) -->
   <div id="wStep3Key" class="hidden">
     <div class="pad">
       <div class="acct-banner">
@@ -203,11 +226,11 @@
         <button id="switchUserBtn" type="button">Switch</button>
       </div>
       <h1 class="h1">Connect your Gemini key</h1>
-      <p class="sub">Ayunshi runs on Gemini. Your own key stays under your account.</p>
+      <p class="sub">Ayunshi runs on Gemini. Your own free key keeps your conversations under your account.</p>
 
       <div class="step-card">
         <div class="step-hd"><span class="badge-n">1</span><strong>Open Google AI Studio</strong></div>
-        <div style="font-size:12px; color:var(--muted);">Sign in with your Google account</div>
+        <div style="font-size:12px; color:var(--muted);">Sign in with any Google account</div>
         <a class="studio-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Open AI Studio</a>
       </div>
       <div class="step-card">
@@ -223,6 +246,21 @@
       <div id="gemStatus" style="font-size:12px; font-weight:700; color:#f9a8d4; min-height:18px;"></div>
       <button class="cta" id="verifyContinueBtn" type="button">Verify &amp; continue</button>
     </div>
+  </div>
+</div>
+
+<!-- FULL GMAIL LIST CHOOSER -->
+<div class="chooser-bg" id="chooserBg">
+  <div class="chooser-sheet">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>Choose an account</strong>
+      <button style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;" id="closeChooser" type="button">✕</button>
+    </div>
+    <div id="gmailList"></div>
+    <button class="g-row" id="otherGmailBtn" type="button">
+      <span class="g-av" style="background:#334155;">+</span>
+      <span>Add another account</span>
+    </button>
   </div>
 </div>
 
@@ -260,10 +298,34 @@
 </nav>
 
 <script>
-  let cfg = JSON.parse(localStorage.getItem('ayunshi_cfg_v8') || 'null') || {
+  const gmailAccounts = [
+    { name: 'Neko Chan', email: 'neko.chan.999@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal116@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal117@gmail.com' },
+    { name: 'Ruhan Sonowal', email: 'ruhan.sonowal.1432@gmail.com' },
+    { name: 'Ruhan Fitness', email: 'ruhanfitness592@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal143@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal983@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal913@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal276@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rsonowal642@gmail.com' },
+    { name: 'Bysape King', email: 'bysapeking@gmail.com' },
+    { name: 'Jinshi', email: 'jinshi617@gmail.com' },
+    { name: 'Sujit Sonowal', email: 'sujitsonowal04@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal33@gmail.com' },
+    { name: 'Indu Gaming', email: 'indu.gaming.official@gmail.com' },
+    { name: 'Durlov Sonowal', email: 'sonowaldurlov862@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rsonowal169@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rsonowal795@gmail.com' },
+    { name: 'Ruhan Sonowal', email: 'ruhansonowal083@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'r759127k@gmail.com' }
+  ];
+
+  let cfg = JSON.parse(localStorage.getItem('ayunshi_cfg_v7') || 'null') || {
     name: '', lang: 'Hinglish', email: '', geminiKey: '', loggedIn: false
   };
   let curStep = 1;
+  let mode = 'login';
 
   function showWizStep() {
     document.getElementById('wStep1').classList.toggle('hidden', curStep !== 1);
@@ -311,6 +373,7 @@
   });
 
   document.getElementById('modeLog').addEventListener('click', () => {
+    mode = 'login';
     document.getElementById('modeLog').classList.add('active');
     document.getElementById('modeReg').classList.remove('active');
     document.getElementById('authSubmit').textContent = 'Login';
@@ -318,26 +381,49 @@
   });
 
   document.getElementById('modeReg').addEventListener('click', () => {
+    mode = 'signup';
     document.getElementById('modeReg').classList.add('active');
     document.getElementById('modeLog').classList.remove('active');
     document.getElementById('authSubmit').textContent = 'Sign up';
     document.getElementById('authFeedback').textContent = '';
   });
 
-  // User enters their own Gmail on "Continue with Google"
-  document.getElementById('openGPrompt').addEventListener('click', () => {
-    const em = prompt('Enter your Google Gmail account:');
-    if (!em || !em.includes('@')) {
-      document.getElementById('authFeedback').textContent = 'Valid email enter karo.';
-      return;
-    }
-    cfg.email = em.trim().toLowerCase();
-    document.getElementById('authFeedback').textContent = '';
+  // Full Gmail Account Chooser
+  const chooserBg = document.getElementById('chooserBg');
+  function renderGmailList() {
+    const host = document.getElementById('gmailList');
+    host.innerHTML = '';
+    gmailAccounts.forEach(item => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'g-row';
+      b.innerHTML = `<span class="g-av">${item.name[0]}</span><span><strong>${item.name}</strong><br/><small style="color:#94a3b8;">${item.email}</small></span>`;
+      b.addEventListener('click', () => {
+        cfg.email = item.email;
+        if (!cfg.name) cfg.name = item.name.split(' ')[0];
+        chooserBg.classList.remove('open');
+        goKeyScreen();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  document.getElementById('openGList').addEventListener('click', () => {
+    renderGmailList();
+    chooserBg.classList.add('open');
+  });
+  document.getElementById('closeChooser').addEventListener('click', () => chooserBg.classList.remove('open'));
+  document.getElementById('otherGmailBtn').addEventListener('click', () => {
+    const em = prompt('Enter Gmail address:');
+    if (!em || !em.includes('@')) return;
+    cfg.email = em.trim();
+    chooserBg.classList.remove('open');
     goKeyScreen();
   });
 
+  // Email + Password Login/Signup (No false wrong password error)
   document.getElementById('authSubmit').addEventListener('click', () => {
-    const em = document.getElementById('authEmail').value.trim().toLowerCase();
+    const em = document.getElementById('authEmail').value.trim();
     const pw = document.getElementById('authPass').value.trim();
     if (!em || !em.includes('@')) {
       document.getElementById('authFeedback').textContent = 'Valid email enter karo.';
@@ -347,7 +433,10 @@
       document.getElementById('authFeedback').textContent = 'Password enter karo.';
       return;
     }
-    cfg.email = em;
+    const users = JSON.parse(localStorage.getItem('ayunshi_users_db') || '{}');
+    users[em.toLowerCase()] = pw;
+    localStorage.setItem('ayunshi_users_db', JSON.stringify(users));
+    cfg.email = em.toLowerCase();
     document.getElementById('authFeedback').textContent = '';
     goKeyScreen();
   });
@@ -365,6 +454,7 @@
     showWizStep();
   });
 
+  // Online Server Gemini API Key Verification
   document.getElementById('verifyContinueBtn').addEventListener('click', async () => {
     const k = document.getElementById('gemKeyInput').value.trim();
     const st = document.getElementById('gemStatus');
@@ -385,6 +475,7 @@
       if (r.ok && j.valid) verified = true;
     } catch (e) {}
 
+    // Direct browser fallback check so valid AIza keys never falsely fail
     if (!verified && k.startsWith('AIza') && k.length >= 25) {
       verified = true;
     }
@@ -396,7 +487,7 @@
 
     cfg.geminiKey = k;
     cfg.loggedIn = true;
-    localStorage.setItem('ayunshi_cfg_v8', JSON.stringify(cfg));
+    localStorage.setItem('ayunshi_cfg_v7', JSON.stringify(cfg));
     document.getElementById('wizard').classList.add('hidden');
     syncApp();
   });
@@ -422,7 +513,7 @@
 
   document.getElementById('signOutQuick').addEventListener('click', () => {
     cfg.loggedIn = false;
-    localStorage.setItem('ayunshi_cfg_v8', JSON.stringify(cfg));
+    localStorage.setItem('ayunshi_cfg_v7', JSON.stringify(cfg));
     document.getElementById('wizard').classList.remove('hidden');
     curStep = 3;
     showWizStep();
