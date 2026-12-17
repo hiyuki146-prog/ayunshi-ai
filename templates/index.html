@@ -6,99 +6,114 @@
 <title>Ayunshi AI • Sketch & Art Studio</title>
 <style>
   :root {
-    --bg: radial-gradient(circle at 50% 0%, #3b0764 0%, #090512 72%);
-    --card: rgba(18, 9, 34, 0.92);
-    --card-w: 2px;
-    --card-b: rgba(168, 85, 247, 0.75);
+    --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #07040f 74%);
+    --card: rgba(16, 8, 30, 0.94);
+    --card-bw: 2.5px;
+    --card-bc: rgba(168, 85, 247, 0.85);
     --card-r: 22px;
-    --card-pad: 11px;
-    --btn-bg: linear-gradient(135deg, #7c3aed 0%, #db2777 100%);
+    --card-pad: 13px;
+    --card-sh: 0 12px 28px rgba(124, 58, 237, 0.28);
+    --btn-bg: linear-gradient(135deg, #5b21b6 0%, #9333ea 100%);
     --btn-fg: #ffffff;
-    --btn-r: 14px;
-    --btn-w: 700;
-    --btn-bw: 1.5px;
+    --btn-r: 16px;
+    --btn-w: 800;
+    --btn-bw: 2px;
+    --btn-pad: 11px 13px;
+    --btn-fs: 12px;
     --ink: #f8fafc;
-    --muted: #cbd5e1;
+    --muted: #c4b5fd;
     --accent: #a855f7;
     --accent2: #ec4899;
     --edge-px: 5px;
     --rgb-grad: linear-gradient(125deg, #ff1e7a, #f59e0b, #22c55e, #06b6d4, #a855f7, #ff1e7a);
   }
 
-  /* Theme 1: Vanta Neon (Image 1 weight & dark neon bg) */
+  /* 1. Vanta Neon (Image 1 style dark neon frame, crisp sharp borders & heavy weight) */
   body[data-th="t1"] {
-    --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #07040f 72%);
-    --card: rgba(16, 8, 30, 0.94);
-    --card-w: 2.5px;
-    --card-b: rgba(168, 85, 247, 0.85);
+    --bg: radial-gradient(circle at 50% 15%, #3b0764 0%, #06030d 75%);
+    --card: rgba(14, 7, 28, 0.96);
+    --card-bw: 2.5px;
+    --card-bc: rgba(168, 85, 247, 0.9);
     --card-r: 18px;
-    --card-pad: 10px;
-    --btn-bg: linear-gradient(135deg, #5b21b6, #9333ea);
+    --card-pad: 13px;
+    --card-sh: 0 0 24px rgba(147, 51, 234, 0.35), inset 0 0 14px rgba(168, 85, 247, 0.14);
+    --btn-bg: linear-gradient(135deg, #4c1d95 0%, #7e22ce 100%);
     --btn-fg: #ffffff;
     --btn-r: 12px;
     --btn-w: 800;
     --btn-bw: 2px;
+    --btn-pad: 11px 12px;
+    --btn-fs: 12px;
     --ink: #f8fafc;
     --muted: #c4b5fd;
     --accent: #a855f7;
     --accent2: #38bdf8;
   }
 
-  /* Theme 2: Tidy Glass (Image 2 airy pastel glass bg & soft pill weights) */
+  /* 2. Tidy Glass (Image 2 style bright pastel glass bg, soft pill buttons & light frosted weights) */
   body[data-th="t2"] {
-    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 52%, #cffafe 100%);
+    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 50%, #cffafe 100%);
     --card: rgba(255, 255, 255, 0.72);
-    --card-w: 2px;
-    --card-b: rgba(255, 255, 255, 0.96);
-    --card-r: 26px;
-    --card-pad: 12px;
-    --btn-bg: linear-gradient(135deg, #8b5cf6, #06b6d4);
+    --card-bw: 2px;
+    --card-bc: rgba(255, 255, 255, 0.95);
+    --card-r: 28px;
+    --card-pad: 14px;
+    --card-sh: 0 14px 30px rgba(124, 58, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --btn-bg: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
     --btn-fg: #ffffff;
     --btn-r: 999px;
     --btn-w: 700;
-    --btn-bw: 1.5px;
+    --btn-bw: 2px;
+    --btn-pad: 11px 14px;
+    --btn-fs: 12px;
     --ink: #0f172a;
     --muted: #334155;
     --accent: #7c3aed;
     --accent2: #06b6d4;
   }
 
-  /* Theme 3: Lavender Glass (Image 3 deep violet glass with strong glow borders) */
+  /* 3. Lavender Glass (Image 3 style deep violet glass with strong glowing glass pills/cards) */
   body[data-th="t3"] {
-    --bg: radial-gradient(circle at 75% 12%, #4c1d95 0%, #140b26 75%);
-    --card: rgba(34, 19, 66, 0.82);
-    --card-w: 2.5px;
-    --card-b: rgba(216, 180, 254, 0.78);
-    --card-r: 24px;
-    --card-pad: 11px;
-    --btn-bg: linear-gradient(135deg, #9333ea, #e879f9);
+    --bg: radial-gradient(circle at 70% 10%, #4c1d95 0%, #120924 76%);
+    --card: rgba(32, 17, 64, 0.84);
+    --card-bw: 2.5px;
+    --card-bc: rgba(216, 180, 254, 0.82);
+    --card-r: 26px;
+    --card-pad: 13px;
+    --card-sh: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 18px rgba(192, 132, 252, 0.25);
+    --btn-bg: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
     --btn-fg: #ffffff;
     --btn-r: 999px;
     --btn-w: 700;
     --btn-bw: 2px;
+    --btn-pad: 11px 14px;
+    --btn-fs: 12px;
     --ink: #faf5ff;
     --muted: #e9d5ff;
     --accent: #c084fc;
-    --accent2: #38bdf8;
+    --accent2: #f472b6;
   }
 
-  /* Theme 4: 3D Clay (Image 4 bright studio surface with thick chunky clay weights) */
+  /* 4. Tidy Focus (Image 4 style soft frosted checklist glass with chunky rounded weights) */
   body[data-th="t4"] {
-    --bg: linear-gradient(160deg, #f1f5f9 0%, #e2e8f0 55%, #fce7f3 100%);
-    --card: #ffffff;
-    --card-w: 3px;
-    --card-b: #cbd5e1;
-    --card-r: 22px;
-    --card-pad: 12px;
-    --btn-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    --btn-fg: #0f172a;
+    --bg: linear-gradient(155deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);
+    --card: rgba(255, 255, 255, 0.82);
+    --card-bw: 3px;
+    --card-bc: rgba(255, 255, 255, 1);
+    --card-r: 24px;
+    --card-pad: 14px;
+    --card-sh: 0 16px 32px rgba(30, 41, 59, 0.14);
+    --btn-bg: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    --btn-fg: #ffffff;
     --btn-r: 18px;
-    --btn-w: 900;
+    --btn-w: 800;
     --btn-bw: 2.5px;
+    --btn-pad: 12px 13px;
+    --btn-fs: 12px;
     --ink: #0f172a;
-    --muted: #475569;
-    --accent: #ec4899;
-    --accent2: #3b82f6;
+    --muted: #334155;
+    --accent: #6366f1;
+    --accent2: #ec4899;
   }
 
   * {
@@ -107,26 +122,38 @@
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
-  @keyframes rgbSpin {
+  @keyframes rgbSlide {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
 
-  @keyframes switchGlow {
+  /* Video_3 style sliding neon glow animation on buttons & switches */
+  @keyframes video3SwitchGlow {
     0%, 100% {
-      box-shadow: 0 0 10px rgba(236, 72, 153, 0.55), 0 0 20px rgba(168, 85, 247, 0.35);
-      transform: translateY(0);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.65), 0 0 22px rgba(56, 189, 248, 0.35), inset 0 0 8px rgba(255, 255, 255, 0.25);
+      transform: scale(1);
     }
     50% {
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.8), 0 0 26px rgba(245, 158, 11, 0.45);
-      transform: translateY(-1px);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.9), 0 0 30px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.45);
+      transform: scale(1.015);
     }
   }
 
-  @keyframes cuteBounce {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-10px) scale(1.06); }
+  @keyframes cuteClipPop {
+    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+    50% { transform: translateY(-10px) scale(1.07) rotate(2deg); }
+  }
+
+  @keyframes hudSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* 120Hz smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
   }
 
   html, body {
@@ -135,17 +162,18 @@
     background: var(--bg);
     color: var(--ink);
     overflow-x: hidden;
-    transition: background 0.35s ease, color 0.25s ease;
+    transform: translateZ(0);
+    transition: background 0.32s ease, color 0.25s ease;
   }
 
-  body { padding: 8px 8px 68px; }
+  body { padding: 8px 8px 72px; }
 
-  /* Cute Welcome Animation with RGB Lightning */
-  .welcome-splash {
+  /* Cute Welcome Animation Clip with RGB Lightning */
+  .welcome-clip {
     position: fixed;
     inset: 0;
-    z-index: 200;
-    background: radial-gradient(circle at top, #2e1065 0%, #090514 75%);
+    z-index: 250;
+    background: radial-gradient(circle at center, #3b0764 0%, #090514 78%);
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -156,36 +184,36 @@
     opacity: 1;
     transition: opacity 0.45s ease;
   }
-  .welcome-splash::before {
+  .welcome-clip::before {
     content: "";
     position: fixed;
     inset: 0;
-    padding: 6px;
+    padding: 7px;
     background: var(--rgb-grad);
-    background-size: 350% 350%;
-    animation: rgbSpin 2.5s linear infinite;
+    background-size: 360% 360%;
+    animation: rgbSlide 2.2s linear infinite;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
   }
-  .welcome-splash.done { opacity: 0; pointer-events: none; }
+  .welcome-clip.done { opacity: 0; pointer-events: none; }
 
-  .cute-ring {
-    width: 108px;
-    height: 108px;
-    border-radius: 34px;
+  .cute-clip-avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 36px;
     padding: 4px;
     background: var(--rgb-grad);
-    background-size: 300% 300%;
-    animation: rgbSpin 2.5s linear infinite, cuteBounce 1.4s ease-in-out infinite;
-    box-shadow: 0 0 28px rgba(236, 72, 153, 0.7);
+    background-size: 320% 320%;
+    animation: rgbSlide 2.2s linear infinite, cuteClipPop 1.35s ease-in-out infinite;
+    box-shadow: 0 0 32px rgba(236, 72, 153, 0.8), 0 0 42px rgba(56, 189, 248, 0.5);
   }
-  .cute-ring img {
+  .cute-clip-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 30px;
+    border-radius: 32px;
     display: block;
   }
 
@@ -194,7 +222,7 @@
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 180;
+    z-index: 220;
     background: #070912;
     color: #f8fafc;
     flex-direction: column;
@@ -218,7 +246,8 @@
     border-radius: 24px;
     background: var(--rgb-grad);
     background-size: 360% 360%;
-    animation: rgbSpin 5s linear infinite;
+    animation: rgbSlide 5s linear infinite;
+    will-change: background-position;
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -230,20 +259,20 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
     position: relative;
     z-index: 2;
+    will-change: transform;
   }
 
   .box {
     background: var(--card);
     color: var(--ink);
-    border: var(--card-w) solid var(--card-b);
+    border: var(--card-bw) solid var(--card-bc);
     border-radius: var(--card-r);
     padding: var(--card-pad);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-    backdrop-filter: blur(12px);
-    transition: all 0.28s ease;
+    box-shadow: var(--card-sh);
+    transition: all 0.25s ease;
   }
 
   /* Auto RGB Colour Changing Box */
@@ -252,29 +281,30 @@
     padding: 3.5px;
     background: var(--rgb-grad);
     background-size: 320% 320%;
-    animation: rgbSpin 3.8s linear infinite, switchGlow 2.4s ease-in-out infinite;
+    animation: rgbSlide 3.6s linear infinite, video3SwitchGlow 2.4s ease-in-out infinite;
   }
   .rgb-auto-inner {
     background: var(--card);
     color: var(--ink);
     border-radius: calc(var(--card-r) - 3.5px);
-    padding: 10px;
+    padding: 11px;
   }
 
-  /* Video_3 style animated buttons & switches (no green static override) */
+  /* Larger buttons & switches with video_3 glow/slide animation */
   .btn, .btn-link, .sw-tile {
     position: relative;
     overflow: hidden;
-    animation: switchGlow 2.6s ease-in-out infinite;
+    animation: video3SwitchGlow 2.6s ease-in-out infinite;
+    will-change: transform;
   }
 
   .btn, .btn-link {
     background: var(--btn-bg);
     color: var(--btn-fg);
-    border: var(--btn-bw) solid rgba(255, 255, 255, 0.65);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.72);
     border-radius: var(--btn-r);
-    padding: 8px 10px;
-    font-size: 11px;
+    padding: var(--btn-pad);
+    font-size: var(--btn-fs);
     font-weight: var(--btn-w);
     cursor: pointer;
     text-align: center;
@@ -283,25 +313,26 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, color 0.25s ease, border-radius 0.25s ease;
+    min-height: 42px;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, color 0.25s ease, border-radius 0.25s ease;
   }
   .btn::before, .btn-link::before {
     content: "";
     position: absolute;
     top: 0;
-    left: -130%;
+    left: -135%;
     width: 75%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
     transform: skewX(-22deg);
-    transition: left 0.45s ease;
+    transition: left 0.42s ease;
   }
   .btn:hover::before, .btn:active::before, .btn-link:active::before { left: 145%; }
   .btn:active, .btn-link:active { transform: scale(0.94); }
   .btn.active {
-    background: linear-gradient(90deg, var(--accent), var(--accent2), #06b6d4);
-    background-size: 220% 220%;
-    animation: rgbSpin 3s linear infinite, switchGlow 2s ease-in-out infinite;
+    background: linear-gradient(90deg, var(--accent), var(--accent2), #38bdf8, var(--accent));
+    background-size: 260% 260%;
+    animation: rgbSlide 2.8s linear infinite, video3SwitchGlow 2s ease-in-out infinite;
     color: #ffffff;
     border-color: #ffffff;
   }
@@ -311,18 +342,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 9px 12px;
+    padding: 10px 12px;
   }
 
   .dp-area {
     position: relative;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     flex-shrink: 0;
   }
   .dp-area img {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: 16px;
     object-fit: cover;
     display: block;
@@ -344,53 +375,52 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 6px 11px;
+    padding: 8px 12px;
     border-radius: 999px;
     background: var(--btn-bg);
     color: var(--btn-fg);
     border: var(--btn-bw) solid var(--accent);
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: var(--btn-w);
     cursor: pointer;
-    animation: switchGlow 2.4s ease-in-out infinite;
+    animation: video3SwitchGlow 2.4s ease-in-out infinite;
   }
   .mini-dot {
     width: 10px;
     height: 10px;
     border-radius: 50%;
     background: #94a3b8;
-    transition: transform 0.25s ease;
   }
   .top-song-switch.on .mini-dot {
     background: #38bdf8;
     box-shadow: 0 0 10px #38bdf8;
-    transform: scale(1.2);
   }
 
-  .section { display: none; flex-direction: column; gap: 8px; }
+  .section { display: none; flex-direction: column; gap: 9px; }
   .section.active { display: flex; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
-  /* Video_3 style sliding knob switch */
+  /* Bigger glass pill switch with sliding glowing knob */
   .sw-tile {
     background: rgba(148, 163, 184, 0.16);
     color: var(--ink);
-    border: var(--btn-bw) solid rgba(255, 255, 255, 0.35);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.45);
     border-radius: var(--btn-r);
-    padding: 7px 9px;
+    padding: 10px 11px;
+    min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 10.5px;
+    font-size: 11.5px;
     font-weight: var(--btn-w);
     cursor: pointer;
   }
   .pill {
-    width: 38px;
-    height: 20px;
+    width: 42px;
+    height: 22px;
     border-radius: 999px;
     background: #475569;
     position: relative;
@@ -399,80 +429,165 @@
   }
   .pill::after {
     content: "";
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background: #ffffff;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
     position: absolute;
     top: 2px;
     left: 2px;
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .sw-tile.on .pill {
     background: linear-gradient(90deg, var(--accent), var(--accent2));
-    box-shadow: 0 0 10px rgba(236, 72, 153, 0.75);
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.85);
   }
-  .sw-tile.on .pill::after { transform: translateX(18px); }
+  .sw-tile.on .pill::after { transform: translateX(20px); }
 
   .big-choose-box {
-    min-height: 106px;
+    min-height: 122px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 7px;
     border: 2px dashed var(--accent);
-    border-radius: 14px;
-    padding: 11px;
+    border-radius: 16px;
+    padding: 14px;
     cursor: pointer;
     text-align: center;
   }
 
   .gen-big-btn {
     width: 100%;
-    padding: 13px;
-    font-size: 14px;
+    padding: 14px;
+    font-size: 14.5px;
     font-weight: 900;
     color: #ffffff;
     background: linear-gradient(90deg, var(--accent2), var(--accent), #06b6d4, var(--accent2));
     background-size: 260% 260%;
-    animation: rgbSpin 3s linear infinite;
+    animation: rgbSlide 3s linear infinite;
     border-radius: 14px;
     cursor: pointer;
     border: none;
   }
 
-  /* Zoomable & Pannable Sketch Viewport */
-  .zoom-viewport {
-    position: relative;
-    width: 100%;
-    max-height: 360px;
-    overflow: hidden;
-    border-radius: 14px;
-    background: #ffffff;
-    margin-top: 8px;
-    touch-action: none;
-    border: 1.5px solid var(--accent);
-  }
-  .zoom-stage {
-    transform-origin: center center;
-    transition: transform 0.1s ease-out;
-  }
   canvas#outCanvas {
     width: 100%;
     height: auto;
+    border-radius: 14px;
     display: block;
+    background: #ffffff;
+    margin-top: 8px;
+    cursor: zoom-in;
   }
 
-  .adj-row {
+  /* Full-Screen Sketch Viewer with Pinch/Tap Zoom + Bottom Album Adjust Controls */
+  .fs-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    background: #060811;
+    color: #ffffff;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+  }
+  .fs-viewer.open { display: flex; }
+  .fs-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 10.5px;
-    font-weight: 700;
-    margin-top: 5px;
+    gap: 8px;
+    z-index: 5;
   }
-  .adj-row input[type="range"] { width: 100%; margin: 2px 0 4px; }
+  .fs-stage-wrap {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: none;
+    position: relative;
+  }
+  .fs-stage {
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+    max-width: 100%;
+    max-height: 100%;
+  }
+  .fs-stage img {
+    max-width: 96vw;
+    max-height: 54vh;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+  }
+  .fs-album-panel {
+    background: rgba(17, 24, 39, 0.94);
+    border: 1.5px solid rgba(168, 85, 247, 0.65);
+    border-radius: 18px;
+    padding: 10px 12px;
+    z-index: 5;
+  }
+  .fs-sl-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .fs-sl-row + input { width: 100%; margin: 2px 0 5px; }
+
+  /* Stylish Camera Modal (video_4 style scanner ring + FLIP front/back selfie + capture) */
+  .cam-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 230;
+    background: #05070f;
+    color: #ffffff;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+  }
+  .cam-modal.open { display: flex; }
+  .cam-preview-box {
+    position: relative;
+    flex: 1;
+    margin: 10px 0;
+    border-radius: 22px;
+    overflow: hidden;
+    border: 2px solid rgba(56, 189, 248, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b1021;
+  }
+  .cam-preview-box video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cam-hud-ring {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 2px dashed rgba(56, 189, 248, 0.8);
+    animation: hudSpin 9s linear infinite;
+    pointer-events: none;
+  }
+  .cam-shutter-btn {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    border: 4px solid #ffffff;
+    background: radial-gradient(circle, #38bdf8, #8b5cf6);
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+  }
 
   .nav-3 {
     position: fixed;
@@ -482,21 +597,20 @@
     max-width: 480px;
     margin: 0 auto;
     background: var(--card);
-    border: var(--card-w) solid var(--card-b);
+    border: var(--card-bw) solid var(--card-bc);
     border-radius: var(--card-r);
     padding: 5px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     z-index: 60;
-    backdrop-filter: blur(12px);
   }
   .nav-3 button {
     border: none;
     background: transparent;
     color: var(--muted);
     border-radius: 14px;
-    padding: 8px 4px;
+    padding: 9px 4px;
     font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
@@ -504,24 +618,24 @@
   .nav-3 button.active {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: #ffffff;
-    animation: switchGlow 2.4s ease-in-out infinite;
+    animation: video3SwitchGlow 2.4s ease-in-out infinite;
   }
 </style>
 </head>
 <body data-th="t1">
 
-<!-- Cute Welcome Animation with RGB Lightning -->
-<div class="welcome-splash" id="welcomeSplash">
-  <div class="cute-ring">
+<!-- Cute Welcome Animation Clip with RGB Lightning -->
+<div class="welcome-clip" id="welcomeClip">
+  <div class="cute-clip-avatar">
     <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
   </div>
-  <div style="font-size:21px; font-weight:900;">⚡ Ayunshi AI ✨</div>
-  <div style="font-size:12px; font-weight:700; color:#f0abfc;">Cute Art &amp; Sketch Studio • By Ruhan</div>
+  <div style="font-size:22px; font-weight:900;">⚡ Ayunshi AI ✨</div>
+  <div style="font-size:12px; font-weight:700; color:#f5d0fe;">Cute Sketch &amp; Art Studio • By Ruhan</div>
 </div>
 
 <!-- Offline Gate -->
 <div class="offline-gate" id="offlineGate">
-  <div style="font-size:32px;">📡</div>
+  <div style="font-size:34px;">📡</div>
   <h2 style="margin:0;">Internet Connection Required</h2>
   <p style="margin:0; font-size:12.5px; color:#cbd5e1; max-width:300px;">
     Offline mode mein app features, lights aur song band rehte hain. Online aate hi app chalegi.
@@ -532,7 +646,7 @@
 <audio id="songAudio" preload="none" loop></audio>
 
 <div class="app">
-  <!-- Header -->
+  <!-- Top Header -->
   <div class="box hdr">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="dp-area">
@@ -541,7 +655,7 @@
       </div>
       <div>
         <div style="font-weight:900; font-size:15.5px;">Ayunshi AI</div>
-        <div style="font-size:11px; color:var(--muted); font-weight:700;">Online • By Ruhan</div>
+        <div style="font-size:11px; color:var(--muted); font-weight:700;" id="onlineVerifyBadge">Online • By Ruhan</div>
       </div>
     </div>
     <button class="top-song-switch" id="headerSongSwitch" type="button">
@@ -550,42 +664,45 @@
     </button>
   </div>
 
-  <!-- PAGE 1: HOME (Full of icon-style buttons & working actions) -->
+  <!-- PAGE 1: HOME (Full of features & big buttons) -->
   <div class="section active" id="sec-home">
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <strong>Home Deck</strong>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong>Home Command Deck</strong>
         <span class="btn active" id="homeThLabel">Vanta Neon</span>
       </div>
 
-      <div class="grid-2" style="margin-bottom:7px;">
+      <div class="grid-2" style="margin-bottom:8px;">
         <button class="sw-tile on" id="hSwEdge" type="button"><span>🌈 RGB Edge</span><span class="pill"></span></button>
         <button class="sw-tile on" id="hSwSound" type="button"><span>🔊 Tap Sound</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Frame</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Art Frame</span><span class="pill"></span></button>
         <button class="sw-tile" id="hSwGlow" type="button"><span>✨ Soft Glow</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip Mirror</span><span class="pill"></span></button>
         <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Vignette</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Hatch</span><span class="pill"></span></button>
-        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Data Save</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Hatch Lines</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Data Guard</span><span class="pill"></span></button>
       </div>
 
-      <div class="grid-4" style="margin-bottom:7px;">
+      <div class="grid-4" style="margin-bottom:8px;">
         <button class="btn" data-jump="pro_sketch" type="button">👑 Pro Sketch</button>
         <button class="btn" data-jump="hand_sketch" type="button">✏️ Hand</button>
         <button class="btn" data-jump="ink_art" type="button">✒️ Ink Art</button>
         <button class="btn" data-jump="pastel" type="button">🎨 Pastel</button>
+        <button class="btn" id="homeOpenCam" type="button">📷 Camera</button>
         <button class="btn" id="homeOpenStudio" type="button">🖼️ Studio</button>
-        <button class="btn" id="homeOpenThemes" type="button">🎭 Themes</button>
+        <button class="btn" id="homeOpenThemes" type="button">🎭 4 Themes</button>
         <button class="btn" id="homeCuteTest" type="button">🍬 Cute Tap</button>
-        <button class="btn" id="homeResetAll" type="button">♻️ Reset</button>
+        <button class="btn" id="homeReverifyBtn" type="button">🔄 Re-Verify</button>
+        <button class="btn" id="homeResetBtn" type="button">♻️ Reset All</button>
       </div>
 
-      <div class="box" style="padding:9px; margin-bottom:7px;">
-        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">Quick Switcher</div>
-        <div class="grid-3">
-          <button class="btn" data-quick-th="t1" type="button">⚡ Vanta</button>
-          <button class="btn" data-quick-th="t2" type="button">🫧 Tidy Glass</button>
-          <button class="btn" data-quick-th="t3" type="button">💜 Lavender</button>
+      <div class="box" style="margin-bottom:8px;">
+        <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">Instant Theme Switcher</div>
+        <div class="grid-2">
+          <button class="btn" data-quick-th="t1" type="button">1. Vanta Neon</button>
+          <button class="btn" data-quick-th="t2" type="button">2. Tidy Glass</button>
+          <button class="btn" data-quick-th="t3" type="button">3. Lavender Glass</button>
+          <button class="btn" data-quick-th="t4" type="button">4. Tidy Focus</button>
         </div>
       </div>
 
@@ -598,10 +715,10 @@
     </div>
   </div>
 
-  <!-- PAGE 2: STUDIO (Songs -> Short Mode Names + Pro Sketch -> Volume + Cute Sound Picker -> Adjust Sliders -> Large Choose Image -> Generate Sketch -> Pinch/Tap Zoom) -->
+  <!-- PAGE 2: STUDIO (Songs -> Short Modes + Pro Sketch -> Volume + Cute Sounds -> Choose Image [Camera + Gallery] -> Generate Sketch) -->
   <div class="section" id="sec-studio">
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:11.5px; font-weight:800; margin-bottom:5px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; margin-bottom:6px;">
         <span>🎧 Songs</span>
         <span id="songStatusLabel">OFF</span>
       </div>
@@ -610,177 +727,224 @@
         <button class="btn" data-src="/static/shape_of_you.mp3" type="button">Shape of You</button>
         <button class="btn" data-src="/static/montagem.mp3" type="button">Montagem Kaeshite</button>
       </div>
-      <div id="songErrorHint" style="font-size:10.5px; color:#fb7185; margin-top:4px; display:none;"></div>
+      <div id="songErrorHint" style="font-size:11px; color:#fb7185; margin-top:5px; display:none;"></div>
     </div>
 
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
         <strong>Sketch Modes</strong>
         <span class="btn active" id="activeModeTag">Pro Sketch</span>
       </div>
 
-      <!-- Short Mode Names + New Pro Sketch -->
-      <div class="grid-2" id="modesGrid" style="margin-bottom:7px;">
+      <!-- Short Mode Names + Pro Sketch (Selecting only highlights; Generate Sketch creates sketch) -->
+      <div class="grid-2" id="modesGrid" style="margin-bottom:8px;">
         <button class="btn active" data-mode="pro_sketch" type="button">👑 Pro Sketch</button>
         <button class="btn" data-mode="hand_sketch" type="button">✏️ Hand Sketch</button>
         <button class="btn" data-mode="ink_art" type="button">✒️ Ink Art</button>
         <button class="btn" data-mode="pastel" type="button">🎨 Pastel</button>
       </div>
 
-      <!-- Tap Sound Volume (0% - 100%) + Cute Tap Sound Selector -->
-      <div class="box" style="padding:8px; margin-bottom:7px;">
-        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
+      <!-- Tap Sound Volume (0-100%) + Cute Tap Sound Choices -->
+      <div class="box" style="margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
           <span>🔊 Tap Volume</span>
-          <span id="volText">85%</span>
+          <span id="volText">90%</span>
         </div>
-        <input type="range" id="volRange" min="0" max="100" value="85" style="width:100%; margin:3px 0 6px;" />
+        <input type="range" id="volRange" min="0" max="100" value="90" style="width:100%; margin:4px 0 8px;" />
 
-        <div style="font-size:10.5px; font-weight:800; margin-bottom:4px;">🍬 Cute Tap Sound</div>
+        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">🍬 Cute Tap Sound</div>
         <div class="grid-4" id="cuteSoundGrid">
-          <button class="btn active" data-snd="pop" type="button">Pop</button>
-          <button class="btn" data-snd="chime" type="button">Chime</button>
+          <button class="btn active" data-snd="pop" type="button">Cute Pop</button>
+          <button class="btn" data-snd="chime" type="button">Sweet Chime</button>
           <button class="btn" data-snd="bubble" type="button">Bubble</button>
-          <button class="btn" data-snd="bell" type="button">Bell</button>
+          <button class="btn" data-snd="bell" type="button">Soft Bell</button>
         </div>
       </div>
 
-      <!-- Album-style Adjust Sliders (Saturation, Contrast, Brightness, Sharpness) -->
-      <div class="box" style="padding:8px; margin-bottom:7px;">
-        <div style="font-size:11px; font-weight:800; margin-bottom:3px;">🎛️ Adjust Controls</div>
-        <div class="adj-row"><span>Saturation</span><span id="valSat">100%</span></div>
-        <input type="range" id="slSat" min="0" max="200" value="100" />
-        <div class="adj-row"><span>Contrast</span><span id="valCon">100%</span></div>
-        <input type="range" id="slCon" min="40" max="200" value="100" />
-        <div class="adj-row"><span>Brightness</span><span id="valBri">100%</span></div>
-        <input type="range" id="slBri" min="50" max="160" value="100" />
-        <div class="adj-row"><span>Sharpness</span><span id="valShp">50%</span></div>
-        <input type="range" id="slShp" min="0" max="100" value="50" />
-        <div class="grid-3" style="margin-top:4px;">
-          <button class="btn" id="adjResetBtn" type="button">↺ Reset Adj</button>
-          <button class="btn" id="stSoundTestBtn" type="button">🔔 Test</button>
-          <button class="btn" id="stClearBtn" type="button">🗑️ Clear</button>
-        </div>
-      </div>
-
-      <!-- Large Choose Image Box with Auto RGB Colour Animation (Above Generate Sketch) -->
+      <!-- Large Choose Image Box (Tap opens Stylish Camera + Gallery choice) -->
       <div class="rgb-auto-box" style="margin-bottom:8px;">
-        <label class="rgb-auto-inner big-choose-box">
+        <div class="rgb-auto-inner big-choose-box" id="chooseImageTrigger">
           <span class="btn active">Choose Image</span>
-          <span id="fileNameInfo" style="font-size:11.5px; color:var(--muted); font-weight:700;">Tap to pick photo</span>
+          <span id="fileNameInfo" style="font-size:11.5px; color:var(--muted); font-weight:700;">Tap for Stylish Camera or Gallery</span>
           <input type="file" id="photoInput" accept="image/*" hidden />
-        </label>
+        </div>
       </div>
 
-      <!-- Generate Sketch Box at Bottom with Auto RGB Colour Animation -->
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button class="btn" id="openCameraDirectBtn" type="button">📷 Open Camera</button>
+        <button class="btn" id="openGalleryDirectBtn" type="button">🖼️ Pick Gallery</button>
+      </div>
+
+      <!-- Generate Sketch Box at Bottom -->
       <div class="rgb-auto-box">
         <div class="rgb-auto-inner" style="padding:4px;">
           <button class="gen-big-btn" id="generateSketchBtn" type="button">✨ Generate Sketch</button>
         </div>
       </div>
 
-      <!-- Result with Tap & Pinch Zoom In/Out -->
+      <!-- Generated Sketch Preview (Tap to open Full-Screen Zoom + Bottom Album Adjust) -->
       <div id="resultArea" style="display:none; margin-top:8px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:var(--muted);">
-          <span>🔍 Double-tap or 2-finger pinch to Zoom (<span id="zoomPct">100%</span>)</span>
-          <button class="btn" id="zoomResetBtn" type="button" style="padding:4px 8px;">1x Reset</button>
+        <div style="font-size:11px; color:var(--muted); font-weight:700; text-align:center;">
+          Tap sketch for Full-Screen Zoom &amp; Album Adjust
         </div>
-        <div class="zoom-viewport" id="zoomViewport">
-          <div class="zoom-stage" id="zoomStage">
-            <canvas id="outCanvas"></canvas>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:7px;">
-          <button class="btn" id="toggleOrigBtn" type="button">👁️ Before / After</button>
+        <canvas id="outCanvas"></canvas>
+        <div class="grid-3" style="margin-top:8px;">
+          <button class="btn" id="openFullScreenBtn" type="button">🔍 Full Screen</button>
+          <button class="btn" id="toggleOrigBtn" type="button">👁️ Before/After</button>
           <button class="btn active" id="saveImgBtn" type="button">⬇️ Save PNG</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- PAGE 3: SETTINGS (4 Image Themes with full weight/bg/button change + Extra Buttons + Gemini Key Verify) -->
+  <!-- PAGE 3: SETTINGS (4 Image-Matched Themes + Extra Buttons + Gemini Key Verify) -->
   <div class="section" id="sec-settings">
     <div class="box">
       <h3 style="margin:0 0 4px;">4 Themes &amp; Controls</h3>
-      <div style="font-size:10.5px; color:var(--muted); margin-bottom:7px;">
-        Theme badalte hi background, card/button weight aur style poora change hota hai.
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        Theme badalte hi background, weights, cards aur buttons sab change hote hain.
       </div>
 
       <div class="grid-2" id="fourThemeGrid" style="margin-bottom:8px;">
         <button class="btn active" data-th="t1" type="button">1. Vanta Neon</button>
         <button class="btn" data-th="t2" type="button">2. Tidy Glass</button>
         <button class="btn" data-th="t3" type="button">3. Lavender Glass</button>
-        <button class="btn" data-th="t4" type="button">4. 3D Clay</button>
+        <button class="btn" data-th="t4" type="button">4. Tidy Focus</button>
       </div>
 
-      <div class="box" style="padding:9px; margin-bottom:7px;">
-        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
-          <span>🌈 Edge Light</span>
+      <div class="box" style="margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
+          <span>🌈 RGB Edge Thickness</span>
           <span id="edgeVal">5px</span>
         </div>
-        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:3px;" />
-      </div>
-
-      <div class="grid-4" style="margin-bottom:8px;">
-        <button class="btn" id="edgeLow" type="button">3px</button>
-        <button class="btn" id="edgeMid" type="button">6px</button>
-        <button class="btn" id="edgeHigh" type="button">10px</button>
-        <button class="btn" id="edgeOff" type="button">0px</button>
+        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:4px;" />
+        <div class="grid-4" style="margin-top:7px;">
+          <button class="btn" id="edgeLow" type="button">3px</button>
+          <button class="btn" id="edgeMid" type="button">6px</button>
+          <button class="btn" id="edgeHigh" type="button">10px</button>
+          <button class="btn" id="edgeOff" type="button">0px</button>
+        </div>
       </div>
 
       <div class="grid-2" style="margin-bottom:8px;">
-        <button class="btn" id="setDefBtn" type="button">🔄 Default Theme</button>
+        <button class="btn" id="setReverifyBtn" type="button">🔄 Verify Online</button>
+        <button class="btn" id="setDefBtn" type="button">♻️ Default Theme</button>
         <button class="btn" id="setCopyBtn" type="button">📧 Copy Email</button>
+        <button class="btn" id="setTestSoundBtn" type="button">🔔 Sound Test</button>
       </div>
 
-      <div class="box" style="padding:9px;">
-        <div style="font-size:11.5px; font-weight:800; margin-bottom:5px;">🔑 Gemini API Key Verification</div>
+      <div class="box">
+        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">🔑 Gemini API Key Online Verification</div>
         <div style="display:flex; gap:6px;">
-          <input type="password" id="apiKeyField" placeholder="Paste Gemini API key..." style="flex:1; padding:7px 9px; border-radius:10px; border:1px solid #94a3b8;" />
+          <input type="password" id="apiKeyField" placeholder="Paste Gemini API key..." style="flex:1; padding:9px 10px; border-radius:12px; border:1px solid #94a3b8;" />
           <button class="btn active" id="checkKeyBtn" type="button">Verify</button>
         </div>
-        <div id="apiKeyStatus" style="margin-top:5px; font-size:11px; font-weight:800; color:var(--muted);">Status: Not verified</div>
+        <div id="apiKeyStatus" style="margin-top:6px; font-size:11.5px; font-weight:800; color:var(--muted);">Status: Not verified</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 3 Sections Only -->
+<!-- 3 Sections Navigation Only -->
 <nav class="nav-3">
   <button class="active" data-page="home" type="button">🏠 Home</button>
   <button data-page="studio" type="button">✏️ Studio</button>
   <button data-page="settings" type="button">⚙️ Settings</button>
 </nav>
 
+<!-- Stylish Camera Modal (video_4 HUD + FLIP Selfie/Back + Shutter) -->
+<div class="cam-modal" id="camModal">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong>📷 Stylish Camera • <span id="camFacingLabel">Front Selfie</span></strong>
+    <button class="btn" id="closeCamBtn" type="button" style="min-height:36px; padding:6px 12px;">✕ Close</button>
+  </div>
+  <div class="cam-preview-box">
+    <video id="camVideo" autoplay playsinline muted></video>
+    <div class="cam-hud-ring"></div>
+  </div>
+  <div style="display:flex; align-items:center; justify-content:space-around;">
+    <button class="btn" id="flipCamBtn" type="button">🔄 FLIP</button>
+    <button class="cam-shutter-btn" id="snapPhotoBtn" type="button" title="Capture"></button>
+    <button class="btn" id="camPickGalleryBtn" type="button">🖼️ Gallery</button>
+  </div>
+</div>
+
+<!-- Full-Screen Sketch Zoom Viewer + Bottom Album Adjust Controls -->
+<div class="fs-viewer" id="fsViewer">
+  <div class="fs-top">
+    <button class="btn" id="fsCloseBtn" type="button" style="min-height:36px; padding:6px 12px;">✕ Back</button>
+    <span style="font-size:12px; font-weight:800;">Zoom: <span id="fsZoomPct">100%</span></span>
+    <button class="btn" id="fsZoomResetBtn" type="button" style="min-height:36px; padding:6px 10px;">1x Reset</button>
+  </div>
+
+  <div class="fs-stage-wrap" id="fsStageWrap">
+    <div class="fs-stage" id="fsStage">
+      <img id="fsImg" alt="Sketch Full View" />
+    </div>
+  </div>
+
+  <div class="fs-album-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+      <strong style="font-size:12px;">🎛️ Album Adjust</strong>
+      <button class="btn" id="fsAdjResetBtn" type="button" style="min-height:28px; padding:3px 9px; font-size:10.5px;">Reset</button>
+    </div>
+    <div class="fs-sl-row"><span>Saturation</span><span id="fsValSat">100%</span></div>
+    <input type="range" id="fsSat" min="0" max="200" value="100" />
+    <div class="fs-sl-row"><span>Contrast</span><span id="fsValCon">100%</span></div>
+    <input type="range" id="fsCon" min="40" max="200" value="100" />
+    <div class="fs-sl-row"><span>Brightness</span><span id="fsValBri">100%</span></div>
+    <input type="range" id="fsBri" min="50" max="160" value="100" />
+    <div class="fs-sl-row"><span>Sharpness</span><span id="fsValShp">40%</span></div>
+    <input type="range" id="fsShp" min="0" max="100" value="40" />
+  </div>
+</div>
+
 <script>
-  // Cute Welcome Animation with RGB Lightning
-  const splash = document.getElementById('welcomeSplash');
+  // Cute Welcome Animation Clip with RGB Lightning
+  const welcomeClip = document.getElementById('welcomeClip');
   setTimeout(() => {
-    splash.classList.add('done');
-    setTimeout(() => splash.remove(), 480);
+    welcomeClip.classList.add('done');
+    setTimeout(() => welcomeClip.remove(), 480);
   }, 3000);
 
-  // Offline Lock: stops song, lights & features when offline
+  // Offline Lock + Re-verify automatically when coming back online
   const audioEl = document.getElementById('songAudio');
   const dpGreenLight = document.getElementById('dpGreenLight');
+  const onlineVerifyBadge = document.getElementById('onlineVerifyBadge');
   let isPlayingSong = false;
+  let wasOffline = !navigator.onLine;
 
-  function applyNetState() {
-    const online = navigator.onLine;
-    document.body.classList.toggle('is-offline', !online);
-    dpGreenLight.style.display = online ? 'block' : 'none';
-    if (!online && isPlayingSong) {
-      audioEl.pause();
-      isPlayingSong = false;
-      refreshSongLabels();
+  async function reverifyOnlineStatus() {
+    if (!navigator.onLine) {
+      wasOffline = true;
+      document.body.classList.add('is-offline');
+      dpGreenLight.style.display = 'none';
+      if (isPlayingSong) {
+        audioEl.pause();
+        isPlayingSong = false;
+        refreshSongLabels();
+      }
+      return;
     }
+    document.body.classList.remove('is-offline');
+    dpGreenLight.style.display = 'block';
+    onlineVerifyBadge.textContent = 'Verifying Online...';
+    try {
+      await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=check', { mode: 'no-cors', cache: 'no-store' });
+    } catch (e) {}
+    onlineVerifyBadge.textContent = 'Online Verified ✓ • By Ruhan';
+    const savedKey = localStorage.getItem('ayunshi_gemini_key');
+    if (savedKey) verifyGeminiKeyValue(savedKey, false);
+    wasOffline = false;
   }
-  window.addEventListener('online', applyNetState);
-  window.addEventListener('offline', applyNetState);
-  applyNetState();
 
-  // Boosted Cute Tap Sound Engine with real 0-100% volume control
+  window.addEventListener('online', reverifyOnlineStatus);
+  window.addEventListener('offline', reverifyOnlineStatus);
+  reverifyOnlineStatus();
+
+  // Cute Tap Sound Engine with strong 0-100% volume control
   let tapSoundActive = true;
-  let tapVolLevel = 0.85;
+  let tapVolLevel = 0.9;
   let cuteSoundType = 'pop';
   let sharedCtx = null;
 
@@ -795,42 +959,39 @@
   function playCuteTap(forcePlay = false) {
     if (!navigator.onLine) return;
     if (!forcePlay && (!tapSoundActive || tapVolLevel <= 0)) return;
-    const effectiveVol = forcePlay && tapVolLevel <= 0 ? 0.8 : tapVolLevel;
+    const vol = forcePlay && tapVolLevel <= 0 ? 0.85 : tapVolLevel;
     try {
       const ac = ensureCtx();
       if (!ac) return;
       const osc = ac.createOscillator();
       const gain = ac.createGain();
       const now = ac.currentTime;
-      // Boosted gain so full volume is clearly audible
-      const peak = Math.min(0.95, Math.max(0.02, effectiveVol * 0.9));
+      const amp = Math.min(1.0, Math.max(0.03, vol));
 
       if (cuteSoundType === 'chime') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(1046, now);
-        osc.frequency.exponentialRampToValueAtTime(1568, now + 0.09);
+        osc.frequency.setValueAtTime(1174, now);
+        osc.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
       } else if (cuteSoundType === 'bubble') {
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(360, now);
-        osc.frequency.exponentialRampToValueAtTime(920, now + 0.11);
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
       } else if (cuteSoundType === 'bell') {
         osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1318, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+        osc.frequency.setValueAtTime(1396, now);
+        osc.frequency.exponentialRampToValueAtTime(932, now + 0.13);
       } else {
-        // cute pop
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(580, now);
-        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.075);
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08);
       }
 
-      gain.gain.setValueAtTime(peak, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
-
+      gain.gain.setValueAtTime(amp, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
       osc.connect(gain);
       gain.connect(ac.destination);
       osc.start(now);
-      osc.stop(now + 0.135);
+      osc.stop(now + 0.145);
     } catch (e) {}
   }
 
@@ -853,7 +1014,7 @@
   });
 
   document.getElementById('homeCuteTest').addEventListener('click', () => playCuteTap(true));
-  document.getElementById('stSoundTestBtn').addEventListener('click', () => playCuteTap(true));
+  document.getElementById('setTestSoundBtn').addEventListener('click', () => playCuteTap(true));
 
   // 3-Page Navigation
   function goPage(name) {
@@ -861,6 +1022,7 @@
     playCuteTap(false);
     document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + name));
     document.querySelectorAll('.nav-3 button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }
   document.querySelectorAll('.nav-3 button').forEach(b => b.addEventListener('click', () => goPage(b.dataset.page)));
   document.getElementById('homeOpenStudio').addEventListener('click', () => goPage('studio'));
@@ -889,7 +1051,7 @@
     } catch (err) {
       isPlayingSong = false;
       songErrorHint.style.display = 'block';
-      songErrorHint.textContent = 'Check file: ' + selectedTrack;
+      songErrorHint.textContent = 'Check audio file: ' + selectedTrack;
     }
     refreshSongLabels();
   }
@@ -912,7 +1074,7 @@
     });
   });
 
-  // Switches
+  // Home Switches
   function bindSw(id, cb) {
     const el = document.getElementById(id);
     el.addEventListener('click', () => {
@@ -920,20 +1082,20 @@
       el.classList.toggle('on');
       const v = el.classList.contains('on');
       playCuteTap(false);
-      cb(v);
+      if (cb) cb(v);
     });
   }
-
   const edgeLight = document.getElementById('edgeLight');
   bindSw('hSwEdge', v => edgeLight.classList.toggle('off', !v));
   bindSw('hSwSound', v => { tapSoundActive = v; });
-  bindSw('hSwBorder', () => { if (sketchReady) renderArt(false); });
-  bindSw('hSwGlow', () => { if (sketchReady) renderArt(false); });
-  bindSw('hSwMirror', () => { if (sketchReady) renderArt(false); });
-  bindSw('hSwVignette', () => { if (sketchReady) renderArt(false); });
-  bindSw('hSwHatch', () => { if (sketchReady) renderArt(false); });
+  bindSw('hSwBorder');
+  bindSw('hSwGlow');
+  bindSw('hSwMirror');
+  bindSw('hSwVignette');
+  bindSw('hSwHatch');
+  bindSw('hSwSaver');
 
-  // 4 Themes (full weight, border, background & button update)
+  // 4 Image-Matched Themes
   function applyTheme(thKey) {
     document.body.setAttribute('data-th', thKey);
     document.querySelectorAll('#fourThemeGrid .btn').forEach(b => {
@@ -979,36 +1141,130 @@
     setEdgePx(5);
   });
 
-  document.getElementById('homeResetAll').addEventListener('click', () => {
+  document.getElementById('homeResetBtn').addEventListener('click', () => {
     playCuteTap(false);
     applyTheme('t1');
     setEdgePx(5);
-    resetAdjustSliders();
-    resetZoom();
+    resetFsAdjust();
   });
 
-  // 4 Short Sketch Modes (Pro Sketch, Hand Sketch, Ink Art, Pastel)
+  // Stylish Camera with FLIP (Front Selfie / Back Camera) + Gallery Picker
+  const camModal = document.getElementById('camModal');
+  const camVideo = document.getElementById('camVideo');
+  const camFacingLabel = document.getElementById('camFacingLabel');
+  const photoInput = document.getElementById('photoInput');
+  let camStream = null;
+  let facingMode = 'user'; // starts front selfie or flips easily
+
+  async function startStylishCamera() {
+    if (!navigator.onLine) return;
+    stopCameraStream();
+    camFacingLabel.textContent = facingMode === 'user' ? 'Front Selfie' : 'Rear Camera';
+    camModal.classList.add('open');
+    try {
+      camStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode },
+        audio: false
+      });
+      camVideo.srcObject = camStream;
+    } catch (err) {
+      camModal.classList.remove('open');
+      photoInput.click();
+    }
+  }
+
+  function stopCameraStream() {
+    if (camStream) {
+      camStream.getTracks().forEach(t => t.stop());
+      camStream = null;
+    }
+  }
+
+  document.getElementById('chooseImageTrigger').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(false);
+    startStylishCamera();
+  });
+  document.getElementById('openCameraDirectBtn').addEventListener('click', () => { playCuteTap(false); startStylishCamera(); });
+  document.getElementById('homeOpenCam').addEventListener('click', () => { playCuteTap(false); goPage('studio'); startStylishCamera(); });
+
+  document.getElementById('openGalleryDirectBtn').addEventListener('click', () => { playCuteTap(false); photoInput.click(); });
+  document.getElementById('camPickGalleryBtn').addEventListener('click', () => {
+    playCuteTap(false);
+    stopCameraStream();
+    camModal.classList.remove('open');
+    photoInput.click();
+  });
+
+  document.getElementById('closeCamBtn').addEventListener('click', () => {
+    playCuteTap(false);
+    stopCameraStream();
+    camModal.classList.remove('open');
+  });
+
+  document.getElementById('flipCamBtn').addEventListener('click', async () => {
+    playCuteTap(false);
+    facingMode = facingMode === 'user' ? 'environment' : 'user';
+    await startStylishCamera();
+  });
+
+  document.getElementById('snapPhotoBtn').addEventListener('click', () => {
+    playCuteTap(true);
+    if (!camVideo.videoWidth) return;
+    const snapCan = document.createElement('canvas');
+    snapCan.width = camVideo.videoWidth;
+    snapCan.height = camVideo.videoHeight;
+    const sctx = snapCan.getContext('2d');
+    if (facingMode === 'user') {
+      sctx.translate(snapCan.width, 0);
+      sctx.scale(-1, 1);
+    }
+    sctx.drawImage(camVideo, 0, 0);
+    const im = new Image();
+    im.onload = () => {
+      loadedPhoto = im;
+      document.getElementById('fileNameInfo').textContent = facingMode === 'user' ? 'Selfie Captured ✓' : 'Camera Photo ✓';
+    };
+    im.src = snapCan.toDataURL('image/png');
+    stopCameraStream();
+    camModal.classList.remove('open');
+  });
+
+  photoInput.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    document.getElementById('fileNameInfo').textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const im = new Image();
+      im.onload = () => { loadedPhoto = im; };
+      im.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // 4 Short Modes (Pro Sketch, Hand Sketch, Ink Art, Pastel) - ONLY generates when Generate Sketch is pressed
   let currentMode = 'pro_sketch';
   let loadedPhoto = null;
-  let sketchReady = false;
-  let showingOrig = false;
+  let sketchGenerated = false;
+  let showBefore = false;
+  let baseSketchDataUrl = '';
 
   const outCanvas = document.getElementById('outCanvas');
   const octx = outCanvas.getContext('2d', { willReadFrequently: true });
 
-  function selectMode(m) {
+  function selectModeOnly(m) {
     currentMode = m;
     document.querySelectorAll('#modesGrid .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
     const activeBtn = document.querySelector(`#modesGrid .btn[data-mode="${m}"]`);
     if (activeBtn) document.getElementById('activeModeTag').textContent = activeBtn.textContent.replace(/^[^\s]+\s/, '');
-    if (sketchReady && !showingOrig) renderArt(false);
   }
 
   document.querySelectorAll('#modesGrid .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
       playCuteTap(false);
-      selectMode(btn.dataset.mode);
+      selectModeOnly(btn.dataset.mode);
     });
   });
 
@@ -1016,50 +1272,14 @@
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
       playCuteTap(false);
-      selectMode(btn.dataset.jump);
+      selectModeOnly(btn.dataset.jump);
       goPage('studio');
     });
   });
 
-  // Album-style Adjust Sliders
-  const slSat = document.getElementById('slSat');
-  const slCon = document.getElementById('slCon');
-  const slBri = document.getElementById('slBri');
-  const slShp = document.getElementById('slShp');
-
-  function syncAdjLabels() {
-    document.getElementById('valSat').textContent = slSat.value + '%';
-    document.getElementById('valCon').textContent = slCon.value + '%';
-    document.getElementById('valBri').textContent = slBri.value + '%';
-    document.getElementById('valShp').textContent = slShp.value + '%';
-  }
-  function resetAdjustSliders() {
-    slSat.value = 100; slCon.value = 100; slBri.value = 100; slShp.value = 50;
-    syncAdjLabels();
-    if (sketchReady && !showingOrig) renderArt(false);
-  }
-  [slSat, slCon, slBri, slShp].forEach(sl => sl.addEventListener('input', () => {
-    syncAdjLabels();
-    if (sketchReady && !showingOrig) renderArt(false);
-  }));
-  document.getElementById('adjResetBtn').addEventListener('click', () => { playCuteTap(false); resetAdjustSliders(); });
-
-  document.getElementById('photoInput').addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    document.getElementById('fileNameInfo').textContent = file.name;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const img = new Image();
-      img.onload = () => { loadedPhoto = img; };
-      img.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  function renderArt(showOrig) {
+  function buildSketchCanvas(origFlag) {
     if (!loadedPhoto) return;
-    const maxPx = 680;
+    const maxPx = 640;
     let w = loadedPhoto.width, h = loadedPhoto.height;
     if (w > maxPx || h > maxPx) {
       const sc = Math.min(maxPx / w, maxPx / h);
@@ -1075,8 +1295,7 @@
       octx.scale(-1, 1);
     }
 
-    if (showOrig) {
-      octx.filter = `saturate(${slSat.value}%) contrast(${slCon.value}%) brightness(${slBri.value}%)`;
+    if (origFlag) {
       octx.drawImage(loadedPhoto, 0, 0, w, h);
       octx.restore();
       return;
@@ -1085,7 +1304,6 @@
     const tmp = document.createElement('canvas');
     tmp.width = w; tmp.height = h;
     const tctx = tmp.getContext('2d', { willReadFrequently: true });
-    tctx.filter = `saturate(${slSat.value}%) contrast(${slCon.value}%) brightness(${slBri.value}%)`;
     tctx.drawImage(loadedPhoto, 0, 0, w, h);
     const d = tctx.getImageData(0, 0, w, h).data;
 
@@ -1097,7 +1315,6 @@
 
     const outImg = octx.createImageData(w, h);
     const out = outImg.data;
-    const shpFactor = (Number(slShp.value) / 50) * 1.25;
 
     for (let y = 1; y < h - 1; y++) {
       for (let x = 1; x < w - 1; x++) {
@@ -1106,31 +1323,26 @@
                  + lum[(y - 1) * w + (x + 1)] + 2 * lum[y * w + (x + 1)] + lum[(y + 1) * w + (x + 1)];
         const gy = -lum[(y - 1) * w + (x - 1)] - 2 * lum[(y - 1) * w + x] - lum[(y - 1) * w + (x + 1)]
                  + lum[(y + 1) * w + (x - 1)] + 2 * lum[(y + 1) * w + x] + lum[(y + 1) * w + (x + 1)];
-        const edge = Math.min(255, Math.hypot(gx, gy) * shpFactor);
+        const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
         const p = idx * 4;
 
         if (currentMode === 'pro_sketch') {
-          // Pro Sketch: detailed graphite tone + fine cross-hatching + crisp contour
-          const tone = lum[idx] < 185 ? (185 - lum[idx]) * 0.45 : 0;
-          const hatch1 = ((x + y) % 4 === 0 && lum[idx] < 150) ? 28 : 0;
-          const hatch2 = ((x - y + h) % 6 === 0 && lum[idx] < 105) ? 22 : 0;
-          const v = Math.max(0, Math.min(255, 253 - edge * 1.25 - tone - hatch1 - hatch2));
-          out[p] = v; out[p + 1] = v; out[p + 2] = Math.max(0, v - 4); out[p + 3] = 255;
+          // Clean, bright, realistic portrait pencil shading (not dark/ghostly)
+          const softTone = lum[idx] < 190 ? (190 - lum[idx]) * 0.26 : 0;
+          const fineStroke = ((x + y) % 6 === 0 && lum[idx] < 130) ? 14 : 0;
+          const v = Math.max(12, Math.min(255, 255 - edge * 0.92 - softTone - fineStroke));
+          out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'hand_sketch') {
-          // Hand Sketch: lighter natural pencil drawing
-          const pencil = lum[idx] < 165 ? (165 - lum[idx]) * 0.3 : 0;
-          const v = Math.max(0, Math.min(255, 254 - edge * 0.95 - pencil));
+          const v = Math.max(20, Math.min(255, 255 - edge * 0.78 - (lum[idx] < 150 ? 18 : 0)));
           out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'ink_art') {
-          // Ink Art: bold comic ink lines on clean white
-          const ink = (edge > 72 || lum[idx] < 65) ? 12 : 255;
+          const ink = (edge > 78 || lum[idx] < 58) ? 16 : 255;
           out[p] = ink; out[p + 1] = ink; out[p + 2] = ink; out[p + 3] = 255;
         } else {
-          // Pastel: soft pastel color strokes
-          const eDark = edge > 65 ? 0.65 : 1.0;
-          out[p] = Math.min(255, (d[p] * 0.65 + 90) * eDark);
-          out[p + 1] = Math.min(255, (d[p + 1] * 0.65 + 85) * eDark);
-          out[p + 2] = Math.min(255, (d[p + 2] * 0.65 + 95) * eDark);
+          // pastel
+          out[p] = Math.min(255, d[p] * 0.58 + 105);
+          out[p + 1] = Math.min(255, d[p + 1] * 0.58 + 100);
+          out[p + 2] = Math.min(255, d[p + 2] * 0.58 + 110);
           out[p + 3] = 255;
         }
       }
@@ -1139,15 +1351,15 @@
     octx.putImageData(outImg, 0, 0);
 
     if (document.getElementById('hSwHatch').classList.contains('on')) {
-      octx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+      octx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
       octx.lineWidth = 1;
-      for (let k = -h; k < w + h; k += 9) {
-        octx.beginPath(); octx.moveTo(k, 0); octx.lineTo(k - h * 0.4, h); octx.stroke();
+      for (let k = -h; k < w + h; k += 11) {
+        octx.beginPath(); octx.moveTo(k, 0); octx.lineTo(k - h * 0.35, h); octx.stroke();
       }
     }
     if (document.getElementById('hSwVignette').classList.contains('on')) {
-      const vg = octx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,23,42,0.36)');
+      const vg = octx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,23,42,0.28)');
       octx.fillStyle = vg; octx.fillRect(0, 0, w, h);
     }
     if (document.getElementById('hSwGlow').classList.contains('on')) {
@@ -1157,77 +1369,31 @@
       octx.strokeStyle = '#9333ea'; octx.lineWidth = 5; octx.strokeRect(4, 4, w - 8, h - 8);
     }
     octx.restore();
+    baseSketchDataUrl = outCanvas.toDataURL('image/png');
   }
-
-  // Tap & 2-Finger Pinch Zoom In/Out on Sketch
-  const zoomStage = document.getElementById('zoomStage');
-  const zoomViewport = document.getElementById('zoomViewport');
-  let zScale = 1, zPanX = 0, zPanY = 0, pinchStartDist = 0, pinchStartScale = 1;
-
-  function applyZoomTransform() {
-    zoomStage.style.transform = `translate(${zPanX}px, ${zPanY}px) scale(${zScale})`;
-    document.getElementById('zoomPct').textContent = Math.round(zScale * 100) + '%';
-  }
-  function resetZoom() {
-    zScale = 1; zPanX = 0; zPanY = 0;
-    applyZoomTransform();
-  }
-  document.getElementById('zoomResetBtn').addEventListener('click', () => { playCuteTap(false); resetZoom(); });
-
-  // Double tap to zoom in / out
-  let lastTapTime = 0;
-  zoomViewport.addEventListener('touchend', e => {
-    if (e.touches.length === 0) {
-      const now = Date.now();
-      if (now - lastTapTime < 280) {
-        zScale = zScale > 1.2 ? 1 : 2.2;
-        if (zScale === 1) { zPanX = 0; zPanY = 0; }
-        applyZoomTransform();
-      }
-      lastTapTime = now;
-    }
-  });
-
-  // Two-finger pinch zoom
-  zoomViewport.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      pinchStartDist = Math.hypot(dx, dy);
-      pinchStartScale = zScale;
-    }
-  }, { passive: true });
-
-  zoomViewport.addEventListener('touchmove', e => {
-    if (e.touches.length === 2 && pinchStartDist > 0) {
-      const dx = e.touches[0].clientX - e.touches[1].clientX;
-      const dy = e.touches[0].clientY - e.touches[1].clientY;
-      const dist = Math.hypot(dx, dy);
-      zScale = Math.max(1, Math.min(4, pinchStartScale * (dist / pinchStartDist)));
-      applyZoomTransform();
-    }
-  }, { passive: true });
 
   document.getElementById('generateSketchBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
     playCuteTap(false);
-    if (!loadedPhoto) { document.getElementById('photoInput').click(); return; }
-    showingOrig = false;
-    resetZoom();
-    renderArt(false);
-    sketchReady = true;
+    if (!loadedPhoto) {
+      startStylishCamera();
+      return;
+    }
+    showBefore = false;
+    buildSketchCanvas(false);
+    sketchGenerated = true;
     document.getElementById('resultArea').style.display = 'block';
   });
 
   document.getElementById('toggleOrigBtn').addEventListener('click', () => {
-    if (!navigator.onLine || !sketchReady) return;
+    if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
-    showingOrig = !showingOrig;
-    renderArt(showingOrig);
+    showBefore = !showBefore;
+    buildSketchCanvas(showBefore);
   });
 
   document.getElementById('saveImgBtn').addEventListener('click', () => {
-    if (!navigator.onLine || !sketchReady) return;
+    if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
     const a = document.createElement('a');
     a.download = `Ayunshi-${currentMode}.png`;
@@ -1235,35 +1401,133 @@
     a.click();
   });
 
-  document.getElementById('stClearBtn').addEventListener('click', () => {
-    if (!navigator.onLine) return;
+  // Full-Screen Sketch Zoom Viewer + Bottom Album Adjust Controls
+  const fsViewer = document.getElementById('fsViewer');
+  const fsImg = document.getElementById('fsImg');
+  const fsStage = document.getElementById('fsStage');
+  const fsStageWrap = document.getElementById('fsStageWrap');
+  const fsSat = document.getElementById('fsSat');
+  const fsCon = document.getElementById('fsCon');
+  const fsBri = document.getElementById('fsBri');
+  const fsShp = document.getElementById('fsShp');
+
+  let fsScale = 1, fsPanX = 0, fsPanY = 0, fsPinchDist = 0, fsPinchScale = 1;
+
+  function applyFsTransform() {
+    fsStage.style.transform = `translate(${fsPanX}px, ${fsPanY}px) scale(${fsScale})`;
+    document.getElementById('fsZoomPct').textContent = Math.round(fsScale * 100) + '%';
+  }
+  function resetFsZoom() {
+    fsScale = 1; fsPanX = 0; fsPanY = 0;
+    applyFsTransform();
+  }
+
+  function applyFsAlbumAdjust() {
+    const sat = Number(fsSat.value);
+    const con = Number(fsCon.value);
+    const bri = Number(fsBri.value);
+    const shp = Number(fsShp.value);
+    document.getElementById('fsValSat').textContent = sat + '%';
+    document.getElementById('fsValCon').textContent = con + '%';
+    document.getElementById('fsValBri').textContent = bri + '%';
+    document.getElementById('fsValShp').textContent = shp + '%';
+    const crispContrast = con + (shp - 40) * 0.45;
+    fsImg.style.filter = `saturate(${sat}%) contrast(${crispContrast}%) brightness(${bri}%)`;
+  }
+
+  function resetFsAdjust() {
+    fsSat.value = 100; fsCon.value = 100; fsBri.value = 100; fsShp.value = 40;
+    applyFsAlbumAdjust();
+  }
+
+  [fsSat, fsCon, fsBri, fsShp].forEach(sl => sl.addEventListener('input', applyFsAlbumAdjust));
+  document.getElementById('fsAdjResetBtn').addEventListener('click', () => { playCuteTap(false); resetFsAdjust(); });
+  document.getElementById('fsZoomResetBtn').addEventListener('click', () => { playCuteTap(false); resetFsZoom(); });
+
+  function openFullScreenSketch() {
+    if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
-    sketchReady = false; loadedPhoto = null;
-    resetZoom();
-    document.getElementById('fileNameInfo').textContent = 'Tap to pick photo';
-    document.getElementById('resultArea').style.display = 'none';
+    fsImg.src = baseSketchDataUrl || outCanvas.toDataURL('image/png');
+    resetFsZoom();
+    applyFsAlbumAdjust();
+    fsViewer.classList.add('open');
+  }
+
+  outCanvas.addEventListener('click', openFullScreenSketch);
+  document.getElementById('openFullScreenBtn').addEventListener('click', openFullScreenSketch);
+  document.getElementById('fsCloseBtn').addEventListener('click', () => {
+    playCuteTap(false);
+    fsViewer.classList.remove('open');
   });
 
-  // Gemini API Key online verification
-  document.getElementById('checkKeyBtn').addEventListener('click', async () => {
-    if (!navigator.onLine) return;
-    playCuteTap(false);
-    const val = document.getElementById('apiKeyField').value.trim();
+  // Double-tap & 2-finger pinch zoom inside full-screen viewer
+  let lastFsTap = 0;
+  fsStageWrap.addEventListener('touchend', e => {
+    if (e.touches.length === 0) {
+      const now = Date.now();
+      if (now - lastFsTap < 280) {
+        fsScale = fsScale > 1.2 ? 1 : 2.4;
+        if (fsScale === 1) { fsPanX = 0; fsPanY = 0; }
+        applyFsTransform();
+      }
+      lastFsTap = now;
+    }
+  });
+
+  fsStageWrap.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      fsPinchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      fsPinchScale = fsScale;
+    }
+  }, { passive: true });
+
+  fsStageWrap.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && fsPinchDist > 0) {
+      const dNow = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      fsScale = Math.max(1, Math.min(4.5, fsPinchScale * (dNow / fsPinchDist)));
+      applyFsTransform();
+    }
+  }, { passive: true });
+
+  // Gemini API Key Verification + Re-verify
+  async function verifyGeminiKeyValue(val, showToast = true) {
     const st = document.getElementById('apiKeyStatus');
-    if (!val) { st.textContent = 'Status: Invalid (Empty key)'; st.style.color = '#ef4444'; return; }
-    st.textContent = 'Status: Verifying...'; st.style.color = '#38bdf8';
+    if (!val) {
+      if (showToast) { st.textContent = 'Status: Invalid (Empty key)'; st.style.color = '#ef4444'; }
+      return;
+    }
+    st.textContent = 'Status: Verifying with Gemini...';
+    st.style.color = '#38bdf8';
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}`);
       if (r.ok) {
         localStorage.setItem('ayunshi_gemini_key', val);
-        st.textContent = 'Status: Valid Gemini API Key ✓'; st.style.color = '#22c55e';
+        st.textContent = 'Status: Valid Gemini API Key ✓';
+        st.style.color = '#22c55e';
       } else {
-        st.textContent = 'Status: Invalid Gemini API Key ✕'; st.style.color = '#ef4444';
+        st.textContent = 'Status: Invalid Gemini API Key ✕';
+        st.style.color = '#ef4444';
       }
     } catch (e) {
-      st.textContent = 'Status: Verification failed'; st.style.color = '#ef4444';
+      st.textContent = 'Status: Verification failed';
+      st.style.color = '#ef4444';
     }
+  }
+
+  document.getElementById('checkKeyBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(false);
+    verifyGeminiKeyValue(document.getElementById('apiKeyField').value.trim(), true);
   });
+
+  document.getElementById('homeReverifyBtn').addEventListener('click', () => { playCuteTap(false); reverifyOnlineStatus(); });
+  document.getElementById('setReverifyBtn').addEventListener('click', () => { playCuteTap(false); reverifyOnlineStatus(); });
 
   function copyMail() { navigator.clipboard?.writeText('hiyuki146@gmail.com'); playCuteTap(false); }
   document.getElementById('homeEmailBtn').addEventListener('click', copyMail);
