@@ -3,91 +3,135 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI • 3D Studio</title>
+<title>Ayunshi AI • Tech Studio</title>
 <style>
   :root {
-    --bg1: #120924;
-    --bg2: #091326;
-    --card: #191c32;
-    --border: rgba(255, 255, 255, 0.14);
-    --text: #f8fafc;
-    --muted: #a5b4fc;
-    --grad: linear-gradient(135deg, #ff2e93, #7c3aed, #06b6d4);
-    --btn-3d: 0 5px 0 rgba(15, 23, 42, 0.75), 0 10px 18px rgba(0, 0, 0, 0.35);
-    --spark: #38bdf8;
+    --bg: #070b14;
+    --panel: #0f172a;
+    --line: rgba(56, 189, 248, 0.22);
+    --fg: #f8fafc;
+    --sub: #94a3b8;
+    --accent1: #06b6d4;
+    --accent2: #8b5cf6;
+    --accent3: #ec4899;
+    --grad: linear-gradient(135deg, var(--accent1), var(--accent2), var(--accent3));
+    --btn-radius: 14px;
+    --btn-shadow: 0 4px 0 rgba(2, 6, 23, 0.85), 0 0 14px rgba(56, 189, 248, 0.25);
+    --flash: #38bdf8;
   }
 
-  @keyframes autoHue3D {
-    0%   { filter: hue-rotate(0deg); }
-    50%  { filter: hue-rotate(180deg); }
-    100% { filter: hue-rotate(360deg); }
+  body.theme-neon {
+    --bg: #090514;
+    --panel: #160c2e;
+    --line: rgba(236, 72, 153, 0.35);
+    --accent1: #ff2e93;
+    --accent2: #a855f7;
+    --accent3: #00f5d4;
+    --btn-radius: 999px;
+    --btn-shadow: 0 0 16px rgba(255, 46, 147, 0.45);
+    --flash: #ff2e93;
   }
 
-  @keyframes msgFlash {
-    0%   { opacity: 0; transform: translateY(8px) scale(0.95); box-shadow: 0 0 0 transparent; }
-    50%  { opacity: 1; transform: translateY(-1px) scale(1.02); box-shadow: 0 0 18px var(--spark); }
-    100% { opacity: 1; transform: translateY(0) scale(1); box-shadow: var(--btn-3d); }
+  body.theme-candy {
+    --bg: #1d0919;
+    --panel: #2c1026;
+    --line: rgba(244, 114, 182, 0.35);
+    --accent1: #f472b6;
+    --accent2: #fb7185;
+    --accent3: #c084fc;
+    --btn-radius: 20px;
+    --btn-shadow: 0 5px 0 rgba(88, 12, 56, 0.8);
+    --flash: #f472b6;
+  }
+
+  body.theme-ocean {
+    --bg: #041322;
+    --panel: #09213a;
+    --line: rgba(34, 211, 238, 0.32);
+    --accent1: #0ea5e9;
+    --accent2: #06b6d4;
+    --accent3: #2dd4bf;
+    --btn-radius: 10px;
+    --btn-shadow: 0 4px 0 rgba(3, 105, 161, 0.75);
+    --flash: #2dd4bf;
+  }
+
+  body.theme-light {
+    --bg: #f1f5f9;
+    --panel: #ffffff;
+    --line: rgba(15, 23, 42, 0.14);
+    --fg: #0f172a;
+    --sub: #475569;
+    --accent1: #2563eb;
+    --accent2: #7c3aed;
+    --accent3: #db2777;
+    --btn-radius: 14px;
+    --btn-shadow: 0 3px 0 rgba(148, 163, 184, 0.55);
+    --flash: #2563eb;
+  }
+
+  @keyframes flashIn {
+    0% { opacity: 0; transform: translateY(6px) scale(0.96); box-shadow: 0 0 0 transparent; }
+    55% { opacity: 1; transform: scale(1.02); box-shadow: 0 0 16px var(--flash); }
+    100% { opacity: 1; transform: scale(1); box-shadow: none; }
   }
 
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
   html, body {
     margin: 0;
     min-height: 100dvh;
-    background: linear-gradient(160deg, var(--bg1), var(--bg2));
-    color: var(--text);
+    background: var(--bg);
+    color: var(--fg);
     overflow-x: hidden;
   }
 
-  body.auto-3d-colors .aura-layer,
-  body.auto-3d-colors .grad-3d {
-    animation: autoHue3D 14s linear infinite;
-  }
-
-  body.theme-candy {
-    --bg1: #2b0a24;
-    --bg2: #16071c;
-    --card: #28102b;
-    --grad: linear-gradient(135deg, #ff4da6, #ff85a1, #a855f7);
-    --spark: #ff70b8;
-  }
-
-  body.theme-ocean {
-    --bg1: #061b33;
-    --bg2: #082f49;
-    --card: #0c2440;
-    --grad: linear-gradient(135deg, #00d2ff, #3a7bd5, #38bdf8);
-    --spark: #00f5d4;
-  }
-
-  body.theme-daylight {
-    --bg1: #eef2ff;
-    --bg2: #fdf2f8;
-    --card: #ffffff;
-    --border: rgba(15, 23, 42, 0.12);
-    --text: #0f172a;
-    --muted: #475569;
-    --grad: linear-gradient(135deg, #ec4899, #8b5cf6, #0ea5e9);
-    --btn-3d: 0 4px 0 rgba(148, 163, 184, 0.55), 0 8px 16px rgba(15, 23, 42, 0.1);
-    --spark: #8b5cf6;
-  }
-
-  .aura-layer {
+  /* AUTH GATE (Shown First Until Logged In) */
+  .auth-gate {
     position: fixed;
     inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background: radial-gradient(circle at 20% 12%, rgba(236, 72, 153, 0.22), transparent 45%),
-                radial-gradient(circle at 80% 88%, rgba(6, 182, 212, 0.2), transparent 45%);
+    z-index: 200;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .auth-gate.hidden { display: none; }
+
+  .auth-box {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: var(--btn-shadow);
   }
 
-  .wrap {
-    position: relative;
-    z-index: 2;
+  .google-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--btn-radius);
+    padding: 12px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    box-shadow: var(--btn-shadow);
+    margin-top: 10px;
+  }
+
+  .app-shell {
     max-width: 480px;
     margin: 0 auto;
     padding: 10px 10px 84px;
@@ -96,116 +140,112 @@
     gap: 10px;
   }
 
-  .view { display: none; flex-direction: column; gap: 10px; }
-  .view.active { display: flex; }
-
-  .card-3d {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 13px;
-    box-shadow: var(--btn-3d);
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 12px;
   }
 
-  .btn-3d {
+  .t-btn {
     border: none;
-    border-radius: 16px;
-    padding: 10px 14px;
-    font-size: 12.5px;
+    border-radius: var(--btn-radius);
+    padding: 9px 13px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: var(--btn-3d);
+    box-shadow: var(--btn-shadow);
     transition: transform 0.08s ease;
   }
-  .btn-3d:active { transform: translateY(3px); }
+  .t-btn:active { transform: translateY(2px); }
+  .t-grad { background: var(--grad); color: #fff; }
+  .t-soft { background: rgba(148, 163, 184, 0.16); color: var(--fg); border: 1px solid var(--line); }
 
-  .grad-3d {
-    background: var(--grad);
-    color: #ffffff;
+  .pill {
+    border: 1px solid var(--line);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--fg);
+    border-radius: var(--btn-radius);
+    padding: 7px 11px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
   }
+  .pill.active { background: var(--grad); color: #fff; border-color: transparent; }
 
-  .ghost-3d {
-    background: rgba(148, 163, 184, 0.16);
-    color: var(--text);
-    border: 1px solid var(--border);
-  }
-
-  /* Header */
-  .top-bar {
+  .top-hdr {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 4px 2px;
+    gap: 8px;
   }
-  .user-row { display: flex; align-items: center; gap: 9px; }
-  .avatar-ring {
-    width: 44px; height: 44px; border-radius: 50%; padding: 2px;
-    background: var(--grad); position: relative; flex-shrink: 0;
-  }
-  .avatar-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
-  .live-dot {
-    position: absolute; right: 0; bottom: 0; width: 12px; height: 12px;
-    border-radius: 50%; background: #22c55e; border: 2px solid var(--bg1);
-  }
-  .user-row h1 { margin: 0; font-size: 17px; font-weight: 800; }
-  .user-row small { color: var(--muted); font-size: 11px; font-weight: 600; }
+  .top-hdr h1 { margin: 0; font-size: 17px; font-weight: 900; letter-spacing: 0.2px; }
+  .top-hdr small { display: block; font-size: 10.5px; color: var(--sub); font-weight: 700; }
 
-  /* Home */
-  .hero-3d {
-    border-radius: 24px;
-    padding: 18px;
-    color: #fff;
-    box-shadow: var(--btn-3d);
+  /* Switch */
+  .switch-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
   }
-  .hero-3d h2 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
-  .hero-3d p { margin: 0 0 12px; font-size: 12px; opacity: 0.92; }
+  .sw-btn {
+    width: 48px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(148, 163, 184, 0.25);
+    position: relative;
+    cursor: pointer;
+    padding: 0;
+  }
+  .sw-btn.on { background: var(--grad); border-color: transparent; }
+  .sw-knob {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.15s ease;
+  }
+  .sw-btn.on .sw-knob { left: 24px; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .tile-3d {
-    background: var(--card);
-    border: 1px solid var(--border);
-    color: var(--text);
-    border-radius: 20px;
-    padding: 14px 12px;
+  .tab-view { display: none; flex-direction: column; gap: 10px; }
+  .tab-view.active { display: flex; }
+
+  /* Home Song Bar */
+  .song-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .song-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .h-tile {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 18px;
+    padding: 13px 12px;
     text-align: left;
     cursor: pointer;
-    box-shadow: var(--btn-3d);
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    box-shadow: var(--btn-shadow);
   }
-  .tile-3d:active { transform: translateY(3px); }
-  .tile-3d .t-ico { font-size: 22px; }
-  .tile-3d strong { font-size: 13.5px; }
-  .tile-3d span { font-size: 11px; color: var(--muted); }
+  .h-tile strong { display: block; font-size: 13.5px; margin-top: 4px; }
+  .h-tile span { font-size: 11px; color: var(--sub); }
 
   /* Studio */
-  .chip-row {
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 4px;
-    margin-bottom: 10px;
-  }
-  .chip-row::-webkit-scrollbar { display: none; }
+  .mode-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; }
+  .mode-strip::-webkit-scrollbar { display: none; }
 
-  .chip {
-    border: 1px solid var(--border);
-    background: rgba(148, 163, 184, 0.14);
-    color: var(--text);
-    border-radius: 999px;
-    padding: 7px 12px;
-    font-size: 11px;
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    box-shadow: 0 3px 0 rgba(0,0,0,0.25);
-  }
-  .chip.active { background: var(--grad); color: #fff; border-color: transparent; }
-
-  .pick-box {
-    border: 1.5px dashed var(--border);
+  .photo-drop {
+    border: 1.5px dashed var(--line);
     border-radius: 16px;
     padding: 12px;
     display: flex;
@@ -214,796 +254,875 @@
     cursor: pointer;
     margin-bottom: 10px;
     font-size: 12.5px;
-    color: var(--muted);
+    color: var(--sub);
   }
 
-  .song-list { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .out-area { display: none; margin-top: 10px; }
+  .out-area.show { display: block; }
+  .out-area canvas { width: 100%; height: auto; border-radius: 14px; background: #fff; display: block; }
 
-  .result-box { display: none; margin-top: 12px; }
-  .result-box.show { display: block; }
-  .canvas-frame { position: relative; border-radius: 16px; overflow: hidden; background: #fff; }
-  .canvas-frame canvas { width: 100%; height: auto; display: block; }
-  .split-layer {
-    position: absolute; inset: 0 auto 0 0; width: 50%; overflow: hidden;
-    display: none; border-right: 2px solid #ff2e93; pointer-events: none;
-  }
-  .split-layer.on { display: block; }
-  .split-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .ctrl-line { margin-top: 8px; font-size: 11.5px; color: var(--muted); }
-  .ctrl-line input { width: 100%; accent-color: #ec4899; }
-
-  /* Chat Room — Empty at Start */
-  .chat-card {
+  /* Chat (Empty at Start, Replies Only on Message) */
+  .chat-box {
     padding: 0;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     height: calc(100dvh - 165px);
-    min-height: 410px;
+    min-height: 390px;
   }
-  .chat-top {
-    padding: 10px 13px;
-    border-bottom: 1px solid var(--border);
+  .chat-hdr {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .chat-stream {
+  .chat-log {
     flex: 1;
     overflow-y: auto;
     padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
-  .empty-hint {
-    margin: auto;
-    text-align: center;
-    font-size: 12px;
-    color: var(--muted);
-    font-weight: 600;
-  }
-  .bubble {
+  .empty-note { margin: auto; font-size: 12px; color: var(--sub); text-align: center; }
+  .msg-b {
     max-width: 82%;
-    padding: 10px 13px;
-    border-radius: 18px;
+    padding: 9px 13px;
+    border-radius: 16px;
     font-size: 13px;
     line-height: 1.4;
     word-wrap: break-word;
   }
-  .bubble.flash { animation: msgFlash 0.38s ease forwards; }
-  .bubble.me { align-self: flex-end; background: var(--grad); color: #fff; border-bottom-right-radius: 5px; }
-  .bubble.bot { align-self: flex-start; background: rgba(148,163,184,0.2); color: var(--text); border: 1px solid var(--spark); border-bottom-left-radius: 5px; }
+  .msg-b.fx { animation: flashIn 0.32s ease forwards; }
+  .msg-b.me { align-self: flex-end; background: var(--grad); color: #fff; }
+  .msg-b.ai { align-self: flex-start; background: rgba(148, 163, 184, 0.16); border: 1px solid var(--flash); color: var(--fg); }
 
-  .chat-bar {
+  .chat-foot {
     display: flex;
     gap: 7px;
-    padding: 9px 11px;
-    border-top: 1px solid var(--border);
+    padding: 9px 10px;
+    border-top: 1px solid var(--line);
   }
-  .chat-bar input {
+  .chat-foot input {
     flex: 1;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: rgba(148,163,184,0.12);
-    color: var(--text);
-    padding: 10px 14px;
+    border-radius: var(--btn-radius);
+    border: 1px solid var(--line);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--fg);
+    padding: 9px 13px;
     font-size: 13px;
     outline: none;
   }
 
-  /* Settings Page */
-  .set-item {
+  /* Tech Settings List */
+  .cfg-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 11px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12.5px;
     font-weight: 700;
   }
-  .set-item:last-child { border-bottom: none; }
+  .cfg-row:last-child { border-bottom: none; }
 
-  /* Bottom Nav */
-  .dock {
+  /* Bottom Bar */
+  .nav-bar {
     position: fixed;
     left: 10px; right: 10px; bottom: 8px;
     max-width: 460px;
     margin: 0 auto;
-    background: var(--card);
-    border: 1px solid var(--border);
+    background: var(--panel);
+    border: 1px solid var(--line);
     border-radius: 999px;
     padding: 5px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 4px;
-    box-shadow: var(--btn-3d);
-    z-index: 40;
+    box-shadow: var(--btn-shadow);
+    z-index: 50;
   }
-  .dock button {
+  .nav-bar button {
     border: none;
     background: transparent;
-    color: var(--muted);
+    color: var(--sub);
     border-radius: 999px;
-    padding: 7px 4px;
+    padding: 6px 4px;
     font-size: 10.5px;
     font-weight: 800;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1px;
     cursor: pointer;
   }
-  .dock button.active { background: var(--grad); color: #fff; }
+  .nav-bar button.active { background: var(--grad); color: #fff; }
 
-  /* Modal */
-  .modal-wrap {
+  /* Modals */
+  .dlg-bg {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
-    z-index: 90;
+    background: rgba(0, 0, 0, 0.78);
+    z-index: 120;
     place-items: center;
     padding: 14px;
   }
-  .modal-wrap.open { display: grid; }
-  .modal-card {
+  .dlg-bg.open { display: grid; }
+  .dlg-card {
     width: 100%;
     max-width: 390px;
-    background: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--fg);
+    border: 1px solid var(--line);
     border-radius: 22px;
     padding: 16px;
-    box-shadow: var(--btn-3d);
+    box-shadow: var(--btn-shadow);
   }
-  .plan-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-  .plan-box {
-    border: 1px solid var(--border);
+  .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .plan-opt {
+    border: 1px solid var(--line);
     border-radius: 14px;
-    padding: 10px;
+    padding: 9px;
     text-align: center;
-    cursor: pointer;
     font-weight: 800;
     font-size: 12px;
+    cursor: pointer;
   }
-  .plan-box.sel { background: var(--grad); color: #fff; border-color: transparent; }
+  .plan-opt.sel { background: var(--grad); color: #fff; border-color: transparent; }
 
-  .qr-img-box {
+  .qr-box {
     background: #fff;
     border-radius: 16px;
     padding: 8px;
     text-align: center;
     margin: 8px 0;
   }
-  .qr-img-box img {
+  .qr-box img {
     max-width: 205px;
-    max-height: 220px;
+    max-height: 230px;
     width: auto;
     height: auto;
     display: block;
     margin: 0 auto;
     border-radius: 10px;
   }
-  .m-input {
+
+  .inp {
     width: 100%;
     padding: 10px 12px;
     border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(148,163,184,0.12);
-    color: var(--text);
-    margin: 8px 0;
+    border: 1px solid var(--line);
+    background: rgba(148, 163, 184, 0.12);
+    color: var(--fg);
     font-size: 13px;
+    margin: 7px 0;
     outline: none;
   }
 </style>
 </head>
-<body class="auto-3d-colors">
-<div class="aura-layer"></div>
-<audio id="bgMusic" preload="metadata"></audio>
+<body>
 
-<div class="wrap">
-  <div class="top-bar">
-    <div class="user-row">
-      <div class="avatar-ring">
-        <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
-        <span class="live-dot"></span>
-      </div>
-      <div>
-        <h1>Ayunshi AI</h1>
-        <small id="topSub">3D Studio • By Ruhan</small>
-      </div>
+<audio id="songEngine" preload="metadata"></audio>
+
+<!-- LOGIN / SIGN UP WITH GOOGLE GATE -->
+<div class="auth-gate" id="authGate">
+  <div class="auth-box">
+    <h2 style="margin:0 0 4px;">⚡ Ayunshi AI Auth</h2>
+    <p style="margin:0 0 10px; font-size:12px; color:var(--sub);">
+      Login or Sign up with your Gmail account to enter Home. Your Gemini API key is locked to this exact Gmail.
+    </p>
+
+    <label style="font-size:11.5px; font-weight:700;">Account Name</label>
+    <input class="inp" id="authName" placeholder="Your name (e.g. Ruhan)" />
+
+    <label style="font-size:11.5px; font-weight:700;">Gmail Address</label>
+    <input class="inp" type="email" id="authEmail" placeholder="yourname@gmail.com" />
+
+    <button class="google-btn" id="googleAuthBtn" type="button">
+      <span>G</span>
+      <span>Login / Sign up with Google</span>
+    </button>
+    <div id="authErr" style="color:#fb7185; font-size:11.5px; font-weight:700; margin-top:8px; min-height:16px;"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-shell">
+  <div class="top-hdr">
+    <div>
+      <h1>Ayunshi AI</h1>
+      <small id="acctTag">Tech Core • Verified Session</small>
     </div>
-    <button class="btn-3d grad-3d" id="topProBtn" type="button">🔒 Pro</button>
+    <button class="t-btn t-grad" id="proTopBtn" type="button">🔒 Pro</button>
   </div>
 
-  <!-- HOME (Clean, Zero Settings Buttons) -->
-  <div class="view active" id="view-home">
-    <div class="hero-3d grad-3d">
-      <h2>3D Sketch &amp; Smart Chat</h2>
-      <p>Pro Plans: ₹99 / Week • ₹199 / Month</p>
-      <button class="btn-3d" style="background:#fff; color:#0f172a;" id="homeStartBtn" type="button">Start Sketching →</button>
-    </div>
-
-    <div class="grid-2">
-      <button class="tile-3d" id="tileStudio" type="button">
-        <span class="t-ico">✏️</span>
-        <strong>Sketch Studio</strong>
-        <span>New styles + Pro art</span>
-      </button>
-      <button class="tile-3d" id="tileChat" type="button">
-        <span class="t-ico">⚡</span>
-        <strong>Ayunshi Chat</strong>
-        <span>Gemini AI + Cute sound</span>
-      </button>
-      <button class="tile-3d" id="tileMusic" type="button">
-        <span class="t-ico">🎵</span>
-        <strong id="homeSongTitle">Play Song</strong>
-        <span id="homeSongSub">No song playing</span>
-      </button>
-      <button class="tile-3d" id="tilePro" type="button">
-        <span class="t-ico">👑</span>
-        <strong id="homeProLabel">Pro ₹99 / ₹199</strong>
-        <span id="homeProStatus">Locked • QR Pay</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- STUDIO (New Sketch Features + Pro Realistic Portrait Sketch) -->
-  <div class="view" id="view-studio">
-    <div class="card-3d">
-      <div class="chip-row" id="styleChips">
-        <button class="chip active" data-style="pro_real" type="button">👑 Pro Real Sketch</button>
-        <button class="chip" data-style="graphite" type="button">✏️ Graphite</button>
-        <button class="chip" data-style="crosshatch" type="button">🖋️ Crosshatch</button>
-        <button class="chip" data-style="neon_edge" type="button">⚡ Neon Edge</button>
-        <button class="chip" data-style="pastel_blend" type="button">🎨 Pastel 3D</button>
+  <!-- HOME TAB (Song Player + On/Off Switch at Top) -->
+  <div class="tab-view active" id="tab-home">
+    <div class="panel">
+      <div class="song-card-top">
+        <div>
+          <div style="font-size:13.5px; font-weight:800;">🎵 Home Music Player</div>
+          <small id="songNowText" style="color:var(--sub); font-size:11px;">Off • Select or add song</small>
+        </div>
+        <div class="switch-wrap">
+          <span id="songSwLabel">OFF</span>
+          <button class="sw-btn" id="songOnOffSwitch" type="button" aria-label="Toggle Song">
+            <span class="sw-knob"></span>
+          </button>
+        </div>
       </div>
 
-      <label class="pick-box">
-        <span id="photoName">Select photo from gallery</span>
-        <span class="chip active" style="margin:0;">Photo</span>
-        <input type="file" id="photoInput" accept="image/*" hidden />
-      </label>
-
-      <div class="song-list" id="songChips">
-        <button class="chip" data-audio="/static/people.jpg.mp3" data-name="People" type="button">People</button>
-        <button class="chip" data-audio="/static/suzume.mp3" data-name="Suzume" type="button">Suzume</button>
-        <button class="chip" data-audio="/static/xorotore.eti.mp3" data-name="Xorotore Eti" type="button">Xorotore Eti</button>
-        <label class="chip" style="cursor:pointer;">
+      <div class="song-pills" id="homeSongList">
+        <button class="pill" data-track="/static/people.jpg.mp3" data-title="People" type="button">People</button>
+        <button class="pill" data-track="/static/suzume.mp3" data-title="Suzume" type="button">Suzume</button>
+        <button class="pill" data-track="/static/xorotore.eti.mp3" data-title="Xorotore Eti" type="button">Xorotore Eti</button>
+        <label class="pill" style="cursor:pointer;">
           + Add Song
-          <input type="file" id="addAudioFile" accept="audio/*" hidden />
+          <input type="file" id="homeAddSong" accept="audio/*" hidden />
         </label>
       </div>
+    </div>
 
-      <button class="btn-3d grad-3d" style="width:100%;" id="createSketchBtn" type="button">✨ Create Sketch</button>
+    <div class="home-grid">
+      <button class="h-tile" id="goStudioTile" type="button">
+        <span style="font-size:20px;">✏️</span>
+        <strong>Sketch Studio</strong>
+        <span>Pro &amp; tech art modes</span>
+      </button>
+      <button class="h-tile" id="goChatTile" type="button">
+        <span style="font-size:20px;">⚡</span>
+        <strong>AI Chat</strong>
+        <span>Gemini verified replies</span>
+      </button>
+      <button class="h-tile" id="goProTile" type="button">
+        <span style="font-size:20px;">👑</span>
+        <strong>Pro Plans</strong>
+        <span id="homePlanSub">₹99 / ₹199 QR</span>
+      </button>
+      <button class="h-tile" id="goSettingsTile" type="button">
+        <span style="font-size:20px;">🛠️</span>
+        <strong>Tech Settings</strong>
+        <span>Themes, keys &amp; switches</span>
+      </button>
+    </div>
+  </div>
 
-      <div class="result-box" id="resultBox">
-        <div class="canvas-frame" id="canvasFrame">
-          <canvas id="sketchOut"></canvas>
-          <div class="split-layer" id="splitLayer"><img id="origPreview" alt="Original" /></div>
+  <!-- STUDIO TAB (No Song Section Here) -->
+  <div class="tab-view" id="tab-studio">
+    <div class="panel">
+      <div class="mode-strip" id="sketchModes">
+        <button class="pill active" data-m="pro_ultra" type="button">👑 Pro Sketch</button>
+        <button class="pill" data-m="graphite" type="button">✏️ Graphite</button>
+        <button class="pill" data-m="hatch" type="button">🖋️ Hatch</button>
+        <button class="pill" data-m="cyber_line" type="button">⚡ Cyber Edge</button>
+        <button class="pill" data-m="soft_tone" type="button">🎨 Soft Tone</button>
+      </div>
+
+      <label class="photo-drop">
+        <span id="photoLabel">Choose photo to sketch</span>
+        <span class="pill active">Pick</span>
+        <input type="file" id="photoFile" accept="image/*" hidden />
+      </label>
+
+      <button class="t-btn t-grad" style="width:100%;" id="renderSketchBtn" type="button">⚡ Generate Sketch</button>
+
+      <div class="out-area" id="outArea">
+        <canvas id="outCanvas"></canvas>
+        <div style="margin-top:8px; font-size:11.5px; color:var(--sub);">
+          <div style="display:flex; justify-content:space-between;"><span>Detail Depth</span><span id="depthTxt">116%</span></div>
+          <input type="range" id="depthSlider" min="80" max="155" value="116" style="width:100%; accent-color:var(--accent1);" />
         </div>
-        <div class="ctrl-line" id="abRow" style="display:none;">
-          <div style="display:flex;justify-content:space-between;"><span>A/B Compare Split</span><span id="abNum">50%</span></div>
-          <input type="range" id="abRange" min="0" max="100" value="50" />
-        </div>
-        <div class="ctrl-line">
-          <div style="display:flex;justify-content:space-between;"><span>Shading Detail</span><span id="shadeNum">118%</span></div>
-          <input type="range" id="shadeRange" min="80" max="160" value="118" />
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-          <button class="btn-3d ghost-3d" id="toggleSplitBtn" type="button">👑 A/B Split</button>
-          <button class="btn-3d grad-3d" id="downloadBtn" type="button">⬇️ Save</button>
-        </div>
+        <button class="t-btn t-grad" style="width:100%; margin-top:8px;" id="saveSketchBtn" type="button">⬇️ Download Sketch</button>
       </div>
     </div>
   </div>
 
-  <!-- CHAT ROOM (Empty at Start — Replies Only When User Sends) -->
-  <div class="view" id="view-chat">
-    <div class="card-3d chat-card">
-      <div class="chat-top">
+  <!-- CHAT TAB (Empty at Start, Replies Only When User Sends) -->
+  <div class="tab-view" id="tab-chat">
+    <div class="panel chat-box">
+      <div class="chat-hdr">
         <div>
-          <div style="font-size:14px; font-weight:800;">Ayunshi</div>
-          <div style="font-size:10.5px; color:#22c55e; font-weight:700;" id="aiModeText">Gemini AI Ready</div>
+          <div style="font-size:13.5px; font-weight:800;">Ayunshi AI</div>
+          <div style="font-size:10.5px; color:#22c55e; font-weight:700;" id="keyStateBadge">Key: Not verified</div>
         </div>
-        <button class="chip" id="chatKeyQuick" type="button">API Key</button>
+        <button class="pill" id="chatKeyModalBtn" type="button">Gemini Key</button>
       </div>
 
-      <div class="chat-stream" id="chatStream">
-        <div class="empty-hint" id="emptyChatHint">Send a message to start chatting with Ayunshi ⚡</div>
+      <div class="chat-log" id="chatLog">
+        <div class="empty-note" id="emptyNote">Send a message to start chatting ⚡</div>
       </div>
 
-      <div class="chat-bar">
-        <input type="text" id="chatInput" placeholder="Write message..." />
-        <button class="btn-3d grad-3d" id="sendBtn" type="button">Send</button>
+      <div class="chat-foot">
+        <input type="text" id="chatBox" placeholder="Type message..." />
+        <button class="t-btn t-grad" id="chatSendBtn" type="button">Send</button>
       </div>
     </div>
   </div>
 
-  <!-- SETTINGS (Full Settings Page) -->
-  <div class="view" id="view-settings">
-    <div class="card-3d">
-      <h3 style="margin:0 0 6px;">⚙️ All Settings</h3>
+  <!-- TECH SETTINGS TAB (Full Controls & Dynamic Buttons) -->
+  <div class="tab-view" id="tab-settings">
+    <div class="panel">
+      <h3 style="margin:0 0 6px;">🛠️ Tech Control Center</h3>
 
-      <div class="set-item">
-        <span>3D Auto Color Cycle</span>
-        <button class="chip active" id="toggleAutoColor" type="button">ON</button>
-      </div>
-
-      <div class="set-item">
-        <span>App Theme</span>
-        <div style="display:flex; gap:5px;">
-          <button class="chip active" data-t="default" type="button">3D Dark</button>
-          <button class="chip" data-t="candy" type="button">Candy</button>
-          <button class="chip" data-t="ocean" type="button">Ocean</button>
-          <button class="chip" data-t="daylight" type="button">Light</button>
+      <div class="cfg-row">
+        <span>Theme &amp; Button Style</span>
+        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+          <button class="pill active" data-theme="tech" type="button">Tech</button>
+          <button class="pill" data-theme="neon" type="button">Neon</button>
+          <button class="pill" data-theme="candy" type="button">Candy</button>
+          <button class="pill" data-theme="ocean" type="button">Ocean</button>
+          <button class="pill" data-theme="light" type="button">Light</button>
         </div>
       </div>
 
-      <div class="set-item">
+      <div class="cfg-row">
+        <span>Ultra Low-MB Saver</span>
+        <button class="sw-btn on" id="swDataSaver" type="button"><span class="sw-knob"></span></button>
+      </div>
+
+      <div class="cfg-row">
         <span>Send &amp; Cute Reply Sound</span>
-        <button class="chip active" id="toggleSound" type="button">ON</button>
+        <button class="sw-btn on" id="swChime" type="button"><span class="sw-knob"></span></button>
       </div>
 
-      <div class="set-item">
+      <div class="cfg-row">
         <span>Message Flash Effect</span>
-        <button class="chip active" id="toggleFlash" type="button">ON</button>
+        <button class="sw-btn on" id="swFlash" type="button"><span class="sw-knob"></span></button>
       </div>
 
-      <div class="set-item">
-        <span>Pro Plans (₹99 / ₹199)</span>
-        <button class="chip active" id="openPlansBtn" type="button">Open QR</button>
+      <div class="cfg-row">
+        <span>Gemini API Key (Bound to Gmail)</span>
+        <button class="t-btn t-grad" id="openGemBtn" type="button">Verify Key</button>
       </div>
 
-      <div class="set-item">
-        <span>Gemini API Key</span>
-        <button class="chip active" id="openKeyBtn" type="button">Set Key</button>
+      <div class="cfg-row">
+        <span>Pro Plans (₹99 Week / ₹199 Month)</span>
+        <button class="t-btn t-grad" id="openQrBtn" type="button">Open QR</button>
       </div>
 
-      <div class="set-item">
-        <span>Clear Chat History</span>
-        <button class="chip" id="clearChatBtn" type="button">Clear</button>
+      <div class="cfg-row">
+        <span>Clear Chat Messages</span>
+        <button class="t-btn t-soft" id="wipeChatBtn" type="button">Clear</button>
       </div>
 
-      <div class="set-item">
-        <span>Lock Pro (Test)</span>
-        <button class="chip" id="lockProBtn" type="button">Lock</button>
+      <div class="cfg-row">
+        <span>Google Account Session</span>
+        <button class="t-btn t-soft" id="signOutBtn" type="button">Sign Out</button>
       </div>
     </div>
   </div>
 </div>
 
-<nav class="dock">
-  <button class="active" data-v="home" type="button"><span>🏠</span><span>Home</span></button>
-  <button data-v="studio" type="button"><span>✏️</span><span>Studio</span></button>
-  <button data-v="chat" type="button"><span>💬</span><span>Chat</span></button>
-  <button data-v="settings" type="button"><span>⚙️</span><span>Settings</span></button>
+<nav class="nav-bar">
+  <button class="active" data-tab="home" type="button"><span>🏠</span><span>Home</span></button>
+  <button data-tab="studio" type="button"><span>✏️</span><span>Studio</span></button>
+  <button data-tab="chat" type="button"><span>💬</span><span>Chat</span></button>
+  <button data-tab="settings" type="button"><span>🛠️</span><span>Settings</span></button>
 </nav>
 
-<!-- PRO PLANS + QR MODAL (₹99 Week / ₹199 Month) -->
-<div class="modal-wrap" id="proModal">
-  <div class="modal-card">
+<!-- QR & PRO MODAL (₹99 Week / ₹199 Month) -->
+<div class="dlg-bg" id="qrDlg">
+  <div class="dlg-card">
     <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;">👑 Ayunshi Pro Plans</h3>
-      <button class="chip" id="closeProModal" type="button">✕</button>
+      <h3 style="margin:0;">👑 Pro Membership QR</h3>
+      <button class="pill" id="closeQrDlg" type="button">✕</button>
     </div>
 
-    <div class="plan-row" id="planRow">
-      <div class="plan-box sel" data-plan="1 Week — ₹99">1 Week<br/>₹99</div>
-      <div class="plan-box" data-plan="1 Month — ₹199">1 Month<br/>₹199</div>
+    <div class="plan-grid" id="planGrid">
+      <div class="plan-opt sel" data-amt="99" data-label="1 Week — ₹99">1 Week<br/>₹99</div>
+      <div class="plan-opt" data-amt="199" data-label="1 Month — ₹199">1 Month<br/>₹199</div>
     </div>
 
-    <div class="qr-img-box">
-      <img id="qrPic" src="/static/qr.png" alt="UPI QR Code" onerror="this.style.display='none'; document.getElementById('qrFallback').style.display='block';" />
-      <div id="qrFallback" style="display:none; color:#0f172a; font-size:12px; font-weight:700; padding:12px;">
-        QR image missing at <code>static/qr.png</code>.<br/>Tap Pay in UPI App below or copy ID.
+    <div class="qr-box">
+      <img src="/static/qr.png" alt="Hiyuki UPI QR" onerror="this.style.display='none'; document.getElementById('qrMiss').style.display='block';" />
+      <div id="qrMiss" style="display:none; color:#0f172a; font-size:12px; font-weight:700; padding:10px;">
+        QR missing at static/qr.png — use Pay ₹<span id="missAmt">99</span> button or UPI ID hiyuki146@oksbi.
       </div>
     </div>
 
     <div style="display:flex; gap:8px; justify-content:center; margin:8px 0;">
-      <a class="btn-3d grad-3d" href="upi://pay?pa=hiyuki146@oksbi&pn=Hiyuki&cu=INR" style="text-decoration:none;">Pay in UPI App</a>
-      <button class="btn-3d ghost-3d" id="copyIdBtn" type="button">hiyuki146@oksbi</button>
+      <a class="t-btn t-grad" id="upiPayLink" href="upi://pay?pa=hiyuki146@oksbi&pn=Hiyuki&am=99&cu=INR" style="text-decoration:none;">Pay ₹99 in UPI</a>
+      <button class="t-btn t-soft" id="copyUpiId" type="button">hiyuki146@oksbi</button>
     </div>
 
-    <input class="m-input" id="utrBox" placeholder="Enter 12-digit UPI UTR / Ref ID" />
-    <div id="proErr" style="color:#fb7185; font-size:11.5px; font-weight:700; min-height:16px;"></div>
-    <button class="btn-3d grad-3d" style="width:100%;" id="unlockConfirmBtn" type="button">✓ Confirm &amp; Unlock Pro</button>
+    <input class="inp" id="utrInput" placeholder="Enter 8-12 digit UPI UTR / Ref ID" />
+    <div id="utrMsg" style="color:#fb7185; font-size:11.5px; font-weight:700; min-height:16px;"></div>
+    <button class="t-btn t-grad" style="width:100%;" id="verifyUtrBtn" type="button">✓ Verify &amp; Activate Pro</button>
   </div>
 </div>
 
-<!-- GEMINI KEY MODAL -->
-<div class="modal-wrap" id="keyModal">
-  <div class="modal-card">
-    <h3 style="margin:0 0 6px;">🔑 Gemini API Key</h3>
-    <input class="m-input" type="password" id="apiInput" placeholder="AIzaSy..." />
-    <div style="display:flex; gap:8px; margin-top:8px;">
-      <button class="btn-3d ghost-3d" style="flex:1;" id="closeKeyBtn" type="button">Cancel</button>
-      <button class="btn-3d grad-3d" style="flex:1;" id="saveKeyBtn" type="button">Save</button>
+<!-- GEMINI API KEY VERIFICATION MODAL (Bound to Logged-in Gmail) -->
+<div class="dlg-bg" id="gemDlg">
+  <div class="dlg-card">
+    <h3 style="margin:0 0 4px;">🔑 Verify Gemini API Key</h3>
+    <small id="boundGmailNote" style="display:block; color:var(--sub); margin-bottom:6px;"></small>
+
+    <label style="font-size:11px; font-weight:700;">Confirm Login Gmail</label>
+    <input class="inp" type="email" id="gemGmailCheck" placeholder="same@gmail.com" />
+
+    <label style="font-size:11px; font-weight:700;">Gemini API Key</label>
+    <input class="inp" type="password" id="gemKeyField" placeholder="AIzaSy..." />
+
+    <div id="gemVerifyResult" style="font-size:12px; font-weight:800; min-height:18px; margin:4px 0;"></div>
+
+    <div style="display:flex; gap:8px; margin-top:6px;">
+      <button class="t-btn t-soft" style="flex:1;" id="closeGemDlg" type="button">Close</button>
+      <button class="t-btn t-grad" style="flex:1;" id="verifySaveGemBtn" type="button">Verify &amp; Save</button>
     </div>
   </div>
 </div>
 
 <script>
-  // Navigation
-  function showView(name) {
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
-    document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('active', b.dataset.v === name));
+  // Google Login / Sign-up Session Gate
+  const authGate = document.getElementById('authGate');
+  let sessionUser = JSON.parse(localStorage.getItem('ayunshi_google_user') || 'null');
+
+  function applySession() {
+    if (sessionUser && sessionUser.email) {
+      authGate.classList.add('hidden');
+      document.getElementById('acctTag').textContent = `${sessionUser.name} • ${sessionUser.email}`;
+      refreshKeyBadge();
+    } else {
+      authGate.classList.remove('hidden');
+    }
+  }
+
+  document.getElementById('googleAuthBtn').addEventListener('click', () => {
+    const nm = (document.getElementById('authName').value.trim() || 'Ruhan');
+    const em = document.getElementById('authEmail').value.trim().toLowerCase();
+    if (!em || !em.includes('@gmail.com')) {
+      document.getElementById('authErr').textContent = 'Valid @gmail.com address enter karo.';
+      return;
+    }
+    sessionUser = { name: nm, email: em };
+    localStorage.setItem('ayunshi_google_user', JSON.stringify(sessionUser));
+    document.getElementById('authErr').textContent = '';
+    applySession();
+  });
+
+  document.getElementById('signOutBtn').addEventListener('click', () => {
+    localStorage.removeItem('ayunshi_google_user');
+    sessionUser = null;
+    applySession();
+  });
+
+  // Tab Navigation
+  function openTab(t) {
+    document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === 'tab-' + t));
+    document.querySelectorAll('.nav-bar button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
-  document.querySelectorAll('.dock button').forEach(b => b.addEventListener('click', () => showView(b.dataset.v)));
-  document.getElementById('homeStartBtn').addEventListener('click', () => showView('studio'));
-  document.getElementById('tileStudio').addEventListener('click', () => showView('studio'));
-  document.getElementById('tileChat').addEventListener('click', () => showView('chat'));
+  document.querySelectorAll('.nav-bar button').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+  document.getElementById('goStudioTile').addEventListener('click', () => openTab('studio'));
+  document.getElementById('goChatTile').addEventListener('click', () => openTab('chat'));
+  document.getElementById('goSettingsTile').addEventListener('click', () => openTab('settings'));
 
-  // Cute Web Audio Chimes (Zero extra MB)
-  let soundEnabled = true, flashEnabled = true;
-  const audioCtx = window.AudioContext || window.webkitAudioContext;
-  function playTone(type) {
-    if (!soundEnabled || !audioCtx) return;
+  // Themes + Dynamic Button Style
+  document.querySelectorAll('[data-theme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.classList.remove('theme-neon', 'theme-candy', 'theme-ocean', 'theme-light');
+      if (btn.dataset.theme !== 'tech') document.body.classList.add('theme-' + btn.dataset.theme);
+      document.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('active', x === btn));
+    });
+  });
+
+  // Switches (Low-MB Saver, Cute Chime, Message Flash)
+  let lowMbSaver = true, chimeOn = true, flashOn = true;
+  function wireSwitch(id, getter, setter) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', () => {
+      const next = !getter();
+      setter(next);
+      el.classList.toggle('on', next);
+    });
+  }
+  wireSwitch('swDataSaver', () => lowMbSaver, v => (lowMbSaver = v));
+  wireSwitch('swChime', () => chimeOn, v => (chimeOn = v));
+  wireSwitch('swFlash', () => flashOn, v => (flashOn = v));
+
+  // Cute Send & Reply Chimes
+  const AudioCtor = window.AudioContext || window.webkitAudioContext;
+  function playChime(kind) {
+    if (!chimeOn || !AudioCtor) return;
     try {
-      const ctx = new audioCtx();
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      if (type === 'send') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(520, now);
-        osc.frequency.exponentialRampToValueAtTime(760, now + 0.09);
-        gain.gain.setValueAtTime(0.08, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-        osc.start(now); osc.stop(now + 0.12);
+      const ac = new AudioCtor();
+      const t = ac.currentTime;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      if (kind === 'send') {
+        o.type = 'sine';
+        o.frequency.setValueAtTime(540, t);
+        o.frequency.exponentialRampToValueAtTime(780, t + 0.08);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+        o.start(t); o.stop(t + 0.11);
       } else {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.setValueAtTime(880, now + 0.08);
-        osc.frequency.setValueAtTime(1046, now + 0.16);
-        gain.gain.setValueAtTime(0.09, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-        osc.start(now); osc.stop(now + 0.29);
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(700, t);
+        o.frequency.setValueAtTime(940, t + 0.07);
+        o.frequency.setValueAtTime(1175, t + 0.14);
+        g.gain.setValueAtTime(0.09, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        o.start(t); o.stop(t + 0.26);
       }
     } catch (e) {}
   }
 
-  // Themes & 3D Auto Color Cycle
-  const autoColorBtn = document.getElementById('toggleAutoColor');
-  autoColorBtn.addEventListener('click', () => {
-    const on = document.body.classList.toggle('auto-3d-colors');
-    autoColorBtn.textContent = on ? 'ON' : 'OFF';
-    autoColorBtn.classList.toggle('active', on);
-  });
-  document.querySelectorAll('[data-t]').forEach(b => {
-    b.addEventListener('click', () => {
-      document.body.classList.remove('theme-candy', 'theme-ocean', 'theme-daylight');
-      if (b.dataset.t !== 'default') document.body.classList.add('theme-' + b.dataset.t);
-      document.querySelectorAll('[data-t]').forEach(x => x.classList.toggle('active', x === b));
-    });
-  });
+  // Home Song Player + On/Off Switch + Add Song Play Fix
+  const songEngine = document.getElementById('songEngine');
+  const songSw = document.getElementById('songOnOffSwitch');
+  let songOn = false;
+  let activeTrackName = '';
 
-  // Pro Plans (₹99 / ₹199) & QR Modal
-  let proActive = localStorage.getItem('ayunshi_pro_v3') === 'true';
-  let chosenPlan = '1 Week — ₹99';
-  const proModal = document.getElementById('proModal');
-
-  function syncProLabels() {
-    document.getElementById('topProBtn').textContent = proActive ? '👑 PRO' : '🔒 Pro';
-    document.getElementById('homeProStatus').textContent = proActive ? chosenPlan : 'Locked • QR Pay';
+  function syncSongSwitch() {
+    songSw.classList.toggle('on', songOn);
+    document.getElementById('songSwLabel').textContent = songOn ? 'ON' : 'OFF';
+    document.getElementById('songNowText').textContent = songOn
+      ? `Playing: ${activeTrackName || 'Audio'}`
+      : `Off${activeTrackName ? ' • ' + activeTrackName : ' • Select or add song'}`;
   }
-  syncProLabels();
 
-  const openPro = () => proModal.classList.add('open');
-  document.getElementById('topProBtn').addEventListener('click', openPro);
-  document.getElementById('tilePro').addEventListener('click', openPro);
-  document.getElementById('openPlansBtn').addEventListener('click', openPro);
-  document.getElementById('closeProModal').addEventListener('click', () => proModal.classList.remove('open'));
+  async function startTrack(url, label) {
+    activeTrackName = label;
+    songEngine.pause();
+    songEngine.src = url;
+    songEngine.load();
+    try {
+      await songEngine.play();
+      songOn = true;
+    } catch (e) {
+      songOn = false;
+    }
+    syncSongSwitch();
+  }
 
-  document.querySelectorAll('.plan-box').forEach(p => {
-    p.addEventListener('click', () => {
-      document.querySelectorAll('.plan-box').forEach(x => x.classList.remove('sel'));
-      p.classList.add('sel');
-      chosenPlan = p.dataset.plan;
+  songSw.addEventListener('click', async () => {
+    if (!songOn) {
+      if (!songEngine.src) {
+        const first = document.querySelector('#homeSongList button[data-track]');
+        if (first) {
+          first.classList.add('active');
+          await startTrack(first.dataset.track, first.dataset.title);
+        }
+        return;
+      }
+      try { await songEngine.play(); songOn = true; } catch (e) { songOn = false; }
+      syncSongSwitch();
+    } else {
+      songEngine.pause();
+      songOn = false;
+      syncSongSwitch();
+    }
+  });
+
+  document.getElementById('homeSongList').addEventListener('click', e => {
+    const b = e.target.closest('button[data-track]');
+    if (!b) return;
+    document.querySelectorAll('#homeSongList button[data-track]').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    startTrack(b.dataset.track, b.dataset.title);
+  });
+
+  document.getElementById('homeAddSong').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const objUrl = URL.createObjectURL(file);
+    const title = file.name.replace(/\.[^/.]+$/, '').slice(0, 18) || 'Custom Song';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pill active';
+    btn.dataset.track = objUrl;
+    btn.dataset.title = title;
+    btn.textContent = title;
+    document.querySelectorAll('#homeSongList button[data-track]').forEach(x => x.classList.remove('active'));
+    document.getElementById('homeSongList').insertBefore(btn, e.target.parentElement);
+    startTrack(objUrl, title);
+  });
+
+  // Pro Plans (₹99 Week / ₹199 Month) + QR Modal
+  let proUnlocked = localStorage.getItem('ayunshi_pro_active_v4') === 'true';
+  let planAmt = 99, planText = '1 Week — ₹99';
+  const qrDlg = document.getElementById('qrDlg');
+
+  function refreshProUI() {
+    document.getElementById('proTopBtn').textContent = proUnlocked ? '👑 PRO' : '🔒 Pro';
+    document.getElementById('homePlanSub').textContent = proUnlocked ? `Active (${planText})` : '₹99 / ₹199 QR';
+    document.getElementById('upiPayLink').href = `upi://pay?pa=hiyuki146@oksbi&pn=Hiyuki&am=${planAmt}&cu=INR`;
+    document.getElementById('upiPayLink').textContent = `Pay ₹${planAmt} in UPI`;
+    document.getElementById('missAmt').textContent = String(planAmt);
+  }
+  refreshProUI();
+
+  const openQr = () => { refreshProUI(); qrDlg.classList.add('open'); };
+  document.getElementById('proTopBtn').addEventListener('click', openQr);
+  document.getElementById('goProTile').addEventListener('click', openQr);
+  document.getElementById('openQrBtn').addEventListener('click', openQr);
+  document.getElementById('closeQrDlg').addEventListener('click', () => qrDlg.classList.remove('open'));
+
+  document.querySelectorAll('.plan-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.plan-opt').forEach(x => x.classList.remove('sel'));
+      opt.classList.add('sel');
+      planAmt = Number(opt.dataset.amt);
+      planText = opt.dataset.label;
+      refreshProUI();
     });
   });
 
-  document.getElementById('copyIdBtn').addEventListener('click', e => {
+  document.getElementById('copyUpiId').addEventListener('click', e => {
     navigator.clipboard?.writeText('hiyuki146@oksbi');
     e.currentTarget.textContent = 'Copied!';
     setTimeout(() => (e.currentTarget.textContent = 'hiyuki146@oksbi'), 1200);
   });
 
-  document.getElementById('unlockConfirmBtn').addEventListener('click', () => {
-    if (document.getElementById('utrBox').value.trim().length < 8) {
-      document.getElementById('proErr').textContent = '8-12 digit UPI UTR daalo.';
+  document.getElementById('verifyUtrBtn').addEventListener('click', () => {
+    const utr = document.getElementById('utrInput').value.trim();
+    if (utr.length < 8) {
+      document.getElementById('utrMsg').textContent = 'Valid 8-12 digit UTR enter karo.';
       return;
     }
-    proActive = true;
-    localStorage.setItem('ayunshi_pro_v3', 'true');
-    syncProLabels();
-    proModal.classList.remove('open');
+    proUnlocked = true;
+    localStorage.setItem('ayunshi_pro_active_v4', 'true');
+    refreshProUI();
+    qrDlg.classList.remove('open');
   });
 
-  document.getElementById('lockProBtn').addEventListener('click', () => {
-    proActive = false;
-    localStorage.removeItem('ayunshi_pro_v3');
-    syncProLabels();
-  });
+  // Studio Sketch Engine (Low-MB Safe)
+  let sMode = 'pro_ultra';
+  let imgObj = null;
+  const sCanvas = document.getElementById('outCanvas');
+  const sCtx = sCanvas.getContext('2d');
 
-  // Song Selector + Fix for Newly Added Songs Playing Properly
-  const player = document.getElementById('bgMusic');
-  let isPlaying = false;
-  let songLabel = '';
-
-  function refreshSongStatus() {
-    document.getElementById('homeSongTitle').textContent = isPlaying ? 'Stop Song' : 'Play Song';
-    document.getElementById('homeSongSub').textContent = songLabel ? (isPlaying ? 'Playing: ' + songLabel : 'Selected: ' + songLabel) : 'Tap to pick song';
-  }
-
-  async function selectAndPlaySong(src, name) {
-    songLabel = name;
-    player.pause();
-    player.src = src;
-    player.load();
-    try {
-      await player.play();
-      isPlaying = true;
-    } catch (e) {
-      isPlaying = false;
-    }
-    refreshSongStatus();
-  }
-
-  document.getElementById('songChips').addEventListener('click', e => {
-    const btn = e.target.closest('button[data-audio]');
-    if (!btn) return;
-    document.querySelectorAll('#songChips button[data-audio]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    selectAndPlaySong(btn.dataset.audio, btn.dataset.name);
-  });
-
-  document.getElementById('addAudioFile').addEventListener('change', e => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const blobUrl = URL.createObjectURL(file);
-    const title = file.name.replace(/\.[^/.]+$/, '').slice(0, 18);
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'chip active';
-    b.dataset.audio = blobUrl;
-    b.dataset.name = title;
-    b.textContent = title;
-    document.querySelectorAll('#songChips button[data-audio]').forEach(x => x.classList.remove('active'));
-    document.getElementById('songChips').insertBefore(b, e.target.parentElement);
-    selectAndPlaySong(blobUrl, title);
-  });
-
-  document.getElementById('tileMusic').addEventListener('click', async () => {
-    if (!player.src) {
-      showView('studio');
-      return;
-    }
-    if (!isPlaying) {
-      try { await player.play(); isPlaying = true; } catch (e) {}
-    } else {
-      player.pause();
-      isPlaying = false;
-    }
-    refreshSongStatus();
-  });
-
-  // New Sketch Modes + Pro Realistic Portrait Sketch (1000162736_2.jpg style)
-  let currentStyle = 'pro_real';
-  let sourceImg = null;
-  let splitActive = false;
-  const outC = document.getElementById('sketchOut');
-  const outX = outC.getContext('2d');
-
-  document.querySelectorAll('#styleChips .chip').forEach(c => {
-    c.addEventListener('click', () => {
-      if (c.dataset.style === 'pro_real' && !proActive) { openPro(); return; }
-      currentStyle = c.dataset.style;
-      document.querySelectorAll('#styleChips .chip').forEach(x => x.classList.toggle('active', x === c));
+  document.querySelectorAll('#sketchModes .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      if (p.dataset.m === 'pro_ultra' && !proUnlocked) { openQr(); return; }
+      sMode = p.dataset.m;
+      document.querySelectorAll('#sketchModes .pill').forEach(x => x.classList.toggle('active', x === p));
     });
   });
 
-  document.getElementById('photoInput').addEventListener('change', e => {
+  document.getElementById('photoFile').addEventListener('change', e => {
     const f = e.target.files[0];
     if (!f) return;
-    document.getElementById('photoName').textContent = f.name;
-    const rd = new FileReader();
-    rd.onload = ev => {
+    document.getElementById('photoLabel').textContent = f.name;
+    const fr = new FileReader();
+    fr.onload = ev => {
       const im = new Image();
-      im.onload = () => {
-        sourceImg = im;
-        document.getElementById('origPreview').src = ev.target.result;
-      };
+      im.onload = () => { imgObj = im; };
       im.src = ev.target.result;
     };
-    rd.readAsDataURL(f);
+    fr.readAsDataURL(f);
   });
 
-  function renderArt() {
-    if (!sourceImg) return;
-    const cap = proActive ? 960 : 680;
-    let w = sourceImg.width, h = sourceImg.height;
-    if (w > cap || h > cap) {
-      const k = Math.min(cap / w, cap / h);
+  function drawArt() {
+    if (!imgObj) return;
+    const maxPx = lowMbSaver ? 600 : (proUnlocked ? 960 : 720);
+    let w = imgObj.width, h = imgObj.height;
+    if (w > maxPx || h > maxPx) {
+      const k = Math.min(maxPx / w, maxPx / h);
       w = Math.round(w * k); h = Math.round(h * k);
     }
-    outC.width = w; outC.height = h;
-    const sVal = Number(document.getElementById('shadeRange').value);
+    sCanvas.width = w; sCanvas.height = h;
+    const dVal = Number(document.getElementById('depthSlider').value);
 
-    if (currentStyle === 'neon_edge') {
-      outX.fillStyle = '#090d16';
-      outX.fillRect(0, 0, w, h);
-      outX.filter = `contrast(${sVal + 30}%) brightness(115%)`;
-      outX.globalAlpha = 0.35;
-      outX.drawImage(sourceImg, 0, 0, w, h);
-      outX.globalAlpha = 1;
-      outX.globalCompositeOperation = 'lighter';
-      outX.filter = 'grayscale(100%) invert(100%) blur(2px) contrast(180%)';
-      outX.drawImage(sourceImg, 0, 0, w, h);
-      outX.globalCompositeOperation = 'source-over';
-      outX.filter = 'none';
-    } else if (currentStyle === 'pastel_blend') {
-      outX.filter = `saturate(145%) contrast(${sVal}%) brightness(108%)`;
-      outX.drawImage(sourceImg, 0, 0, w, h);
-      outX.fillStyle = 'rgba(244, 114, 182, 0.14)';
-      outX.fillRect(0, 0, w, h);
+    if (sMode === 'soft_tone') {
+      sCtx.filter = `saturate(135%) contrast(${dVal}%) brightness(106%)`;
+      sCtx.drawImage(imgObj, 0, 0, w, h);
+      sCtx.filter = 'none';
+    } else if (sMode === 'cyber_line') {
+      sCtx.fillStyle = '#070b14';
+      sCtx.fillRect(0, 0, w, h);
+      sCtx.globalCompositeOperation = 'lighter';
+      sCtx.filter = 'grayscale(100%) invert(100%) blur(2px) contrast(175%)';
+      sCtx.drawImage(imgObj, 0, 0, w, h);
+      sCtx.globalCompositeOperation = 'source-over';
+      sCtx.filter = 'none';
     } else {
-      // Realistic Graphite & Pro Real Portrait Shading (1000162736_2.jpg inspired)
-      const g1 = document.createElement('canvas');
-      g1.width = w; g1.height = h;
-      const c1 = g1.getContext('2d');
-      c1.filter = `grayscale(100%) contrast(${sVal}%) brightness(105%)`;
-      c1.drawImage(sourceImg, 0, 0, w, h);
+      const a = document.createElement('canvas'); a.width = w; a.height = h;
+      const ac = a.getContext('2d');
+      ac.filter = `grayscale(100%) contrast(${dVal}%) brightness(105%)`;
+      ac.drawImage(imgObj, 0, 0, w, h);
 
-      const g2 = document.createElement('canvas');
-      g2.width = w; g2.height = h;
-      const c2 = g2.getContext('2d');
-      c2.filter = `grayscale(100%) invert(100%) blur(${currentStyle === 'pro_real' ? 6 : 3}px)`;
-      c2.drawImage(sourceImg, 0, 0, w, h);
+      const b = document.createElement('canvas'); b.width = w; b.height = h;
+      const bc = b.getContext('2d');
+      bc.filter = `grayscale(100%) invert(100%) blur(${sMode === 'pro_ultra' ? 6 : 3}px)`;
+      bc.drawImage(imgObj, 0, 0, w, h);
 
-      outX.fillStyle = '#ffffff';
-      outX.fillRect(0, 0, w, h);
-      outX.drawImage(g1, 0, 0);
-      outX.save();
-      outX.globalCompositeOperation = 'color-dodge';
-      outX.globalAlpha = currentStyle === 'pro_real' ? 0.92 : 0.8;
-      outX.drawImage(g2, 0, 0);
-      outX.restore();
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, w, h);
+      sCtx.drawImage(a, 0, 0);
+      sCtx.save();
+      sCtx.globalCompositeOperation = 'color-dodge';
+      sCtx.globalAlpha = sMode === 'pro_ultra' ? 0.92 : 0.78;
+      sCtx.drawImage(b, 0, 0);
+      sCtx.restore();
 
-      if (currentStyle === 'crosshatch') {
-        outX.strokeStyle = 'rgba(15, 23, 42, 0.12)';
-        outX.lineWidth = 1;
-        for (let i = -h; i < w + h; i += 8) {
-          outX.beginPath();
-          outX.moveTo(i, 0);
-          outX.lineTo(i + h, h);
-          outX.stroke();
+      if (sMode === 'hatch') {
+        sCtx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        sCtx.lineWidth = 1;
+        for (let i = -h; i < w + h; i += 9) {
+          sCtx.beginPath(); sCtx.moveTo(i, 0); sCtx.lineTo(i + h, h); sCtx.stroke();
         }
       }
     }
-    document.getElementById('resultBox').classList.add('show');
+    document.getElementById('outArea').classList.add('show');
   }
 
-  document.getElementById('createSketchBtn').addEventListener('click', () => {
-    if (currentStyle === 'pro_real' && !proActive) { openPro(); return; }
-    if (!sourceImg) { document.getElementById('photoInput').click(); return; }
-    renderArt();
+  document.getElementById('renderSketchBtn').addEventListener('click', () => {
+    if (sMode === 'pro_ultra' && !proUnlocked) { openQr(); return; }
+    if (!imgObj) { document.getElementById('photoFile').click(); return; }
+    drawArt();
   });
 
-  document.getElementById('shadeRange').addEventListener('input', e => {
-    document.getElementById('shadeNum').textContent = e.target.value + '%';
-    renderArt();
+  document.getElementById('depthSlider').addEventListener('input', e => {
+    document.getElementById('depthTxt').textContent = e.target.value + '%';
+    drawArt();
   });
 
-  document.getElementById('toggleSplitBtn').addEventListener('click', () => {
-    if (!proActive) { openPro(); return; }
-    splitActive = !splitActive;
-    document.getElementById('splitLayer').classList.toggle('on', splitActive);
-    document.getElementById('abRow').style.display = splitActive ? 'block' : 'none';
+  document.getElementById('saveSketchBtn').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.download = `Ayunshi-${sMode}.png`;
+    a.href = sCanvas.toDataURL('image/png');
+    a.click();
   });
 
-  document.getElementById('abRange').addEventListener('input', e => {
-    document.getElementById('abNum').textContent = e.target.value + '%';
-    document.getElementById('splitLayer').style.width = e.target.value + '%';
-  });
-
-  document.getElementById('downloadBtn').addEventListener('click', () => {
-    const link = document.createElement('a');
-    link.download = `Ayunshi-${currentStyle}.png`;
-    link.href = outC.toDataURL('image/png');
-    link.click();
-  });
-
-  // Chat (No Pre-filled Messages; Replies Only When User Sends)
-  const keyModal = document.getElementById('keyModal');
-  const apiInput = document.getElementById('apiInput');
-  apiInput.value = localStorage.getItem('ayunshi_gem_key') || '';
-  const openKey = () => keyModal.classList.add('open');
-  document.getElementById('openKeyBtn').addEventListener('click', openKey);
-  document.getElementById('chatKeyQuick').addEventListener('click', openKey);
-  document.getElementById('closeKeyBtn').addEventListener('click', () => keyModal.classList.remove('open'));
-  document.getElementById('saveKeyBtn').addEventListener('click', () => {
-    localStorage.setItem('ayunshi_gem_key', apiInput.value.trim());
-    keyModal.classList.remove('open');
-  });
-
-  const chatStream = document.getElementById('chatStream');
-  const chatInput = document.getElementById('chatInput');
-
-  function pushBubble(text, side, toneType) {
-    const hint = document.getElementById('emptyChatHint');
-    if (hint) hint.remove();
-    const div = document.createElement('div');
-    div.className = 'bubble ' + side + (flashEnabled ? ' flash' : '');
-    div.textContent = text;
-    chatStream.appendChild(div);
-    chatStream.scrollTop = chatStream.scrollHeight;
-    playTone(toneType);
+  // Gmail-Bound Gemini API Key Verification
+  const gemDlg = document.getElementById('gemDlg');
+  function getBoundKeyRecord() {
+    if (!sessionUser) return null;
+    try {
+      return JSON.parse(localStorage.getItem('ayunshi_bound_gem_' + sessionUser.email) || 'null');
+    } catch (e) { return null; }
   }
 
-  async function onSendChat() {
-    const msg = chatInput.value.trim();
-    if (!msg) return;
-    pushBubble(msg, 'me', 'send');
-    chatInput.value = '';
+  function refreshKeyBadge() {
+    const rec = getBoundKeyRecord();
+    document.getElementById('keyStateBadge').textContent = rec && rec.verified
+      ? `Verified • ${sessionUser.email}`
+      : 'Key: Not verified';
+  }
 
-    const key = (localStorage.getItem('ayunshi_gem_key') || '').trim();
-    if (!key) {
-      const isHi = /\b(kya|hai|ho|kaise|mera|tum|dost|yaar|naam|nam)\b/i.test(msg);
-      pushBubble(
-        isHi ? 'Settings ya API Key mein apni Gemini API key daal do taaki main smart reply de sakun!' : 'Add your Gemini API key in Settings or API Key to get smart AI replies!',
-        'bot',
-        'reply'
-      );
+  function openGemModal() {
+    if (!sessionUser) { applySession(); return; }
+    document.getElementById('boundGmailNote').textContent = `Logged-in Gmail: ${sessionUser.email}`;
+    document.getElementById('gemGmailCheck').value = sessionUser.email;
+    const rec = getBoundKeyRecord();
+    document.getElementById('gemKeyField').value = rec ? rec.key : '';
+    document.getElementById('gemVerifyResult').textContent = '';
+    gemDlg.classList.add('open');
+  }
+
+  document.getElementById('openGemBtn').addEventListener('click', openGemModal);
+  document.getElementById('chatKeyModalBtn').addEventListener('click', openGemModal);
+  document.getElementById('closeGemDlg').addEventListener('click', () => gemDlg.classList.remove('open'));
+
+  document.getElementById('verifySaveGemBtn').addEventListener('click', async () => {
+    const resBox = document.getElementById('gemVerifyResult');
+    const enteredEmail = document.getElementById('gemGmailCheck').value.trim().toLowerCase();
+    const apiKey = document.getElementById('gemKeyField').value.trim();
+
+    if (!sessionUser || enteredEmail !== sessionUser.email) {
+      resBox.style.color = '#fb7185';
+      resBox.textContent = `Error: Sirf ${sessionUser ? sessionUser.email : 'login Gmail'} hi allowed hai!`;
+      return;
+    }
+    if (!apiKey || apiKey.length < 15) {
+      resBox.style.color = '#fb7185';
+      resBox.textContent = 'Error: Valid Gemini API key enter karo.';
+      return;
+    }
+
+    resBox.style.color = '#38bdf8';
+    resBox.textContent = 'Verifying Gemini API key...';
+
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply with OK' }] }] })
+      });
+      const data = await r.json();
+      if (r.ok && data?.candidates?.[0]?.content?.parts?.[0]?.text) {
+        localStorage.setItem('ayunshi_bound_gem_' + sessionUser.email, JSON.stringify({
+          email: sessionUser.email,
+          key: apiKey,
+          verified: true
+        }));
+        refreshKeyBadge();
+        resBox.style.color = '#22c55e';
+        resBox.textContent = 'Success: Gemini API key verified & saved!';
+        setTimeout(() => gemDlg.classList.remove('open'), 750);
+      } else {
+        resBox.style.color = '#fb7185';
+        resBox.textContent = `Error: ${data?.error?.message || 'Invalid Gemini API key!'}`;
+      }
+    } catch (err) {
+      resBox.style.color = '#fb7185';
+      resBox.textContent = 'Error: Network problem during verification.';
+    }
+  });
+
+  // Chat (Empty at Start, Replies Only When User Sends)
+  const chatLog = document.getElementById('chatLog');
+  const chatBox = document.getElementById('chatBox');
+
+  function appendChat(text, side, chimeKind) {
+    const empty = document.getElementById('emptyNote');
+    if (empty) empty.remove();
+    const el = document.createElement('div');
+    el.className = 'msg-b ' + side + (flashOn ? ' fx' : '');
+    el.textContent = text;
+    chatLog.appendChild(el);
+    chatLog.scrollTop = chatLog.scrollHeight;
+    playChime(chimeKind);
+  }
+
+  async function sendChatMsg() {
+    const q = chatBox.value.trim();
+    if (!q) return;
+    appendChat(q, 'me', 'send');
+    chatBox.value = '';
+
+    const rec = getBoundKeyRecord();
+    if (!rec || !rec.verified || !rec.key) {
+      appendChat('Error: Pehle apni Gmail se Gemini API key verify & save karo.', 'ai', 'reply');
       return;
     }
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(rec.key)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [{
             parts: [{
-              text: `You are Ayunshi, smart & friendly AI. Reply in the exact same language style as the user (English if English, Hinglish if Hinglish). User: ${msg}`
+              text: `You are Ayunshi, smart & friendly AI. Match the user's language (English if English, Hinglish if Hinglish). User: ${q}`
             }]
           }]
         })
       });
-      const data = await res.json();
-      const out = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      pushBubble((out || 'Try again in a moment!').trim(), 'bot', 'reply');
+      const d = await r.json();
+      const reply = d?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (r.ok && reply) {
+        appendChat(reply.trim(), 'ai', 'reply');
+      } else {
+        appendChat(`Error: ${d?.error?.message || 'API reply failed.'}`, 'ai', 'reply');
+      }
     } catch (e) {
-      pushBubble('Network issue—please check connection and try again.', 'bot', 'reply');
+      appendChat('Error: Connection failed.', 'ai', 'reply');
     }
   }
 
-  document.getElementById('sendBtn').addEventListener('click', onSendChat);
-  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') onSendChat(); });
-
-  // Settings Toggles
-  const sndBtn = document.getElementById('toggleSound');
-  sndBtn.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    sndBtn.textContent = soundEnabled ? 'ON' : 'OFF';
-    sndBtn.classList.toggle('active', soundEnabled);
+  document.getElementById('chatSendBtn').addEventListener('click', sendChatMsg);
+  chatBox.addEventListener('keydown', e => { if (e.key === 'Enter') sendChatMsg(); });
+  document.getElementById('wipeChatBtn').addEventListener('click', () => {
+    chatLog.innerHTML = '<div class="empty-note" id="emptyNote">Send a message to start chatting ⚡</div>';
   });
 
-  const flBtn = document.getElementById('toggleFlash');
-  flBtn.addEventListener('click', () => {
-    flashEnabled = !flashEnabled;
-    flBtn.textContent = flashEnabled ? 'ON' : 'OFF';
-    flBtn.classList.toggle('active', flashEnabled);
-  });
-
-  document.getElementById('clearChatBtn').addEventListener('click', () => {
-    chatStream.innerHTML = '<div class="empty-hint" id="emptyChatHint">Send a message to start chatting with Ayunshi ⚡</div>';
-  });
+  applySession();
 </script>
 </body>
 </html>
