@@ -6,13 +6,14 @@
 <title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
 <style>
   :root {
-    --bg: #f5f3ff;
+    --bg: #f3f7ff;
     --card: #ffffff;
     --text: #1b2236;
-    --muted: #6b7280;
+    --muted: #64748b;
     --orb-color: #38bdf8;
     --edge-size: 6px;
     --edge-radius: 26px;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   * {
@@ -27,54 +28,29 @@
     100% { background-position: 0% 50%; }
   }
 
-  @keyframes floatCute {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-8px) rotate(6deg); }
-  }
-
-  @keyframes pulseGlow {
-    0%, 100% { opacity: 0.92; filter: blur(0.4px) drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
-    50% { opacity: 1; filter: blur(0.8px) drop-shadow(0 0 14px rgba(236, 72, 153, 0.85)); }
+  @keyframes cottonFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-4px); }
   }
 
   body {
     margin: 0;
-    min-height: 100vh;
-    background: linear-gradient(160deg, #fdf2f8 0%, #f5f3ff 48%, #eff6ff 100%);
+    background: radial-gradient(circle at top, #ffffff 0%, #eef4ff 52%, #fdf2f8 100%);
     color: var(--text);
-    padding: 14px 14px 86px;
+    padding: 12px 12px 78px;
     overflow-x: hidden;
     position: relative;
+    transition: background 0.45s var(--ease-smooth), color 0.35s var(--ease-smooth);
   }
 
-  .cute-doodles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-    overflow: hidden;
-  }
-
-  .doodle {
-    position: absolute;
-    font-size: 18px;
-    opacity: 0.24;
-    animation: floatCute 5s ease-in-out infinite;
-  }
-
-  .doodle.d1 { top: 8%; left: 6%; animation-delay: 0s; }
-  .doodle.d2 { top: 22%; right: 7%; animation-delay: 1.1s; }
-  .doodle.d3 { top: 52%; left: 4%; animation-delay: 2.2s; }
-  .doodle.d4 { top: 74%; right: 5%; animation-delay: 1.7s; }
-  .doodle.d5 { bottom: 14%; left: 12%; animation-delay: 0.7s; }
-
-  /* Screen Edge Lighting + Moving Orb Spot like video_1.mp4 */
+  /* RGB Edge Light + Moving Spot */
   .edge-system {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 45;
-    transition: opacity 0.28s ease;
+    opacity: 1;
+    transition: opacity 0.35s var(--ease-smooth);
   }
 
   .edge-system.off {
@@ -97,13 +73,13 @@
       #ff4d8d
     );
     background-size: 380% 380%;
-    animation: smoothRgbPan 6s ease-in-out infinite, pulseGlow 3.2s ease-in-out infinite;
+    animation: smoothRgbPan 6.5s ease-in-out infinite;
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    transition: padding 0.2s ease, border-radius 0.25s ease;
+    transition: padding 0.3s var(--ease-smooth), border-radius 0.35s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
   }
 
   .edge-orb-canvas {
@@ -119,7 +95,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
     position: relative;
     z-index: 2;
   }
@@ -127,49 +103,86 @@
   .page-section {
     display: none;
     flex-direction: column;
-    gap: 14px;
+    gap: 11px;
   }
 
   .page-section.active {
     display: flex;
-    animation: fadeUp 0.24s ease;
+    animation: smoothFadeIn 0.28s var(--ease-smooth);
   }
 
-  .box-3d {
-    background: rgba(255, 255, 255, 0.96);
-    border-radius: 26px;
-    padding: 17px;
-    border: 1.5px solid #ffffff;
+  @keyframes smoothFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 3D Fluffy Cotton Card Style */
+  .cotton-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 28px;
+    padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.95);
     box-shadow:
-      0 12px 26px rgba(139, 92, 246, 0.08),
-      0 4px 10px rgba(15, 23, 42, 0.04),
-      inset 0 2px 0 #ffffff;
+      0 14px 28px rgba(148, 163, 184, 0.16),
+      0 5px 12px rgba(139, 92, 246, 0.06),
+      inset 0 4px 10px rgba(255, 255, 255, 1),
+      inset 0 -4px 10px rgba(219, 234, 254, 0.55);
     position: relative;
-    overflow: hidden;
+    transition: transform 0.28s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
   }
 
-  .header-card {
-    background: rgba(255, 255, 255, 0.97);
-    border-radius: 24px;
-    padding: 12px 14px;
+  .cotton-hero {
+    border-radius: 26px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border: 1.5px solid #ffffff;
+    background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(224,242,254,0.9), rgba(252,231,243,0.9));
+    border: 2px solid #ffffff;
     box-shadow:
-      0 10px 24px rgba(236, 72, 153, 0.08),
-      0 4px 10px rgba(15, 23, 42, 0.04);
+      0 12px 24px rgba(56, 189, 248, 0.14),
+      inset 0 4px 10px #ffffff,
+      inset 0 -3px 8px rgba(186, 230, 253, 0.5);
+    animation: cottonFloat 4.5s ease-in-out infinite;
+  }
+
+  .cotton-hero h2 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .cotton-hero p {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .header-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 25px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 10px 22px rgba(148, 163, 184, 0.14),
+      inset 0 3px 8px #ffffff;
+    transition: all 0.3s var(--ease-smooth);
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 11px;
+    gap: 10px;
   }
 
   .dp-wrap {
-    width: 50px;
-    height: 50px;
+    width: 48px;
+    height: 48px;
     border-radius: 18px;
     padding: 2.5px;
     background: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8);
@@ -195,22 +208,22 @@
     display: none;
     place-items: center;
     font-weight: 800;
-    font-size: 20px;
+    font-size: 19px;
     color: #fff;
   }
 
   .brand h1 {
     margin: 0;
-    font-size: 18px;
+    font-size: 17.5px;
     font-weight: 800;
     color: var(--text);
   }
 
   .brand p {
-    margin: 2px 0 0;
+    margin: 1px 0 0;
     font-size: 11px;
     color: var(--muted);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .header-actions {
@@ -222,18 +235,18 @@
   .btn-3d {
     position: relative;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 15px;
     padding: 8px 12px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    background: #ffffff;
-    color: #1b2236;
+    border: 1.5px solid #ffffff;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    color: #1e293b;
     box-shadow:
-      0 5px 12px rgba(15, 23, 42, 0.07),
-      inset 0 1px 0 #ffffff;
-    transition: transform 0.15s ease;
+      0 6px 14px rgba(148, 163, 184, 0.18),
+      inset 0 2px 4px #ffffff;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background 0.3s var(--ease-smooth);
     text-decoration: none;
     display: inline-flex;
     align-items: center;
@@ -241,79 +254,61 @@
     gap: 5px;
   }
 
-  .btn-3d:active { transform: translateY(2px) scale(0.97); }
+  .btn-3d:hover {
+    box-shadow:
+      0 8px 18px rgba(139, 92, 246, 0.18),
+      inset 0 2px 5px #ffffff;
+  }
+
+  .btn-3d:active {
+    transform: scale(0.96);
+  }
 
   .btn-3d.accent-soft {
-    background: linear-gradient(135deg, #fce7f3, #ede9fe);
+    background: linear-gradient(180deg, #fdf2f8 0%, #ede9fe 100%);
     color: #311042;
-    border-color: rgba(168, 85, 247, 0.25);
   }
 
   .btn-3d.fb-chip {
-    background: #e7f0ff;
-    color: #185abc;
-    border-color: rgba(24, 90, 188, 0.25);
+    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1d4ed8;
   }
 
-  .banner {
-    border-radius: 22px;
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(115deg, #fce7f3, #ede9fe, #e0f2fe, #dcfce7);
-    background-size: 320% 320%;
-    animation: smoothRgbPan 8s ease infinite;
-    color: #1b2236;
-    border: 1.5px solid #ffffff;
-    box-shadow: 0 10px 22px rgba(168, 85, 247, 0.09);
-  }
-
-  .banner h2 {
-    margin: 0;
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .banner p {
-    margin: 3px 0 0;
-    font-size: 11.5px;
-    color: #374151;
-    font-weight: 600;
-  }
-
-  .quick-nav-grid {
+  .cotton-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
   }
 
-  .quick-card {
-    background: #fcfaff;
-    border: 1.5px solid rgba(168, 85, 247, 0.12);
-    border-radius: 20px;
-    padding: 14px 12px;
+  .cotton-tile {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+    border: 2px solid #ffffff;
+    border-radius: 22px;
+    padding: 13px 12px;
     text-align: left;
     cursor: pointer;
-    box-shadow: 0 6px 14px rgba(139, 92, 246, 0.06);
-    transition: transform 0.15s ease;
+    box-shadow:
+      0 8px 18px rgba(148, 163, 184, 0.14),
+      inset 0 3px 7px #ffffff,
+      inset 0 -3px 6px rgba(224, 231, 255, 0.55);
+    transition: transform 0.24s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
   }
 
-  .quick-card:active { transform: scale(0.96); }
-  .quick-card .qc-icon { font-size: 22px; display: block; margin-bottom: 6px; }
-  .quick-card strong { font-size: 13px; display: block; color: var(--text); }
-  .quick-card small { font-size: 11px; color: var(--muted); }
+  .cotton-tile:active { transform: scale(0.96); }
+  .cotton-tile .ct-ico { font-size: 21px; display: block; margin-bottom: 5px; }
+  .cotton-tile strong { font-size: 13px; display: block; color: var(--text); }
+  .cotton-tile small { font-size: 11px; color: var(--muted); }
 
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 13px;
+    margin-bottom: 11px;
   }
 
   .card-head h3 {
     margin: 0;
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
   }
 
@@ -328,14 +323,14 @@
 
   .mode-bar {
     display: flex;
-    gap: 7px;
+    gap: 6px;
     overflow-x: auto;
-    padding: 6px;
-    background: #f3f0ff;
+    padding: 5px;
+    background: #eef2ff;
     border-radius: 19px;
-    box-shadow: inset 2px 2px 6px rgba(139, 92, 246, 0.09);
+    box-shadow: inset 0 2px 6px rgba(148, 163, 184, 0.22);
     scrollbar-width: none;
-    margin-bottom: 13px;
+    margin-bottom: 11px;
   }
   .mode-bar::-webkit-scrollbar { display: none; }
 
@@ -343,15 +338,15 @@
     position: relative;
     border: none;
     background: transparent;
-    color: #4b5563;
-    padding: 9px 13px;
-    border-radius: 13px;
+    color: #475569;
+    padding: 8px 12px;
+    border-radius: 14px;
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
     overflow: hidden;
-    transition: all 0.2s ease;
+    transition: all 0.25s var(--ease-smooth);
   }
 
   .mode-btn.active {
@@ -366,7 +361,7 @@
     border: 2px solid rgba(168, 85, 247, 0.45);
     background: radial-gradient(circle, rgba(236, 72, 153, 0.24) 0%, transparent 72%);
     transform: scale(0);
-    animation: waveAnim 0.65s ease-out;
+    animation: waveAnim 0.65s var(--ease-smooth);
     pointer-events: none;
   }
 
@@ -381,13 +376,14 @@
     border: 2px dashed #f9a8d4;
     background: #fffafd;
     border-radius: 19px;
-    padding: 12px 13px;
+    padding: 11px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
-    margin-bottom: 13px;
+    margin-bottom: 11px;
+    transition: all 0.25s var(--ease-smooth);
   }
 
   .upload-left {
@@ -402,9 +398,10 @@
     color: #ffffff;
     font-weight: 700;
     font-size: 12px;
-    padding: 8px 12px;
+    padding: 7px 12px;
     border-radius: 12px;
     flex-shrink: 0;
+    transition: transform 0.2s var(--ease-smooth);
   }
 
   .file-label {
@@ -419,54 +416,54 @@
   .switch-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .switch-tile {
-    background: #fcfaff;
-    border: 1px solid rgba(168, 85, 247, 0.1);
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border: 1.5px solid #ffffff;
     border-radius: 18px;
-    padding: 10px 11px;
+    padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     font-size: 11.5px;
     font-weight: 700;
-    color: #1b2236;
+    color: #1e293b;
     cursor: pointer;
     position: relative;
     overflow: hidden;
     box-shadow:
-      4px 5px 12px rgba(139, 92, 246, 0.06),
-      -3px -3px 8px rgba(255, 255, 255, 0.95);
-    transition: transform 0.15s ease;
+      0 5px 12px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
   }
 
   .switch-tile:active { transform: scale(0.96); }
 
   .pill-switch {
-    width: 44px;
-    height: 23px;
+    width: 42px;
+    height: 22px;
     border-radius: 999px;
     background: #e2e8f0;
-    box-shadow: inset 1px 2px 4px rgba(15, 23, 42, 0.16);
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.15);
     position: relative;
-    transition: background-color 0.25s ease;
+    transition: background-color 0.32s var(--ease-smooth);
     flex-shrink: 0;
   }
 
   .gloss-orb {
-    width: 19px;
-    height: 19px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     position: absolute;
     top: 2px;
     left: 2px;
-    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #cbd5e1 65%, #94a3b8 100%);
-    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
-    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #cbd5e1 68%, #94a3b8 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+    transition: transform 0.34s var(--ease-smooth), background 0.32s var(--ease-smooth);
   }
 
   .switch-tile.on .pill-switch {
@@ -474,8 +471,8 @@
   }
 
   .switch-tile.on .gloss-orb {
-    transform: translateX(21px);
-    background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--orb-color) 68%, #334155 100%);
+    transform: translateX(20px);
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--orb-color) 70%, #334155 100%);
   }
 
   .song-status {
@@ -485,23 +482,25 @@
     background: #f5f3ff;
     border: 1px solid #e9d5ff;
     border-radius: 14px;
-    padding: 8px 12px;
-    margin-bottom: 12px;
+    padding: 7px 12px;
+    margin-bottom: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    transition: all 0.25s var(--ease-smooth);
   }
 
   .custom-box {
-    background: #fcfaff;
-    border: 1px solid rgba(168, 85, 247, 0.12);
+    background: #f8faff;
+    border: 1.5px solid #ffffff;
     border-radius: 18px;
     padding: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     display: grid;
     gap: 10px;
     font-size: 12px;
     font-weight: 700;
+    box-shadow: inset 0 2px 6px rgba(148, 163, 184, 0.14);
   }
 
   .custom-row {
@@ -525,7 +524,10 @@
     border: 2px solid #ffffff;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
     cursor: pointer;
+    transition: transform 0.2s var(--ease-smooth);
   }
+
+  .color-dot:active { transform: scale(0.9); }
 
   .custom-box input[type="range"] {
     width: 105px;
@@ -545,59 +547,54 @@
     width: 100%;
     border: none;
     border-radius: 19px;
-    padding: 14px;
-    font-size: 14.5px;
+    padding: 13px;
+    font-size: 14px;
     font-weight: 800;
     color: #ffffff;
     background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
-    box-shadow: 0 10px 22px rgba(139, 92, 246, 0.28);
+    box-shadow: 0 10px 22px rgba(139, 92, 246, 0.26);
     cursor: pointer;
     position: relative;
     overflow: hidden;
-    transition: transform 0.15s ease;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
   }
 
   .generate-cta:active { transform: scale(0.97); }
 
   .clip-box {
     display: none;
-    margin-top: 14px;
+    margin-top: 12px;
     background: #fffafd;
     border: 1px solid #fbcfe8;
-    border-radius: 20px;
-    padding: 16px;
+    border-radius: 18px;
+    padding: 14px;
     text-align: center;
   }
 
   .clip-box.active {
     display: block;
-    animation: fadeUp 0.28s ease;
+    animation: smoothFadeIn 0.25s var(--ease-smooth);
   }
 
   .clip-stage {
-    height: 108px;
-    border-radius: 16px;
+    height: 92px;
+    border-radius: 15px;
     background: linear-gradient(135deg, #fce7f3, #ede9fe);
     display: grid;
     place-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
 
   .orbit-card {
-    width: 64px;
-    height: 64px;
-    border-radius: 20px;
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
     background: #ffffff;
-    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.22);
+    box-shadow: 0 8px 18px rgba(236, 72, 153, 0.2);
     display: grid;
     place-items: center;
-    font-size: 28px;
-    animation: floatTilt 1.3s ease-in-out infinite alternate;
-  }
-
-  @keyframes floatTilt {
-    0% { transform: translateY(-4px) rotate(-10deg) scale(0.96); }
-    100% { transform: translateY(4px) rotate(10deg) scale(1.04); }
+    font-size: 26px;
+    animation: cottonFloat 1.2s ease-in-out infinite;
   }
 
   .meter-track {
@@ -613,21 +610,21 @@
     height: 100%;
     width: 0%;
     background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
-    transition: width 0.25s ease;
+    transition: width 0.25s var(--ease-smooth);
   }
 
   .output-box {
     display: none;
-    margin-top: 15px;
-    background: #fcfaff;
-    border: 1px solid rgba(168, 85, 247, 0.12);
+    margin-top: 13px;
+    background: #f8faff;
+    border: 1.5px solid #ffffff;
     border-radius: 20px;
-    padding: 12px;
+    padding: 11px;
   }
 
   .output-box.active {
     display: block;
-    animation: fadeUp 0.32s ease;
+    animation: smoothFadeIn 0.3s var(--ease-smooth);
   }
 
   .active-style-badge {
@@ -671,18 +668,18 @@
   }
 
   .sliders-wrap {
-    margin-top: 12px;
+    margin-top: 10px;
     display: grid;
-    gap: 10px;
+    gap: 8px;
   }
 
   .slider-item {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     font-size: 12px;
     font-weight: 600;
-    color: #4b5563;
+    color: #475569;
   }
 
   .slider-item input[type="range"] {
@@ -693,12 +690,12 @@
   .btn-pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-top: 12px;
+    gap: 9px;
+    margin-top: 10px;
   }
 
   .save-btn {
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    background: linear-gradient(135deg, #ec4899, #8b5cf6) !important;
     color: #ffffff !important;
     border: none !important;
   }
@@ -706,25 +703,27 @@
   .preset-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
 
   .preset-tile {
     position: relative;
     overflow: hidden;
-    background: #fffafd;
-    border: 1px solid rgba(236, 72, 153, 0.12);
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border: 1.5px solid #ffffff;
     border-radius: 18px;
-    padding: 12px 8px;
+    padding: 11px 7px;
     text-align: center;
     cursor: pointer;
-    box-shadow: 0 5px 14px rgba(236, 72, 153, 0.06);
-    transition: transform 0.15s ease;
+    box-shadow:
+      0 5px 12px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
+    transition: transform 0.22s var(--ease-smooth);
   }
 
   .preset-tile:active { transform: scale(0.95); }
-  .preset-tile span { font-size: 21px; display: block; margin-bottom: 4px; }
-  .preset-tile strong { font-size: 12px; display: block; color: #1b2236; }
+  .preset-tile span { font-size: 20px; display: block; margin-bottom: 3px; }
+  .preset-tile strong { font-size: 12px; display: block; color: #1e293b; }
   .preset-tile small { font-size: 10.5px; color: var(--muted); }
 
   .ai-box {
@@ -742,8 +741,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 11px 4px;
-    border-bottom: 1px solid #f1f5f9;
+    padding: 10px 4px;
+    border-bottom: 1px solid #e2e8f0;
     font-size: 13px;
     font-weight: 700;
   }
@@ -751,40 +750,41 @@
   .settings-item:last-child { border-bottom: none; }
 
   .footer-box {
-    background: rgba(255, 255, 255, 0.95);
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
     border-radius: 22px;
-    padding: 13px;
+    padding: 11px 12px;
     text-align: center;
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--muted);
     border: 1.5px solid #ffffff;
-    box-shadow: 0 10px 22px rgba(139, 92, 246, 0.08);
+    box-shadow:
+      0 8px 18px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
   }
 
   .footer-btns {
     display: flex;
     justify-content: center;
-    gap: 8px;
+    gap: 7px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
-  /* Bottom App Navigation Bar */
   .bottom-nav {
     position: fixed;
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
     max-width: 480px;
     margin: 0 auto;
     background: rgba(255, 255, 255, 0.97);
     border: 1.5px solid #ffffff;
     border-radius: 22px;
-    padding: 7px 8px;
+    padding: 6px 8px;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
     z-index: 50;
   }
 
@@ -792,7 +792,7 @@
     border: none;
     background: transparent;
     border-radius: 15px;
-    padding: 7px 4px;
+    padding: 6px 4px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -801,7 +801,7 @@
     font-weight: 700;
     color: var(--muted);
     cursor: pointer;
-    transition: all 0.18s ease;
+    transition: all 0.25s var(--ease-smooth);
   }
 
   .nav-btn.active {
@@ -880,7 +880,7 @@
     border-radius: 14px;
     background: #ffffff;
     transform-origin: center center;
-    transition: transform 0.06s ease-out;
+    transition: transform 0.08s ease-out;
     user-select: none;
     -webkit-user-drag: none;
   }
@@ -891,22 +891,9 @@
     color: #cbd5e1;
     padding-bottom: 6px;
   }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
 </style>
 </head>
 <body>
-<div class="cute-doodles">
-  <span class="doodle d1">🌸</span>
-  <span class="doodle d2">✨</span>
-  <span class="doodle d3">🫧</span>
-  <span class="doodle d4">💖</span>
-  <span class="doodle d5">⭐</span>
-</div>
-
 <div class="edge-system" id="edgeSystem">
   <div class="perimeter-light" id="perimeterLight"></div>
   <canvas class="edge-orb-canvas" id="edgeOrbCanvas"></canvas>
@@ -932,54 +919,54 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-3d accent-soft" id="topSettingsBtn">⚙️ Settings</button>
+      <button class="btn-3d accent-soft" id="topSettingsBtn" type="button">⚙️ Settings</button>
       <span class="btn-3d">By Ruhan</span>
     </div>
   </div>
 
-  <!-- HOME TAB -->
+  <!-- HOME TAB (3D Cotton / Cloud Aesthetic + RGB Edge) -->
   <div class="page-section active" id="tab-home">
-    <div class="banner">
+    <div class="cotton-hero">
       <div>
-        <h2>Welcome to Ayunshi AI Studio</h2>
-        <p>5 Distinct Sketch Modes • Edge Glow • Song Toggle</p>
+        <h2>☁️ Ayunshi Cotton Studio</h2>
+        <p>Soft 3D Clouds • RGB Edge • Hand & 3D Sketch</p>
       </div>
-      <span style="font-size: 22px;">🎀</span>
+      <span style="font-size: 24px;">☁️</span>
     </div>
 
-    <div class="box-3d">
+    <div class="cotton-card">
       <div class="card-head">
         <h3>Quick Start</h3>
         <span class="online-tag">● Ready</span>
       </div>
-      <div class="quick-nav-grid">
-        <button class="quick-card" data-go="studio">
-          <span class="qc-icon">✏️</span>
-          <strong>Open Sketch Studio</strong>
-          <small>Photo to 5 sketch styles</small>
+      <div class="cotton-grid">
+        <button class="cotton-tile" data-go="studio" type="button">
+          <span class="ct-ico">✏️</span>
+          <strong>Open Studio</strong>
+          <small>Photo to 5 sketch modes</small>
         </button>
-        <button class="quick-card" data-go="presets">
-          <span class="qc-icon">✨</span>
+        <button class="cotton-tile" data-go="presets" type="button">
+          <span class="ct-ico">✨</span>
           <strong>Studio Presets</strong>
           <small>3D, Anime & Hand presets</small>
         </button>
-        <button class="quick-card" data-go="settings">
-          <span class="qc-icon">⚙️</span>
+        <button class="cotton-tile" data-go="settings" type="button">
+          <span class="ct-ico">⚙️</span>
           <strong>App Settings</strong>
-          <small>Edge light, song & AI key</small>
+          <small>Customise inside Settings</small>
         </button>
-        <button class="quick-card" id="homeSongQuickBtn">
-          <span class="qc-icon">🎶</span>
+        <button class="cotton-tile" id="homeSongQuickBtn" type="button">
+          <span class="ct-ico">🎶</span>
           <strong id="homeSongLabel">Song: OFF</strong>
           <small>people.jpg.mp3</small>
         </button>
       </div>
     </div>
 
-    <div class="box-3d">
-      <div class="card-head" style="margin-bottom: 10px;">
+    <div class="cotton-card">
+      <div class="card-head" style="margin-bottom: 9px;">
         <h3>Popular Styles</h3>
-        <span style="font-size:11px; color:var(--muted);">Tap to use in Studio</span>
+        <span style="font-size:11px; color:var(--muted);">Tap to select</span>
       </div>
       <div class="preset-row">
         <div class="preset-tile" data-preset="portrait">
@@ -999,22 +986,31 @@
         </div>
       </div>
     </div>
+
+    <div class="footer-box">
+      <div class="footer-btns">
+        <button class="btn-3d" id="copyEmailBtn" type="button">📧 hiyuki146@gmail.com</button>
+        <a class="btn-3d fb-chip" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
+        <button class="btn-3d" id="privacyBtn" type="button">🛡️ Privacy</button>
+      </div>
+      <div>Ayunshi AI • Built by Ruhan</div>
+    </div>
   </div>
 
   <!-- STUDIO TAB -->
   <div class="page-section" id="tab-studio">
-    <div class="box-3d">
+    <div class="cotton-card">
       <div class="card-head">
         <h3>Pencil Shading Studio</h3>
         <span class="online-tag">● Cute Studio</span>
       </div>
 
       <div class="mode-bar" id="modeBar">
-        <button class="mode-btn active" data-mode="3d">3D Pencil</button>
-        <button class="mode-btn" data-mode="color">Color Sketch</button>
-        <button class="mode-btn" data-mode="hand">Hand Sketch</button>
-        <button class="mode-btn" data-mode="charcoal">Charcoal</button>
-        <button class="mode-btn" data-mode="anime">Anime Line</button>
+        <button class="mode-btn active" data-mode="3d" type="button">3D Pencil</button>
+        <button class="mode-btn" data-mode="color" type="button">Color Sketch</button>
+        <button class="mode-btn" data-mode="hand" type="button">Hand Sketch</button>
+        <button class="mode-btn" data-mode="charcoal" type="button">Charcoal</button>
+        <button class="mode-btn" data-mode="anime" type="button">Anime Line</button>
       </div>
 
       <label class="upload-card">
@@ -1058,7 +1054,7 @@
         <span id="songStatusText">OFF</span>
       </div>
 
-      <button class="generate-cta" id="generateBtn">✨ Generate Shading Sketch</button>
+      <button class="generate-cta" id="generateBtn" type="button">✨ Generate Shading Sketch</button>
 
       <div class="clip-box" id="clipBox">
         <div class="clip-stage">
@@ -1097,8 +1093,8 @@
         <div class="ai-box" id="aiBox"></div>
 
         <div class="btn-pair">
-          <button class="btn-3d" id="holdOrigBtn">👁️ Hold Original</button>
-          <button class="btn-3d save-btn" id="saveBtn">⬇️ Save HD Sketch</button>
+          <button class="btn-3d" id="holdOrigBtn" type="button">👁️ Hold Original</button>
+          <button class="btn-3d save-btn" id="saveBtn" type="button">⬇️ Save HD Sketch</button>
         </div>
       </div>
     </div>
@@ -1106,13 +1102,13 @@
 
   <!-- PRESETS TAB -->
   <div class="page-section" id="tab-presets">
-    <div class="box-3d">
+    <div class="cotton-card">
       <div class="card-head">
         <h3>Quick Studio Presets</h3>
         <span class="online-tag">● 1-Tap Select</span>
       </div>
-      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">
-        Kisi bhi preset par tap karo—mode aur sliders automatically set ho jaayenge, phir Studio mein jaakar Generate dabao.
+      <p style="margin:0 0 11px; font-size:12px; color:var(--muted);">
+        Kisi bhi preset par tap karo—mode aur sliders set ho jaayenge, phir Studio mein Generate dabao.
       </p>
       <div class="preset-row">
         <div class="preset-tile" data-preset="portrait">
@@ -1131,7 +1127,7 @@
           <small>Pencil sketch</small>
         </div>
       </div>
-      <div class="preset-row" style="margin-top:10px; grid-template-columns: repeat(2, 1fr);">
+      <div class="preset-row" style="margin-top:8px; grid-template-columns: repeat(2, 1fr);">
         <div class="preset-tile" data-preset="color">
           <span>🎨</span>
           <strong>Color Sketch</strong>
@@ -1146,12 +1142,12 @@
     </div>
   </div>
 
-  <!-- SETTINGS TAB -->
+  <!-- SETTINGS TAB (Customisation strictly inside Settings) -->
   <div class="page-section" id="tab-settings">
-    <div class="box-3d">
+    <div class="cotton-card">
       <div class="card-head">
         <h3>App Settings</h3>
-        <span class="online-tag">● Controls</span>
+        <span class="online-tag">● Customise</span>
       </div>
 
       <div class="custom-box">
@@ -1169,47 +1165,39 @@
         <div class="custom-row">
           <span>📏 Light Size: <strong id="edgeSizeVal">6px</strong></span>
           <input type="range" id="edgeSizeSlider" min="3" max="14" value="6" />
-          <button class="btn-3d" id="edgeShapeBtn" style="padding:5px 10px;">Shape: Rounded</button>
+          <button class="btn-3d" id="edgeShapeBtn" style="padding:5px 10px;" type="button">Shape: Rounded</button>
         </div>
       </div>
 
       <div class="settings-item">
         <span>✨ Gemini API Key</span>
-        <button class="btn-3d accent-soft" id="aiKeyBtn">Set Key</button>
+        <button class="btn-3d accent-soft" id="aiKeyBtn" type="button">Set Key</button>
       </div>
 
       <div class="settings-item">
         <span>🔄 Reset Studio Defaults</span>
-        <button class="btn-3d" id="resetDefaultsBtn">Reset</button>
+        <button class="btn-3d" id="resetDefaultsBtn" type="button">Reset</button>
       </div>
     </div>
   </div>
 
-  <div class="footer-box">
-    <div class="footer-btns">
-      <button class="btn-3d" id="copyEmailBtn">📧 hiyuki146@gmail.com</button>
-      <a class="btn-3d fb-chip" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
-      <button class="btn-3d" id="privacyBtn">🛡️ Privacy</button>
-    </div>
-    <div>Ayunshi AI • Built by Ruhan</div>
-  </div>
 </div>
 
 <!-- Bottom Navigation Bar -->
 <nav class="bottom-nav" aria-label="App Navigation">
-  <button class="nav-btn active" data-tab="home">
+  <button class="nav-btn active" data-tab="home" type="button">
     <span class="ico">🏠</span>
     <span>Home</span>
   </button>
-  <button class="nav-btn" data-tab="studio">
+  <button class="nav-btn" data-tab="studio" type="button">
     <span class="ico">✏️</span>
     <span>Studio</span>
   </button>
-  <button class="nav-btn" data-tab="presets">
+  <button class="nav-btn" data-tab="presets" type="button">
     <span class="ico">🎨</span>
     <span>Presets</span>
   </button>
-  <button class="nav-btn" data-tab="settings">
+  <button class="nav-btn" data-tab="settings" type="button">
     <span class="ico">⚙️</span>
     <span>Settings</span>
   </button>
@@ -1218,7 +1206,7 @@
 <div class="zoom-modal" id="zoomModal">
   <div class="zoom-top">
     <span style="font-weight:700; font-size:14px;">🤏 Zoom (<span id="zoomLabel">100%</span>)</span>
-    <button class="btn-3d save-btn" id="closeZoomBtn">✕ Close</button>
+    <button class="btn-3d save-btn" id="closeZoomBtn" type="button">✕ Close</button>
   </div>
   <div class="zoom-canvas-area" id="zoomArea">
     <img id="zoomPreviewImg" alt="Sketch Preview" />
@@ -1234,8 +1222,8 @@
     </p>
     <input type="password" id="geminiInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
     <div class="btn-pair">
-      <button class="btn-3d" id="closeAiModal">Close</button>
-      <button class="btn-3d save-btn" id="saveAiBtn">Save Key</button>
+      <button class="btn-3d" id="closeAiModal" type="button">Close</button>
+      <button class="btn-3d save-btn" id="saveAiBtn" type="button">Save Key</button>
     </div>
   </div>
 </div>
@@ -1246,7 +1234,7 @@
     <p style="font-size:12px; color:var(--muted); line-height:1.5;">
       Ayunshi AI processes photos locally on your device to create sketches. Your photos are not stored or sold on external servers. Contact: hiyuki146@gmail.com
     </p>
-    <button class="btn-3d save-btn" style="width:100%; margin-top:8px;" id="closePrivacyBtn">Got It</button>
+    <button class="btn-3d save-btn" style="width:100%; margin-top:8px;" id="closePrivacyBtn" type="button">Got It</button>
   </div>
 </div>
 
@@ -1274,7 +1262,7 @@
         osc.frequency.exponentialRampToValueAtTime(840, t + 0.07);
       }
       gain.gain.setValueAtTime(0.001, t);
-      gain.gain.linearRampToValueAtTime(0.055, t + 0.015);
+      gain.gain.linearRampToValueAtTime(0.05, t + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0007, t + 0.11);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -1295,8 +1283,10 @@
     setTimeout(() => wave.remove(), 650);
   }
 
-  // Tab Navigation (Home / Studio / Presets / Settings)
+  // Strict explicit tab switching ONLY via buttons/tabs (never accidental touch/bubbling)
   function switchTab(tabName) {
+    const valid = ['home', 'studio', 'presets', 'settings'];
+    if (!valid.includes(tabName)) return;
     document.querySelectorAll('.page-section').forEach(sec => {
       sec.classList.toggle('active', sec.id === 'tab-' + tabName);
     });
@@ -1308,26 +1298,29 @@
 
   document.querySelectorAll('.nav-btn').forEach(btn => {
     btn.addEventListener('click', e => {
+      e.stopPropagation();
       addWaterWave(btn, e);
       playCutePop('pop');
       switchTab(btn.dataset.tab);
     });
   });
 
-  document.querySelectorAll('.quick-card[data-go]').forEach(card => {
-    card.addEventListener('click', () => {
+  document.querySelectorAll('.cotton-tile[data-go]').forEach(card => {
+    card.addEventListener('click', e => {
+      e.stopPropagation();
       playCutePop('pop');
       switchTab(card.dataset.go);
     });
   });
 
   document.getElementById('topSettingsBtn').addEventListener('click', e => {
+    e.stopPropagation();
     addWaterWave(e.currentTarget, e);
     playCutePop('pop');
     switchTab('settings');
   });
 
-  // Animated Orb traveling along perimeter like video_1.mp4
+  // RGB Edge Light + Moving Spot
   const orbCanvas = document.getElementById('edgeOrbCanvas');
   const orbCtx = orbCanvas.getContext('2d');
   const edgeSystem = document.getElementById('edgeSystem');
@@ -1348,60 +1341,42 @@
     if (pickedColor) return;
     orbIdx = (orbIdx + 1) % orbColors.length;
     document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
-  }, 1100);
+  }, 1200);
 
   function getPointOnRoundedRect(t, w, h, pad, r) {
-    const x0 = pad;
-    const y0 = pad;
+    const x0 = pad, y0 = pad;
     const rw = Math.max(20, w - pad * 2);
     const rh = Math.max(20, h - pad * 2);
     const rad = Math.min(r, rw / 2, rh / 2);
-
     const straightW = Math.max(0, rw - 2 * rad);
     const straightH = Math.max(0, rh - 2 * rad);
     const arcLen = 0.5 * Math.PI * rad;
     const perim = 2 * (straightW + straightH) + 4 * arcLen;
     let dist = ((t % 1) + 1) % 1 * perim;
 
-    // Top edge left->right
-    if (dist <= straightW) {
-      return { x: x0 + rad + dist, y: y0 };
-    }
+    if (dist <= straightW) return { x: x0 + rad + dist, y: y0 };
     dist -= straightW;
-    // Top-right corner
     if (dist <= arcLen) {
       const a = -Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
       return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
     }
     dist -= arcLen;
-    // Right edge top->bottom
-    if (dist <= straightH) {
-      return { x: x0 + rw, y: y0 + rad + dist };
-    }
+    if (dist <= straightH) return { x: x0 + rw, y: y0 + rad + dist };
     dist -= straightH;
-    // Bottom-right corner
     if (dist <= arcLen) {
-      const a = 0 + (dist / arcLen) * (Math.PI / 2);
+      const a = (dist / arcLen) * (Math.PI / 2);
       return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
     }
     dist -= arcLen;
-    // Bottom edge right->left
-    if (dist <= straightW) {
-      return { x: x0 + rw - rad - dist, y: y0 + rh };
-    }
+    if (dist <= straightW) return { x: x0 + rw - rad - dist, y: y0 + rh };
     dist -= straightW;
-    // Bottom-left corner
     if (dist <= arcLen) {
       const a = Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
       return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
     }
     dist -= arcLen;
-    // Left edge bottom->top
-    if (dist <= straightH) {
-      return { x: x0, y: y0 + rh - rad - dist };
-    }
+    if (dist <= straightH) return { x: x0, y: y0 + rh - rad - dist };
     dist -= straightH;
-    // Top-left corner
     const a = Math.PI + (dist / arcLen) * (Math.PI / 2);
     return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
   }
@@ -1409,21 +1384,19 @@
   function animateEdgeOrb() {
     orbCtx.clearRect(0, 0, orbCanvas.width, orbCanvas.height);
     if (edgeOn) {
-      orbProgress = (orbProgress + 0.0024) % 1;
+      orbProgress = (orbProgress + 0.0022) % 1;
       const radVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-radius')) || 26;
       const sizeVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-size')) || 6;
       const pt = getPointOnRoundedRect(orbProgress, orbCanvas.width, orbCanvas.height, sizeVal * 0.5, radVal);
-
       const glowColor = pickedColor || orbColors[orbIdx];
-      const grad = orbCtx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 26 + sizeVal * 2.2);
+      const grad = orbCtx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 24 + sizeVal * 2);
       grad.addColorStop(0, '#ffffff');
       grad.addColorStop(0.28, glowColor);
       grad.addColorStop(1, 'rgba(255,255,255,0)');
-
       orbCtx.save();
       orbCtx.fillStyle = grad;
       orbCtx.beginPath();
-      orbCtx.arc(pt.x, pt.y, 26 + sizeVal * 2.2, 0, Math.PI * 2);
+      orbCtx.arc(pt.x, pt.y, 24 + sizeVal * 2, 0, Math.PI * 2);
       orbCtx.fill();
       orbCtx.restore();
     }
@@ -1445,7 +1418,8 @@
   }
 
   document.querySelectorAll('.color-dot').forEach(dot => {
-    dot.addEventListener('click', () => {
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
       playCutePop('switch');
       applyEdgeColor(dot.dataset.col);
     });
@@ -1468,6 +1442,7 @@
   ];
   let shapeIdx = 0;
   document.getElementById('edgeShapeBtn').addEventListener('click', e => {
+    e.stopPropagation();
     addWaterWave(e.currentTarget, e);
     playCutePop('switch');
     shapeIdx = (shapeIdx + 1) % shapes.length;
@@ -1475,7 +1450,7 @@
     document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
   });
 
-  // Song Switch (people.jpg.mp3)
+  // Song Switch
   const bgSong = document.getElementById('bgSongAudio');
   const swSong = document.getElementById('swSong');
   const songStatusText = document.getElementById('songStatusText');
@@ -1487,7 +1462,10 @@
   });
 
   async function toggleSong(e) {
-    if (e) addWaterWave(swSong, e);
+    if (e) {
+      e.stopPropagation();
+      addWaterWave(swSong, e);
+    }
     if (!songOn) {
       try {
         await bgSong.play();
@@ -1512,7 +1490,10 @@
   }
 
   swSong.addEventListener('click', toggleSong);
-  document.getElementById('homeSongQuickBtn').addEventListener('click', () => toggleSong(null));
+  document.getElementById('homeSongQuickBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleSong(null);
+  });
 
   const modeNames = {
     '3d': '3D Pencil',
@@ -1537,6 +1518,7 @@
 
   document.querySelectorAll('.mode-btn').forEach(btn => {
     btn.addEventListener('click', e => {
+      e.stopPropagation();
       selectModeOnly(btn.dataset.mode);
       addWaterWave(btn, e);
       playCutePop('pop');
@@ -1546,6 +1528,7 @@
   function setupSwitch(id, key) {
     const el = document.getElementById(id);
     el.addEventListener('click', e => {
+      e.stopPropagation();
       el.classList.toggle('on');
       const isOn = el.classList.contains('on');
       if (key === 'sound') {
@@ -1556,7 +1539,6 @@
         edgeSystem.classList.toggle('off', !isOn);
       } else if (key === 'lines') {
         state.lines = isOn;
-        // Toggle sketch lines immediately on existing sketch without changing mode
         if (generated) renderSketch(false);
       } else if (key === 'paper') {
         state.paper = isOn;
@@ -1584,7 +1566,7 @@
     if (!file) return;
     playCutePop('pop');
     fileLabel.textContent = file.name;
-    fileLabel.style.color = '#1b2236';
+    fileLabel.style.color = '#1e293b';
     generated = false;
     document.getElementById('outputBox').classList.remove('active');
     const reader = new FileReader();
@@ -1596,15 +1578,91 @@
     reader.readAsDataURL(file);
   });
 
-  // Truly distinct sketch engines for each button
+  // Authentic hand-drawn pencil line + hatching engine for 'hand' mode
+  function buildHandDrawnSketch(w, h, contrastFactor, brightFactor) {
+    const srcCan = document.createElement('canvas');
+    srcCan.width = w;
+    srcCan.height = h;
+    const sctx = srcCan.getContext('2d');
+    sctx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 105)}%) brightness(${Math.round(brightFactor * 104)}%)`;
+    sctx.drawImage(loadedImg, 0, 0, w, h);
+
+    const srcData = sctx.getImageData(0, 0, w, h).data;
+
+    // Pencil edge & tonal canvas starting on warm white drawing paper
+    const outCan = document.createElement('canvas');
+    outCan.width = w;
+    outCan.height = h;
+    const octx = outCan.getContext('2d');
+    octx.fillStyle = '#fcfaf5';
+    octx.fillRect(0, 0, w, h);
+
+    const outImg = octx.getImageData(0, 0, w, h);
+    const od = outImg.data;
+
+    // Sobel gradient magnitude for hand-drawn pencil lines + soft graphite shading
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = (y * w + x) * 4;
+        const tl = srcData[((y - 1) * w + (x - 1)) * 4];
+        const tc = srcData[((y - 1) * w + x) * 4];
+        const tr = srcData[((y - 1) * w + (x + 1)) * 4];
+        const ml = srcData[(y * w + (x - 1)) * 4];
+        const mr = srcData[(y * w + (x + 1)) * 4];
+        const bl = srcData[((y + 1) * w + (x - 1)) * 4];
+        const bc = srcData[((y + 1) * w + x) * 4];
+        const br = srcData[((y + 1) * w + (x + 1)) * 4];
+
+        const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
+        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+        const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
+
+        const tone = srcData[idx];
+        // Soft graphite shading in mid/dark tones, keeping highlights clean paper
+        const shade = tone < 205 ? (205 - tone) * 0.42 : 0;
+        // Hand-drawn pencil stroke variation
+        const strokeJitter = (((x * 37 + y * 91) % 17) - 8) * 1.4;
+        const ink = Math.max(0, Math.min(255, 252 - edge * 0.88 - shade + strokeJitter));
+
+        od[idx] = ink;
+        od[idx + 1] = Math.max(0, ink - 3);
+        od[idx + 2] = Math.max(0, ink - 8);
+        od[idx + 3] = 255;
+      }
+    }
+    octx.putImageData(outImg, 0, 0);
+
+    // Subtle hand-sketched pencil strokes across shaded regions
+    octx.save();
+    octx.strokeStyle = 'rgba(45, 52, 68, 0.11)';
+    octx.lineWidth = 0.85;
+    for (let y = 4; y < h; y += 6) {
+      for (let x = 4; x < w; x += 14) {
+        const idx = (y * w + x) * 4;
+        if (srcData[idx] < 165) {
+          octx.beginPath();
+          octx.moveTo(x, y);
+          octx.lineTo(x + 7, y - 3.5);
+          octx.stroke();
+        }
+      }
+    }
+    octx.restore();
+
+    return outCan;
+  }
+
   function renderModeBase(w, h, modeName, contrastFactor, brightFactor) {
+    if (modeName === 'hand') {
+      return buildHandDrawnSketch(w, h, contrastFactor, brightFactor);
+    }
+
     const outCan = document.createElement('canvas');
     outCan.width = w;
     outCan.height = h;
     const octx = outCan.getContext('2d');
 
     if (modeName === 'color') {
-      // Color Sketch: color-pencil & pastel sketch blend
       octx.filter = `saturate(155%) contrast(${Math.round(contrastFactor * 108)}%) brightness(${Math.round(brightFactor * 104)}%)`;
       octx.drawImage(loadedImg, 0, 0, w, h);
 
@@ -1623,33 +1681,7 @@
       return outCan;
     }
 
-    if (modeName === 'hand') {
-      // Hand Sketch: classic pencil dodge sketch (light paper + crisp pencil strokes)
-      const baseGray = document.createElement('canvas');
-      baseGray.width = w;
-      baseGray.height = h;
-      const bctx = baseGray.getContext('2d');
-      bctx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 105)}%) brightness(${Math.round(brightFactor * 106)}%)`;
-      bctx.drawImage(loadedImg, 0, 0, w, h);
-
-      const invBlur = document.createElement('canvas');
-      invBlur.width = w;
-      invBlur.height = h;
-      const ictx = invBlur.getContext('2d');
-      ictx.filter = 'grayscale(100%) invert(100%) blur(2.4px)';
-      ictx.drawImage(loadedImg, 0, 0, w, h);
-
-      octx.drawImage(baseGray, 0, 0);
-      octx.save();
-      octx.globalCompositeOperation = 'color-dodge';
-      octx.globalAlpha = 0.72;
-      octx.drawImage(invBlur, 0, 0);
-      octx.restore();
-      return outCan;
-    }
-
     if (modeName === 'charcoal') {
-      // Charcoal: deep rich dark shadows + dramatic charcoal contrast
       octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 145)}%) brightness(${Math.round(brightFactor * 78)}%)`;
       octx.drawImage(loadedImg, 0, 0, w, h);
 
@@ -1663,7 +1695,6 @@
     }
 
     if (modeName === 'anime') {
-      // Anime Line: quantized cel tones + crisp ink contour
       octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 125)}%) brightness(${Math.round(brightFactor * 102)}%)`;
       octx.drawImage(loadedImg, 0, 0, w, h);
 
@@ -1677,7 +1708,6 @@
       }
       octx.putImageData(d, 0, 0);
 
-      // Bold ink lines for Anime
       const ink = document.createElement('canvas');
       ink.width = w;
       ink.height = h;
@@ -1693,7 +1723,7 @@
       return outCan;
     }
 
-    // Default: '3d' -> 3D Pencil Shading: smooth tonal relief + soft 3D depth
+    // '3d' -> 3D Pencil Shading
     octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 112)}%) brightness(${Math.round(brightFactor * 100)}%)`;
     octx.drawImage(loadedImg, 0, 0, w, h);
 
@@ -1709,7 +1739,7 @@
 
   function renderSketch(showOriginal = false) {
     if (!loadedImg) return;
-    const maxDim = state.hd ? 1080 : 720;
+    const maxDim = state.hd ? 1024 : 680;
     let w = loadedImg.width;
     let h = loadedImg.height;
     if (w > maxDim || h > maxDim) {
@@ -1733,7 +1763,7 @@
     const styled = renderModeBase(w, h, renderedMode, contrastFactor, brightFactor);
     ctx.drawImage(styled, 0, 0);
 
-    // Sketch lines ONLY when state.lines is true (OFF = 0 lines)
+    // Sketch lines ONLY when state.lines is true
     if (state.lines) {
       ctx.save();
       ctx.strokeStyle = renderedMode === 'charcoal' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(30, 41, 59, 0.2)';
@@ -1759,7 +1789,10 @@
   }
 
   function triggerGenerate(e) {
-    if (e) addWaterWave(e.currentTarget, e);
+    if (e) {
+      e.stopPropagation();
+      addWaterWave(e.currentTarget, e);
+    }
     playCutePop('pop');
 
     if (!loadedImg) {
@@ -1783,7 +1816,7 @@
     setTimeout(() => {
       bar.style.width = '68%';
       txt.textContent = `Applying ${modeNames[renderedMode]} shading & details...`;
-    }, 300);
+    }, 260);
 
     setTimeout(() => {
       bar.style.width = '100%';
@@ -1793,7 +1826,7 @@
       renderSketch(false);
       playCutePop('done');
       runGeminiNote();
-    }, 680);
+    }, 580);
   }
 
   document.getElementById('generateBtn').addEventListener('click', triggerGenerate);
@@ -1813,6 +1846,7 @@
   holdBtn.addEventListener('pointerleave', () => { if (generated) renderSketch(false); });
 
   document.getElementById('saveBtn').addEventListener('click', e => {
+    e.stopPropagation();
     addWaterWave(e.currentTarget, e);
     playCutePop('done');
     const a = document.createElement('a');
@@ -1823,6 +1857,7 @@
 
   document.querySelectorAll('.preset-tile').forEach(tile => {
     tile.addEventListener('click', e => {
+      e.stopPropagation();
       addWaterWave(tile, e);
       playCutePop('pop');
       const p = tile.dataset.preset;
@@ -1852,6 +1887,7 @@
   });
 
   document.getElementById('resetDefaultsBtn').addEventListener('click', e => {
+    e.stopPropagation();
     addWaterWave(e.currentTarget, e);
     playCutePop('switch');
     selectModeOnly('3d');
@@ -1956,7 +1992,7 @@
   const gemInput = document.getElementById('geminiInput');
   gemInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
 
-  document.getElementById('aiKeyBtn').onclick = e => { addWaterWave(e.currentTarget, e); playCutePop('pop'); aiModal.classList.add('open'); };
+  document.getElementById('aiKeyBtn').onclick = e => { e.stopPropagation(); addWaterWave(e.currentTarget, e); playCutePop('pop'); aiModal.classList.add('open'); };
   document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
   document.getElementById('saveAiBtn').onclick = () => {
     localStorage.setItem('ayunshi_gemini_key', gemInput.value.trim());
@@ -1988,10 +2024,11 @@
   }
 
   const privacyModal = document.getElementById('privacyModal');
-  document.getElementById('privacyBtn').onclick = e => { addWaterWave(e.currentTarget, e); playCutePop('pop'); privacyModal.classList.add('open'); };
+  document.getElementById('privacyBtn').onclick = e => { e.stopPropagation(); addWaterWave(e.currentTarget, e); playCutePop('pop'); privacyModal.classList.add('open'); };
   document.getElementById('closePrivacyBtn').onclick = () => privacyModal.classList.remove('open');
 
   document.getElementById('copyEmailBtn').onclick = e => {
+    e.stopPropagation();
     addWaterWave(e.currentTarget, e);
     navigator.clipboard?.writeText('hiyuki146@gmail.com');
     playCutePop('done');
