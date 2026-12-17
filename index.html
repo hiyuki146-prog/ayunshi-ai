@@ -3,16 +3,41 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
+<title>Ayunshi AI • 3D RGB Pro Sketch</title>
 <style>
   :root {
-    --bg: #f5f3fa;
-    --card: #ffffff;
-    --soft: #f3effb;
-    --ink: #141122;
-    --muted: #645d7c;
-    --grad: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
-    --line: rgba(139, 92, 246, 0.18);
+    --bg: #070510;
+    --card: rgba(20, 14, 38, 0.92);
+    --card-2: rgba(34, 22, 62, 0.9);
+    --ink: #ffffff;
+    --muted: #b9aed8;
+    --rgb-glow: 0.75;
+    --line-alpha: 0.85;
+    --rgb-grad: linear-gradient(125deg, #ff1e7a, #8b5cf6, #06b6d4, #22c55e, #ff1e7a);
+  }
+
+  body.mode-day {
+    --bg: #eef2ff;
+    --card: rgba(255, 255, 255, 0.92);
+    --card-2: rgba(241, 245, 249, 0.95);
+    --ink: #0f172a;
+    --muted: #475569;
+  }
+
+  body.mode-light {
+    --bg: #fffbeb;
+    --card: rgba(255, 255, 255, 0.95);
+    --card-2: rgba(254, 243, 199, 0.7);
+    --ink: #1e1b18;
+    --muted: #6b5e4c;
+  }
+
+  body.mode-dark {
+    --bg: #040408;
+    --card: rgba(14, 14, 24, 0.95);
+    --card-2: rgba(24, 24, 42, 0.95);
+    --ink: #f8fafc;
+    --muted: #94a3b8;
   }
 
   * {
@@ -29,21 +54,91 @@
     overflow-x: hidden;
   }
 
+  /* 3D RGB Animated Frame */
+  .rgb-frame {
+    position: relative;
+    border-radius: 22px;
+    background: var(--card);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.35),
+      0 0 calc(24px * var(--rgb-glow)) rgba(236, 72, 153, calc(0.45 * var(--rgb-glow))),
+      0 0 calc(36px * var(--rgb-glow)) rgba(59, 130, 246, calc(0.32 * var(--rgb-glow)));
+    transform: translateZ(0);
+  }
+
+  .rgb-border-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1.5px;
+    border-radius: 23px;
+    padding: 1.5px;
+    background: var(--rgb-grad);
+    background-size: 300% 300%;
+    animation: rgbShift 6s linear infinite;
+    opacity: var(--rgb-glow);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @keyframes rgbShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Screen Lightning Line Overlay */
+  .lightning-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .lightning-overlay.active {
+    opacity: var(--line-alpha);
+  }
+  .lightning-line-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #f472b6, #a855f7, transparent);
+    animation: sweepH 2.4s linear infinite;
+  }
+  .lightning-line-side {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, #22d3ee, #ec4899, #8b5cf6, transparent);
+    animation: sweepV 2.8s linear infinite;
+  }
+  @keyframes sweepH {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  @keyframes sweepV {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
   .wrap {
     max-width: 480px;
     margin: 0 auto;
-    padding: 10px 10px 28px;
+    padding: 10px 10px 90px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
   .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 22px;
     padding: 13px;
-    box-shadow: 0 6px 20px rgba(30, 18, 66, 0.05);
   }
 
   .hdr {
@@ -52,91 +147,52 @@
     justify-content: space-between;
     gap: 8px;
   }
-
   .hdr-left {
     display: flex;
     align-items: center;
     gap: 10px;
   }
-
-  .avatar {
-    width: 46px;
-    height: 46px;
+  .ava {
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
-    overflow: hidden;
-    border: 2px solid #ec4899;
-    background: #ede9fe;
+    background: var(--rgb-grad);
     display: grid;
     place-items: center;
     font-weight: 900;
+    color: #fff;
+    overflow: hidden;
     flex-shrink: 0;
   }
-  .avatar img {
+  .ava img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
 
-  .hdr-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .pill-btn {
-    border: 1px solid var(--line);
-    background: var(--soft);
+  .badge-pill {
+    background: var(--card-2);
+    border: 1px solid rgba(255,255,255,0.14);
     color: var(--ink);
     border-radius: 999px;
-    padding: 7px 11px;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .pill-btn.key-pill {
-    background: #fdf2f8;
-    color: #db2777;
-    border-color: rgba(219, 39, 119, 0.25);
-  }
-
-  .banner-strip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .banner-strip strong { font-size: 13px; display: block; }
-  .banner-strip small { font-size: 11px; color: var(--muted); }
-
-  .studio-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .studio-top h2 { margin: 0; font-size: 16px; font-weight: 900; }
-  .cute-tag {
-    background: #fdf2f8;
-    color: #db2777;
-    border-radius: 999px;
-    padding: 4px 10px;
+    padding: 6px 11px;
     font-size: 11px;
     font-weight: 800;
+    cursor: pointer;
   }
 
-  .style-tabs {
+  .pro-tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     margin-bottom: 10px;
   }
-  .style-tabs::-webkit-scrollbar { display: none; }
+  .pro-tabs::-webkit-scrollbar { display: none; }
 
-  .st-tab {
-    border: 1px solid var(--line);
-    background: var(--soft);
+  .p-tab {
+    border: 1px solid rgba(255,255,255,0.14);
+    background: var(--card-2);
     color: var(--ink);
     border-radius: 999px;
     padding: 7px 12px;
@@ -145,81 +201,88 @@
     cursor: pointer;
     white-space: nowrap;
   }
-  .st-tab.active {
-    background: #7c3aed;
+  .p-tab.selected {
+    background: var(--rgb-grad);
     color: #fff;
     border-color: transparent;
   }
 
-  .choose-box {
-    border: 1.5px dashed rgba(139, 92, 246, 0.4);
+  .pick-photo {
+    border: 1.5px dashed rgba(236, 72, 153, 0.5);
     border-radius: 16px;
-    padding: 9px 10px;
+    padding: 10px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     cursor: pointer;
+    background: var(--card-2);
   }
-  .choose-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-  }
-  .choose-btn {
-    background: #7c3aed;
+  .pick-btn {
+    background: var(--rgb-grad);
     color: #fff;
-    border-radius: 12px;
-    padding: 8px 12px;
+    border-radius: 11px;
+    padding: 7px 12px;
     font-size: 12px;
     font-weight: 800;
     flex-shrink: 0;
   }
-  .file-name {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 
-  .switches-grid {
+  .ctrl-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
     margin-bottom: 10px;
   }
-
-  .sw-box {
-    background: var(--soft);
+  .ctrl-box {
+    background: var(--card-2);
     border-radius: 14px;
     padding: 9px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
     font-size: 12px;
     font-weight: 800;
   }
 
-  .toggle {
+  /* Glossy Day/Night/Light/Dark Pills (1000162687_2.jpg & 1000162688_2.jpg style) */
+  .gloss-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .gloss-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: linear-gradient(145deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04));
+    backdrop-filter: blur(8px);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.35), 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .gloss-btn.active {
+    background: var(--rgb-grad);
+    color: #fff;
+    border-color: transparent;
+  }
+
+  .sw {
     width: 40px;
     height: 22px;
     border-radius: 999px;
     border: none;
-    background: #cbd5e1;
+    background: #64748b;
     position: relative;
     cursor: pointer;
     padding: 0;
-    flex-shrink: 0;
   }
-  .toggle.on {
-    background: #22c55e;
-  }
-  .toggle::after {
+  .sw.on { background: #22c55e; }
+  .sw::after {
     content: "";
     width: 18px;
     height: 18px;
@@ -228,81 +291,25 @@
     position: absolute;
     top: 2px;
     left: 2px;
-    transition: left 0.15s ease;
+    transition: left 0.14s ease;
   }
-  .toggle.on::after {
-    left: 20px;
-  }
+  .sw.on::after { left: 20px; }
 
-  .track-bar {
-    background: var(--soft);
+  .slider-block {
+    background: var(--card-2);
     border-radius: 14px;
-    padding: 9px 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    cursor: pointer;
-  }
-  .track-state { color: #db2777; font-size: 11.5px; }
-
-  .color-card {
-    background: var(--soft);
-    border-radius: 16px;
-    padding: 11px;
-    margin-bottom: 12px;
-  }
-  .color-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 10px;
-  }
-  .swatches {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .swatch {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
-    border: 2px solid transparent;
-    cursor: pointer;
-    padding: 0;
-  }
-  .swatch.active {
-    border-color: #111827;
-    transform: scale(1.08);
-  }
-
-  .slider-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
     font-size: 12px;
     font-weight: 800;
   }
-  .slider-row input {
-    flex: 1;
+  .slider-block input {
+    width: 100%;
+    margin-top: 6px;
     accent-color: #ec4899;
   }
-  .shape-pill {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
 
-  .gen-btn {
+  .gen-cta {
     width: 100%;
     border: none;
     border-radius: 16px;
@@ -310,343 +317,356 @@
     font-size: 14px;
     font-weight: 900;
     color: #fff;
-    background: var(--grad);
+    background: var(--rgb-grad);
     cursor: pointer;
-    box-shadow: 0 8px 18px rgba(139, 92, 246, 0.28);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
   }
 
-  .out-card {
+  .page { display: none; flex-direction: column; gap: 10px; }
+  .page.active { display: flex; }
+
+  .result-box {
     display: none;
+    margin-top: 10px;
   }
-  .out-card.show {
-    display: block;
-  }
-  .style-badge {
-    display: inline-block;
-    background: #f3e8ff;
-    color: #6b21a8;
-    border-radius: 999px;
-    padding: 4px 10px;
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-  .out-card canvas {
+  .result-box.show { display: block; }
+  .result-box canvas {
     width: 100%;
     height: auto;
+    border-radius: 16px;
     display: block;
     background: #fff;
   }
 
-  /* AI Key Modal */
-  .modal-bg {
-    display: none;
+  .action-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  /* Bottom Dock: Home, Settings, More */
+  .dock {
     position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.65);
-    z-index: 100;
-    place-items: center;
-    padding: 14px;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    max-width: 460px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    z-index: 80;
+    backdrop-filter: blur(12px);
   }
-  .modal-bg.open { display: grid; }
-  .modal-box {
-    width: 100%;
-    max-width: 380px;
-    background: #fff;
-    color: var(--ink);
-    border-radius: 20px;
-    padding: 16px;
+  .dock button {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 8px 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
   }
-  .modal-box input {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 12px;
-    border: 1px solid #cbd5e1;
-    margin: 10px 0;
-    font-size: 13px;
+  .dock button.active {
+    background: var(--rgb-grad);
+    color: #fff;
   }
 </style>
 </head>
 <body>
 
-<audio id="bgAudio" src="/static/people.jpg.mp3" loop preload="metadata"></audio>
+<!-- Screen Lightning Line -->
+<div class="lightning-overlay active" id="lightningOverlay">
+  <div class="lightning-line-top"></div>
+  <div class="lightning-line-side"></div>
+</div>
 
 <div class="wrap">
-  <!-- Header Card -->
-  <div class="card hdr">
+  <!-- Top 3D RGB Header -->
+  <div class="card rgb-frame rgb-border-glow hdr">
     <div class="hdr-left">
-      <div class="avatar">
-        <img src="/static/ayunshi.png" alt="Ayunshi AI" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
+      <div class="ava">
+        <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'; this.parentElement.textContent='A';" />
       </div>
       <div>
-        <div style="font-weight:900; font-size:15.5px;">Ayunshi AI</div>
-        <div style="font-size:11px; color:var(--muted);">3D Pencil Shading &amp; Sketch Studio</div>
+        <div style="font-weight:900; font-size:15px;">Ayunshi AI • 3D RGB</div>
+        <div id="pendingBadge" style="font-size:11px; color:var(--muted);">Style: Pro Pencil (Tap Generate)</div>
       </div>
     </div>
-    <div class="hdr-actions">
-      <button class="pill-btn key-pill" id="openKeyModal" type="button">✨ AI Key</button>
-      <span class="pill-btn">By Ruhan</span>
-    </div>
+    <span class="badge-pill" id="dataModeLabel">Low MB Mode</span>
   </div>
 
-  <!-- Live Tuner Strip -->
-  <div class="card banner-strip">
-    <div>
-      <strong>Live Sketch Tuner Active</strong>
-      <small>Cute 3D Studio • Pinch Zoom • Clean Pencil Art</small>
-    </div>
-    <span style="font-size:18px;">🎀</span>
-  </div>
+  <!-- HOME PAGE (Pro Sketch Studio — Only updates on Generate click) -->
+  <div class="page active" id="page-home">
+    <div class="card rgb-frame rgb-border-glow">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong style="font-size:15px;">Pro Sketch Studio</strong>
+        <span class="badge-pill">3D RGB</span>
+      </div>
 
-  <!-- Main Studio Card -->
-  <div class="card">
-    <div class="studio-top">
-      <h2>Pencil Shading Studio</h2>
-      <span class="cute-tag">• Cute Studio</span>
-    </div>
+      <div class="pro-tabs" id="proStyleTabs">
+        <button class="p-tab selected" data-mode="pencil" type="button">✏️ Pro Pencil</button>
+        <button class="p-tab" data-mode="crosshatch" type="button">🕸️ Crosshatch</button>
+        <button class="p-tab" data-mode="pastel" type="button">🌸 Soft Pastel</button>
+        <button class="p-tab" data-mode="charcoal" type="button">🖤 Charcoal</button>
+        <button class="p-tab" data-mode="anime" type="button">✨ Anime Ink</button>
+      </div>
 
-    <div class="style-tabs" id="styleTabs">
-      <button class="st-tab active" data-st="3D Pencil" type="button">3D Pencil</button>
-      <button class="st-tab" data-st="Color Sketch" type="button">Color Sketch</button>
-      <button class="st-tab" data-st="Hand Sketch" type="button">Hand Sketch</button>
-      <button class="st-tab" data-st="Charcoal" type="button">Charcoal</button>
-      <button class="st-tab" data-st="Anime Line" type="button">Anime Line</button>
-    </div>
+      <label class="pick-photo">
+        <span class="pick-btn">Choose Photo</span>
+        <span id="chosenFileName" style="font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Select from gallery</span>
+        <input type="file" id="photoInput" accept="image/*" hidden />
+      </label>
 
-    <label class="choose-box">
-      <div class="choose-left">
-        <span class="choose-btn">Choose Image</span>
-        <span class="file-name" id="imgNameText">Select photo from gallery</span>
-      </div>
-      <span style="font-size:18px;">🖼️</span>
-      <input type="file" id="imgPick" accept="image/*" hidden />
-    </label>
-
-    <div class="switches-grid">
-      <div class="sw-box">
-        <span>🎶 Song</span>
-        <button class="toggle on" id="togSong" type="button"></button>
-      </div>
-      <div class="sw-box">
-        <span>🎵 Cute Sound</span>
-        <button class="toggle on" id="togSound" type="button"></button>
-      </div>
-      <div class="sw-box">
-        <span>✏️ Sketch Lines</span>
-        <button class="toggle" id="togLines" type="button"></button>
-      </div>
-      <div class="sw-box">
-        <span>📜 Paper Grain</span>
-        <button class="toggle" id="togGrain" type="button"></button>
-      </div>
-      <div class="sw-box">
-        <span>⚡ HD Boost</span>
-        <button class="toggle on" id="togHd" type="button"></button>
-      </div>
-      <div class="sw-box">
-        <span>🌈 Edge Light</span>
-        <button class="toggle on" id="togEdge" type="button"></button>
-      </div>
-    </div>
-
-    <div class="track-bar" id="trackToggleBar">
-      <span>🎧 people.jpg.mp3</span>
-      <span class="track-state" id="trackStateTxt">Tap to Play ♪</span>
-    </div>
-
-    <div class="color-card">
-      <div class="color-top">
-        <span>🎨 Multi-Colour</span>
-        <div class="swatches" id="swatchRow">
-          <button class="swatch active" data-tint="rgba(139,92,246,0.16)" style="background:linear-gradient(135deg,#f472b6,#60a5fa);" type="button"></button>
-          <button class="swatch" data-tint="rgba(236,72,153,0.18)" style="background:#ec4899;" type="button"></button>
-          <button class="swatch" data-tint="rgba(139,92,246,0.20)" style="background:#8b5cf6;" type="button"></button>
-          <button class="swatch" data-tint="rgba(59,130,246,0.18)" style="background:#3b82f6;" type="button"></button>
-          <button class="swatch" data-tint="rgba(34,197,94,0.16)" style="background:#22c55e;" type="button"></button>
-          <button class="swatch" data-tint="rgba(219,39,119,0.20)" style="background:#db2777;" type="button"></button>
+      <div class="ctrl-grid">
+        <div class="ctrl-box">
+          <span>🌈 RGB Light</span>
+          <button class="sw on" id="swRgb" type="button"></button>
+        </div>
+        <div class="ctrl-box">
+          <span>⚡ Lightning Line</span>
+          <button class="sw on" id="swLine" type="button"></button>
         </div>
       </div>
 
-      <div class="slider-row">
-        <span>✏️ Light Size: <strong id="lightSizeNum">4px</strong></span>
-        <input type="range" id="lightSizeSlider" min="1" max="12" value="4" />
-        <button class="shape-pill" id="shapeBtn" type="button">Shape: Rounded</button>
+      <div class="slider-block">
+        <div style="display:flex; justify-content:space-between;">
+          <span>RGB Glow Power</span>
+          <span id="rgbPowerText">75%</span>
+        </div>
+        <input type="range" id="rgbPowerSlider" min="0" max="100" value="75" />
+      </div>
+
+      <div class="slider-block">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Lightning Line Power</span>
+          <span id="linePowerText">85%</span>
+        </div>
+        <input type="range" id="linePowerSlider" min="0" max="100" value="85" />
+      </div>
+
+      <!-- Button that actually generates/updates the sketch -->
+      <button class="gen-cta" id="generateNowBtn" type="button">⚡ Generate Pro Sketch</button>
+
+      <div class="result-box" id="resultBox">
+        <canvas id="sketchCanvas"></canvas>
+        <div class="action-bar">
+          <button class="badge-pill" id="abCompareBtn" type="button">A/B Original</button>
+          <button class="badge-pill" id="undoSketchBtn" type="button">↩️ Undo</button>
+          <button class="badge-pill" id="savePngBtn" type="button">⬇️ Save PNG</button>
+        </div>
       </div>
     </div>
-
-    <button class="gen-btn" id="genBtn" type="button">✨ Generate Shading Sketch</button>
   </div>
 
-  <!-- Output Card -->
-  <div class="card out-card" id="outCard">
-    <span class="style-badge" id="outStyleBadge">Style: 3D Pencil</span>
-    <canvas id="outCanvas"></canvas>
-    <button class="gen-btn" style="margin-top:10px;" id="dlBtn" type="button">⬇️ Download Sketch</button>
-  </div>
-</div>
+  <!-- SETTINGS PAGE (Full Customisation + Day/Night/Light/Dark + MB Saver) -->
+  <div class="page" id="page-settings">
+    <div class="card rgb-frame rgb-border-glow">
+      <h3 style="margin:0 0 6px;">Customise Everything</h3>
+      <small style="color:var(--muted);">Day / Night / Light / Dark glossy mode, RGB, lightning &amp; MB saver.</small>
 
-<!-- AI Key Modal -->
-<div class="modal-bg" id="keyModal">
-  <div class="modal-box">
-    <h3 style="margin:0 0 4px;">Gemini AI Key</h3>
-    <small style="color:var(--muted);">Save your key locally in browser.</small>
-    <input type="password" id="aiKeyInput" placeholder="AIzaSy..." />
-    <div style="display:flex; gap:8px;">
-      <button class="pill-btn" style="flex:1;" id="closeKeyModal" type="button">Close</button>
-      <button class="gen-btn" style="flex:1; padding:9px;" id="saveKeyBtn" type="button">Save</button>
+      <div class="gloss-row" id="modeRow">
+        <button class="gloss-btn" data-m="day" type="button">☀️ Day</button>
+        <button class="gloss-btn" data-m="night" type="button">🌙 Night</button>
+        <button class="gloss-btn" data-m="light" type="button">🌤️ Light</button>
+        <button class="gloss-btn active" data-m="dark" type="button">🌑 Dark</button>
+      </div>
+
+      <div class="slider-block">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Sketch Detail / Line Weight</span>
+          <span id="detailText">5px</span>
+        </div>
+        <input type="range" id="detailSlider" min="1" max="12" value="5" />
+      </div>
+
+      <div class="slider-block">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Max Render Size (MB Saver)</span>
+          <span id="maxResText">640px</span>
+        </div>
+        <input type="range" id="maxResSlider" min="360" max="1080" step="40" value="640" />
+      </div>
+
+      <div class="ctrl-box" style="margin-top:6px;">
+        <span>⚡ Screen Lightning Line</span>
+        <button class="sw on" id="swLineSet" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MORE PAGE (Extra Options & Presets) -->
+  <div class="page" id="page-more">
+    <div class="card rgb-frame rgb-border-glow">
+      <h3 style="margin:0 0 8px;">More Options</h3>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button class="badge-pill" style="padding:11px; text-align:left;" id="presetPortraitBtn" type="button">🎨 Preset: Studio Portrait Sketch</button>
+        <button class="badge-pill" style="padding:11px; text-align:left;" id="presetAnimeBtn" type="button">✨ Preset: Vibrant Anime Ink</button>
+        <button class="badge-pill" style="padding:11px; text-align:left;" id="clearCanvasBtn" type="button">🗑️ Clear Sketch Canvas</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- BOTTOM DOCK: Home, Settings, More -->
+<nav class="dock">
+  <button class="active" data-page="home" type="button">🏠 Home</button>
+  <button data-page="settings" type="button">⚙️ Settings</button>
+  <button data-page="more" type="button">✨ More</button>
+</nav>
+
 <script>
-  let currentStyle = '3D Pencil';
-  let currentTint = 'rgba(139,92,246,0.16)';
-  let roundedShape = true;
-  let srcImage = null;
+  // Zero heavy work on load to save MB and battery
+  let selectedMode = 'pencil';
+  let loadedPhoto = null;
+  let historyStack = [];
+  let showingOriginal = false;
 
-  const flags = {
-    song: true,
-    sound: true,
-    lines: false,
-    grain: false,
-    hd: true,
-    edge: true
-  };
+  const canvas = document.getElementById('sketchCanvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: false });
 
-  function beep(freq = 660) {
-    if (!flags.sound) return;
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const ac = new AC();
-      const o = ac.createOscillator();
-      const g = ac.createGain();
-      o.connect(g); g.connect(ac.destination);
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(0.05, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.09);
-      o.start(); o.stop(ac.currentTime + 0.1);
-    } catch (e) {}
-  }
-
-  // Style tabs
-  document.querySelectorAll('#styleTabs .st-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      currentStyle = tab.dataset.st;
-      document.querySelectorAll('#styleTabs .st-tab').forEach(x => x.classList.toggle('active', x === tab));
-      beep(720);
-      if (srcImage) renderShading();
-    });
-  });
-
-  // Switches
-  function bindToggle(id, key) {
-    const btn = document.getElementById(id);
+  // Bottom navigation (no extra data/render on tab click)
+  document.querySelectorAll('.dock button').forEach(btn => {
     btn.addEventListener('click', () => {
-      flags[key] = !flags[key];
-      btn.classList.toggle('on', flags[key]);
-      beep(flags[key] ? 780 : 520);
-      if (srcImage) renderShading();
-    });
-  }
-  bindToggle('togSong', 'song');
-  bindToggle('togSound', 'sound');
-  bindToggle('togLines', 'lines');
-  bindToggle('togGrain', 'grain');
-  bindToggle('togHd', 'hd');
-  bindToggle('togEdge', 'edge');
-
-  // Song audio
-  const bgAudio = document.getElementById('bgAudio');
-  const trackStateTxt = document.getElementById('trackStateTxt');
-  document.getElementById('trackToggleBar').addEventListener('click', async () => {
-    if (!flags.song) return;
-    if (bgAudio.paused) {
-      try {
-        await bgAudio.play();
-        trackStateTxt.textContent = 'Playing ♪';
-      } catch (e) {
-        trackStateTxt.textContent = 'Tap again ♪';
-      }
-    } else {
-      bgAudio.pause();
-      trackStateTxt.textContent = 'Paused';
-    }
-  });
-
-  // Swatches & Slider & Shape
-  document.querySelectorAll('#swatchRow .swatch').forEach(sw => {
-    sw.addEventListener('click', () => {
-      currentTint = sw.dataset.tint;
-      document.querySelectorAll('#swatchRow .swatch').forEach(x => x.classList.toggle('active', x === sw));
-      if (srcImage) renderShading();
+      const target = btn.dataset.page;
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + target));
+      document.querySelectorAll('.dock button').forEach(b => b.classList.toggle('active', b === btn));
     });
   });
 
-  const slider = document.getElementById('lightSizeSlider');
-  slider.addEventListener('input', () => {
-    document.getElementById('lightSizeNum').textContent = slider.value + 'px';
-    if (srcImage) renderShading();
+  // Select sketch style WITHOUT auto-generating
+  document.querySelectorAll('#proStyleTabs .p-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      selectedMode = tab.dataset.mode;
+      document.querySelectorAll('#proStyleTabs .p-tab').forEach(t => t.classList.toggle('selected', t === tab));
+      document.getElementById('pendingBadge').textContent = `Selected: ${tab.textContent} (Tap Generate)`;
+    });
   });
 
-  document.getElementById('shapeBtn').addEventListener('click', e => {
-    roundedShape = !roundedShape;
-    e.currentTarget.textContent = roundedShape ? 'Shape: Rounded' : 'Shape: Square';
-    const canvas = document.getElementById('outCanvas');
-    canvas.style.borderRadius = roundedShape ? '16px' : '0px';
-  });
-
-  // Image picker
-  document.getElementById('imgPick').addEventListener('change', e => {
-    const file = e.target.files[0];
+  // Pick photo (only stores reference, does NOT auto-generate)
+  document.getElementById('photoInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
     if (!file) return;
-    document.getElementById('imgNameText').textContent = file.name;
+    document.getElementById('chosenFileName').textContent = file.name;
     const reader = new FileReader();
     reader.onload = ev => {
-      const im = new Image();
-      im.onload = () => {
-        srcImage = im;
-        renderShading();
+      const img = new Image();
+      img.onload = () => {
+        loadedPhoto = img;
+        document.getElementById('pendingBadge').textContent = 'Photo ready • Tap Generate Pro Sketch';
       };
-      im.src = ev.target.result;
+      img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   });
 
-  function renderShading() {
-    if (!srcImage) return;
-    const canvas = document.getElementById('outCanvas');
-    const ctx = canvas.getContext('2d');
-    const maxDim = flags.hd ? 900 : 640;
-    let w = srcImage.width, h = srcImage.height;
-    if (w > maxDim || h > maxDim) {
-      const r = Math.min(maxDim / w, maxDim / h);
-      w = Math.round(w * r);
-      h = Math.round(h * r);
+  // RGB Light & Lightning Line live controls
+  const rgbSlider = document.getElementById('rgbPowerSlider');
+  const lineSlider = document.getElementById('linePowerSlider');
+  const swRgb = document.getElementById('swRgb');
+  const swLine = document.getElementById('swLine');
+  const swLineSet = document.getElementById('swLineSet');
+  const lightningOverlay = document.getElementById('lightningOverlay');
+
+  function applyRgbAndLightning() {
+    const rgbVal = swRgb.classList.contains('on') ? Number(rgbSlider.value) / 100 : 0;
+    const lineVal = swLine.classList.contains('on') ? Number(lineSlider.value) / 100 : 0;
+    document.documentElement.style.setProperty('--rgb-glow', String(rgbVal));
+    document.documentElement.style.setProperty('--line-alpha', String(lineVal));
+    document.getElementById('rgbPowerText').textContent = Math.round(rgbVal * 100) + '%';
+    document.getElementById('linePowerText').textContent = Math.round(lineVal * 100) + '%';
+    lightningOverlay.classList.toggle('active', swLine.classList.contains('on') && lineVal > 0);
+  }
+
+  rgbSlider.addEventListener('input', applyRgbAndLightning);
+  lineSlider.addEventListener('input', applyRgbAndLightning);
+
+  swRgb.addEventListener('click', () => {
+    swRgb.classList.toggle('on');
+    applyRgbAndLightning();
+  });
+
+  function toggleLightningSwitch() {
+    const next = !swLine.classList.contains('on');
+    swLine.classList.toggle('on', next);
+    swLineSet.classList.toggle('on', next);
+    applyRgbAndLightning();
+  }
+  swLine.addEventListener('click', toggleLightningSwitch);
+  swLineSet.addEventListener('click', toggleLightningSwitch);
+
+  // Day / Night / Light / Dark glossy mode
+  document.querySelectorAll('#modeRow .gloss-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.classList.remove('mode-day', 'mode-light', 'mode-dark');
+      const m = btn.dataset.m;
+      if (m === 'day' || m === 'light' || m === 'dark') {
+        document.body.classList.add('mode-' + m);
+      }
+      document.querySelectorAll('#modeRow .gloss-btn').forEach(b => b.classList.toggle('active', b === btn));
+    });
+  });
+
+  // Settings sliders
+  const detailSlider = document.getElementById('detailSlider');
+  const maxResSlider = document.getElementById('maxResSlider');
+  detailSlider.addEventListener('input', () => {
+    document.getElementById('detailText').textContent = detailSlider.value + 'px';
+  });
+  maxResSlider.addEventListener('input', () => {
+    document.getElementById('maxResText').textContent = maxResSlider.value + 'px';
+    document.getElementById('dataModeLabel').textContent = Number(maxResSlider.value) <= 640 ? 'Low MB Mode' : 'HD Mode';
+  });
+
+  // Actual Sketch Generation ONLY when Generate button is pressed
+  function generateProSketch() {
+    if (!loadedPhoto) {
+      document.getElementById('photoInput').click();
+      return;
+    }
+
+    const maxSide = Number(maxResSlider.value) || 640;
+    let w = loadedPhoto.width;
+    let h = loadedPhoto.height;
+    if (w > maxSide || h > maxSide) {
+      const ratio = Math.min(maxSide / w, maxSide / h);
+      w = Math.round(w * ratio);
+      h = Math.round(h * ratio);
     }
     canvas.width = w;
     canvas.height = h;
-    canvas.style.borderRadius = roundedShape ? '16px' : '0px';
+    showingOriginal = false;
 
-    const blurPx = Number(slider.value) + 2;
+    const strokePx = Number(detailSlider.value) || 5;
 
-    if (currentStyle === 'Color Sketch') {
-      ctx.filter = 'saturate(135%) contrast(118%) brightness(105%)';
-      ctx.drawImage(srcImage, 0, 0, w, h);
+    if (selectedMode === 'pastel') {
+      ctx.filter = 'saturate(135%) brightness(108%) contrast(106%)';
+      ctx.drawImage(loadedPhoto, 0, 0, w, h);
       ctx.filter = 'none';
-    } else if (currentStyle === 'Charcoal') {
-      ctx.filter = 'grayscale(100%) contrast(155%) brightness(92%)';
-      ctx.drawImage(srcImage, 0, 0, w, h);
+      ctx.fillStyle = 'rgba(244, 114, 182, 0.12)';
+      ctx.fillRect(0, 0, w, h);
+    } else if (selectedMode === 'charcoal') {
+      ctx.filter = 'grayscale(100%) contrast(165%) brightness(88%)';
+      ctx.drawImage(loadedPhoto, 0, 0, w, h);
       ctx.filter = 'none';
     } else {
       const c1 = document.createElement('canvas'); c1.width = w; c1.height = h;
       const x1 = c1.getContext('2d');
-      x1.filter = 'grayscale(100%) contrast(115%) brightness(106%)';
-      x1.drawImage(srcImage, 0, 0, w, h);
+      x1.filter = selectedMode === 'anime'
+        ? 'grayscale(100%) contrast(145%) brightness(106%)'
+        : 'grayscale(100%) contrast(118%) brightness(105%)';
+      x1.drawImage(loadedPhoto, 0, 0, w, h);
 
       const c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
       const x2 = c2.getContext('2d');
-      x2.filter = `grayscale(100%) invert(100%) blur(${blurPx}px)`;
-      x2.drawImage(srcImage, 0, 0, w, h);
+      x2.filter = `grayscale(100%) invert(100%) blur(${strokePx}px)`;
+      x2.drawImage(loadedPhoto, 0, 0, w, h);
 
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, w, h);
@@ -656,51 +676,100 @@
       ctx.globalAlpha = 0.9;
       ctx.drawImage(c2, 0, 0);
       ctx.restore();
-    }
 
-    if (flags.lines) {
-      ctx.strokeStyle = 'rgba(20, 17, 34, 0.16)';
-      ctx.lineWidth = 1;
-      for (let y = 0; y < h; y += 8) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      if (selectedMode === 'crosshatch') {
+        ctx.strokeStyle = 'rgba(15, 23, 42, 0.14)';
+        ctx.lineWidth = 1;
+        for (let i = -h; i < w + h; i += 9) {
+          ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke();
+        }
       }
     }
 
-    if (flags.edge) {
-      ctx.fillStyle = currentTint;
+    // Apply RGB light tint on generated sketch if enabled
+    if (swRgb.classList.contains('on')) {
+      const alpha = (Number(rgbSlider.value) / 100) * 0.22;
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, `rgba(255, 30, 122, ${alpha})`);
+      g.addColorStop(0.5, `rgba(139, 92, 246, ${alpha})`);
+      g.addColorStop(1, `rgba(6, 182, 212, ${alpha})`);
+      ctx.fillStyle = g;
       ctx.fillRect(0, 0, w, h);
     }
 
-    document.getElementById('outStyleBadge').textContent = `Style: ${currentStyle}`;
-    document.getElementById('outCard').classList.add('show');
+    // Apply lightning accent line on generated sketch if enabled
+    if (swLine.classList.contains('on')) {
+      const lAlpha = (Number(lineSlider.value) / 100) * 0.85;
+      ctx.strokeStyle = `rgba(56, 189, 248, ${lAlpha})`;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(4, 4, w - 8, h - 8);
+    }
+
+    historyStack.push(canvas.toDataURL('image/png'));
+    if (historyStack.length > 8) historyStack.shift();
+    document.getElementById('resultBox').classList.add('show');
+    document.getElementById('pendingBadge').textContent = `Generated: ${selectedMode.toUpperCase()}`;
   }
 
-  document.getElementById('genBtn').addEventListener('click', () => {
-    beep(840);
-    if (!srcImage) {
-      document.getElementById('imgPick').click();
-      return;
+  document.getElementById('generateNowBtn').addEventListener('click', generateProSketch);
+
+  // A/B Original Toggle
+  document.getElementById('abCompareBtn').addEventListener('click', () => {
+    if (!loadedPhoto || !canvas.width) return;
+    showingOriginal = !showingOriginal;
+    if (showingOriginal) {
+      ctx.filter = 'none';
+      ctx.drawImage(loadedPhoto, 0, 0, canvas.width, canvas.height);
+    } else if (historyStack.length) {
+      const im = new Image();
+      im.onload = () => ctx.drawImage(im, 0, 0);
+      im.src = historyStack[historyStack.length - 1];
     }
-    renderShading();
   });
 
-  document.getElementById('dlBtn').addEventListener('click', () => {
+  // Undo
+  document.getElementById('undoSketchBtn').addEventListener('click', () => {
+    if (historyStack.length <= 1) return;
+    historyStack.pop();
+    const prev = historyStack[historyStack.length - 1];
+    const im = new Image();
+    im.onload = () => ctx.drawImage(im, 0, 0);
+    im.src = prev;
+  });
+
+  // Save PNG
+  document.getElementById('savePngBtn').addEventListener('click', () => {
+    if (!canvas.width) return;
     const a = document.createElement('a');
-    a.download = `Ayunshi-${currentStyle.replace(/\s+/g, '-')}.png`;
-    a.href = document.getElementById('outCanvas').toDataURL('image/png');
+    a.download = `Ayunshi-3DRGB-${selectedMode}.png`;
+    a.href = canvas.toDataURL('image/png');
     a.click();
   });
 
-  // Key modal
-  const keyModal = document.getElementById('keyModal');
-  const keyInput = document.getElementById('aiKeyInput');
-  keyInput.value = localStorage.getItem('ayunshi_studio_key') || '';
-  document.getElementById('openKeyModal').addEventListener('click', () => keyModal.classList.add('open'));
-  document.getElementById('closeKeyModal').addEventListener('click', () => keyModal.classList.remove('open'));
-  document.getElementById('saveKeyBtn').addEventListener('click', () => {
-    localStorage.setItem('ayunshi_studio_key', keyInput.value.trim());
-    keyModal.classList.remove('open');
+  // More page presets
+  document.getElementById('presetPortraitBtn').addEventListener('click', () => {
+    selectedMode = 'pencil';
+    detailSlider.value = '5';
+    document.getElementById('detailText').textContent = '5px';
+    document.querySelector('[data-page="home"]').click();
+    if (loadedPhoto) generateProSketch();
   });
+
+  document.getElementById('presetAnimeBtn').addEventListener('click', () => {
+    selectedMode = 'anime';
+    rgbSlider.value = '90';
+    applyRgbAndLightning();
+    document.querySelector('[data-page="home"]').click();
+    if (loadedPhoto) generateProSketch();
+  });
+
+  document.getElementById('clearCanvasBtn').addEventListener('click', () => {
+    historyStack = [];
+    document.getElementById('resultBox').classList.remove('show');
+    document.querySelector('[data-page="home"]').click();
+  });
+
+  applyRgbAndLightning();
 </script>
 </body>
 </html>
