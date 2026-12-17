@@ -6,36 +6,119 @@
 <title>Ayunshi AI • Sketch & Art Studio</title>
 <style>
   :root {
-    --bg: radial-gradient(circle at top, #ffffff 0%, #eef4ff 55%, #fdf2f8 100%);
-    --card: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
-    --btn-bg: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%);
-    --btn-fg: #1e293b;
-    --btn-r: 14px;
-    --ink: #1e293b;
-    --muted: #64748b;
-    --accent: #8b5cf6;
+    --bg: radial-gradient(circle at 50% 0%, #2b1055 0%, #090514 70%);
+    --card: rgba(20, 12, 38, 0.88);
+    --card-border: 1.5px solid rgba(168, 85, 247, 0.55);
+    --btn-bg: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(236, 72, 153, 0.25));
+    --btn-fg: #ffffff;
+    --btn-r: 999px;
+    --btn-w: 600;
+    --ink: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #a855f7;
     --accent2: #ec4899;
     --edge-px: 5px;
-    --rgb-grad: linear-gradient(125deg, #ff1e7a, #f59e0b, #22c55e, #06b6d4, #8b5cf6, #ff1e7a);
+    --rgb-grad: linear-gradient(125deg, #ff1e7a, #f59e0b, #22c55e, #06b6d4, #a855f7, #ff1e7a);
   }
 
-  /* 16 Themes */
-  body[data-theme="th1"]  { --bg:radial-gradient(circle at top,#ffffff 0%,#eef4ff 55%,#fdf2f8 100%); --card:linear-gradient(180deg,#ffffff 0%,#f8faff 100%); --btn-bg:linear-gradient(180deg,#fff,#ede9fe); --btn-fg:#1e293b; --btn-r:16px; --ink:#1e293b; --muted:#64748b; --accent:#8b5cf6; --accent2:#ec4899; }
-  body[data-theme="th2"]  { --bg:linear-gradient(145deg,#dbeafe 0%,#e9d5ff 50%,#fce7f3 100%); --card:rgba(255,255,255,0.52); --btn-bg:rgba(255,255,255,0.45); --btn-fg:#1e1b4b; --btn-r:999px; --ink:#1e1b4b; --muted:#475569; --accent:#7c3aed; --accent2:#06b6d4; }
-  body[data-theme="th3"]  { --bg:linear-gradient(145deg,#c7d2fe 0%,#fbcfe8 100%); --card:rgba(255,255,255,0.65); --btn-bg:rgba(255,255,255,0.6); --btn-fg:#0f172a; --btn-r:18px; --ink:#0f172a; --muted:#334155; --accent:#ec4899; --accent2:#6366f1; }
-  body[data-theme="th4"]  { --bg:linear-gradient(180deg,#f8fafc 0%,#e2e8f0 100%); --card:#ffffff; --btn-bg:#f1f5f9; --btn-fg:#0f172a; --btn-r:10px; --ink:#0f172a; --muted:#475569; --accent:#2563eb; --accent2:#0ea5e9; }
-  body[data-theme="th5"]  { --bg:linear-gradient(160deg,#090d1e 0%,#151b38 100%); --card:#111730; --btn-bg:#1e293b; --btn-fg:#f8fafc; --btn-r:14px; --ink:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent2:#a855f7; }
-  body[data-theme="th6"]  { --bg:linear-gradient(155deg,#2a0819 0%,#4a0d2b 100%); --card:#380920; --btn-bg:#881337; --btn-fg:#fff1f2; --btn-r:18px; --ink:#fff1f2; --muted:#fbcfe8; --accent:#f43f5e; --accent2:#fb923c; }
-  body[data-theme="th7"]  { --bg:linear-gradient(155deg,#052016 0%,#0b3b29 100%); --card:#082d20; --btn-bg:#065f46; --btn-fg:#ecfdf5; --btn-r:14px; --ink:#ecfdf5; --muted:#a7f3d0; --accent:#10b981; --accent2:#2dd4bf; }
-  body[data-theme="th8"]  { --bg:linear-gradient(155deg,#211603 0%,#3d2907 100%); --card:#2e1f05; --btn-bg:#854d0e; --btn-fg:#fefce8; --btn-r:12px; --ink:#fefce8; --muted:#fde68a; --accent:#eab308; --accent2:#f97316; }
-  body[data-theme="th9"]  { --bg:linear-gradient(155deg,#041c2c 0%,#093654 100%); --card:#072940; --btn-bg:#0369a1; --btn-fg:#f0f9ff; --btn-r:999px; --ink:#f0f9ff; --muted:#bae6fd; --accent:#06b6d4; --accent2:#3b82f6; }
-  body[data-theme="th10"] { --bg:linear-gradient(155deg,#fdf2f8 0%,#fce7f3 100%); --card:#ffffff; --btn-bg:#fce7f3; --btn-fg:#831843; --btn-r:18px; --ink:#4a044e; --muted:#9d174d; --accent:#ec4899; --accent2:#f43f5e; }
-  body[data-theme="th11"] { --bg:linear-gradient(155deg,#290606 0%,#4d0c0c 100%); --card:#380909; --btn-bg:#991b1b; --btn-fg:#fef2f2; --btn-r:10px; --ink:#fef2f2; --muted:#fecaca; --accent:#ef4444; --accent2:#f59e0b; }
-  body[data-theme="th12"] { --bg:linear-gradient(155deg,#15082e 0%,#281054 100%); --card:#1e0b40; --btn-bg:#581c87; --btn-fg:#faf5ff; --btn-r:16px; --ink:#faf5ff; --muted:#e9d5ff; --accent:#a855f7; --accent2:#ec4899; }
-  body[data-theme="th13"] { --bg:linear-gradient(155deg,#ecfeff 0%,#cffafe 100%); --card:#ffffff; --btn-bg:#cffafe; --btn-fg:#164e63; --btn-r:14px; --ink:#083344; --muted:#0e7490; --accent:#0891b2; --accent2:#2563eb; }
-  body[data-theme="th14"] { --bg:linear-gradient(155deg,#122408 0%,#22420f 100%); --card:#19310b; --btn-bg:#3f6212; --btn-fg:#f7fee7; --btn-r:14px; --ink:#f7fee7; --muted:#d9f99d; --accent:#84cc16; --accent2:#10b981; }
-  body[data-theme="th15"] { --bg:linear-gradient(155deg,#261207 0%,#45210d 100%); --card:#331809; --btn-bg:#9a3412; --btn-fg:#fff7ed; --btn-r:14px; --ink:#fff7ed; --muted:#fed7aa; --accent:#f97316; --accent2:#f43f5e; }
-  body[data-theme="th16"] { --bg:#000000; --card:#0d0d14; --btn-bg:#181826; --btn-fg:#ffffff; --btn-r:12px; --ink:#ffffff; --muted:#a1a1aa; --accent:#c084fc; --accent2:#38bdf8; }
+  /* 7 Themes based on the 7 reference images */
+  body[data-img="img1"] {
+    --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #090512 68%);
+    --card: rgba(18, 9, 34, 0.9);
+    --card-border: 1.5px solid rgba(168, 85, 247, 0.65);
+    --btn-bg: linear-gradient(135deg, #6d28d9, #4c1d95);
+    --btn-fg: #ffffff;
+    --btn-r: 14px;
+    --btn-w: 700;
+    --ink: #f8fafc;
+    --muted: #c4b5fd;
+    --accent: #a855f7;
+    --accent2: #38bdf8;
+  }
+
+  body[data-img="img2"] {
+    --bg: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #050816 72%);
+    --card: rgba(15, 20, 48, 0.88);
+    --card-border: 1.5px solid rgba(99, 102, 241, 0.55);
+    --btn-bg: linear-gradient(135deg, #4338ca, #6d28d9);
+    --btn-fg: #ffffff;
+    --btn-r: 999px;
+    --btn-w: 700;
+    --ink: #f1f5f9;
+    --muted: #a5b4fc;
+    --accent: #818cf8;
+    --accent2: #c084fc;
+  }
+
+  body[data-img="img3"] {
+    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 50%, #cffafe 100%);
+    --card: rgba(255, 255, 255, 0.78);
+    --card-border: 2px solid rgba(255, 255, 255, 0.95);
+    --btn-bg: linear-gradient(135deg, #7c3aed, #ec4899);
+    --btn-fg: #ffffff;
+    --btn-r: 999px;
+    --btn-w: 700;
+    --ink: #0f172a;
+    --muted: #334155;
+    --accent: #7c3aed;
+    --accent2: #06b6d4;
+  }
+
+  body[data-img="img4"] {
+    --bg: linear-gradient(150deg, #dbeafe 0%, #f3e8ff 55%, #fce7f3 100%);
+    --card: rgba(255, 255, 255, 0.82);
+    --card-border: 2px solid rgba(255, 255, 255, 0.96);
+    --btn-bg: linear-gradient(135deg, #2563eb, #7c3aed);
+    --btn-fg: #ffffff;
+    --btn-r: 16px;
+    --btn-w: 700;
+    --ink: #0f172a;
+    --muted: #334155;
+    --accent: #2563eb;
+    --accent2: #ec4899;
+  }
+
+  body[data-img="img5"] {
+    --bg: radial-gradient(circle at 75% 15%, #3b1d5e 0%, #140d24 72%);
+    --card: rgba(29, 17, 53, 0.85);
+    --card-border: 1.5px solid rgba(192, 132, 252, 0.55);
+    --btn-bg: linear-gradient(135deg, rgba(168, 85, 247, 0.45), rgba(56, 189, 248, 0.35));
+    --btn-fg: #ffffff;
+    --btn-r: 999px;
+    --btn-w: 700;
+    --ink: #faf5ff;
+    --muted: #d8b4fe;
+    --accent: #c084fc;
+    --accent2: #38bdf8;
+  }
+
+  body[data-img="img6"] {
+    --bg: linear-gradient(160deg, #f8fafc 0%, #eef2ff 50%, #fdf2f8 100%);
+    --card: #ffffff;
+    --card-border: 2px solid #e2e8f0;
+    --btn-bg: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    --btn-fg: #0f172a;
+    --btn-r: 18px;
+    --btn-w: 800;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #ec4899;
+    --accent2: #3b82f6;
+  }
+
+  body[data-img="img7"] {
+    --bg: radial-gradient(circle at 20% 10%, #291d18 0%, #110d0c 75%);
+    --card: rgba(34, 26, 24, 0.88);
+    --card-border: 1.5px solid rgba(251, 146, 60, 0.55);
+    --btn-bg: linear-gradient(135deg, rgba(249, 115, 22, 0.35), rgba(56, 189, 248, 0.25));
+    --btn-fg: #ffffff;
+    --btn-r: 18px;
+    --btn-w: 700;
+    --ink: #fff7ed;
+    --muted: #fed7aa;
+    --accent: #fb923c;
+    --accent2: #38bdf8;
+  }
 
   * {
     box-sizing: border-box;
@@ -49,9 +132,18 @@
     100% { background-position: 0% 50%; }
   }
 
-  @keyframes cuteBounce {
+  @keyframes btnGlowPulse {
+    0%, 100% {
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.45), 0 0 18px rgba(236, 72, 153, 0.25);
+    }
+    50% {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.65), 0 0 24px rgba(236, 72, 153, 0.45);
+    }
+  }
+
+  @keyframes cuteFloat {
     0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-10px) scale(1.06); }
+    50% { transform: translateY(-9px) scale(1.05); }
   }
 
   html, body {
@@ -60,18 +152,18 @@
     background: var(--bg);
     color: var(--ink);
     overflow-x: hidden;
-    transition: background 0.3s ease, color 0.25s ease;
+    transition: background 0.35s ease, color 0.25s ease;
   }
 
-  body { padding: 8px 8px 66px; }
+  body { padding: 8px 8px 68px; }
 
-  /* 3-Second Cute Welcome Animation */
+  /* 3-Second Cute Welcome Screen */
   .welcome-splash {
     position: fixed;
     inset: 0;
     z-index: 200;
-    background: linear-gradient(150deg, #fdf2f8 0%, #eef2ff 50%, #e0f2fe 100%);
-    color: #1e293b;
+    background: linear-gradient(155deg, #1e1035 0%, #3b0764 50%, #0f172a 100%);
+    color: #ffffff;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -79,37 +171,33 @@
     gap: 10px;
     text-align: center;
     opacity: 1;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.45s ease;
   }
-  .welcome-splash.done {
-    opacity: 0;
-    pointer-events: none;
-  }
+  .welcome-splash.done { opacity: 0; pointer-events: none; }
   .cute-ring {
     width: 104px;
     height: 104px;
-    border-radius: 34px;
+    border-radius: 32px;
     padding: 4px;
     background: var(--rgb-grad);
     background-size: 300% 300%;
-    animation: rgbFlow 3s ease infinite, cuteBounce 1.5s ease-in-out infinite;
-    box-shadow: 0 16px 32px rgba(139, 92, 246, 0.25);
+    animation: rgbFlow 3s ease infinite, cuteFloat 1.5s ease-in-out infinite;
   }
   .cute-ring img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 30px;
+    border-radius: 28px;
     display: block;
   }
 
-  /* Offline Gate: when offline, no feature, light, or song runs */
+  /* Offline Gate: blocks all features, lights & songs when offline */
   .offline-gate {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 180;
-    background: #0b0d17;
+    background: #070912;
     color: #f8fafc;
     flex-direction: column;
     align-items: center;
@@ -123,7 +211,6 @@
   body.is-offline .nav-3,
   body.is-offline .edge-light { display: none !important; }
 
-  /* RGB Edge Light (only when online & enabled) */
   .edge-light {
     position: fixed;
     inset: 0;
@@ -151,63 +238,72 @@
   }
 
   .box {
-    position: relative;
     background: var(--card);
+    color: var(--ink);
+    border: var(--card-border);
     border-radius: 20px;
-    padding: 12px;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    backdrop-filter: blur(10px);
+    padding: 11px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(12px);
+    transition: background 0.3s ease, color 0.25s ease, border-color 0.3s ease;
   }
 
-  /* Auto RGB Colour Changing Box for Choose Image & Generate Sketch */
+  /* Auto RGB Colour Changing Box */
   .rgb-auto-box {
-    position: relative;
     border-radius: 20px;
     padding: 3px;
     background: var(--rgb-grad);
     background-size: 320% 320%;
-    animation: rgbFlow 4.5s linear infinite;
-    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.22);
+    animation: rgbFlow 4s linear infinite, btnGlowPulse 2.4s ease-in-out infinite;
   }
   .rgb-auto-inner {
     background: var(--card);
+    color: var(--ink);
     border-radius: 17px;
-    padding: 12px;
+    padding: 11px;
   }
 
-  /* Every button changes with theme & has RGB light */
-  .btn {
+  /* All buttons have the video_3 style glow & animation and adapt per theme */
+  button, .btn-link {
     position: relative;
+    overflow: hidden;
+  }
+
+  .btn {
     background: var(--btn-bg);
     color: var(--btn-fg);
-    border: 1.5px solid transparent;
-    background-clip: padding-box;
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
     border-radius: var(--btn-r);
-    padding: 8px 11px;
+    padding: 8px 10px;
     font-size: 11.5px;
-    font-weight: 800;
+    font-weight: var(--btn-w);
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.16), 0 0 10px rgba(236, 72, 153, 0.22);
-    transition: transform 0.12s ease, background 0.25s ease, color 0.25s ease, border-radius 0.25s ease;
+    text-align: center;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    animation: btnGlowPulse 2.8s ease-in-out infinite;
+    transition: transform 0.14s ease, background 0.3s ease, color 0.25s ease, border-radius 0.25s ease;
   }
-  .btn::after {
+  .btn::before {
     content: "";
     position: absolute;
-    inset: -1.5px;
-    border-radius: calc(var(--btn-r) + 1.5px);
-    padding: 1.5px;
-    background: var(--rgb-grad);
-    background-size: 280% 280%;
-    animation: rgbFlow 5s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.45s ease;
   }
-  .btn:active { transform: scale(0.96); }
+  .btn:hover::before, .btn:active::before { left: 140%; }
+  .btn:active { transform: scale(0.95); }
   .btn.active {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: #ffffff;
+    border-color: #ffffff;
   }
 
   .hdr {
@@ -232,7 +328,6 @@
     display: block;
     border: 2px solid var(--accent);
   }
-  /* Green online light next to DP when online */
   .dp-green-light {
     position: absolute;
     right: -3px;
@@ -249,7 +344,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    padding: 6px 10px;
+    padding: 6px 11px;
     border-radius: 999px;
     background: var(--btn-bg);
     color: var(--btn-fg);
@@ -257,6 +352,7 @@
     font-size: 11px;
     font-weight: 800;
     cursor: pointer;
+    animation: btnGlowPulse 2.6s ease-in-out infinite;
   }
   .mini-dot {
     width: 10px;
@@ -274,25 +370,29 @@
 
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 
   .sw-tile {
-    background: rgba(148, 163, 184, 0.12);
-    border-radius: 14px;
+    background: rgba(148, 163, 184, 0.16);
+    color: var(--ink);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--btn-r);
     padding: 8px 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
+    animation: btnGlowPulse 3s ease-in-out infinite;
   }
   .pill {
     width: 38px;
     height: 20px;
     border-radius: 999px;
-    background: #cbd5e1;
+    background: #64748b;
     position: relative;
+    flex-shrink: 0;
   }
   .pill::after {
     content: "";
@@ -309,7 +409,7 @@
   .sw-tile.on .pill::after { transform: translateX(18px); }
 
   .big-choose-box {
-    min-height: 106px;
+    min-height: 112px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -324,8 +424,8 @@
 
   .gen-big-btn {
     width: 100%;
-    padding: 14px;
-    font-size: 14.5px;
+    padding: 13px;
+    font-size: 14px;
     font-weight: 900;
     color: #ffffff;
     background: linear-gradient(90deg, var(--accent2), var(--accent), #06b6d4);
@@ -343,7 +443,6 @@
     margin-top: 8px;
   }
 
-  /* 3 Sections Only Bottom Nav */
   .nav-3 {
     position: fixed;
     left: 8px;
@@ -352,13 +451,14 @@
     max-width: 480px;
     margin: 0 auto;
     background: var(--card);
+    border: var(--card-border);
     border-radius: 20px;
     padding: 5px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 5px;
     z-index: 60;
-    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
+    backdrop-filter: blur(12px);
   }
   .nav-3 button {
     border: none;
@@ -373,21 +473,22 @@
   .nav-3 button.active {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: #ffffff;
+    animation: btnGlowPulse 2.5s ease-in-out infinite;
   }
 </style>
 </head>
-<body data-theme="th1">
+<body data-img="img1">
 
 <!-- 3-Second Cute Welcome Animation -->
 <div class="welcome-splash" id="welcomeSplash">
   <div class="cute-ring">
     <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
   </div>
-  <div style="font-size:20px; font-weight:900;">✨ Ayunshi AI ✨</div>
-  <div style="font-size:12.5px; font-weight:700; color:#6d28d9;">Cute Sketch &amp; Art Studio • By Ruhan</div>
+  <div style="font-size:21px; font-weight:900;">✨ Ayunshi AI ✨</div>
+  <div style="font-size:12px; font-weight:700; color:#e9d5ff;">Cute Art &amp; Sketch Studio • By Ruhan</div>
 </div>
 
-<!-- Offline Gate (Stops all features, lights & song when offline) -->
+<!-- Offline Gate -->
 <div class="offline-gate" id="offlineGate">
   <div style="font-size:32px;">📡</div>
   <h2 style="margin:0;">Internet Connection Required</h2>
@@ -400,7 +501,7 @@
 <audio id="songAudio" preload="none" loop></audio>
 
 <div class="app">
-  <!-- Top Header with Ayunshi DP, Green Light & Song ON/OFF Switch -->
+  <!-- Header with Ayunshi DP, Green Online Light & Song ON/OFF Switch -->
   <div class="box hdr">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="dp-area">
@@ -418,521 +519,703 @@
     </button>
   </div>
 
-  <!-- SECTION 1: HOME (New features filling screen + Email/FB/Privacy at bottom) -->
+  <!-- PAGE 1: HOME (Full of features & buttons + Email/FB/Privacy at bottom) -->
   <div class="section active" id="sec-home">
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>Ayunshi Home Controls</strong>
-        <span class="btn active" id="homeThemeTag">3D Cotton</span>
+        <strong>Home Command Hub</strong>
+        <span class="btn active" id="homeThemeName">Vanta Neon</span>
       </div>
 
       <div class="grid-2" style="margin-bottom:8px;">
         <button class="sw-tile on" id="hSwEdge" type="button"><span>🌈 RGB Edge</span><span class="pill"></span></button>
         <button class="sw-tile on" id="hSwSound" type="button"><span>🔊 Tap Sound</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwAutoBorder" type="button"><span>🖼️ Frame Border</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwSoftGlow" type="button"><span>✨ Soft Glow</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip Mirror</span><span class="pill"></span></button>
-        <button class="sw-tile on" id="hSwDataSave" type="button"><span>⚡ Data Guard</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Art Frame</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwGlow" type="button"><span>✨ Aura Glow</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Mirror Flip</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Vignette</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Cross Hatch</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="hSwLowData" type="button"><span>⚡ Data Saver</span><span class="pill"></span></button>
       </div>
 
-      <div class="grid-2" style="margin-bottom:8px;">
-        <button class="btn" id="goStudioBtn" type="button">✏️ Go to Sketch Studio</button>
-        <button class="btn" id="goSettingsBtn" type="button">⚙️ Themes &amp; Key</button>
+      <div class="grid-3" style="margin-bottom:8px;">
+        <button class="btn" id="goStudioBtn" type="button">✏️ Studio</button>
+        <button class="btn" id="goSettingsBtn" type="button">🎨 7 Themes</button>
+        <button class="btn" id="quickTestBeepBtn" type="button">🔔 Test Beep</button>
       </div>
 
       <div class="box" style="padding:10px; margin-bottom:8px;">
-        <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Studio Highlights</div>
-        <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
-          • 4 New Sketch Modes including Real Shading Sketch<br/>
-          • 16 Themes with dynamic RGB buttons<br/>
-          • Live Gemini API Key verification
+        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">Quick Mode Launchers</div>
+        <div class="grid-2">
+          <button class="btn" data-jump-mode="real_hand" type="button">✏️ Real Hand Sketch</button>
+          <button class="btn" data-jump-mode="pencil_3d" type="button">🖋️ 3D Pencil</button>
+          <button class="btn" data-jump-mode="ink_contour" type="button">✒️ Ink Contour</button>
+          <button class="btn" data-jump-mode="pastel_art" type="button">🎨 Pastel Sketch</button>
         </div>
       </div>
 
-      <!-- Bottom Contact Row: Email, Facebook, Privacy -->
+      <div class="box" style="padding:10px; margin-bottom:8px;">
+        <div style="font-size:12px; font-weight:800; margin-bottom:4px;">Studio Status</div>
+        <div style="font-size:11.5px; color:var(--muted); line-height:1.5;">
+          • 7 Image-Matched Themes with full UI &amp; weight updates<br/>
+          • 4 Distinct sketch engines with real pencil strokes<br/>
+          • Zero background data drain when idle
+        </div>
+      </div>
+
+      <!-- Bottom Contact Box: Email, Facebook, Privacy -->
       <div class="grid-3">
         <button class="btn" id="homeEmailBtn" type="button">✉️ hiyuki146@gmail.com</button>
-        <a class="btn" href="https://facebook.com" target="_blank" rel="noopener">📘 Facebook</a>
+        <a class="btn btn-link" href="https://facebook.com" target="_blank" rel="noopener">📘 Facebook</a>
         <button class="btn" id="homePrivacyBtn" type="button">🛡️ Privacy</button>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 2: STUDIO (Song box under Ayunshi -> 4 new sketch modes -> Large Choose Image -> Generate Sketch) -->
+  <!-- PAGE 2: STUDIO (Song box under Ayunshi -> 4 modes -> Volume + buttons -> Large Choose Image -> Generate Sketch) -->
   <div class="section" id="sec-studio">
-    <!-- Song Box right under Ayunshi header -->
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; margin-bottom:6px;">
         <span>🎧 Songs</span>
-        <span id="songStateBadge">OFF</span>
+        <span id="songStatusLabel">OFF</span>
       </div>
-      <div class="grid-3" id="songChoices">
-        <button class="btn active" data-file="/static/people.mp3" data-title="People" type="button">People</button>
-        <button class="btn" data-file="/static/shape_of_you.mp3" data-title="Shape of You" type="button">Shape of You</button>
-        <button class="btn" data-file="/static/montagem.mp3" data-title="Montagem Kaeshite" type="button">Montagem Kaeshite</button>
+      <div class="grid-3" id="songGrid">
+        <button class="btn active" data-src="/static/people.mp3" data-name="People" type="button">People</button>
+        <button class="btn" data-src="/static/shape_of_you.mp3" data-name="Shape of You" type="button">Shape of You</button>
+        <button class="btn" data-src="/static/montagem.mp3" data-name="Montagem Kaeshite" type="button">Montagem Kaeshite</button>
       </div>
+      <div id="songErrorHint" style="font-size:11px; color:#f43f5e; margin-top:5px; display:none;"></div>
     </div>
 
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
         <strong>Sketch Studio (4 Modes)</strong>
-        <span class="btn active" id="modeBadge">Real Shading Sketch</span>
+        <span class="btn active" id="activeModeTag">Real Hand Sketch</span>
       </div>
 
-      <!-- 4 New Sketch Modes (first one is Real Shading Sketch) -->
-      <div class="grid-2" id="fourModesGrid" style="margin-bottom:8px;">
-        <button class="btn active" data-m="real_shading" type="button">✏️ Real Shading Sketch</button>
-        <button class="btn" data-m="fine_graphite" type="button">🖋️ Fine Graphite</button>
-        <button class="btn" data-m="ink_contour" type="button">✒️ Ink Contour</button>
-        <button class="btn" data-m="pastel_sketch" type="button">🎨 Pastel Sketch</button>
+      <div class="grid-2" id="modesGrid" style="margin-bottom:8px;">
+        <button class="btn active" data-mode="real_hand" type="button">✏️ Real Hand Sketch</button>
+        <button class="btn" data-mode="pencil_3d" type="button">🖋️ 3D Pencil</button>
+        <button class="btn" data-mode="ink_contour" type="button">✒️ Ink Contour</button>
+        <button class="btn" data-mode="pastel_art" type="button">🎨 Pastel Sketch</button>
       </div>
 
-      <!-- Tap Sound Volume (0% - 100%) + Extra Buttons -->
+      <!-- Tap Sound Volume (0% - 100%) -->
       <div class="box" style="padding:9px; margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
           <span>🔊 Tap Sound Volume</span>
-          <span id="volPct">60%</span>
+          <span id="volText">75%</span>
         </div>
-        <input type="range" id="tapVolSlider" min="0" max="100" value="60" style="width:100%; margin-top:4px;" />
+        <input type="range" id="volRange" min="0" max="100" value="75" style="width:100%; margin-top:4px;" />
       </div>
 
-      <div class="grid-2" style="margin-bottom:10px;">
+      <!-- Extra Studio Switches & Buttons -->
+      <div class="grid-2" style="margin-bottom:8px;">
         <button class="sw-tile on" id="stSwSound" type="button"><span>🎵 Tap Sound</span><span class="pill"></span></button>
-        <button class="sw-tile" id="stSwPaper" type="button"><span>📜 Paper Tone</span><span class="pill"></span></button>
-        <button class="sw-tile" id="stSwSharp" type="button"><span>🔪 Edge Boost</span><span class="pill"></span></button>
         <button class="sw-tile on" id="stSwSong" type="button"><span>🎶 Song Play</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="stSwPaper" type="button"><span>📜 Paper Grain</span><span class="pill"></span></button>
+        <button class="sw-tile" id="stSwDetail" type="button"><span>🔍 Fine Detail</span><span class="pill"></span></button>
       </div>
 
-      <!-- Large Choose Image Box with Auto RGB Colour Animation (above Generate Sketch) -->
+      <div class="grid-3" style="margin-bottom:10px;">
+        <button class="btn" id="stTestSoundBtn" type="button">🔈 Sound Test</button>
+        <button class="btn" id="stClearBtn" type="button">🗑️ Clear</button>
+        <button class="btn" id="stZoomBtn" type="button">🔎 Full View</button>
+      </div>
+
+      <!-- Large Choose Image Box with Auto RGB Colour Animation (Above Generate Sketch) -->
       <div class="rgb-auto-box" style="margin-bottom:10px;">
         <label class="rgb-auto-inner big-choose-box">
           <span class="btn active">Choose Image</span>
-          <span id="chosenFileText" style="font-size:12px; color:var(--muted); font-weight:700;">Tap here to select a large photo from gallery</span>
-          <input type="file" id="imgPicker" accept="image/*" hidden />
+          <span id="fileNameInfo" style="font-size:12px; color:var(--muted); font-weight:700;">Tap to select photo for sketching</span>
+          <input type="file" id="photoInput" accept="image/*" hidden />
         </label>
       </div>
 
       <!-- Generate Sketch Box at Bottom with Auto RGB Colour Animation -->
       <div class="rgb-auto-box">
         <div class="rgb-auto-inner" style="padding:4px;">
-          <button class="gen-big-btn" id="runSketchBtn" type="button">✨ Generate Sketch</button>
+          <button class="gen-big-btn" id="generateSketchBtn" type="button">✨ Generate Sketch</button>
         </div>
       </div>
 
-      <div id="sketchResultWrap" style="display:none; margin-top:10px;">
+      <div id="resultArea" style="display:none; margin-top:10px;">
         <canvas id="outCanvas"></canvas>
         <div class="grid-2" style="margin-top:8px;">
-          <button class="btn" id="abCompareBtn" type="button">👁️ Original / Sketch</button>
-          <button class="btn active" id="downloadPngBtn" type="button">⬇️ Save PNG</button>
+          <button class="btn" id="toggleOrigBtn" type="button">👁️ Original / Sketch</button>
+          <button class="btn active" id="saveImgBtn" type="button">⬇️ Download PNG</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 3: SETTINGS (16 Themes + RGB Buttons + Online Gemini Key Verification) -->
+  <!-- PAGE 3: SETTINGS (7 Image-Matched Themes + Extra Controls + Gemini Key Verify) -->
   <div class="section" id="sec-settings">
     <div class="box">
-      <h3 style="margin:0 0 6px;">16 Themes &amp; Studio Settings</h3>
-      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">Theme badalte hi buttons ka style aur RGB glow bhi update hota hai.</div>
+      <h3 style="margin:0 0 4px;">7 Image Themes &amp; Controls</h3>
+      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+        Theme badalte hi poora background, weights/borders, text aur buttons change hote hain.
+      </div>
 
-      <div class="grid-4" id="themes16Grid" style="margin-bottom:10px;">
-        <button class="btn active" data-t="th1" type="button">3D Cotton</button>
-        <button class="btn" data-t="th2" type="button">Glass Weight</button>
-        <button class="btn" data-t="th3" type="button">RGB Glass</button>
-        <button class="btn" data-t="th4" type="button">Store Pro</button>
-        <button class="btn" data-t="th5" type="button">Midnight</button>
-        <button class="btn" data-t="th6" type="button">Sunset</button>
-        <button class="btn" data-t="th7" type="button">Emerald</button>
-        <button class="btn" data-t="th8" type="button">Royal Gold</button>
-        <button class="btn" data-t="th9" type="button">Ocean</button>
-        <button class="btn" data-t="th10" type="button">Sakura</button>
-        <button class="btn" data-t="th11" type="button">Volcano</button>
-        <button class="btn" data-t="th12" type="button">Violet</button>
-        <button class="btn" data-t="th13" type="button">Arctic</button>
-        <button class="btn" data-t="th14" type="button">Forest</button>
-        <button class="btn" data-t="th15" type="button">Copper</button>
-        <button class="btn" data-t="th16" type="button">AMOLED</button>
+      <div class="grid-4" id="imgThemeGrid" style="margin-bottom:10px;">
+        <button class="btn active" data-img="img1" type="button">1. Vanta Neon</button>
+        <button class="btn" data-img="img2" type="button">2. Luna Night</button>
+        <button class="btn" data-img="img3" type="button">3. Tidy Glass</button>
+        <button class="btn" data-img="img4" type="button">4. Focus Frosted</button>
+        <button class="btn" data-img="img5" type="button">5. Lavender Glass</button>
+        <button class="btn" data-img="img6" type="button">6. 3D Clay Icons</button>
+        <button class="btn" data-img="img7" type="button">7. Crystal Gloss</button>
       </div>
 
       <div class="box" style="padding:10px; margin-bottom:8px;">
-        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">🔑 Gemini API Key Online Verification</div>
-        <div style="display:flex; gap:6px;">
-          <input type="password" id="geminiKeyInput" placeholder="Enter Gemini API key..." style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #cbd5e1;" />
-          <button class="btn active" id="verifyKeyBtn" type="button">Verify</button>
+        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
+          <span>🌈 Edge Light Thickness</span>
+          <span id="edgeVal">5px</span>
         </div>
-        <div id="keyVerifyResult" style="margin-top:6px; font-size:11.5px; font-weight:800; color:var(--muted);">Status: Not verified</div>
+        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:4px;" />
+      </div>
+
+      <div class="grid-2" style="margin-bottom:8px;">
+        <button class="btn" id="edgePresetThin" type="button">Thin Edge (3px)</button>
+        <button class="btn" id="edgePresetBold" type="button">Bold Edge (9px)</button>
+        <button class="btn" id="resetThemeBtn" type="button">🔄 Default Theme</button>
+        <button class="btn" id="copyMailSetBtn" type="button">📧 Copy Email</button>
       </div>
 
       <div class="box" style="padding:10px;">
-        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
-          <span>🌈 RGB Edge Thickness</span>
-          <span id="edgeThickVal">5px</span>
+        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">🔑 Gemini API Key Online Verification</div>
+        <div style="display:flex; gap:6px;">
+          <input type="password" id="apiKeyField" placeholder="Paste Gemini API key..." style="flex:1; padding:8px 10px; border-radius:10px; border:1px solid #94a3b8;" />
+          <button class="btn active" id="checkKeyBtn" type="button">Verify</button>
         </div>
-        <input type="range" id="edgeThickSlider" min="0" max="12" value="5" style="width:100%; margin-top:4px;" />
+        <div id="apiKeyStatus" style="margin-top:6px; font-size:11.5px; font-weight:800; color:var(--muted);">Status: Not verified</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 3 Sections Navigation Only -->
+<!-- 3 Sections Only -->
 <nav class="nav-3">
-  <button class="active" data-sec="home" type="button">🏠 Home</button>
-  <button data-sec="studio" type="button">✏️ Studio</button>
-  <button data-sec="settings" type="button">⚙️ Settings</button>
+  <button class="active" data-page="home" type="button">🏠 Home</button>
+  <button data-page="studio" type="button">✏️ Studio</button>
+  <button data-page="settings" type="button">⚙️ Settings</button>
 </nav>
 
 <script>
-  // 3-second cute welcome splash
+  // 3-second cute welcome screen
   const splash = document.getElementById('welcomeSplash');
   setTimeout(() => {
     splash.classList.add('done');
-    setTimeout(() => splash.remove(), 550);
+    setTimeout(() => splash.remove(), 500);
   }, 3000);
 
-  // Offline / Online guard: when offline, stop audio & block active app features
-  const songAudio = document.getElementById('songAudio');
+  // Offline lock: stops song, lights & features when offline
+  const audioEl = document.getElementById('songAudio');
   const dpGreenLight = document.getElementById('dpGreenLight');
-  let songPlaying = false;
+  let isPlayingSong = false;
 
-  function syncConnectionState() {
+  function applyNetState() {
     const online = navigator.onLine;
     document.body.classList.toggle('is-offline', !online);
     dpGreenLight.style.display = online ? 'block' : 'none';
-    if (!online && songPlaying) {
-      songAudio.pause();
-      songPlaying = false;
-      updateSongUI();
+    if (!online && isPlayingSong) {
+      audioEl.pause();
+      isPlayingSong = false;
+      refreshSongLabels();
     }
   }
-  window.addEventListener('online', syncConnectionState);
-  window.addEventListener('offline', syncConnectionState);
-  syncConnectionState();
+  window.addEventListener('online', applyNetState);
+  window.addEventListener('offline', applyNetState);
+  applyNetState();
 
-  // Tap sound with volume control (0% - 100%)
-  let soundEnabled = true;
-  let tapVolume = 0.6;
-  const volSlider = document.getElementById('tapVolSlider');
-  const volPct = document.getElementById('volPct');
+  // Shared WebAudio tap sound with real 0-100% volume control
+  let tapSoundActive = true;
+  let tapVolLevel = 0.75;
+  let sharedCtx = null;
+  let sharedGain = null;
 
-  volSlider.addEventListener('input', () => {
-    const pct = Number(volSlider.value);
-    tapVolume = pct / 100;
-    volPct.textContent = pct + '%';
-  });
+  function ensureAudioGraph() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!sharedCtx) {
+      sharedCtx = new AC();
+      sharedGain = sharedCtx.createGain();
+      sharedGain.connect(sharedCtx.destination);
+    }
+    if (sharedCtx.state === 'suspended') {
+      sharedCtx.resume().catch(() => {});
+    }
+    sharedGain.gain.value = Math.max(0.0001, tapVolLevel * 0.45);
+    return sharedCtx;
+  }
 
-  function beepTap() {
-    if (!navigator.onLine || !soundEnabled || tapVolume <= 0) return;
+  function playTap() {
+    if (!navigator.onLine || !tapSoundActive || tapVolLevel <= 0) return;
     try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      const ac = new AC();
+      const ac = ensureAudioGraph();
+      if (!ac || !sharedGain) return;
       const osc = ac.createOscillator();
-      const g = ac.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = 640;
-      g.gain.setValueAtTime(0.08 * tapVolume, ac.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + 0.065);
-      osc.connect(g);
-      g.connect(ac.destination);
+      const env = ac.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(680, ac.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(980, ac.currentTime + 0.06);
+      env.gain.setValueAtTime(Math.max(0.01, tapVolLevel), ac.currentTime);
+      env.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.08);
+      osc.connect(env);
+      env.connect(sharedGain);
       osc.start();
-      osc.stop(ac.currentTime + 0.07);
+      osc.stop(ac.currentTime + 0.085);
     } catch (e) {}
   }
 
-  // 3-section navigation
-  function openSection(secName) {
-    if (!navigator.onLine) return;
-    beepTap();
-    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + secName));
-    document.querySelectorAll('.nav-3 button').forEach(b => b.classList.toggle('active', b.dataset.sec === secName));
-  }
-  document.querySelectorAll('.nav-3 button').forEach(b => b.addEventListener('click', () => openSection(b.dataset.sec)));
-  document.getElementById('goStudioBtn').addEventListener('click', () => openSection('studio'));
-  document.getElementById('goSettingsBtn').addEventListener('click', () => openSection('settings'));
+  const volRange = document.getElementById('volRange');
+  const volText = document.getElementById('volText');
+  volRange.addEventListener('input', () => {
+    const p = Number(volRange.value);
+    tapVolLevel = p / 100;
+    volText.textContent = p + '%';
+    ensureAudioGraph();
+    playTap();
+  });
 
-  // Songs (People, Shape of You, Montagem Kaeshite) - only loaded when played to save MB
-  let currentSongFile = '/static/people.mp3';
+  function triggerSoundTest() {
+    const prevActive = tapSoundActive;
+    const prevVol = tapVolLevel;
+    tapSoundActive = true;
+    if (tapVolLevel <= 0) tapVolLevel = 0.75;
+    playTap();
+    tapSoundActive = prevActive;
+    tapVolLevel = prevVol;
+  }
+  document.getElementById('quickTestBeepBtn').addEventListener('click', triggerSoundTest);
+  document.getElementById('stTestSoundBtn').addEventListener('click', triggerSoundTest);
+
+  // 3-Page Navigation
+  function goPage(name) {
+    if (!navigator.onLine) return;
+    playTap();
+    document.querySelectorAll('.section').forEach(s => s.classList.toggle('active', s.id === 'sec-' + name));
+    document.querySelectorAll('.nav-3 button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+  }
+  document.querySelectorAll('.nav-3 button').forEach(b => b.addEventListener('click', () => goPage(b.dataset.page)));
+  document.getElementById('goStudioBtn').addEventListener('click', () => goPage('studio'));
+  document.getElementById('goSettingsBtn').addEventListener('click', () => goPage('settings'));
+
+  // Songs (People, Shape of You, Montagem Kaeshite)
+  let selectedTrack = '/static/people.mp3';
   const headerSongSwitch = document.getElementById('headerSongSwitch');
   const headerSongTxt = document.getElementById('headerSongTxt');
-  const songStateBadge = document.getElementById('songStateBadge');
+  const songStatusLabel = document.getElementById('songStatusLabel');
   const stSwSong = document.getElementById('stSwSong');
+  const songErrorHint = document.getElementById('songErrorHint');
 
-  function updateSongUI() {
-    headerSongSwitch.classList.toggle('on', songPlaying);
-    headerSongTxt.textContent = songPlaying ? 'Song ON' : 'Song OFF';
-    songStateBadge.textContent = songPlaying ? 'Playing ♪' : 'OFF';
-    stSwSong.classList.toggle('on', songPlaying);
+  function refreshSongLabels() {
+    headerSongSwitch.classList.toggle('on', isPlayingSong);
+    headerSongTxt.textContent = isPlayingSong ? 'Song ON' : 'Song OFF';
+    songStatusLabel.textContent = isPlayingSong ? 'Playing ♪' : 'OFF';
+    stSwSong.classList.toggle('on', isPlayingSong);
   }
 
-  async function toggleSongPlayback() {
-    if (!navigator.onLine) return;
-    beepTap();
-    if (!songPlaying) {
-      if (!songAudio.src || !songAudio.src.endsWith(currentSongFile)) {
-        songAudio.src = currentSongFile;
-      }
-      try {
-        await songAudio.play();
-        songPlaying = true;
-      } catch (e) {
-        songPlaying = false;
-      }
-    } else {
-      songAudio.pause();
-      songPlaying = false;
+  async function startSelectedSong() {
+    songErrorHint.style.display = 'none';
+    audioEl.src = selectedTrack;
+    audioEl.load();
+    try {
+      await audioEl.play();
+      isPlayingSong = true;
+    } catch (err) {
+      isPlayingSong = false;
+      songErrorHint.style.display = 'block';
+      songErrorHint.textContent = 'Audio file check: ' + selectedTrack + ' (' + (err.message || 'cannot play') + ')';
     }
-    updateSongUI();
+    refreshSongLabels();
   }
 
-  headerSongSwitch.addEventListener('click', toggleSongPlayback);
-  stSwSong.addEventListener('click', toggleSongPlayback);
+  async function toggleSong() {
+    if (!navigator.onLine) return;
+    playTap();
+    if (!isPlayingSong) {
+      await startSelectedSong();
+    } else {
+      audioEl.pause();
+      isPlayingSong = false;
+      refreshSongLabels();
+    }
+  }
 
-  document.querySelectorAll('#songChoices .btn').forEach(btn => {
+  headerSongSwitch.addEventListener('click', toggleSong);
+  stSwSong.addEventListener('click', toggleSong);
+
+  document.querySelectorAll('#songGrid .btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       if (!navigator.onLine) return;
-      beepTap();
-      currentSongFile = btn.dataset.file;
-      document.querySelectorAll('#songChoices .btn').forEach(x => x.classList.toggle('active', x === btn));
-      songAudio.src = currentSongFile;
-      if (songPlaying) {
-        try { await songAudio.play(); } catch (e) { songPlaying = false; }
+      playTap();
+      selectedTrack = btn.dataset.src;
+      document.querySelectorAll('#songGrid .btn').forEach(x => x.classList.toggle('active', x === btn));
+      if (isPlayingSong) {
+        await startSelectedSong();
+      } else {
+        audioEl.src = selectedTrack;
       }
-      updateSongUI();
     });
   });
 
   // Switches
-  function wireSwitch(id, onToggle) {
+  function bindSw(id, cb) {
     const el = document.getElementById(id);
     el.addEventListener('click', () => {
       if (!navigator.onLine) return;
       el.classList.toggle('on');
-      const active = el.classList.contains('on');
-      beepTap();
-      onToggle(active);
+      const v = el.classList.contains('on');
+      playTap();
+      cb(v);
     });
   }
 
   const edgeLight = document.getElementById('edgeLight');
-  wireSwitch('hSwEdge', v => edgeLight.classList.toggle('off', !v));
-  wireSwitch('hSwSound', v => { soundEnabled = v; document.getElementById('stSwSound').classList.toggle('on', v); });
-  wireSwitch('stSwSound', v => { soundEnabled = v; document.getElementById('hSwSound').classList.toggle('on', v); });
-  wireSwitch('hSwAutoBorder', () => { if (hasResult) drawSketch(false); });
-  wireSwitch('hSwSoftGlow', () => { if (hasResult) drawSketch(false); });
-  wireSwitch('hSwMirror', () => { if (hasResult) drawSketch(false); });
-  wireSwitch('stSwPaper', () => { if (hasResult) drawSketch(false); });
-  wireSwitch('stSwSharp', () => { if (hasResult) drawSketch(false); });
+  bindSw('hSwEdge', v => edgeLight.classList.toggle('off', !v));
+  bindSw('hSwSound', v => { tapSoundActive = v; document.getElementById('stSwSound').classList.toggle('on', v); });
+  bindSw('stSwSound', v => { tapSoundActive = v; document.getElementById('hSwSound').classList.toggle('on', v); });
+  bindSw('hSwBorder', () => { if (sketchReady) renderArt(false); });
+  bindSw('hSwGlow', () => { if (sketchReady) renderArt(false); });
+  bindSw('hSwMirror', () => { if (sketchReady) renderArt(false); });
+  bindSw('hSwVignette', () => { if (sketchReady) renderArt(false); });
+  bindSw('hSwHatch', () => { if (sketchReady) renderArt(false); });
+  bindSw('stSwPaper', () => { if (sketchReady) renderArt(false); });
+  bindSw('stSwDetail', () => { if (sketchReady) renderArt(false); });
 
-  // 16 Themes
-  document.querySelectorAll('#themes16Grid .btn').forEach(btn => {
+  // 7 Image-Matched Themes
+  function setThemeKey(key, labelText) {
+    document.body.setAttribute('data-img', key);
+    document.querySelectorAll('#imgThemeGrid .btn').forEach(b => {
+      const match = b.dataset.img === key;
+      b.classList.toggle('active', match);
+      if (match && !labelText) labelText = b.textContent.replace(/^\d+\.\s*/, '');
+    });
+    document.getElementById('homeThemeName').textContent = labelText || 'Vanta Neon';
+  }
+
+  document.querySelectorAll('#imgThemeGrid .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
-      beepTap();
-      document.body.setAttribute('data-theme', btn.dataset.t);
-      document.querySelectorAll('#themes16Grid .btn').forEach(x => x.classList.toggle('active', x === btn));
-      document.getElementById('homeThemeTag').textContent = btn.textContent;
+      playTap();
+      setThemeKey(btn.dataset.img, btn.textContent.replace(/^\d+\.\s*/, ''));
     });
   });
 
-  const edgeThickSlider = document.getElementById('edgeThickSlider');
-  edgeThickSlider.addEventListener('input', () => {
-    const px = edgeThickSlider.value + 'px';
+  document.getElementById('resetThemeBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playTap();
+    setThemeKey('img1', 'Vanta Neon');
+    document.getElementById('edgeRange').value = 5;
+    document.documentElement.style.setProperty('--edge-px', '5px');
+    document.getElementById('edgeVal').textContent = '5px';
+    edgeLight.classList.remove('off');
+  });
+
+  const edgeRange = document.getElementById('edgeRange');
+  const edgeVal = document.getElementById('edgeVal');
+  edgeRange.addEventListener('input', () => {
+    const px = edgeRange.value + 'px';
     document.documentElement.style.setProperty('--edge-px', px);
-    document.getElementById('edgeThickVal').textContent = px;
-    edgeLight.classList.toggle('off', Number(edgeThickSlider.value) === 0);
+    edgeVal.textContent = px;
+    edgeLight.classList.toggle('off', Number(edgeRange.value) === 0);
   });
 
-  // 4 New Sketch Modes (including Real Shading Sketch)
-  let currentMode = 'real_shading';
-  let pickedPhoto = null;
-  let hasResult = false;
-  let origToggle = false;
+  document.getElementById('edgePresetThin').addEventListener('click', () => {
+    playTap();
+    edgeRange.value = 3;
+    document.documentElement.style.setProperty('--edge-px', '3px');
+    edgeVal.textContent = '3px';
+    edgeLight.classList.remove('off');
+  });
 
-  const canvas = document.getElementById('outCanvas');
-  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  document.getElementById('edgePresetBold').addEventListener('click', () => {
+    playTap();
+    edgeRange.value = 9;
+    document.documentElement.style.setProperty('--edge-px', '9px');
+    edgeVal.textContent = '9px';
+    edgeLight.classList.remove('off');
+  });
 
-  document.querySelectorAll('#fourModesGrid .btn').forEach(btn => {
+  // 4 Distinct Sketch Engines (Real Hand Sketch, 3D Pencil, Ink Contour, Pastel Sketch)
+  let currentMode = 'real_hand';
+  let loadedPhoto = null;
+  let sketchReady = false;
+  let showingOrig = false;
+
+  const outCanvas = document.getElementById('outCanvas');
+  const octx = outCanvas.getContext('2d', { willReadFrequently: true });
+
+  function selectSketchMode(m) {
+    currentMode = m;
+    document.querySelectorAll('#modesGrid .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    const activeBtn = document.querySelector(`#modesGrid .btn[data-mode="${m}"]`);
+    if (activeBtn) {
+      document.getElementById('activeModeTag').textContent = activeBtn.textContent.replace(/^[^\s]+\s/, '');
+    }
+  }
+
+  document.querySelectorAll('#modesGrid .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
-      beepTap();
-      currentMode = btn.dataset.m;
-      document.querySelectorAll('#fourModesGrid .btn').forEach(x => x.classList.toggle('active', x === btn));
-      document.getElementById('modeBadge').textContent = btn.textContent.replace(/^[^\s]+\s/, '');
+      playTap();
+      selectSketchMode(btn.dataset.mode);
     });
   });
 
-  document.getElementById('imgPicker').addEventListener('change', e => {
-    const f = e.target.files && e.target.files[0];
-    if (!f) return;
-    document.getElementById('chosenFileText').textContent = f.name;
-    const fr = new FileReader();
-    fr.onload = ev => {
-      const im = new Image();
-      im.onload = () => { pickedPhoto = im; };
-      im.src = ev.target.result;
-    };
-    fr.readAsDataURL(f);
+  document.querySelectorAll('[data-jump-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!navigator.onLine) return;
+      playTap();
+      selectSketchMode(btn.dataset.jumpMode);
+      goPage('studio');
+    });
   });
 
-  function drawSketch(showOrig) {
-    if (!pickedPhoto) return;
-    const maxPx = 760;
-    let w = pickedPhoto.width, h = pickedPhoto.height;
+  document.getElementById('photoInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    document.getElementById('fileNameInfo').textContent = file.name;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => { loadedPhoto = img; };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  function makeRealHandSketch(srcData, w, h, detailBoost) {
+    // Sobel edge detection + pencil stroke shading on paper
+    const res = new ImageData(w, h);
+    const out = res.data;
+    const lum = new Float32Array(w * h);
+    for (let i = 0; i < w * h; i++) {
+      const p = i * 4;
+      lum[i] = 0.299 * srcData[p] + 0.587 * srcData[p + 1] + 0.114 * srcData[p + 2];
+    }
+
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = y * w + x;
+        const tl = lum[(y - 1) * w + (x - 1)];
+        const tc = lum[(y - 1) * w + x];
+        const tr = lum[(y - 1) * w + (x + 1)];
+        const ml = lum[y * w + (x - 1)];
+        const mr = lum[y * w + (x + 1)];
+        const bl = lum[(y + 1) * w + (x - 1)];
+        const bc = lum[(y + 1) * w + x];
+        const br = lum[(y + 1) * w + (x + 1)];
+
+        const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
+        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+        const edge = Math.min(255, Math.hypot(gx, gy) * (1.35 + detailBoost));
+
+        const shade = lum[idx] < 170 ? (170 - lum[idx]) * 0.42 : 0;
+        const diagStroke = ((x + y) % 5 === 0 && lum[idx] < 135) ? 26 : 0;
+        const grain = (((x * 37 + y * 91) % 13) - 6) * 1.4;
+
+        const v = Math.max(0, Math.min(255, 252 - edge - shade - diagStroke + grain));
+        const p = idx * 4;
+        out[p] = v;
+        out[p + 1] = Math.max(0, v - 3);
+        out[p + 2] = Math.max(0, v - 8);
+        out[p + 3] = 255;
+      }
+    }
+    return res;
+  }
+
+  function renderArt(showOrig) {
+    if (!loadedPhoto) return;
+    const maxPx = 680;
+    let w = loadedPhoto.width, h = loadedPhoto.height;
     if (w > maxPx || h > maxPx) {
       const sc = Math.min(maxPx / w, maxPx / h);
-      w = Math.max(1, Math.round(w * sc));
-      h = Math.max(1, Math.round(h * sc));
+      w = Math.max(2, Math.round(w * sc));
+      h = Math.max(2, Math.round(h * sc));
     }
-    canvas.width = w;
-    canvas.height = h;
+    outCanvas.width = w;
+    outCanvas.height = h;
 
-    ctx.save();
+    octx.save();
     if (document.getElementById('hSwMirror').classList.contains('on')) {
-      ctx.translate(w, 0);
-      ctx.scale(-1, 1);
+      octx.translate(w, 0);
+      octx.scale(-1, 1);
     }
 
     if (showOrig) {
-      ctx.filter = 'none';
-      ctx.drawImage(pickedPhoto, 0, 0, w, h);
-      ctx.restore();
+      octx.filter = 'none';
+      octx.drawImage(loadedPhoto, 0, 0, w, h);
+      octx.restore();
       return;
     }
 
-    const boost = document.getElementById('stSwSharp').classList.contains('on') ? 35 : 0;
+    const tmp = document.createElement('canvas');
+    tmp.width = w;
+    tmp.height = h;
+    const tctx = tmp.getContext('2d', { willReadFrequently: true });
+    tctx.drawImage(loadedPhoto, 0, 0, w, h);
+    const imgData = tctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const boost = document.getElementById('stSwDetail').classList.contains('on') ? 0.35 : 0;
 
-    if (currentMode === 'real_shading') {
-      // Real shading sketch: graphite base + soft inverted dodge + dark pencil shading
-      const gCan = document.createElement('canvas'); gCan.width = w; gCan.height = h;
-      const gCtx = gCan.getContext('2d');
-      gCtx.filter = `grayscale(100%) contrast(${130 + boost}%) brightness(102%)`;
-      gCtx.drawImage(pickedPhoto, 0, 0, w, h);
-
-      const invCan = document.createElement('canvas'); invCan.width = w; invCan.height = h;
-      const invCtx = invCan.getContext('2d');
-      invCtx.filter = 'grayscale(100%) invert(100%) blur(4.5px)';
-      invCtx.drawImage(pickedPhoto, 0, 0, w, h);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, w, h);
-      ctx.drawImage(gCan, 0, 0);
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'color-dodge';
-      ctx.globalAlpha = 0.62;
-      ctx.drawImage(invCan, 0, 0);
-      ctx.restore();
-
-      ctx.save();
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.filter = 'grayscale(100%) contrast(175%)';
-      ctx.globalAlpha = 0.28;
-      ctx.drawImage(pickedPhoto, 0, 0, w, h);
-      ctx.restore();
-    } else if (currentMode === 'fine_graphite') {
-      ctx.filter = `grayscale(100%) contrast(${145 + boost}%) brightness(106%)`;
-      ctx.drawImage(pickedPhoto, 0, 0, w, h);
-      ctx.filter = 'none';
+    if (currentMode === 'real_hand') {
+      const handRes = makeRealHandSketch(d, w, h, boost);
+      octx.putImageData(handRes, 0, 0);
+    } else if (currentMode === 'pencil_3d') {
+      // Smooth 3D tonal shading with highlight pop
+      for (let i = 0; i < d.length; i += 4) {
+        const g = (0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]) / 255;
+        const smooth = g * g * (3 - 2 * g);
+        const val = Math.max(0, Math.min(255, smooth * 255 * (1 + boost * 0.12)));
+        d[i] = d[i + 1] = d[i + 2] = val;
+      }
+      octx.putImageData(imgData, 0, 0);
     } else if (currentMode === 'ink_contour') {
-      ctx.filter = `grayscale(100%) contrast(${215 + boost}%) brightness(96%)`;
-      ctx.drawImage(pickedPhoto, 0, 0, w, h);
-      ctx.filter = 'none';
+      // Crisp high-contrast ink contour lines
+      for (let i = 0; i < d.length; i += 4) {
+        const g = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const inkVal = g < (112 - boost * 25) ? 14 : 254;
+        d[i] = d[i + 1] = d[i + 2] = inkVal;
+      }
+      octx.putImageData(imgData, 0, 0);
     } else {
-      // pastel_sketch
-      ctx.filter = `saturate(135%) contrast(${112 + boost}%) brightness(106%)`;
-      ctx.drawImage(pickedPhoto, 0, 0, w, h);
-      ctx.filter = 'none';
-      ctx.fillStyle = 'rgba(255, 241, 248, 0.16)';
-      ctx.fillRect(0, 0, w, h);
+      // pastel_art: soft chalk/pastel colors with lighter value
+      for (let i = 0; i < d.length; i += 4) {
+        const avg = (d[i] + d[i + 1] + d[i + 2]) / 3;
+        d[i] = Math.min(255, d[i] * 0.72 + avg * 0.28 + 34);
+        d[i + 1] = Math.min(255, d[i + 1] * 0.72 + avg * 0.28 + 30);
+        d[i + 2] = Math.min(255, d[i + 2] * 0.72 + avg * 0.28 + 36);
+      }
+      octx.putImageData(imgData, 0, 0);
+    }
+
+    if (document.getElementById('hSwHatch').classList.contains('on')) {
+      octx.strokeStyle = 'rgba(30, 41, 59, 0.16)';
+      octx.lineWidth = 1;
+      for (let k = -h; k < w + h; k += 10) {
+        octx.beginPath();
+        octx.moveTo(k, 0);
+        octx.lineTo(k - h * 0.45, h);
+        octx.stroke();
+      }
     }
 
     if (document.getElementById('stSwPaper').classList.contains('on')) {
-      ctx.fillStyle = 'rgba(245, 235, 215, 0.25)';
-      ctx.fillRect(0, 0, w, h);
+      octx.fillStyle = 'rgba(248, 238, 218, 0.22)';
+      octx.fillRect(0, 0, w, h);
     }
 
-    if (document.getElementById('hSwSoftGlow').classList.contains('on')) {
-      const rg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.2, w / 2, h / 2, Math.max(w, h) * 0.72);
-      rg.addColorStop(0, 'rgba(255,255,255,0.08)');
-      rg.addColorStop(1, 'rgba(139,92,246,0.16)');
-      ctx.fillStyle = rg;
-      ctx.fillRect(0, 0, w, h);
+    if (document.getElementById('hSwVignette').classList.contains('on')) {
+      const vg = octx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.25, w / 2, h / 2, Math.max(w, h) * 0.72);
+      vg.addColorStop(0, 'rgba(0,0,0,0)');
+      vg.addColorStop(1, 'rgba(15,23,42,0.38)');
+      octx.fillStyle = vg;
+      octx.fillRect(0, 0, w, h);
     }
 
-    if (document.getElementById('hSwAutoBorder').classList.contains('on')) {
-      ctx.strokeStyle = '#8b5cf6';
-      ctx.lineWidth = 4;
-      ctx.strokeRect(4, 4, w - 8, h - 8);
+    if (document.getElementById('hSwGlow').classList.contains('on')) {
+      octx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+      octx.fillRect(0, 0, w, h);
     }
 
-    ctx.restore();
+    if (document.getElementById('hSwBorder').classList.contains('on')) {
+      octx.strokeStyle = '#7c3aed';
+      octx.lineWidth = 5;
+      octx.strokeRect(4, 4, w - 8, h - 8);
+    }
+
+    octx.restore();
   }
 
-  document.getElementById('runSketchBtn').addEventListener('click', () => {
+  document.getElementById('generateSketchBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
-    beepTap();
-    if (!pickedPhoto) {
-      document.getElementById('imgPicker').click();
+    playTap();
+    if (!loadedPhoto) {
+      document.getElementById('photoInput').click();
       return;
     }
-    origToggle = false;
-    drawSketch(false);
-    hasResult = true;
-    document.getElementById('sketchResultWrap').style.display = 'block';
+    showingOrig = false;
+    renderArt(false);
+    sketchReady = true;
+    document.getElementById('resultArea').style.display = 'block';
   });
 
-  document.getElementById('abCompareBtn').addEventListener('click', () => {
-    if (!navigator.onLine || !hasResult) return;
-    beepTap();
-    origToggle = !origToggle;
-    drawSketch(origToggle);
+  document.getElementById('toggleOrigBtn').addEventListener('click', () => {
+    if (!navigator.onLine || !sketchReady) return;
+    playTap();
+    showingOrig = !showingOrig;
+    renderArt(showingOrig);
   });
 
-  document.getElementById('downloadPngBtn').addEventListener('click', () => {
-    if (!navigator.onLine || !hasResult) return;
-    beepTap();
+  document.getElementById('saveImgBtn').addEventListener('click', () => {
+    if (!navigator.onLine || !sketchReady) return;
+    playTap();
     const a = document.createElement('a');
     a.download = `Ayunshi-${currentMode}.png`;
-    a.href = canvas.toDataURL('image/png');
+    a.href = outCanvas.toDataURL('image/png');
     a.click();
   });
 
-  // Live Gemini API Key verification against Google Gemini endpoint
-  document.getElementById('verifyKeyBtn').addEventListener('click', async () => {
+  document.getElementById('stClearBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
-    beepTap();
-    const keyVal = document.getElementById('geminiKeyInput').value.trim();
-    const resEl = document.getElementById('keyVerifyResult');
-    if (!keyVal) {
-      resEl.textContent = 'Status: Invalid (Key empty)';
-      resEl.style.color = '#dc2626';
+    playTap();
+    sketchReady = false;
+    loadedPhoto = null;
+    document.getElementById('fileNameInfo').textContent = 'Tap to select photo for sketching';
+    document.getElementById('resultArea').style.display = 'none';
+  });
+
+  document.getElementById('stZoomBtn').addEventListener('click', () => {
+    if (!navigator.onLine || !sketchReady) return;
+    playTap();
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.write(`<img src="${outCanvas.toDataURL('image/png')}" style="max-width:100%;height:auto;display:block;margin:auto;" />`);
+    }
+  });
+
+  // Gemini API Key online verification
+  document.getElementById('checkKeyBtn').addEventListener('click', async () => {
+    if (!navigator.onLine) return;
+    playTap();
+    const val = document.getElementById('apiKeyField').value.trim();
+    const st = document.getElementById('apiKeyStatus');
+    if (!val) {
+      st.textContent = 'Status: Invalid (Empty key)';
+      st.style.color = '#ef4444';
       return;
     }
-    resEl.textContent = 'Status: Verifying with Gemini server...';
-    resEl.style.color = '#64748b';
+    st.textContent = 'Status: Checking with Gemini server...';
+    st.style.color = '#38bdf8';
     try {
-      const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(keyVal)}`);
-      if (resp.ok) {
-        localStorage.setItem('ayunshi_gemini_key', keyVal);
-        resEl.textContent = 'Status: Valid Gemini API Key ✓';
-        resEl.style.color = '#16a34a';
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}`);
+      if (r.ok) {
+        localStorage.setItem('ayunshi_gemini_key', val);
+        st.textContent = 'Status: Valid Gemini API Key ✓';
+        st.style.color = '#22c55e';
       } else {
-        resEl.textContent = 'Status: Invalid Gemini API Key ✕';
-        resEl.style.color = '#dc2626';
+        st.textContent = 'Status: Invalid Gemini API Key ✕';
+        st.style.color = '#ef4444';
       }
-    } catch (err) {
-      resEl.textContent = 'Status: Verification failed (Network error)';
-      resEl.style.color = '#dc2626';
+    } catch (e) {
+      st.textContent = 'Status: Invalid / Network check failed';
+      st.style.color = '#ef4444';
     }
   });
 
-  document.getElementById('homeEmailBtn').addEventListener('click', () => {
+  function copyEmailNow() {
     navigator.clipboard?.writeText('hiyuki146@gmail.com');
-    beepTap();
-  });
+    playTap();
+  }
+  document.getElementById('homeEmailBtn').addEventListener('click', copyEmailNow);
+  document.getElementById('copyMailSetBtn').addEventListener('click', copyEmailNow);
 
   document.getElementById('homePrivacyBtn').addEventListener('click', () => {
-    beepTap();
-    alert('Ayunshi AI • Built by Ruhan: Online session required; photos stay on your device.');
+    playTap();
+    alert('Ayunshi AI • Built by Ruhan: Online connection required; photos are processed locally on your device.');
   });
 </script>
 </body>
