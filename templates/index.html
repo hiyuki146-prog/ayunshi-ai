@@ -6,124 +6,129 @@
 <title>Ayunshi AI • Sketch & Art Studio</title>
 <style>
   :root {
-    --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #07040f 74%);
-    --card: rgba(20, 12, 38, 0.9);
-    --card-bw: 2.5px;
-    --card-bc: rgba(192, 132, 252, 0.78);
-    --card-r: 24px;
-    --card-pad: 12px;
-    --card-sh: 0 12px 28px rgba(139, 92, 246, 0.32);
-    --folder-bg: linear-gradient(145deg, rgba(67, 35, 118, 0.72), rgba(24, 14, 48, 0.92));
-    --folder-bc: rgba(216, 180, 254, 0.78);
-    --btn-bg: linear-gradient(135deg, #6d28d9 0%, #c026d3 100%);
+    --bg: linear-gradient(145deg, #f3e8ff 0%, #fce7f3 48%, #dbeafe 100%);
+    --card: rgba(255, 255, 255, 0.78);
+    --card-bw: 2px;
+    --card-bc: rgba(255, 255, 255, 0.95);
+    --card-r: 20px;
+    --card-pad: 9px;
+    --card-sh: 0 8px 20px rgba(124, 58, 237, 0.14);
+    --folder-bg: rgba(255, 255, 255, 0.56);
+    --folder-bc: rgba(168, 85, 247, 0.42);
+    --btn-bg: linear-gradient(135deg, #ec4899 0%, #6366f1 55%, #38bdf8 100%);
     --btn-fg: #ffffff;
-    --btn-r: 18px;
-    --btn-w: 800;
-    --btn-bw: 2px;
-    --btn-pad: 11px 10px;
-    --btn-fs: 11.5px;
-    --ink: #f8fafc;
-    --muted: #e9d5ff;
-    --accent: #c084fc;
-    --accent2: #ec4899;
-    --edge-px: 5px;
-    --rgb-grad: linear-gradient(125deg, #ff1e7a, #f59e0b, #22c55e, #06b6d4, #a855f7, #ff1e7a);
+    --btn-r: 12px;
+    --btn-w: 700;
+    --btn-bw: 1.5px;
+    --btn-pad: 6px 8px;
+    --btn-fs: 10.5px;
+    --btn-h: 32px;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #ec4899;
+    --accent2: #38bdf8;
+    --edge-px: 4px;
+    --rgb-grad: linear-gradient(125deg, #f472b6, #a855f7, #38bdf8, #34d399, #f472b6);
   }
 
-  /* Theme 1: Purple Glass (Image 1000162962_4.jpg style) */
+  /* 1. Pink Blue Glass (Default matching pink-blue UI) */
   body[data-th="t1"] {
-    --bg: radial-gradient(circle at 60% 15%, #4c1d95 0%, #160c29 55%, #080510 100%);
-    --card: rgba(28, 16, 54, 0.86);
-    --card-bw: 2.5px;
-    --card-bc: rgba(216, 180, 254, 0.82);
-    --card-r: 26px;
-    --card-pad: 12px;
-    --card-sh: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    --folder-bg: linear-gradient(145deg, rgba(88, 48, 148, 0.68), rgba(26, 15, 52, 0.9));
-    --folder-bc: rgba(233, 213, 255, 0.85);
-    --btn-bg: linear-gradient(135deg, rgba(126, 34, 206, 0.78), rgba(192, 132, 252, 0.45));
+    --bg: linear-gradient(145deg, #f5d0fe 0%, #fbcfe8 45%, #bae6fd 100%);
+    --card: rgba(255, 255, 255, 0.76);
+    --card-bw: 2px;
+    --card-bc: rgba(255, 255, 255, 0.96);
+    --card-r: 20px;
+    --card-pad: 9px;
+    --card-sh: 0 10px 22px rgba(99, 102, 241, 0.15);
+    --folder-bg: rgba(255, 255, 255, 0.52);
+    --folder-bc: rgba(236, 72, 153, 0.42);
+    --btn-bg: linear-gradient(135deg, #ec4899 0%, #8b5cf6 52%, #38bdf8 100%);
     --btn-fg: #ffffff;
-    --btn-r: 20px;
-    --btn-w: 800;
-    --btn-bw: 2px;
-    --btn-pad: 11px 10px;
-    --btn-fs: 11.5px;
-    --ink: #faf5ff;
-    --muted: #e9d5ff;
-    --accent: #c084fc;
+    --btn-r: 12px;
+    --btn-w: 700;
+    --btn-bw: 1.5px;
+    --btn-pad: 6px 8px;
+    --btn-fs: 10.5px;
+    --btn-h: 32px;
+    --ink: #0f172a;
+    --muted: #334155;
+    --accent: #ec4899;
     --accent2: #38bdf8;
   }
 
-  /* Theme 2: Tidy Pastel Glass */
+  /* 2. Vanta Neon (Dark heavy weight, sharp borders) */
   body[data-th="t2"] {
-    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 52%, #cffafe 100%);
-    --card: rgba(255, 255, 255, 0.78);
-    --card-bw: 2px;
-    --card-bc: rgba(255, 255, 255, 0.98);
-    --card-r: 28px;
-    --card-pad: 13px;
-    --card-sh: 0 14px 28px rgba(124, 58, 237, 0.16);
-    --folder-bg: rgba(255, 255, 255, 0.65);
-    --folder-bc: rgba(139, 92, 246, 0.45);
-    --btn-bg: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
+    --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #07040f 75%);
+    --card: rgba(16, 10, 32, 0.95);
+    --card-bw: 3px;
+    --card-bc: rgba(168, 85, 247, 0.9);
+    --card-r: 14px;
+    --card-pad: 9px;
+    --card-sh: 0 10px 24px rgba(0, 0, 0, 0.55);
+    --folder-bg: rgba(28, 16, 54, 0.88);
+    --folder-bc: rgba(192, 132, 252, 0.7);
+    --btn-bg: linear-gradient(135deg, #6d28d9 0%, #db2777 100%);
     --btn-fg: #ffffff;
-    --btn-r: 999px;
-    --btn-w: 700;
+    --btn-r: 9px;
+    --btn-w: 800;
     --btn-bw: 2px;
-    --btn-pad: 11px 12px;
-    --btn-fs: 11.5px;
-    --ink: #0f172a;
-    --muted: #334155;
-    --accent: #7c3aed;
-    --accent2: #06b6d4;
+    --btn-pad: 6px 8px;
+    --btn-fs: 10.5px;
+    --btn-h: 32px;
+    --ink: #f8fafc;
+    --muted: #e9d5ff;
+    --accent: #a855f7;
+    --accent2: #ec4899;
   }
 
-  /* Theme 3: Midnight Neon */
+  /* 3. Sky Mint Glass (Light airy weight, soft pills) */
   body[data-th="t3"] {
-    --bg: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #050816 74%);
-    --card: rgba(13, 19, 44, 0.94);
+    --bg: linear-gradient(145deg, #cffafe 0%, #e0e7ff 50%, #fce7f3 100%);
+    --card: rgba(255, 255, 255, 0.84);
+    --card-bw: 1.5px;
+    --card-bc: rgba(255, 255, 255, 1);
+    --card-r: 24px;
+    --card-pad: 9px;
+    --card-sh: 0 8px 18px rgba(14, 165, 233, 0.14);
+    --folder-bg: rgba(255, 255, 255, 0.62);
+    --folder-bc: rgba(56, 189, 248, 0.45);
+    --btn-bg: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    --btn-fg: #ffffff;
+    --btn-r: 999px;
+    --btn-w: 600;
+    --btn-bw: 1.5px;
+    --btn-pad: 6px 9px;
+    --btn-fs: 10.5px;
+    --btn-h: 32px;
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #0ea5e9;
+    --accent2: #6366f1;
+  }
+
+  /* 4. Sunset Coral (Warm bold weight, rounded cards) */
+  body[data-th="t4"] {
+    --bg: linear-gradient(145deg, #fde68a 0%, #fbcfe8 50%, #c4b5fd 100%);
+    --card: rgba(255, 255, 255, 0.8);
     --card-bw: 2.5px;
-    --card-bc: rgba(56, 189, 248, 0.75);
-    --card-r: 20px;
-    --card-pad: 12px;
-    --card-sh: 0 12px 28px rgba(2, 6, 23, 0.65);
-    --folder-bg: rgba(22, 31, 68, 0.88);
-    --folder-bc: rgba(129, 140, 248, 0.65);
-    --btn-bg: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+    --card-bc: rgba(255, 255, 255, 0.96);
+    --card-r: 18px;
+    --card-pad: 9px;
+    --card-sh: 0 10px 20px rgba(244, 63, 94, 0.16);
+    --folder-bg: rgba(255, 255, 255, 0.55);
+    --folder-bc: rgba(244, 63, 94, 0.45);
+    --btn-bg: linear-gradient(135deg, #f43f5e 0%, #f59e0b 100%);
     --btn-fg: #ffffff;
     --btn-r: 14px;
     --btn-w: 800;
     --btn-bw: 2px;
-    --btn-pad: 11px 10px;
-    --btn-fs: 11.5px;
-    --ink: #f8fafc;
-    --muted: #bae6fd;
-    --accent: #38bdf8;
-    --accent2: #a855f7;
-  }
-
-  /* Theme 4: Rose Velvet */
-  body[data-th="t4"] {
-    --bg: radial-gradient(circle at 50% 10%, #500724 0%, #190510 75%);
-    --card: rgba(38, 8, 22, 0.92);
-    --card-bw: 2.5px;
-    --card-bc: rgba(244, 114, 182, 0.75);
-    --card-r: 24px;
-    --card-pad: 12px;
-    --card-sh: 0 14px 28px rgba(0, 0, 0, 0.5);
-    --folder-bg: rgba(66, 12, 36, 0.84);
-    --folder-bc: rgba(251, 113, 133, 0.65);
-    --btn-bg: linear-gradient(135deg, #be185d 0%, #f43f5e 100%);
-    --btn-fg: #ffffff;
-    --btn-r: 18px;
-    --btn-w: 800;
-    --btn-bw: 2px;
-    --btn-pad: 11px 10px;
-    --btn-fs: 11.5px;
-    --ink: #fff1f2;
-    --muted: #fbcfe8;
-    --accent: #f472b6;
-    --accent2: #fb923c;
+    --btn-pad: 6px 8px;
+    --btn-fs: 10.5px;
+    --btn-h: 32px;
+    --ink: #1e1b4b;
+    --muted: #4338ca;
+    --accent: #f43f5e;
+    --accent2: #f59e0b;
   }
 
   * {
@@ -138,30 +143,19 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* video_4.mp4 style glowing switch & button animation */
-  @keyframes artSwitchPulse {
-    0%, 100% {
-      box-shadow: 0 0 12px rgba(236, 72, 153, 0.7), 0 0 22px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.25);
-    }
-    50% {
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.92), 0 0 28px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.45);
-    }
+  @keyframes pillGlow {
+    0%, 100% { box-shadow: 0 0 8px rgba(236, 72, 153, 0.5), 0 0 14px rgba(56, 189, 248, 0.35); }
+    50% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.8), 0 0 20px rgba(236, 72, 153, 0.65); }
   }
 
-  @keyframes cuteBounce {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-9px) scale(1.06); }
+  @keyframes radarPulse {
+    0% { transform: scale(0.75); opacity: 0.9; }
+    100% { transform: scale(1.75); opacity: 0; }
   }
 
-  @keyframes sketchClipSpin {
-    0% { transform: rotate(0deg) scale(0.95); }
-    50% { transform: rotate(180deg) scale(1.08); }
-    100% { transform: rotate(360deg) scale(0.95); }
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+  @keyframes cuteFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
   }
 
   html, body {
@@ -170,80 +164,102 @@
     background: var(--bg);
     color: var(--ink);
     overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
     transform: translateZ(0);
-    transition: background 0.3s ease, color 0.25s ease;
+    transition: background 0.28s ease, color 0.22s ease;
   }
 
-  body { padding: 8px 8px 72px; }
+  body { padding: 6px 6px 56px; }
 
-  /* Cute Welcome Animation Clip with RGB Lightning */
+  /* Cute Welcome Animation Clip */
   .welcome-clip {
     position: fixed;
     inset: 0;
     z-index: 260;
-    background: radial-gradient(circle at center, #3b0764 0%, #090514 78%);
-    color: #ffffff;
+    background: linear-gradient(145deg, #f5d0fe 0%, #fbcfe8 50%, #bae6fd 100%);
+    color: #0f172a;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 8px;
     text-align: center;
     opacity: 1;
-    transition: opacity 0.45s ease;
-  }
-  .welcome-clip::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    padding: 7px;
-    background: var(--rgb-grad);
-    background-size: 360% 360%;
-    animation: rgbSlide 2.2s linear infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    transition: opacity 0.4s ease;
   }
   .welcome-clip.done { opacity: 0; pointer-events: none; }
-
-  .cute-clip-avatar {
-    width: 110px;
-    height: 110px;
-    border-radius: 34px;
-    padding: 4px;
+  .welcome-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 28px;
+    padding: 3px;
     background: var(--rgb-grad);
-    background-size: 320% 320%;
-    animation: rgbSlide 2.2s linear infinite, cuteBounce 1.35s ease-in-out infinite;
-    box-shadow: 0 0 30px rgba(236, 72, 153, 0.8);
+    background-size: 300% 300%;
+    animation: rgbSlide 2.5s linear infinite, cuteFloat 1.5s ease-in-out infinite;
   }
-  .cute-clip-avatar img {
+  .welcome-avatar img {
     width: 100%;
     height: 100%;
+    border-radius: 25px;
     object-fit: cover;
-    border-radius: 30px;
     display: block;
   }
 
-  /* Offline Gate */
+  /* Animated & Stylish Offline Screen */
   .offline-gate {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 240;
-    background: #070912;
+    background: radial-gradient(circle at 50% 25%, #31105f 0%, #090c1c 75%);
     color: #f8fafc;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 20px;
     text-align: center;
-    gap: 10px;
+    gap: 12px;
   }
   body.is-offline .offline-gate { display: flex; }
   body.is-offline .app,
   body.is-offline .nav-3,
   body.is-offline .edge-light { display: none !important; }
+
+  .radar-wrap {
+    position: relative;
+    width: 92px;
+    height: 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .radar-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid #38bdf8;
+    animation: radarPulse 2s ease-out infinite;
+  }
+  .radar-ring:nth-child(2) { animation-delay: 1s; border-color: #f472b6; }
+  .radar-core {
+    width: 66px;
+    height: 66px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ec4899, #6366f1, #38bdf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    animation: cuteFloat 1.8s ease-in-out infinite;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.7);
+  }
+  .offline-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 14px 16px;
+    max-width: 320px;
+  }
 
   .edge-light {
     position: fixed;
@@ -251,7 +267,7 @@
     pointer-events: none;
     z-index: 30;
     padding: var(--edge-px);
-    border-radius: 24px;
+    border-radius: 18px;
     background: var(--rgb-grad);
     background-size: 360% 360%;
     animation: rgbSlide 5s linear infinite;
@@ -267,7 +283,7 @@
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 7px;
     position: relative;
     z-index: 2;
     will-change: transform;
@@ -280,80 +296,77 @@
     border-radius: var(--card-r);
     padding: var(--card-pad);
     box-shadow: var(--card-sh);
-    transition: all 0.25s ease;
+    transition: all 0.22s ease;
   }
 
-  /* Folder with 4 buttons inside (matches purple folder style) */
+  /* Compact folder holding 4 small buttons (not tall) */
   .folder-4 {
     background: var(--folder-bg);
-    border: 2px solid var(--folder-bc);
-    border-radius: 24px;
-    padding: 10px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px rgba(0, 0, 0, 0.25);
+    border: 1.5px solid var(--folder-bc);
+    border-radius: 16px;
+    padding: 6px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
   }
 
-  /* Auto RGB Colour Changing Box */
-  .rgb-auto-box {
-    border-radius: var(--card-r);
-    padding: 3.5px;
-    background: var(--rgb-grad);
-    background-size: 320% 320%;
-    animation: rgbSlide 3.6s linear infinite, artSwitchPulse 2.4s ease-in-out infinite;
+  /* Compact 2x2 quick icon folder (torch, alarm, camera, sound) */
+  .quick-round-folder {
+    background: var(--folder-bg);
+    border: 1.5px solid var(--folder-bc);
+    border-radius: 16px;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
-  .rgb-auto-inner {
-    background: var(--card);
-    color: var(--ink);
-    border-radius: calc(var(--card-r) - 3.5px);
-    padding: 11px;
+  .mini-glass-btn {
+    min-height: 36px;
+    border-radius: 12px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.85);
+    font-size: 10px;
+    font-weight: var(--btn-w);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 4px 5px;
+    animation: pillGlow 2.6s ease-in-out infinite;
+    transition: transform 0.12s ease;
   }
-
-  /* Buttons & Switches with video_4.mp4 style animation */
-  .btn, .btn-link, .sw-tile {
-    position: relative;
-    overflow: hidden;
-    animation: artSwitchPulse 2.6s ease-in-out infinite;
-    will-change: transform;
+  .mini-glass-btn:active { transform: scale(0.93); }
+  .mini-glass-btn.active {
+    outline: 2px solid #0f172a;
+    filter: brightness(1.08);
   }
 
   .btn, .btn-link {
     background: var(--btn-bg);
     color: var(--btn-fg);
-    border: var(--btn-bw) solid rgba(255, 255, 255, 0.72);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.85);
     border-radius: var(--btn-r);
     padding: var(--btn-pad);
     font-size: var(--btn-fs);
     font-weight: var(--btn-w);
+    min-height: var(--btn-h);
     cursor: pointer;
     text-align: center;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
-    min-height: 44px;
-    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, color 0.25s ease, border-radius 0.25s ease;
+    gap: 3px;
+    animation: pillGlow 2.8s ease-in-out infinite;
+    transition: transform 0.12s ease, background 0.25s ease, border-radius 0.22s ease;
   }
-  .btn::before, .btn-link::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -135%;
-    width: 75%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.48), transparent);
-    transform: skewX(-22deg);
-    transition: left 0.42s ease;
-  }
-  .btn:hover::before, .btn:active::before, .btn-link:active::before { left: 145%; }
   .btn:active, .btn-link:active { transform: scale(0.94); }
   .btn.active {
-    background: linear-gradient(90deg, var(--accent), var(--accent2), #38bdf8, var(--accent));
-    background-size: 260% 260%;
-    animation: rgbSlide 2.6s linear infinite, artSwitchPulse 2s ease-in-out infinite;
-    color: #ffffff;
+    background: linear-gradient(90deg, #0ea5e9, #ec4899, #8b5cf6);
+    background-size: 220% 220%;
+    animation: rgbSlide 3s linear infinite, pillGlow 2s ease-in-out infinite;
     border-color: #ffffff;
   }
 
@@ -362,186 +375,109 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 7px 10px;
   }
-
-  .dp-area {
-    position: relative;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-  }
-  .dp-area img {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    object-fit: cover;
-    display: block;
-    border: 2px solid var(--accent);
-  }
+  .dp-area { position: relative; width: 38px; height: 38px; flex-shrink: 0; }
+  .dp-area img { width: 38px; height: 38px; border-radius: 12px; object-fit: cover; display: block; }
   .dp-green-light {
-    position: absolute;
-    right: -3px;
-    bottom: -3px;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: #22c55e;
-    border: 2px solid #ffffff;
-    box-shadow: 0 0 10px #22c55e;
+    position: absolute; right: -2px; bottom: -2px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: #22c55e; border: 2px solid #ffffff;
   }
 
   .top-song-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 12px;
-    border-radius: 999px;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    border: var(--btn-bw) solid var(--accent);
-    font-size: 11.5px;
-    font-weight: var(--btn-w);
-    cursor: pointer;
-    animation: artSwitchPulse 2.4s ease-in-out infinite;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--btn-bg); color: var(--btn-fg);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.9);
+    font-size: 10.5px; font-weight: var(--btn-w); cursor: pointer;
+    animation: pillGlow 2.5s ease-in-out infinite;
   }
-  .mini-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #94a3b8;
-  }
-  .top-song-switch.on .mini-dot {
-    background: #38bdf8;
-    box-shadow: 0 0 10px #38bdf8;
-  }
+  .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: #e2e8f0; }
+  .top-song-switch.on .mini-dot { background: #4ade80; box-shadow: 0 0 8px #4ade80; }
 
-  .section { display: none; flex-direction: column; gap: 9px; }
+  .section { display: none; flex-direction: column; gap: 7px; }
   .section.active { display: flex; }
 
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
 
   .sw-tile {
-    background: rgba(148, 163, 184, 0.16);
+    background: rgba(255, 255, 255, 0.55);
     color: var(--ink);
-    border: var(--btn-bw) solid rgba(255, 255, 255, 0.45);
+    border: var(--btn-bw) solid rgba(255, 255, 255, 0.85);
     border-radius: var(--btn-r);
-    padding: 9px 10px;
-    min-height: 44px;
+    padding: 5px 7px;
+    min-height: 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: var(--btn-w);
     cursor: pointer;
+    animation: pillGlow 2.8s ease-in-out infinite;
   }
   .pill {
-    width: 40px;
-    height: 22px;
-    border-radius: 999px;
-    background: #475569;
-    position: relative;
-    flex-shrink: 0;
-    transition: background 0.25s ease;
+    width: 30px; height: 16px; border-radius: 999px;
+    background: #94a3b8; position: relative; flex-shrink: 0;
+    transition: background 0.2s ease;
   }
   .pill::after {
-    content: "";
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    content: ""; width: 12px; height: 12px; border-radius: 50%;
+    background: #ffffff; position: absolute; top: 2px; left: 2px;
+    transition: transform 0.2s ease;
   }
-  .sw-tile.on .pill {
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    box-shadow: 0 0 12px rgba(236, 72, 153, 0.85);
-  }
-  .sw-tile.on .pill::after { transform: translateX(18px); }
+  .sw-tile.on .pill { background: linear-gradient(90deg, #ec4899, #38bdf8); }
+  .sw-tile.on .pill::after { transform: translateX(14px); }
 
-  .big-choose-box {
-    min-height: 118px;
+  .choose-strip {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    border: 2px dashed var(--accent);
-    border-radius: 16px;
-    padding: 13px;
-    cursor: pointer;
-    text-align: center;
-  }
-
-  .gen-big-btn {
-    width: 100%;
-    padding: 14px;
-    font-size: 14.5px;
-    font-weight: 900;
-    color: #ffffff;
-    background: linear-gradient(90deg, var(--accent2), var(--accent), #06b6d4, var(--accent2));
-    background-size: 260% 260%;
-    animation: rgbSlide 3s linear infinite;
+    justify-content: space-between;
+    gap: 8px;
+    border: 1.5px dashed var(--accent);
     border-radius: 14px;
+    padding: 8px 10px;
     cursor: pointer;
-    border: none;
+    background: rgba(255, 255, 255, 0.45);
   }
 
-  /* Sketch Generating Animation Clip Modal */
-  .gen-clip-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 235;
-    background: rgba(8, 5, 18, 0.92);
+  .gen-small-btn {
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
     color: #ffffff;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    text-align: center;
-  }
-  .gen-clip-modal.open { display: flex; }
-  .pencil-clip-badge {
-    width: 92px;
-    height: 92px;
-    border-radius: 28px;
-    background: var(--rgb-grad);
-    background-size: 300% 300%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    animation: rgbSlide 2s linear infinite, sketchClipSpin 1.4s ease-in-out infinite;
-    box-shadow: 0 0 28px rgba(192, 132, 252, 0.8);
+    background: linear-gradient(90deg, #ec4899, #8b5cf6, #0ea5e9, #ec4899);
+    background-size: 240% 240%;
+    animation: rgbSlide 3s linear infinite;
+    border-radius: 12px;
+    border: 1.5px solid #ffffff;
+    cursor: pointer;
   }
 
   canvas#outCanvas {
     width: 100%;
     height: auto;
-    border-radius: 14px;
+    border-radius: 12px;
     display: block;
     background: #ffffff;
-    margin-top: 8px;
+    margin-top: 6px;
     cursor: zoom-in;
   }
 
-  /* Full-Screen Sketch Viewer with Clear Close Button + Pinch Zoom + Bottom Album Adjust */
+  /* Full-Screen Sketch Viewer (centered image + guaranteed visible top Close button + bottom Album Adjust) */
   .fs-viewer {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 245;
+    z-index: 250;
     background: #070912;
     color: #ffffff;
     flex-direction: column;
     justify-content: space-between;
-    padding: 10px;
+    padding: 8px;
   }
   .fs-viewer.open { display: flex; }
   .fs-top {
@@ -550,146 +486,140 @@
     justify-content: space-between;
     gap: 6px;
     padding: 6px 8px;
-    background: rgba(17, 24, 39, 0.96);
-    border: 1.5px solid rgba(192, 132, 252, 0.7);
-    border-radius: 16px;
-    z-index: 10;
+    background: #111827;
+    border: 1.5px solid #38bdf8;
+    border-radius: 14px;
+    z-index: 20;
+    flex-shrink: 0;
   }
   .fs-stage-wrap {
     flex: 1;
+    min-height: 0;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
     touch-action: none;
     position: relative;
-    margin: 6px 0;
   }
   .fs-stage {
     transform-origin: center center;
     transition: transform 0.08s ease-out;
   }
   .fs-stage img {
-    max-width: 96vw;
-    max-height: 50vh;
+    max-width: 94vw;
+    max-height: 46vh;
     object-fit: contain;
     display: block;
-    border-radius: 12px;
+    border-radius: 10px;
   }
   .fs-album-panel {
-    background: rgba(17, 24, 39, 0.96);
-    border: 1.5px solid rgba(192, 132, 252, 0.7);
-    border-radius: 18px;
-    padding: 10px 12px;
-    z-index: 10;
+    background: #111827;
+    border: 1.5px solid #ec4899;
+    border-radius: 16px;
+    padding: 8px 10px;
+    z-index: 20;
+    flex-shrink: 0;
   }
-  .fs-sl-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .fs-sl-row + input { width: 100%; margin: 2px 0 5px; }
+  .fs-sl-row { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; }
+  .fs-sl-row + input { width: 100%; margin: 1px 0 4px; }
 
-  /* Camera Modal (with proper upright orientation for both Front Selfie & Rear Camera) */
+  /* Camera Modal (clean upright live feed, no ad icon) */
   .cam-modal {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 230;
-    background: #05070f;
+    z-index: 235;
+    background: #060812;
     color: #ffffff;
     flex-direction: column;
     justify-content: space-between;
-    padding: 14px;
+    padding: 10px;
   }
   .cam-modal.open { display: flex; }
-  .cam-preview-box {
+  .cam-box {
     position: relative;
     flex: 1;
-    margin: 10px 0;
-    border-radius: 22px;
+    margin: 8px 0;
+    border-radius: 18px;
     overflow: hidden;
-    border: 2px solid rgba(192, 132, 252, 0.8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0b1021;
+    border: 2px solid #38bdf8;
+    background: #0f172a;
   }
-  .cam-preview-box video {
+  .cam-box video {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: none;
+    display: block;
   }
-  .cam-shutter-btn {
-    width: 66px;
-    height: 66px;
+  .cam-shutter {
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
-    border: 4px solid #ffffff;
-    background: radial-gradient(circle, #c084fc, #ec4899);
+    border: 3px solid #ffffff;
+    background: linear-gradient(135deg, #ec4899, #38bdf8);
     cursor: pointer;
-    box-shadow: 0 0 22px rgba(192, 132, 252, 0.85);
   }
 
+  /* Bottom 3 sections side-by-side in one compact row */
   .nav-3 {
     position: fixed;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
     max-width: 480px;
     margin: 0 auto;
     background: var(--card);
     border: var(--card-bw) solid var(--card-bc);
-    border-radius: var(--card-r);
-    padding: 5px;
+    border-radius: 16px;
+    padding: 4px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
+    gap: 4px;
     z-index: 60;
+    box-shadow: var(--card-sh);
   }
   .nav-3 button {
     border: none;
     background: transparent;
-    color: var(--muted);
-    border-radius: 14px;
-    padding: 9px 4px;
-    font-size: 11.5px;
+    color: var(--ink);
+    border-radius: 12px;
+    padding: 7px 4px;
+    font-size: 11px;
     font-weight: 800;
     cursor: pointer;
   }
   .nav-3 button.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    background: linear-gradient(135deg, #ec4899, #6366f1, #38bdf8);
     color: #ffffff;
-    animation: artSwitchPulse 2.4s ease-in-out infinite;
+    animation: pillGlow 2.4s ease-in-out infinite;
   }
 </style>
 </head>
 <body data-th="t1">
 
-<!-- Cute Welcome Animation Clip with RGB Lightning -->
+<!-- Cute Welcome Animation Clip -->
 <div class="welcome-clip" id="welcomeClip">
-  <div class="cute-clip-avatar">
+  <div class="welcome-avatar">
     <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
   </div>
-  <div style="font-size:22px; font-weight:900;">⚡ Ayunshi AI ✨</div>
-  <div style="font-size:12px; font-weight:700; color:#f5d0fe;">Cute Sketch &amp; Art Studio • By Ruhan</div>
+  <div style="font-size:19px; font-weight:900;">✨ Ayunshi AI • Cute Clip ✨</div>
+  <div style="font-size:11px; font-weight:700; color:#475569;">By Ruhan • Pink Blue Art Studio</div>
 </div>
 
-<!-- Sketch Generating Animation Clip -->
-<div class="gen-clip-modal" id="genClipModal">
-  <div class="pencil-clip-badge">✏️</div>
-  <div style="font-size:17px; font-weight:900;">Generating Sketch Clip...</div>
-  <div style="font-size:12px; color:#e9d5ff;">Crafting hand-drawn pencil strokes</div>
-</div>
-
-<!-- Offline Gate -->
+<!-- Animated & Stylish Offline Gate -->
 <div class="offline-gate" id="offlineGate">
-  <div style="font-size:34px;">📡</div>
-  <h2 style="margin:0;">Internet Connection Required</h2>
-  <p style="margin:0; font-size:12.5px; color:#cbd5e1; max-width:300px;">
-    Offline mode mein app features, lights aur song band rehte hain. Online aate hi app chalegi.
-  </p>
+  <div class="radar-wrap">
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-core">📡</div>
+  </div>
+  <div class="offline-card">
+    <div style="font-size:16px; font-weight:900; margin-bottom:4px;">⚡ Offline Signal Lost</div>
+    <div style="font-size:11.5px; color:#e2e8f0; line-height:1.45;">
+      Internet off hone par lights, songs aur sketch tools pause rehte hain. Online aate hi auto-verify hokar start ho jayega.
+    </div>
+  </div>
 </div>
 
 <div class="edge-light" id="edgeLight"></div>
@@ -698,14 +628,14 @@
 <div class="app">
   <!-- Header -->
   <div class="box hdr">
-    <div style="display:flex; align-items:center; gap:10px;">
+    <div style="display:flex; align-items:center; gap:8px;">
       <div class="dp-area">
         <img src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
         <span class="dp-green-light" id="dpGreenLight"></span>
       </div>
       <div>
-        <div style="font-weight:900; font-size:15.5px;">Ayunshi AI</div>
-        <div style="font-size:11px; color:var(--muted); font-weight:700;" id="onlineVerifyBadge">Online • By Ruhan</div>
+        <div style="font-weight:900; font-size:14px;">Ayunshi AI</div>
+        <div style="font-size:10px; color:var(--muted); font-weight:700;" id="onlineVerifyBadge">Online • By Ruhan</div>
       </div>
     </div>
     <button class="top-song-switch" id="headerSongSwitch" type="button">
@@ -714,47 +644,55 @@
     </button>
   </div>
 
-  <!-- PAGE 1: HOME (4-Button Folders + Full Controls) -->
+  <!-- PAGE 1: HOME -->
   <div class="section active" id="sec-home">
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>Home Folders</strong>
-        <span class="btn active" id="homeThLabel">Purple Glass</span>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong style="font-size:12px;">Home Folders</strong>
+        <span class="btn active" id="homeThLabel">Pink Blue Glass</span>
       </div>
 
-      <!-- Folder 1 (4 Buttons) -->
-      <div class="folder-4" style="margin-bottom:8px;">
-        <button class="sw-tile on" id="hSwEdge" type="button"><span>🌈 RGB Edge</span><span class="pill"></span></button>
-        <button class="sw-tile on" id="hSwSound" type="button"><span>🔊 Tap Sound</span><span class="pill"></span></button>
+      <!-- Quick Torch, Alarm, Camera, Sound Folder -->
+      <div class="quick-round-folder" style="margin-bottom:6px;">
+        <button class="mini-glass-btn" id="quickTorchBtn" type="button">🔦 Torch</button>
+        <button class="mini-glass-btn" id="quickAlarmBtn" type="button">⏰ Alarm</button>
+        <button class="mini-glass-btn" id="quickCamBtn" type="button">📷 Cam</button>
+        <button class="mini-glass-btn" id="quickCuteBtn" type="button">🍬 Cute</button>
+      </div>
+
+      <!-- Folder 1 (4 small switches) -->
+      <div class="folder-4" style="margin-bottom:6px;">
+        <button class="sw-tile on" id="hSwEdge" type="button"><span>🌈 Edge</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="hSwSound" type="button"><span>🔊 Tap</span><span class="pill"></span></button>
         <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Frame</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwGlow" type="button"><span>✨ Soft Glow</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwGlow" type="button"><span>✨ Glow</span><span class="pill"></span></button>
       </div>
 
-      <!-- Folder 2 (4 Buttons) -->
-      <div class="folder-4" style="margin-bottom:8px;">
+      <!-- Folder 2 (4 small switches) -->
+      <div class="folder-4" style="margin-bottom:6px;">
         <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Vignette</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Shade</span><span class="pill"></span></button>
         <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Hatch</span><span class="pill"></span></button>
-        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Data Save</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Guard</span><span class="pill"></span></button>
       </div>
 
-      <!-- Folder 3: 4 Sketch Modes (4 Buttons) -->
-      <div class="folder-4" style="margin-bottom:8px;">
-        <button class="btn" data-jump="pro_sketch" type="button">👑 Pro Sketch</button>
-        <button class="btn" data-jump="hand_sketch" type="button">✏️ Hand Sketch</button>
-        <button class="btn" data-jump="ink_art" type="button">✒️ Ink Art</button>
+      <!-- Folder 3: 4 Sketch Modes (4 compact buttons in 1 row) -->
+      <div class="folder-4" style="margin-bottom:6px;">
+        <button class="btn" data-jump="pro_sketch" type="button">👑 Pro</button>
+        <button class="btn" data-jump="hand_sketch" type="button">✏️ Hand</button>
+        <button class="btn" data-jump="ink_art" type="button">✒️ Ink</button>
         <button class="btn" data-jump="pastel" type="button">🎨 Pastel</button>
       </div>
 
-      <!-- Folder 4: 4 App Actions (4 Buttons) -->
-      <div class="folder-4" style="margin-bottom:8px;">
-        <button class="btn" id="homeOpenCam" type="button">📷 Camera</button>
+      <!-- Folder 4: 4 Actions -->
+      <div class="folder-4" style="margin-bottom:6px;">
         <button class="btn" id="homeOpenStudio" type="button">🖼️ Studio</button>
-        <button class="btn" id="homeCuteTest" type="button">🍬 Cute Tap</button>
-        <button class="btn" id="homeReverifyBtn" type="button">🔄 Re-Verify</button>
+        <button class="btn" id="homeOpenSet" type="button">🎭 Themes</button>
+        <button class="btn" id="homeReverifyBtn" type="button">🔄 Verify</button>
+        <button class="btn" id="homeResetBtn" type="button">♻️ Reset</button>
       </div>
 
-      <!-- Bottom Contact Row -->
+      <!-- Contact Row -->
       <div class="grid-3">
         <button class="btn" id="homeEmailBtn" type="button">✉️ hiyuki146@gmail.com</button>
         <a class="btn btn-link" href="https://facebook.com" target="_blank" rel="noopener">📘 Facebook</a>
@@ -763,83 +701,76 @@
     </div>
   </div>
 
-  <!-- PAGE 2: STUDIO (Songs -> 4 Modes Folder -> Volume & Cute Sound Folder -> Choose Image -> Camera/Gallery -> Generate Sketch) -->
+  <!-- PAGE 2: STUDIO -->
   <div class="section" id="sec-studio">
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; margin-bottom:6px;">
+      <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; margin-bottom:5px;">
         <span>🎧 Songs</span>
         <span id="songStatusLabel">OFF</span>
       </div>
       <div class="grid-3" id="songGrid">
         <button class="btn active" data-src="/static/people.mp3" type="button">People</button>
         <button class="btn" data-src="/static/shape_of_you.mp3" type="button">Shape of You</button>
-        <button class="btn" data-src="/static/montagem.mp3" type="button">Montagem Kaeshite</button>
+        <button class="btn" data-src="/static/montagem.mp3" type="button">Montagem</button>
       </div>
-      <div id="songErrorHint" style="font-size:11px; color:#fb7185; margin-top:5px; display:none;"></div>
+      <div id="songErrorHint" style="font-size:10.5px; color:#e11d48; margin-top:4px; display:none;"></div>
     </div>
 
     <div class="box">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <strong>Sketch Modes Folder</strong>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+        <strong style="font-size:12px;">Sketch Modes Folder</strong>
         <span class="btn active" id="activeModeTag">Pro Sketch</span>
       </div>
 
-      <!-- Folder with 4 Sketch Modes -->
-      <div class="folder-4" id="modesFolder" style="margin-bottom:8px;">
-        <button class="btn active" data-mode="pro_sketch" type="button">👑 Pro Sketch</button>
-        <button class="btn" data-mode="hand_sketch" type="button">✏️ Hand Sketch</button>
-        <button class="btn" data-mode="ink_art" type="button">✒️ Ink Art</button>
+      <!-- 4 Sketch Modes Folder -->
+      <div class="folder-4" id="modesFolder" style="margin-bottom:6px;">
+        <button class="btn active" data-mode="pro_sketch" type="button">👑 Pro</button>
+        <button class="btn" data-mode="hand_sketch" type="button">✏️ Hand</button>
+        <button class="btn" data-mode="ink_art" type="button">✒️ Ink</button>
         <button class="btn" data-mode="pastel" type="button">🎨 Pastel</button>
       </div>
 
-      <!-- Tap Volume + 4 Cute Tap Sounds Folder -->
-      <div class="box" style="margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
+      <!-- Tap Volume + 4 Cute Sounds Folder -->
+      <div class="box" style="margin-bottom:6px;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
           <span>🔊 Tap Volume</span>
           <span id="volText">90%</span>
         </div>
-        <input type="range" id="volRange" min="0" max="100" value="90" style="width:100%; margin:4px 0 8px;" />
+        <input type="range" id="volRange" min="0" max="100" value="90" style="width:100%; margin:3px 0 6px;" />
 
-        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">🍬 Cute Tap Sound Folder (4 Sounds)</div>
         <div class="folder-4" id="cuteSoundFolder">
-          <button class="btn active" data-snd="pop" type="button">Cute Pop</button>
-          <button class="btn" data-snd="chime" type="button">Sweet Chime</button>
-          <button class="btn" data-snd="bubble" type="button">Bubble</button>
-          <button class="btn" data-snd="bell" type="button">Soft Bell</button>
+          <button class="btn active" data-snd="pop" type="button">🍬 Pop</button>
+          <button class="btn" data-snd="chime" type="button">🔔 Chime</button>
+          <button class="btn" data-snd="bubble" type="button">🫧 Bubble</button>
+          <button class="btn" data-snd="bell" type="button">🎵 Bell</button>
         </div>
       </div>
 
-      <!-- Choose Image Box (Opens Gallery cleanly without opening camera unexpectedly) -->
-      <div class="rgb-auto-box" style="margin-bottom:8px;">
-        <label class="rgb-auto-inner big-choose-box" for="photoInput">
-          <span class="btn active">Choose Image</span>
-          <span id="fileNameInfo" style="font-size:11.5px; color:var(--muted); font-weight:700;">Tap to choose photo from gallery</span>
-          <input type="file" id="photoInput" accept="image/*" hidden />
-        </label>
-      </div>
+      <!-- Choose Image Strip (Gallery selection directly) -->
+      <label class="choose-strip" for="photoInput" style="margin-bottom:6px;">
+        <span class="btn active">Choose Image</span>
+        <span id="fileNameInfo" style="font-size:10.5px; color:var(--muted); font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Select photo from gallery</span>
+        <input type="file" id="photoInput" accept="image/*" hidden />
+      </label>
 
-      <!-- 4-Button Folder for Camera & Studio Tools -->
-      <div class="folder-4" style="margin-bottom:8px;">
-        <button class="btn" id="openCameraDirectBtn" type="button">📷 Camera</button>
+      <!-- 4-Button Folder for Camera, Gallery, Sound, Clear -->
+      <div class="folder-4" style="margin-bottom:6px;">
+        <button class="btn" id="openCameraDirectBtn" type="button">📷 Cam</button>
         <button class="btn" id="openGalleryDirectBtn" type="button">🖼️ Gallery</button>
-        <button class="btn" id="stSoundTestBtn" type="button">🔔 Sound Test</button>
+        <button class="btn" id="stSoundTestBtn" type="button">🔔 Test</button>
         <button class="btn" id="stClearBtn" type="button">🗑️ Clear</button>
       </div>
 
-      <!-- Generate Sketch Box at Bottom -->
-      <div class="rgb-auto-box">
-        <div class="rgb-auto-inner" style="padding:4px;">
-          <button class="gen-big-btn" id="generateSketchBtn" type="button">✨ Generate Sketch</button>
-        </div>
-      </div>
+      <!-- Generate Sketch Button -->
+      <button class="gen-small-btn" id="generateSketchBtn" type="button">✨ Generate Sketch</button>
 
-      <div id="resultArea" style="display:none; margin-top:8px;">
-        <div style="font-size:11px; color:var(--muted); font-weight:700; text-align:center;">
+      <div id="resultArea" style="display:none; margin-top:6px;">
+        <div style="font-size:10.5px; color:var(--muted); font-weight:700; text-align:center;">
           Tap sketch to open Full-Screen Zoom &amp; Album Adjust
         </div>
         <canvas id="outCanvas"></canvas>
-        <div class="grid-3" style="margin-top:8px;">
-          <button class="btn" id="openFullScreenBtn" type="button">🔍 Full Screen</button>
+        <div class="grid-3" style="margin-top:6px;">
+          <button class="btn" id="openFullScreenBtn" type="button">🔍 Full View</button>
           <button class="btn" id="toggleOrigBtn" type="button">👁️ Before/After</button>
           <button class="btn active" id="saveImgBtn" type="button">⬇️ Save PNG</button>
         </div>
@@ -847,89 +778,87 @@
     </div>
   </div>
 
-  <!-- PAGE 3: SETTINGS (4 Themes Folder + Edge Folder + Actions Folder + Gemini Key Verify) -->
+  <!-- PAGE 3: SETTINGS -->
   <div class="section" id="sec-settings">
     <div class="box">
-      <h3 style="margin:0 0 4px;">Themes &amp; Controls</h3>
-      <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+      <strong style="font-size:12px;">Themes &amp; Weights</strong>
+      <div style="font-size:10.5px; color:var(--muted); margin:2px 0 6px;">
         Theme badalte hi background, card weight, folders aur buttons sab change hote hain.
       </div>
 
-      <!-- Folder with 4 Themes -->
-      <div class="folder-4" id="fourThemeFolder" style="margin-bottom:8px;">
-        <button class="btn active" data-th="t1" type="button">1. Purple Glass</button>
-        <button class="btn" data-th="t2" type="button">2. Tidy Glass</button>
-        <button class="btn" data-th="t3" type="button">3. Midnight Neon</button>
-        <button class="btn" data-th="t4" type="button">4. Rose Velvet</button>
+      <!-- 4 Themes Folder -->
+      <div class="folder-4" id="fourThemeFolder" style="margin-bottom:6px;">
+        <button class="btn active" data-th="t1" type="button">1. Pink Blue</button>
+        <button class="btn" data-th="t2" type="button">2. Neon</button>
+        <button class="btn" data-th="t3" type="button">3. Sky Mint</button>
+        <button class="btn" data-th="t4" type="button">4. Coral</button>
       </div>
 
-      <div class="box" style="margin-bottom:8px;">
-        <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
-          <span>🌈 RGB Edge Thickness</span>
-          <span id="edgeVal">5px</span>
+      <div class="box" style="margin-bottom:6px;">
+        <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800;">
+          <span>🌈 RGB Edge</span>
+          <span id="edgeVal">4px</span>
         </div>
-        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:4px 0 8px;" />
+        <input type="range" id="edgeRange" min="0" max="12" value="4" style="width:100%; margin:3px 0 6px;" />
 
-        <!-- Folder with 4 Edge Presets -->
         <div class="folder-4">
-          <button class="btn" id="edgeLow" type="button">3px Thin</button>
-          <button class="btn" id="edgeMid" type="button">6px Medium</button>
-          <button class="btn" id="edgeHigh" type="button">10px Bold</button>
-          <button class="btn" id="edgeOff" type="button">0px Off</button>
+          <button class="btn" id="edgeLow" type="button">2px</button>
+          <button class="btn" id="edgeMid" type="button">5px</button>
+          <button class="btn" id="edgeHigh" type="button">9px</button>
+          <button class="btn" id="edgeOff" type="button">0px</button>
         </div>
       </div>
 
-      <!-- Folder with 4 Settings Actions -->
-      <div class="folder-4" style="margin-bottom:8px;">
-        <button class="btn" id="setReverifyBtn" type="button">🔄 Verify Online</button>
-        <button class="btn" id="setDefBtn" type="button">♻️ Default Theme</button>
-        <button class="btn" id="setCopyBtn" type="button">📧 Copy Email</button>
-        <button class="btn" id="setTestSoundBtn" type="button">🔔 Sound Test</button>
+      <div class="folder-4" style="margin-bottom:6px;">
+        <button class="btn" id="setReverifyBtn" type="button">🔄 Verify</button>
+        <button class="btn" id="setDefBtn" type="button">♻️ Default</button>
+        <button class="btn" id="setCopyBtn" type="button">📧 Email</button>
+        <button class="btn" id="setTestSoundBtn" type="button">🔔 Sound</button>
       </div>
 
       <div class="box">
-        <div style="font-size:12px; font-weight:800; margin-bottom:6px;">🔑 Gemini API Key Online Verification</div>
-        <div style="display:flex; gap:6px;">
-          <input type="password" id="apiKeyField" placeholder="Paste Gemini API key..." style="flex:1; padding:9px 10px; border-radius:12px; border:1px solid #94a3b8;" />
+        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">🔑 Gemini API Key Online Verification</div>
+        <div style="display:flex; gap:5px;">
+          <input type="password" id="apiKeyField" placeholder="Paste Gemini API key..." style="flex:1; padding:7px 9px; border-radius:10px; border:1px solid #94a3b8; font-size:11px;" />
           <button class="btn active" id="checkKeyBtn" type="button">Verify</button>
         </div>
-        <div id="apiKeyStatus" style="margin-top:6px; font-size:11.5px; font-weight:800; color:var(--muted);">Status: Not verified</div>
+        <div id="apiKeyStatus" style="margin-top:5px; font-size:10.5px; font-weight:800; color:var(--muted);">Status: Not verified</div>
       </div>
     </div>
   </div>
 </div>
 
-<!-- 3 Sections Navigation Only -->
+<!-- 3 Sections Side-by-Side -->
 <nav class="nav-3">
   <button class="active" data-page="home" type="button">🏠 Home</button>
   <button data-page="studio" type="button">✏️ Studio</button>
   <button data-page="settings" type="button">⚙️ Settings</button>
 </nav>
 
-<!-- Stylish Camera Modal (upright orientation for front selfie & rear camera) -->
+<!-- Clean Camera Modal (upright orientation, no play/ad overlay) -->
 <div class="cam-modal" id="camModal">
   <div style="display:flex; justify-content:space-between; align-items:center;">
-    <strong>📷 Stylish Camera • <span id="camFacingLabel">Front Selfie</span></strong>
-    <button class="btn" id="closeCamBtn" type="button" style="min-height:38px; padding:6px 12px;">✕ Close</button>
+    <strong style="font-size:12px;">📷 Camera • <span id="camFacingLabel">Front Selfie</span></strong>
+    <button class="btn active" id="closeCamBtn" type="button">✕ Close</button>
   </div>
-  <div class="cam-preview-box">
+  <div class="cam-box">
     <video id="camVideo" autoplay playsinline muted></video>
   </div>
   <div style="display:flex; align-items:center; justify-content:space-around;">
     <button class="btn" id="flipCamBtn" type="button">🔄 FLIP</button>
-    <button class="cam-shutter-btn" id="snapPhotoBtn" type="button" title="Capture"></button>
+    <button class="cam-shutter" id="snapPhotoBtn" type="button" title="Capture"></button>
     <button class="btn" id="camPickGalleryBtn" type="button">🖼️ Gallery</button>
   </div>
 </div>
 
-<!-- Full-Screen Sketch Zoom Viewer with Clear Close Option + Bottom Album Adjust -->
+<!-- Full-Screen Sketch Zoom Viewer + Guaranteed Top Close + Bottom Album Adjust -->
 <div class="fs-viewer" id="fsViewer">
   <div class="fs-top">
-    <button class="btn active" id="fsCloseBtn" type="button" style="min-height:38px; padding:6px 14px;">✕ Close</button>
-    <span style="font-size:12px; font-weight:800;">Zoom: <span id="fsZoomPct">100%</span></span>
-    <div style="display:flex; gap:6px;">
-      <button class="btn" id="fsZoomResetBtn" type="button" style="min-height:38px; padding:6px 10px;">1x</button>
-      <button class="btn" id="fsSaveBtn" type="button" style="min-height:38px; padding:6px 10px;">⬇️ Save</button>
+    <button class="btn active" id="fsCloseBtn" type="button">✕ Close</button>
+    <span style="font-size:11px; font-weight:800;">Zoom: <span id="fsZoomPct">100%</span></span>
+    <div style="display:flex; gap:5px;">
+      <button class="btn" id="fsZoomResetBtn" type="button">1x</button>
+      <button class="btn" id="fsSaveBtn" type="button">⬇️ Save</button>
     </div>
   </div>
 
@@ -940,9 +869,9 @@
   </div>
 
   <div class="fs-album-panel">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <strong style="font-size:12px;">🎛️ Album Adjust</strong>
-      <button class="btn" id="fsAdjResetBtn" type="button" style="min-height:30px; padding:3px 10px; font-size:10.5px;">Reset</button>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:3px;">
+      <strong style="font-size:11px;">🎛️ Album Adjust</strong>
+      <button class="btn" id="fsAdjResetBtn" type="button" style="min-height:24px; padding:2px 8px; font-size:10px;">Reset</button>
     </div>
     <div class="fs-sl-row"><span>Saturation</span><span id="fsValSat">100%</span></div>
     <input type="range" id="fsSat" min="0" max="200" value="100" />
@@ -956,14 +885,14 @@
 </div>
 
 <script>
-  // Cute Welcome Animation Clip with RGB Lightning
+  // Welcome Clip
   const welcomeClip = document.getElementById('welcomeClip');
   setTimeout(() => {
     welcomeClip.classList.add('done');
-    setTimeout(() => welcomeClip.remove(), 480);
-  }, 3000);
+    setTimeout(() => welcomeClip.remove(), 420);
+  }, 2400);
 
-  // Offline Lock + Re-verify automatically when coming back online
+  // Offline Lock & Online Auto Re-Verify
   const audioEl = document.getElementById('songAudio');
   const dpGreenLight = document.getElementById('dpGreenLight');
   const onlineVerifyBadge = document.getElementById('onlineVerifyBadge');
@@ -973,34 +902,23 @@
     if (!navigator.onLine) {
       document.body.classList.add('is-offline');
       dpGreenLight.style.display = 'none';
-      if (isPlayingSong) {
-        audioEl.pause();
-        isPlayingSong = false;
-        refreshSongLabels();
-      }
+      if (isPlayingSong) { audioEl.pause(); isPlayingSong = false; refreshSongLabels(); }
       return;
     }
     document.body.classList.remove('is-offline');
     dpGreenLight.style.display = 'block';
-    onlineVerifyBadge.textContent = 'Verifying Online...';
-    try {
-      await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=check', { mode: 'no-cors', cache: 'no-store' });
-    } catch (e) {}
+    onlineVerifyBadge.textContent = 'Verifying...';
+    try { await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=check', { mode: 'no-cors', cache: 'no-store' }); } catch (e) {}
     onlineVerifyBadge.textContent = 'Online Verified ✓ • By Ruhan';
     const savedKey = localStorage.getItem('ayunshi_gemini_key');
     if (savedKey) verifyGeminiKeyValue(savedKey, false);
   }
-
   window.addEventListener('online', reverifyOnlineStatus);
   window.addEventListener('offline', reverifyOnlineStatus);
   reverifyOnlineStatus();
 
-  // Cute Tap Sound Engine with strong 0-100% volume control
-  let tapSoundActive = true;
-  let tapVolLevel = 0.9;
-  let cuteSoundType = 'pop';
-  let sharedCtx = null;
-
+  // Cute Tap Sound Engine
+  let tapSoundActive = true, tapVolLevel = 0.9, cuteSoundType = 'pop', sharedCtx = null;
   function ensureCtx() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
@@ -1008,55 +926,27 @@
     if (sharedCtx.state === 'suspended') sharedCtx.resume().catch(() => {});
     return sharedCtx;
   }
-
   function playCuteTap(forcePlay = false) {
     if (!navigator.onLine) return;
     if (!forcePlay && (!tapSoundActive || tapVolLevel <= 0)) return;
     const vol = forcePlay && tapVolLevel <= 0 ? 0.85 : tapVolLevel;
     try {
-      const ac = ensureCtx();
-      if (!ac) return;
-      const osc = ac.createOscillator();
-      const gain = ac.createGain();
-      const now = ac.currentTime;
-      const amp = Math.min(1.0, Math.max(0.03, vol));
-
-      if (cuteSoundType === 'chime') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(1174, now);
-        osc.frequency.exponentialRampToValueAtTime(1760, now + 0.1);
-      } else if (cuteSoundType === 'bubble') {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(340, now);
-        osc.frequency.exponentialRampToValueAtTime(980, now + 0.12);
-      } else if (cuteSoundType === 'bell') {
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(1396, now);
-        osc.frequency.exponentialRampToValueAtTime(932, now + 0.13);
-      } else {
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(620, now);
-        osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08);
-      }
-
-      gain.gain.setValueAtTime(amp, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.connect(gain);
-      gain.connect(ac.destination);
-      osc.start(now);
-      osc.stop(now + 0.145);
+      const ac = ensureCtx(); if (!ac) return;
+      const osc = ac.createOscillator(), gain = ac.createGain(), now = ac.currentTime;
+      if (cuteSoundType === 'chime') { osc.type = 'sine'; osc.frequency.setValueAtTime(1174, now); osc.frequency.exponentialRampToValueAtTime(1760, now + 0.09); }
+      else if (cuteSoundType === 'bubble') { osc.type = 'sine'; osc.frequency.setValueAtTime(340, now); osc.frequency.exponentialRampToValueAtTime(980, now + 0.11); }
+      else if (cuteSoundType === 'bell') { osc.type = 'triangle'; osc.frequency.setValueAtTime(1396, now); osc.frequency.exponentialRampToValueAtTime(932, now + 0.12); }
+      else { osc.type = 'sine'; osc.frequency.setValueAtTime(620, now); osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08); }
+      gain.gain.setValueAtTime(Math.min(1, Math.max(0.03, vol)), now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+      osc.connect(gain); gain.connect(ac.destination); osc.start(now); osc.stop(now + 0.135);
     } catch (e) {}
   }
 
-  const volRange = document.getElementById('volRange');
-  const volText = document.getElementById('volText');
+  const volRange = document.getElementById('volRange'), volText = document.getElementById('volText');
   volRange.addEventListener('input', () => {
-    const p = Number(volRange.value);
-    tapVolLevel = p / 100;
-    volText.textContent = p + '%';
-    playCuteTap(true);
+    const p = Number(volRange.value); tapVolLevel = p / 100; volText.textContent = p + '%'; playCuteTap(true);
   });
-
   document.querySelectorAll('#cuteSoundFolder .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
@@ -1066,11 +956,28 @@
     });
   });
 
-  document.getElementById('homeCuteTest').addEventListener('click', () => playCuteTap(true));
+  // Quick Torch & Alarm buttons
+  let torchOn = false, alarmTimer = null;
+  document.getElementById('quickTorchBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(true);
+    torchOn = !torchOn;
+    document.getElementById('quickTorchBtn').classList.toggle('active', torchOn);
+    document.body.style.filter = torchOn ? 'brightness(1.14)' : '';
+  });
+  document.getElementById('quickAlarmBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(true);
+    const btn = document.getElementById('quickAlarmBtn');
+    if (alarmTimer) { clearTimeout(alarmTimer); alarmTimer = null; btn.classList.remove('active'); return; }
+    btn.classList.add('active');
+    alarmTimer = setTimeout(() => { playCuteTap(true); setTimeout(() => playCuteTap(true), 180); btn.classList.remove('active'); alarmTimer = null; }, 5000);
+  });
+  document.getElementById('quickCuteBtn').addEventListener('click', () => playCuteTap(true));
   document.getElementById('setTestSoundBtn').addEventListener('click', () => playCuteTap(true));
   document.getElementById('stSoundTestBtn').addEventListener('click', () => playCuteTap(true));
 
-  // 3-Page Navigation
+  // Navigation
   function goPage(name) {
     if (!navigator.onLine) return;
     playCuteTap(false);
@@ -1080,94 +987,63 @@
   }
   document.querySelectorAll('.nav-3 button').forEach(b => b.addEventListener('click', () => goPage(b.dataset.page)));
   document.getElementById('homeOpenStudio').addEventListener('click', () => goPage('studio'));
+  document.getElementById('homeOpenSet').addEventListener('click', () => goPage('settings'));
 
   // Songs
   let selectedTrack = '/static/people.mp3';
-  const headerSongSwitch = document.getElementById('headerSongSwitch');
-  const headerSongTxt = document.getElementById('headerSongTxt');
-  const songStatusLabel = document.getElementById('songStatusLabel');
-  const songErrorHint = document.getElementById('songErrorHint');
-
+  const headerSongSwitch = document.getElementById('headerSongSwitch'), headerSongTxt = document.getElementById('headerSongTxt');
+  const songStatusLabel = document.getElementById('songStatusLabel'), songErrorHint = document.getElementById('songErrorHint');
   function refreshSongLabels() {
     headerSongSwitch.classList.toggle('on', isPlayingSong);
     headerSongTxt.textContent = isPlayingSong ? 'Song ON' : 'Song OFF';
     songStatusLabel.textContent = isPlayingSong ? 'Playing ♪' : 'OFF';
   }
-
   async function startTrack() {
-    songErrorHint.style.display = 'none';
-    audioEl.src = selectedTrack;
-    audioEl.load();
-    try {
-      await audioEl.play();
-      isPlayingSong = true;
-    } catch (err) {
-      isPlayingSong = false;
-      songErrorHint.style.display = 'block';
-      songErrorHint.textContent = 'Check audio file: ' + selectedTrack;
-    }
+    songErrorHint.style.display = 'none'; audioEl.src = selectedTrack; audioEl.load();
+    try { await audioEl.play(); isPlayingSong = true; }
+    catch (err) { isPlayingSong = false; songErrorHint.style.display = 'block'; songErrorHint.textContent = 'Audio missing: ' + selectedTrack; }
     refreshSongLabels();
   }
-
   headerSongSwitch.addEventListener('click', async () => {
     if (!navigator.onLine) return;
     playCuteTap(false);
-    if (!isPlayingSong) await startTrack();
-    else { audioEl.pause(); isPlayingSong = false; refreshSongLabels(); }
+    if (!isPlayingSong) await startTrack(); else { audioEl.pause(); isPlayingSong = false; refreshSongLabels(); }
   });
-
   document.querySelectorAll('#songGrid .btn').forEach(btn => {
     btn.addEventListener('click', async () => {
       if (!navigator.onLine) return;
-      playCuteTap(false);
-      selectedTrack = btn.dataset.src;
+      playCuteTap(false); selectedTrack = btn.dataset.src;
       document.querySelectorAll('#songGrid .btn').forEach(b => b.classList.toggle('active', b === btn));
-      if (isPlayingSong) await startTrack();
-      else audioEl.src = selectedTrack;
+      if (isPlayingSong) await startTrack(); else audioEl.src = selectedTrack;
     });
   });
 
-  // Home Switches
+  // Switches & Themes
   function bindSw(id, cb) {
     const el = document.getElementById(id);
     el.addEventListener('click', () => {
       if (!navigator.onLine) return;
-      el.classList.toggle('on');
-      const v = el.classList.contains('on');
-      playCuteTap(false);
-      if (cb) cb(v);
+      el.classList.toggle('on'); playCuteTap(false); if (cb) cb(el.classList.contains('on'));
     });
   }
   const edgeLight = document.getElementById('edgeLight');
   bindSw('hSwEdge', v => edgeLight.classList.toggle('off', !v));
   bindSw('hSwSound', v => { tapSoundActive = v; });
-  bindSw('hSwBorder');
-  bindSw('hSwGlow');
-  bindSw('hSwMirror');
-  bindSw('hSwVignette');
-  bindSw('hSwHatch');
-  bindSw('hSwSaver');
+  bindSw('hSwBorder'); bindSw('hSwGlow'); bindSw('hSwMirror'); bindSw('hSwVignette'); bindSw('hSwHatch'); bindSw('hSwSaver');
 
-  // 4 Themes (updates background, card weight, folder style, text & buttons)
   function applyTheme(thKey) {
     document.body.setAttribute('data-th', thKey);
     document.querySelectorAll('#fourThemeFolder .btn').forEach(b => {
-      const match = b.dataset.th === thKey;
-      b.classList.toggle('active', match);
-      if (match) document.getElementById('homeThLabel').textContent = b.textContent.replace(/^\d+\.\s*/, '');
+      const m = b.dataset.th === thKey;
+      b.classList.toggle('active', m);
+      if (m) document.getElementById('homeThLabel').textContent = b.textContent.replace(/^\d+\.\s*/, '');
     });
   }
-
   document.querySelectorAll('#fourThemeFolder .btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!navigator.onLine) return;
-      playCuteTap(false);
-      applyTheme(btn.dataset.th);
-    });
+    btn.addEventListener('click', () => { if (navigator.onLine) { playCuteTap(false); applyTheme(btn.dataset.th); } });
   });
 
-  const edgeRange = document.getElementById('edgeRange');
-  const edgeVal = document.getElementById('edgeVal');
+  const edgeRange = document.getElementById('edgeRange'), edgeVal = document.getElementById('edgeVal');
   function setEdgePx(val) {
     edgeRange.value = val;
     document.documentElement.style.setProperty('--edge-px', val + 'px');
@@ -1175,227 +1051,123 @@
     edgeLight.classList.toggle('off', Number(val) === 0);
   }
   edgeRange.addEventListener('input', () => setEdgePx(edgeRange.value));
-  document.getElementById('edgeLow').addEventListener('click', () => { playCuteTap(false); setEdgePx(3); });
-  document.getElementById('edgeMid').addEventListener('click', () => { playCuteTap(false); setEdgePx(6); });
-  document.getElementById('edgeHigh').addEventListener('click', () => { playCuteTap(false); setEdgePx(10); });
+  document.getElementById('edgeLow').addEventListener('click', () => { playCuteTap(false); setEdgePx(2); });
+  document.getElementById('edgeMid').addEventListener('click', () => { playCuteTap(false); setEdgePx(5); });
+  document.getElementById('edgeHigh').addEventListener('click', () => { playCuteTap(false); setEdgePx(9); });
   document.getElementById('edgeOff').addEventListener('click', () => { playCuteTap(false); setEdgePx(0); });
+  document.getElementById('setDefBtn').addEventListener('click', () => { playCuteTap(false); applyTheme('t1'); setEdgePx(4); });
+  document.getElementById('homeResetBtn').addEventListener('click', () => { playCuteTap(false); applyTheme('t1'); setEdgePx(4); document.body.style.filter = ''; });
 
-  document.getElementById('setDefBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    applyTheme('t1');
-    setEdgePx(5);
-  });
-
-  // Gallery Image Picker (single tap clean selection without camera interference)
+  // Gallery Image Picker
   const photoInput = document.getElementById('photoInput');
   let loadedPhoto = null;
-
   photoInput.addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    document.getElementById('fileNameInfo').textContent = file.name;
-    const url = URL.createObjectURL(file);
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    document.getElementById('fileNameInfo').textContent = f.name;
+    const url = URL.createObjectURL(f);
     const im = new Image();
-    im.onload = () => {
-      loadedPhoto = im;
-      URL.revokeObjectURL(url);
-    };
+    im.onload = () => { loadedPhoto = im; URL.revokeObjectURL(url); };
     im.src = url;
   });
+  document.getElementById('openGalleryDirectBtn').addEventListener('click', () => { if (navigator.onLine) { playCuteTap(false); photoInput.value = ''; photoInput.click(); } });
 
-  document.getElementById('openGalleryDirectBtn').addEventListener('click', () => {
-    if (!navigator.onLine) return;
-    playCuteTap(false);
-    photoInput.value = '';
-    photoInput.click();
-  });
-
-  // Stylish Camera Modal (upright orientation for selfie & rear camera)
-  const camModal = document.getElementById('camModal');
-  const camVideo = document.getElementById('camVideo');
-  const camFacingLabel = document.getElementById('camFacingLabel');
-  let camStream = null;
-  let facingMode = 'user';
-
+  // Camera Modal (clean upright feed without ad overlay)
+  const camModal = document.getElementById('camModal'), camVideo = document.getElementById('camVideo'), camFacingLabel = document.getElementById('camFacingLabel');
+  let camStream = null, facingMode = 'user';
   async function startCameraView() {
     if (!navigator.onLine) return;
     stopCameraView();
     camFacingLabel.textContent = facingMode === 'user' ? 'Front Selfie' : 'Rear Camera';
+    camVideo.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'none';
     camModal.classList.add('open');
-    try {
-      camStream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode },
-        audio: false
-      });
-      camVideo.srcObject = camStream;
-    } catch (err) {
-      camModal.classList.remove('open');
-      photoInput.click();
-    }
+    try { camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: false }); camVideo.srcObject = camStream; }
+    catch (err) { camModal.classList.remove('open'); photoInput.click(); }
   }
-
-  function stopCameraView() {
-    if (camStream) {
-      camStream.getTracks().forEach(t => t.stop());
-      camStream = null;
-    }
-  }
-
+  function stopCameraView() { if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; } }
   document.getElementById('openCameraDirectBtn').addEventListener('click', () => { playCuteTap(false); startCameraView(); });
-  document.getElementById('homeOpenCam').addEventListener('click', () => { playCuteTap(false); goPage('studio'); startCameraView(); });
+  document.getElementById('quickCamBtn').addEventListener('click', () => { playCuteTap(false); goPage('studio'); startCameraView(); });
   document.getElementById('closeCamBtn').addEventListener('click', () => { playCuteTap(false); stopCameraView(); camModal.classList.remove('open'); });
   document.getElementById('camPickGalleryBtn').addEventListener('click', () => { playCuteTap(false); stopCameraView(); camModal.classList.remove('open'); photoInput.click(); });
-
-  document.getElementById('flipCamBtn').addEventListener('click', async () => {
-    playCuteTap(false);
-    facingMode = facingMode === 'user' ? 'environment' : 'user';
-    await startCameraView();
-  });
-
+  document.getElementById('flipCamBtn').addEventListener('click', async () => { playCuteTap(false); facingMode = facingMode === 'user' ? 'environment' : 'user'; await startCameraView(); });
   document.getElementById('snapPhotoBtn').addEventListener('click', () => {
     playCuteTap(true);
     if (!camVideo.videoWidth) return;
-    const c = document.createElement('canvas');
-    c.width = camVideo.videoWidth;
-    c.height = camVideo.videoHeight;
+    const c = document.createElement('canvas'); c.width = camVideo.videoWidth; c.height = camVideo.videoHeight;
     const sctx = c.getContext('2d');
-    // Upright non-inverted capture
+    if (facingMode === 'user') { sctx.translate(c.width, 0); sctx.scale(-1, 1); }
     sctx.drawImage(camVideo, 0, 0);
     const im = new Image();
-    im.onload = () => {
-      loadedPhoto = im;
-      document.getElementById('fileNameInfo').textContent = facingMode === 'user' ? 'Selfie Ready ✓' : 'Photo Ready ✓';
-    };
+    im.onload = () => { loadedPhoto = im; document.getElementById('fileNameInfo').textContent = facingMode === 'user' ? 'Selfie Captured ✓' : 'Photo Captured ✓'; };
     im.src = c.toDataURL('image/png');
-    stopCameraView();
-    camModal.classList.remove('open');
+    stopCameraView(); camModal.classList.remove('open');
   });
 
-  // 4 Sketch Modes (only generates when Generate Sketch button is tapped)
-  let currentMode = 'pro_sketch';
-  let sketchGenerated = false;
-  let showBefore = false;
-  let baseSketchDataUrl = '';
-
-  const outCanvas = document.getElementById('outCanvas');
-  const octx = outCanvas.getContext('2d', { willReadFrequently: true });
-  const genClipModal = document.getElementById('genClipModal');
+  // Sketch Modes (only renders on Generate Sketch tap)
+  let currentMode = 'pro_sketch', sketchGenerated = false, showBefore = false, baseSketchDataUrl = '';
+  const outCanvas = document.getElementById('outCanvas'), octx = outCanvas.getContext('2d', { willReadFrequently: true });
 
   function selectModeOnly(m) {
     currentMode = m;
     document.querySelectorAll('#modesFolder .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
     const activeBtn = document.querySelector(`#modesFolder .btn[data-mode="${m}"]`);
-    if (activeBtn) document.getElementById('activeModeTag').textContent = activeBtn.textContent.replace(/^[^\s]+\s/, '');
+    if (activeBtn) document.getElementById('activeModeTag').textContent = activeBtn.textContent.replace(/^[^\s]+\s/, '') + ' Sketch';
   }
-
-  document.querySelectorAll('#modesFolder .btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!navigator.onLine) return;
-      playCuteTap(false);
-      selectModeOnly(btn.dataset.mode);
-    });
-  });
-
-  document.querySelectorAll('[data-jump]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!navigator.onLine) return;
-      playCuteTap(false);
-      selectModeOnly(btn.dataset.jump);
-      goPage('studio');
-    });
-  });
+  document.querySelectorAll('#modesFolder .btn').forEach(btn => btn.addEventListener('click', () => { if (navigator.onLine) { playCuteTap(false); selectModeOnly(btn.dataset.mode); } }));
+  document.querySelectorAll('[data-jump]').forEach(btn => btn.addEventListener('click', () => { if (navigator.onLine) { playCuteTap(false); selectModeOnly(btn.dataset.jump); goPage('studio'); } }));
 
   function renderSketchNow(origFlag) {
     if (!loadedPhoto) return;
     const maxPx = 640;
     let w = loadedPhoto.width, h = loadedPhoto.height;
-    if (w > maxPx || h > maxPx) {
-      const sc = Math.min(maxPx / w, maxPx / h);
-      w = Math.max(2, Math.round(w * sc));
-      h = Math.max(2, Math.round(h * sc));
-    }
-    outCanvas.width = w;
-    outCanvas.height = h;
-
+    if (w > maxPx || h > maxPx) { const sc = Math.min(maxPx / w, maxPx / h); w = Math.max(2, Math.round(w * sc)); h = Math.max(2, Math.round(h * sc)); }
+    outCanvas.width = w; outCanvas.height = h;
     octx.save();
-    if (document.getElementById('hSwMirror').classList.contains('on')) {
-      octx.translate(w, 0);
-      octx.scale(-1, 1);
-    }
+    if (document.getElementById('hSwMirror').classList.contains('on')) { octx.translate(w, 0); octx.scale(-1, 1); }
+    if (origFlag) { octx.drawImage(loadedPhoto, 0, 0, w, h); octx.restore(); return; }
 
-    if (origFlag) {
-      octx.drawImage(loadedPhoto, 0, 0, w, h);
-      octx.restore();
-      return;
-    }
-
-    const tmp = document.createElement('canvas');
-    tmp.width = w; tmp.height = h;
+    const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
     const tctx = tmp.getContext('2d', { willReadFrequently: true });
     tctx.drawImage(loadedPhoto, 0, 0, w, h);
     const d = tctx.getImageData(0, 0, w, h).data;
-
     const lum = new Float32Array(w * h);
-    for (let i = 0; i < w * h; i++) {
-      const p = i * 4;
-      lum[i] = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2];
-    }
+    for (let i = 0; i < w * h; i++) { const p = i * 4; lum[i] = 0.299 * d[p] + 0.587 * d[p + 1] + 0.114 * d[p + 2]; }
 
-    const outImg = octx.createImageData(w, h);
-    const out = outImg.data;
-
+    const outImg = octx.createImageData(w, h), out = outImg.data;
     for (let y = 1; y < h - 1; y++) {
       for (let x = 1; x < w - 1; x++) {
         const idx = y * w + x;
-        const gx = -lum[(y - 1) * w + (x - 1)] - 2 * lum[y * w + (x - 1)] - lum[(y + 1) * w + (x - 1)]
-                 + lum[(y - 1) * w + (x + 1)] + 2 * lum[y * w + (x + 1)] + lum[(y + 1) * w + (x + 1)];
-        const gy = -lum[(y - 1) * w + (x - 1)] - 2 * lum[(y - 1) * w + x] - lum[(y - 1) * w + (x + 1)]
-                 + lum[(y + 1) * w + (x - 1)] + 2 * lum[(y + 1) * w + x] + lum[(y + 1) * w + (x + 1)];
+        const gx = -lum[(y - 1) * w + (x - 1)] - 2 * lum[y * w + (x - 1)] - lum[(y + 1) * w + (x - 1)] + lum[(y - 1) * w + (x + 1)] + 2 * lum[y * w + (x + 1)] + lum[(y + 1) * w + (x + 1)];
+        const gy = -lum[(y - 1) * w + (x - 1)] - 2 * lum[(y - 1) * w + x] - lum[(y - 1) * w + (x + 1)] + lum[(y + 1) * w + (x - 1)] + 2 * lum[(y + 1) * w + x] + lum[(y + 1) * w + (x + 1)];
         const edge = Math.min(255, Math.hypot(gx, gy) * 1.1);
         const p = idx * 4;
-
         if (currentMode === 'pro_sketch') {
-          // Fine hand-drawn pencil sketch with smooth shading & hair/cloth detail
           const shade = lum[idx] < 195 ? (195 - lum[idx]) * 0.24 : 0;
-          const stroke = ((x + y) % 5 === 0 && lum[idx] < 135) ? 12 : 0;
-          const v = Math.max(16, Math.min(255, 255 - edge * 0.88 - shade - stroke));
-          out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
+          const v = Math.max(16, Math.min(255, 255 - edge * 0.88 - shade));
+          out[p] = out[p + 1] = out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'hand_sketch') {
           const v = Math.max(24, Math.min(255, 255 - edge * 0.72 - (lum[idx] < 145 ? 14 : 0)));
-          out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
+          out[p] = out[p + 1] = out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'ink_art') {
           const ink = (edge > 76 || lum[idx] < 56) ? 14 : 255;
-          out[p] = ink; out[p + 1] = ink; out[p + 2] = ink; out[p + 3] = 255;
+          out[p] = out[p + 1] = out[p + 2] = ink; out[p + 3] = 255;
         } else {
-          // pastel
-          out[p] = Math.min(255, d[p] * 0.56 + 108);
-          out[p + 1] = Math.min(255, d[p + 1] * 0.56 + 102);
-          out[p + 2] = Math.min(255, d[p + 2] * 0.56 + 112);
-          out[p + 3] = 255;
+          out[p] = Math.min(255, d[p] * 0.56 + 108); out[p + 1] = Math.min(255, d[p + 1] * 0.56 + 102); out[p + 2] = Math.min(255, d[p + 2] * 0.56 + 112); out[p + 3] = 255;
         }
       }
     }
-
     octx.putImageData(outImg, 0, 0);
-
     if (document.getElementById('hSwHatch').classList.contains('on')) {
-      octx.strokeStyle = 'rgba(15, 23, 42, 0.12)';
-      octx.lineWidth = 1;
-      for (let k = -h; k < w + h; k += 11) {
-        octx.beginPath(); octx.moveTo(k, 0); octx.lineTo(k - h * 0.35, h); octx.stroke();
-      }
+      octx.strokeStyle = 'rgba(15,23,42,0.12)'; octx.lineWidth = 1;
+      for (let k = -h; k < w + h; k += 11) { octx.beginPath(); octx.moveTo(k, 0); octx.lineTo(k - h * 0.35, h); octx.stroke(); }
     }
     if (document.getElementById('hSwVignette').classList.contains('on')) {
       const vg = octx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
       vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,23,42,0.25)');
       octx.fillStyle = vg; octx.fillRect(0, 0, w, h);
     }
-    if (document.getElementById('hSwGlow').classList.contains('on')) {
-      octx.fillStyle = 'rgba(255,255,255,0.08)'; octx.fillRect(0, 0, w, h);
-    }
-    if (document.getElementById('hSwBorder').classList.contains('on')) {
-      octx.strokeStyle = '#9333ea'; octx.lineWidth = 5; octx.strokeRect(4, 4, w - 8, h - 8);
-    }
+    if (document.getElementById('hSwGlow').classList.contains('on')) { octx.fillStyle = 'rgba(255,255,255,0.08)'; octx.fillRect(0, 0, w, h); }
+    if (document.getElementById('hSwBorder').classList.contains('on')) { octx.strokeStyle = '#ec4899'; octx.lineWidth = 4; octx.strokeRect(3, 3, w - 6, h - 6); }
     octx.restore();
     baseSketchDataUrl = outCanvas.toDataURL('image/png');
   }
@@ -1403,86 +1175,45 @@
   document.getElementById('generateSketchBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
     playCuteTap(true);
-    if (!loadedPhoto) {
-      photoInput.click();
-      return;
-    }
-    genClipModal.classList.add('open');
-    setTimeout(() => {
-      showBefore = false;
-      renderSketchNow(false);
-      sketchGenerated = true;
-      document.getElementById('resultArea').style.display = 'block';
-      genClipModal.classList.remove('open');
-    }, 650);
+    if (!loadedPhoto) { photoInput.click(); return; }
+    showBefore = false;
+    renderSketchNow(false);
+    sketchGenerated = true;
+    document.getElementById('resultArea').style.display = 'block';
   });
 
-  document.getElementById('toggleOrigBtn').addEventListener('click', () => {
-    if (!navigator.onLine || !sketchGenerated) return;
-    playCuteTap(false);
-    showBefore = !showBefore;
-    renderSketchNow(showBefore);
-  });
-
+  document.getElementById('toggleOrigBtn').addEventListener('click', () => { if (navigator.onLine && sketchGenerated) { playCuteTap(false); showBefore = !showBefore; renderSketchNow(showBefore); } });
   function downloadSketchPng() {
     if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
-    const a = document.createElement('a');
-    a.download = `Ayunshi-${currentMode}.png`;
-    a.href = baseSketchDataUrl || outCanvas.toDataURL('image/png');
-    a.click();
+    const a = document.createElement('a'); a.download = `Ayunshi-${currentMode}.png`; a.href = baseSketchDataUrl || outCanvas.toDataURL('image/png'); a.click();
   }
   document.getElementById('saveImgBtn').addEventListener('click', downloadSketchPng);
   document.getElementById('fsSaveBtn').addEventListener('click', downloadSketchPng);
-
   document.getElementById('stClearBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
-    playCuteTap(false);
-    sketchGenerated = false;
-    loadedPhoto = null;
-    photoInput.value = '';
-    document.getElementById('fileNameInfo').textContent = 'Tap to choose photo from gallery';
+    playCuteTap(false); sketchGenerated = false; loadedPhoto = null; photoInput.value = '';
+    document.getElementById('fileNameInfo').textContent = 'Select photo from gallery';
     document.getElementById('resultArea').style.display = 'none';
   });
 
-  // Full-Screen Sketch Zoom Viewer + Bottom Album Adjust Controls
-  const fsViewer = document.getElementById('fsViewer');
-  const fsImg = document.getElementById('fsImg');
-  const fsStage = document.getElementById('fsStage');
-  const fsStageWrap = document.getElementById('fsStageWrap');
-  const fsSat = document.getElementById('fsSat');
-  const fsCon = document.getElementById('fsCon');
-  const fsBri = document.getElementById('fsBri');
-  const fsShp = document.getElementById('fsShp');
-
+  // Full-Screen Sketch Zoom & Album Adjust
+  const fsViewer = document.getElementById('fsViewer'), fsImg = document.getElementById('fsImg'), fsStage = document.getElementById('fsStage'), fsStageWrap = document.getElementById('fsStageWrap');
+  const fsSat = document.getElementById('fsSat'), fsCon = document.getElementById('fsCon'), fsBri = document.getElementById('fsBri'), fsShp = document.getElementById('fsShp');
   let fsScale = 1, fsPanX = 0, fsPanY = 0, fsPinchDist = 0, fsPinchScale = 1;
 
   function applyFsTransform() {
     fsStage.style.transform = `translate(${fsPanX}px, ${fsPanY}px) scale(${fsScale})`;
     document.getElementById('fsZoomPct').textContent = Math.round(fsScale * 100) + '%';
   }
-  function resetFsZoom() {
-    fsScale = 1; fsPanX = 0; fsPanY = 0;
-    applyFsTransform();
-  }
-
+  function resetFsZoom() { fsScale = 1; fsPanX = 0; fsPanY = 0; applyFsTransform(); }
   function applyFsAlbumAdjust() {
-    const sat = Number(fsSat.value);
-    const con = Number(fsCon.value);
-    const bri = Number(fsBri.value);
-    const shp = Number(fsShp.value);
-    document.getElementById('fsValSat').textContent = sat + '%';
-    document.getElementById('fsValCon').textContent = con + '%';
-    document.getElementById('fsValBri').textContent = bri + '%';
-    document.getElementById('fsValShp').textContent = shp + '%';
-    const crispContrast = con + (shp - 40) * 0.45;
-    fsImg.style.filter = `saturate(${sat}%) contrast(${crispContrast}%) brightness(${bri}%)`;
+    const sat = Number(fsSat.value), con = Number(fsCon.value), bri = Number(fsBri.value), shp = Number(fsShp.value);
+    document.getElementById('fsValSat').textContent = sat + '%'; document.getElementById('fsValCon').textContent = con + '%';
+    document.getElementById('fsValBri').textContent = bri + '%'; document.getElementById('fsValShp').textContent = shp + '%';
+    fsImg.style.filter = `saturate(${sat}%) contrast(${con + (shp - 40) * 0.45}%) brightness(${bri}%)`;
   }
-
-  function resetFsAdjust() {
-    fsSat.value = 100; fsCon.value = 100; fsBri.value = 100; fsShp.value = 40;
-    applyFsAlbumAdjust();
-  }
+  function resetFsAdjust() { fsSat.value = 100; fsCon.value = 100; fsBri.value = 100; fsShp.value = 40; applyFsAlbumAdjust(); }
 
   [fsSat, fsCon, fsBri, fsShp].forEach(sl => sl.addEventListener('input', applyFsAlbumAdjust));
   document.getElementById('fsAdjResetBtn').addEventListener('click', () => { playCuteTap(false); resetFsAdjust(); });
@@ -1492,93 +1223,48 @@
     if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
     fsImg.src = baseSketchDataUrl || outCanvas.toDataURL('image/png');
-    resetFsZoom();
-    applyFsAlbumAdjust();
-    fsViewer.classList.add('open');
+    resetFsZoom(); applyFsAlbumAdjust(); fsViewer.classList.add('open');
   }
-
   outCanvas.addEventListener('click', openFullScreenSketch);
   document.getElementById('openFullScreenBtn').addEventListener('click', openFullScreenSketch);
-  document.getElementById('fsCloseBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    fsViewer.classList.remove('open');
-  });
+  document.getElementById('fsCloseBtn').addEventListener('click', () => { playCuteTap(false); fsViewer.classList.remove('open'); });
 
   let lastFsTap = 0;
   fsStageWrap.addEventListener('touchend', e => {
     if (e.touches.length === 0) {
       const now = Date.now();
-      if (now - lastFsTap < 280) {
-        fsScale = fsScale > 1.2 ? 1 : 2.4;
-        if (fsScale === 1) { fsPanX = 0; fsPanY = 0; }
-        applyFsTransform();
-      }
+      if (now - lastFsTap < 280) { fsScale = fsScale > 1.2 ? 1 : 2.2; if (fsScale === 1) { fsPanX = 0; fsPanY = 0; } applyFsTransform(); }
       lastFsTap = now;
     }
   });
-
   fsStageWrap.addEventListener('touchstart', e => {
-    if (e.touches.length === 2) {
-      fsPinchDist = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      fsPinchScale = fsScale;
-    }
+    if (e.touches.length === 2) { fsPinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY); fsPinchScale = fsScale; }
   }, { passive: true });
-
   fsStageWrap.addEventListener('touchmove', e => {
     if (e.touches.length === 2 && fsPinchDist > 0) {
-      const dNow = Math.hypot(
-        e.touches[0].clientX - e.touches[1].clientX,
-        e.touches[0].clientY - e.touches[1].clientY
-      );
-      fsScale = Math.max(1, Math.min(4.5, fsPinchScale * (dNow / fsPinchDist)));
-      applyFsTransform();
+      const dNow = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      fsScale = Math.max(1, Math.min(4.2, fsPinchScale * (dNow / fsPinchDist))); applyFsTransform();
     }
   }, { passive: true });
 
-  // Gemini API Key Verification + Re-verify
+  // Gemini Key Verify
   async function verifyGeminiKeyValue(val, showToast = true) {
     const st = document.getElementById('apiKeyStatus');
-    if (!val) {
-      if (showToast) { st.textContent = 'Status: Invalid (Empty key)'; st.style.color = '#ef4444'; }
-      return;
-    }
-    st.textContent = 'Status: Verifying with Gemini...';
-    st.style.color = '#38bdf8';
+    if (!val) { if (showToast) { st.textContent = 'Status: Invalid (Empty key)'; st.style.color = '#e11d48'; } return; }
+    st.textContent = 'Status: Verifying...'; st.style.color = '#0284c7';
     try {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(val)}`);
-      if (r.ok) {
-        localStorage.setItem('ayunshi_gemini_key', val);
-        st.textContent = 'Status: Valid Gemini API Key ✓';
-        st.style.color = '#22c55e';
-      } else {
-        st.textContent = 'Status: Invalid Gemini API Key ✕';
-        st.style.color = '#ef4444';
-      }
-    } catch (e) {
-      st.textContent = 'Status: Verification failed';
-      st.style.color = '#ef4444';
-    }
+      if (r.ok) { localStorage.setItem('ayunshi_gemini_key', val); st.textContent = 'Status: Valid Gemini API Key ✓'; st.style.color = '#16a34a'; }
+      else { st.textContent = 'Status: Invalid Gemini API Key ✕'; st.style.color = '#e11d48'; }
+    } catch (e) { st.textContent = 'Status: Verification failed'; st.style.color = '#e11d48'; }
   }
-
-  document.getElementById('checkKeyBtn').addEventListener('click', () => {
-    if (!navigator.onLine) return;
-    playCuteTap(false);
-    verifyGeminiKeyValue(document.getElementById('apiKeyField').value.trim(), true);
-  });
-
+  document.getElementById('checkKeyBtn').addEventListener('click', () => { if (navigator.onLine) { playCuteTap(false); verifyGeminiKeyValue(document.getElementById('apiKeyField').value.trim(), true); } });
   document.getElementById('homeReverifyBtn').addEventListener('click', () => { playCuteTap(false); reverifyOnlineStatus(); });
   document.getElementById('setReverifyBtn').addEventListener('click', () => { playCuteTap(false); reverifyOnlineStatus(); });
-
   function copyMail() { navigator.clipboard?.writeText('hiyuki146@gmail.com'); playCuteTap(false); }
   document.getElementById('homeEmailBtn').addEventListener('click', copyMail);
   document.getElementById('setCopyBtn').addEventListener('click', copyMail);
-  document.getElementById('homePrivacyBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    alert('Ayunshi AI • Built by Ruhan: Online connection required; photos stay on your device.');
-  });
+  document.getElementById('homePrivacyBtn').addEventListener('click', () => { playCuteTap(false); alert('Ayunshi AI • Built by Ruhan: Online required; photos stay on device.'); });
 </script>
 </body>
 </html>
