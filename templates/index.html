@@ -7,113 +7,123 @@
 <style>
   :root {
     --bg: radial-gradient(circle at 50% 10%, #3b0764 0%, #07040f 74%);
-    --card: rgba(16, 8, 30, 0.94);
+    --card: rgba(20, 12, 38, 0.9);
     --card-bw: 2.5px;
-    --card-bc: rgba(168, 85, 247, 0.85);
-    --card-r: 22px;
-    --card-pad: 13px;
-    --card-sh: 0 12px 28px rgba(124, 58, 237, 0.28);
-    --btn-bg: linear-gradient(135deg, #5b21b6 0%, #9333ea 100%);
+    --card-bc: rgba(192, 132, 252, 0.78);
+    --card-r: 24px;
+    --card-pad: 12px;
+    --card-sh: 0 12px 28px rgba(139, 92, 246, 0.32);
+    --folder-bg: linear-gradient(145deg, rgba(67, 35, 118, 0.72), rgba(24, 14, 48, 0.92));
+    --folder-bc: rgba(216, 180, 254, 0.78);
+    --btn-bg: linear-gradient(135deg, #6d28d9 0%, #c026d3 100%);
     --btn-fg: #ffffff;
-    --btn-r: 16px;
+    --btn-r: 18px;
     --btn-w: 800;
     --btn-bw: 2px;
-    --btn-pad: 11px 13px;
-    --btn-fs: 12px;
+    --btn-pad: 11px 10px;
+    --btn-fs: 11.5px;
     --ink: #f8fafc;
-    --muted: #c4b5fd;
-    --accent: #a855f7;
+    --muted: #e9d5ff;
+    --accent: #c084fc;
     --accent2: #ec4899;
     --edge-px: 5px;
     --rgb-grad: linear-gradient(125deg, #ff1e7a, #f59e0b, #22c55e, #06b6d4, #a855f7, #ff1e7a);
   }
 
-  /* 1. Vanta Neon (Image 1 style dark neon frame, crisp sharp borders & heavy weight) */
+  /* Theme 1: Purple Glass (Image 1000162962_4.jpg style) */
   body[data-th="t1"] {
-    --bg: radial-gradient(circle at 50% 15%, #3b0764 0%, #06030d 75%);
-    --card: rgba(14, 7, 28, 0.96);
+    --bg: radial-gradient(circle at 60% 15%, #4c1d95 0%, #160c29 55%, #080510 100%);
+    --card: rgba(28, 16, 54, 0.86);
     --card-bw: 2.5px;
-    --card-bc: rgba(168, 85, 247, 0.9);
-    --card-r: 18px;
-    --card-pad: 13px;
-    --card-sh: 0 0 24px rgba(147, 51, 234, 0.35), inset 0 0 14px rgba(168, 85, 247, 0.14);
-    --btn-bg: linear-gradient(135deg, #4c1d95 0%, #7e22ce 100%);
+    --card-bc: rgba(216, 180, 254, 0.82);
+    --card-r: 26px;
+    --card-pad: 12px;
+    --card-sh: 0 14px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    --folder-bg: linear-gradient(145deg, rgba(88, 48, 148, 0.68), rgba(26, 15, 52, 0.9));
+    --folder-bc: rgba(233, 213, 255, 0.85);
+    --btn-bg: linear-gradient(135deg, rgba(126, 34, 206, 0.78), rgba(192, 132, 252, 0.45));
     --btn-fg: #ffffff;
-    --btn-r: 12px;
+    --btn-r: 20px;
     --btn-w: 800;
     --btn-bw: 2px;
-    --btn-pad: 11px 12px;
-    --btn-fs: 12px;
-    --ink: #f8fafc;
-    --muted: #c4b5fd;
-    --accent: #a855f7;
+    --btn-pad: 11px 10px;
+    --btn-fs: 11.5px;
+    --ink: #faf5ff;
+    --muted: #e9d5ff;
+    --accent: #c084fc;
     --accent2: #38bdf8;
   }
 
-  /* 2. Tidy Glass (Image 2 style bright pastel glass bg, soft pill buttons & light frosted weights) */
+  /* Theme 2: Tidy Pastel Glass */
   body[data-th="t2"] {
-    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 50%, #cffafe 100%);
-    --card: rgba(255, 255, 255, 0.72);
+    --bg: linear-gradient(145deg, #e9d5ff 0%, #fbcfe8 52%, #cffafe 100%);
+    --card: rgba(255, 255, 255, 0.78);
     --card-bw: 2px;
-    --card-bc: rgba(255, 255, 255, 0.95);
+    --card-bc: rgba(255, 255, 255, 0.98);
     --card-r: 28px;
-    --card-pad: 14px;
-    --card-sh: 0 14px 30px rgba(124, 58, 237, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    --btn-bg: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+    --card-pad: 13px;
+    --card-sh: 0 14px 28px rgba(124, 58, 237, 0.16);
+    --folder-bg: rgba(255, 255, 255, 0.65);
+    --folder-bc: rgba(139, 92, 246, 0.45);
+    --btn-bg: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%);
     --btn-fg: #ffffff;
     --btn-r: 999px;
     --btn-w: 700;
     --btn-bw: 2px;
-    --btn-pad: 11px 14px;
-    --btn-fs: 12px;
+    --btn-pad: 11px 12px;
+    --btn-fs: 11.5px;
     --ink: #0f172a;
     --muted: #334155;
     --accent: #7c3aed;
     --accent2: #06b6d4;
   }
 
-  /* 3. Lavender Glass (Image 3 style deep violet glass with strong glowing glass pills/cards) */
+  /* Theme 3: Midnight Neon */
   body[data-th="t3"] {
-    --bg: radial-gradient(circle at 70% 10%, #4c1d95 0%, #120924 76%);
-    --card: rgba(32, 17, 64, 0.84);
+    --bg: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #050816 74%);
+    --card: rgba(13, 19, 44, 0.94);
     --card-bw: 2.5px;
-    --card-bc: rgba(216, 180, 254, 0.82);
-    --card-r: 26px;
-    --card-pad: 13px;
-    --card-sh: 0 14px 32px rgba(0, 0, 0, 0.45), 0 0 18px rgba(192, 132, 252, 0.25);
-    --btn-bg: linear-gradient(135deg, #7e22ce 0%, #db2777 100%);
+    --card-bc: rgba(56, 189, 248, 0.75);
+    --card-r: 20px;
+    --card-pad: 12px;
+    --card-sh: 0 12px 28px rgba(2, 6, 23, 0.65);
+    --folder-bg: rgba(22, 31, 68, 0.88);
+    --folder-bc: rgba(129, 140, 248, 0.65);
+    --btn-bg: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
     --btn-fg: #ffffff;
-    --btn-r: 999px;
-    --btn-w: 700;
+    --btn-r: 14px;
+    --btn-w: 800;
     --btn-bw: 2px;
-    --btn-pad: 11px 14px;
-    --btn-fs: 12px;
-    --ink: #faf5ff;
-    --muted: #e9d5ff;
-    --accent: #c084fc;
-    --accent2: #f472b6;
+    --btn-pad: 11px 10px;
+    --btn-fs: 11.5px;
+    --ink: #f8fafc;
+    --muted: #bae6fd;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
   }
 
-  /* 4. Tidy Focus (Image 4 style soft frosted checklist glass with chunky rounded weights) */
+  /* Theme 4: Rose Velvet */
   body[data-th="t4"] {
-    --bg: linear-gradient(155deg, #dbeafe 0%, #ede9fe 52%, #fce7f3 100%);
-    --card: rgba(255, 255, 255, 0.82);
-    --card-bw: 3px;
-    --card-bc: rgba(255, 255, 255, 1);
+    --bg: radial-gradient(circle at 50% 10%, #500724 0%, #190510 75%);
+    --card: rgba(38, 8, 22, 0.92);
+    --card-bw: 2.5px;
+    --card-bc: rgba(244, 114, 182, 0.75);
     --card-r: 24px;
-    --card-pad: 14px;
-    --card-sh: 0 16px 32px rgba(30, 41, 59, 0.14);
-    --btn-bg: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    --card-pad: 12px;
+    --card-sh: 0 14px 28px rgba(0, 0, 0, 0.5);
+    --folder-bg: rgba(66, 12, 36, 0.84);
+    --folder-bc: rgba(251, 113, 133, 0.65);
+    --btn-bg: linear-gradient(135deg, #be185d 0%, #f43f5e 100%);
     --btn-fg: #ffffff;
     --btn-r: 18px;
     --btn-w: 800;
-    --btn-bw: 2.5px;
-    --btn-pad: 12px 13px;
-    --btn-fs: 12px;
-    --ink: #0f172a;
-    --muted: #334155;
-    --accent: #6366f1;
-    --accent2: #ec4899;
+    --btn-bw: 2px;
+    --btn-pad: 11px 10px;
+    --btn-fs: 11.5px;
+    --ink: #fff1f2;
+    --muted: #fbcfe8;
+    --accent: #f472b6;
+    --accent2: #fb923c;
   }
 
   * {
@@ -128,29 +138,27 @@
     100% { background-position: 0% 50%; }
   }
 
-  /* Video_3 style sliding neon glow animation on buttons & switches */
-  @keyframes video3SwitchGlow {
+  /* video_4.mp4 style glowing switch & button animation */
+  @keyframes artSwitchPulse {
     0%, 100% {
-      box-shadow: 0 0 12px rgba(236, 72, 153, 0.65), 0 0 22px rgba(56, 189, 248, 0.35), inset 0 0 8px rgba(255, 255, 255, 0.25);
-      transform: scale(1);
+      box-shadow: 0 0 12px rgba(236, 72, 153, 0.7), 0 0 22px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.25);
     }
     50% {
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.9), 0 0 30px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.45);
-      transform: scale(1.015);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.92), 0 0 28px rgba(250, 204, 21, 0.55), inset 0 0 12px rgba(255, 255, 255, 0.45);
     }
   }
 
-  @keyframes cuteClipPop {
-    0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
-    50% { transform: translateY(-10px) scale(1.07) rotate(2deg); }
+  @keyframes cuteBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-9px) scale(1.06); }
   }
 
-  @keyframes hudSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+  @keyframes sketchClipSpin {
+    0% { transform: rotate(0deg) scale(0.95); }
+    50% { transform: rotate(180deg) scale(1.08); }
+    100% { transform: rotate(360deg) scale(0.95); }
   }
 
-  /* 120Hz smooth scrolling */
   html {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
@@ -163,7 +171,7 @@
     color: var(--ink);
     overflow-x: hidden;
     transform: translateZ(0);
-    transition: background 0.32s ease, color 0.25s ease;
+    transition: background 0.3s ease, color 0.25s ease;
   }
 
   body { padding: 8px 8px 72px; }
@@ -172,7 +180,7 @@
   .welcome-clip {
     position: fixed;
     inset: 0;
-    z-index: 250;
+    z-index: 260;
     background: radial-gradient(circle at center, #3b0764 0%, #090514 78%);
     color: #ffffff;
     display: flex;
@@ -200,29 +208,29 @@
   .welcome-clip.done { opacity: 0; pointer-events: none; }
 
   .cute-clip-avatar {
-    width: 112px;
-    height: 112px;
-    border-radius: 36px;
+    width: 110px;
+    height: 110px;
+    border-radius: 34px;
     padding: 4px;
     background: var(--rgb-grad);
     background-size: 320% 320%;
-    animation: rgbSlide 2.2s linear infinite, cuteClipPop 1.35s ease-in-out infinite;
-    box-shadow: 0 0 32px rgba(236, 72, 153, 0.8), 0 0 42px rgba(56, 189, 248, 0.5);
+    animation: rgbSlide 2.2s linear infinite, cuteBounce 1.35s ease-in-out infinite;
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.8);
   }
   .cute-clip-avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 32px;
+    border-radius: 30px;
     display: block;
   }
 
-  /* Offline Gate: blocks all features, lights & songs when offline */
+  /* Offline Gate */
   .offline-gate {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 220;
+    z-index: 240;
     background: #070912;
     color: #f8fafc;
     flex-direction: column;
@@ -275,13 +283,25 @@
     transition: all 0.25s ease;
   }
 
+  /* Folder with 4 buttons inside (matches purple folder style) */
+  .folder-4 {
+    background: var(--folder-bg);
+    border: 2px solid var(--folder-bc);
+    border-radius: 24px;
+    padding: 10px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 22px rgba(0, 0, 0, 0.25);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
   /* Auto RGB Colour Changing Box */
   .rgb-auto-box {
     border-radius: var(--card-r);
     padding: 3.5px;
     background: var(--rgb-grad);
     background-size: 320% 320%;
-    animation: rgbSlide 3.6s linear infinite, video3SwitchGlow 2.4s ease-in-out infinite;
+    animation: rgbSlide 3.6s linear infinite, artSwitchPulse 2.4s ease-in-out infinite;
   }
   .rgb-auto-inner {
     background: var(--card);
@@ -290,11 +310,11 @@
     padding: 11px;
   }
 
-  /* Larger buttons & switches with video_3 glow/slide animation */
+  /* Buttons & Switches with video_4.mp4 style animation */
   .btn, .btn-link, .sw-tile {
     position: relative;
     overflow: hidden;
-    animation: video3SwitchGlow 2.6s ease-in-out infinite;
+    animation: artSwitchPulse 2.6s ease-in-out infinite;
     will-change: transform;
   }
 
@@ -313,7 +333,7 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    min-height: 42px;
+    min-height: 44px;
     transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, color 0.25s ease, border-radius 0.25s ease;
   }
   .btn::before, .btn-link::before {
@@ -332,7 +352,7 @@
   .btn.active {
     background: linear-gradient(90deg, var(--accent), var(--accent2), #38bdf8, var(--accent));
     background-size: 260% 260%;
-    animation: rgbSlide 2.8s linear infinite, video3SwitchGlow 2s ease-in-out infinite;
+    animation: rgbSlide 2.6s linear infinite, artSwitchPulse 2s ease-in-out infinite;
     color: #ffffff;
     border-color: #ffffff;
   }
@@ -383,7 +403,7 @@
     font-size: 11.5px;
     font-weight: var(--btn-w);
     cursor: pointer;
-    animation: video3SwitchGlow 2.4s ease-in-out infinite;
+    animation: artSwitchPulse 2.4s ease-in-out infinite;
   }
   .mini-dot {
     width: 10px;
@@ -403,23 +423,22 @@
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
 
-  /* Bigger glass pill switch with sliding glowing knob */
   .sw-tile {
     background: rgba(148, 163, 184, 0.16);
     color: var(--ink);
     border: var(--btn-bw) solid rgba(255, 255, 255, 0.45);
     border-radius: var(--btn-r);
-    padding: 10px 11px;
+    padding: 9px 10px;
     min-height: 44px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: var(--btn-w);
     cursor: pointer;
   }
   .pill {
-    width: 42px;
+    width: 40px;
     height: 22px;
     border-radius: 999px;
     background: #475569;
@@ -443,10 +462,10 @@
     background: linear-gradient(90deg, var(--accent), var(--accent2));
     box-shadow: 0 0 12px rgba(236, 72, 153, 0.85);
   }
-  .sw-tile.on .pill::after { transform: translateX(20px); }
+  .sw-tile.on .pill::after { transform: translateX(18px); }
 
   .big-choose-box {
-    min-height: 122px;
+    min-height: 118px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -454,7 +473,7 @@
     gap: 7px;
     border: 2px dashed var(--accent);
     border-radius: 16px;
-    padding: 14px;
+    padding: 13px;
     cursor: pointer;
     text-align: center;
   }
@@ -473,6 +492,35 @@
     border: none;
   }
 
+  /* Sketch Generating Animation Clip Modal */
+  .gen-clip-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 235;
+    background: rgba(8, 5, 18, 0.92);
+    color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+  .gen-clip-modal.open { display: flex; }
+  .pencil-clip-badge {
+    width: 92px;
+    height: 92px;
+    border-radius: 28px;
+    background: var(--rgb-grad);
+    background-size: 300% 300%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    animation: rgbSlide 2s linear infinite, sketchClipSpin 1.4s ease-in-out infinite;
+    box-shadow: 0 0 28px rgba(192, 132, 252, 0.8);
+  }
+
   canvas#outCanvas {
     width: 100%;
     height: auto;
@@ -483,13 +531,13 @@
     cursor: zoom-in;
   }
 
-  /* Full-Screen Sketch Viewer with Pinch/Tap Zoom + Bottom Album Adjust Controls */
+  /* Full-Screen Sketch Viewer with Clear Close Button + Pinch Zoom + Bottom Album Adjust */
   .fs-viewer {
     display: none;
     position: fixed;
     inset: 0;
-    z-index: 210;
-    background: #060811;
+    z-index: 245;
+    background: #070912;
     color: #ffffff;
     flex-direction: column;
     justify-content: space-between;
@@ -500,8 +548,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    z-index: 5;
+    gap: 6px;
+    padding: 6px 8px;
+    background: rgba(17, 24, 39, 0.96);
+    border: 1.5px solid rgba(192, 132, 252, 0.7);
+    border-radius: 16px;
+    z-index: 10;
   }
   .fs-stage-wrap {
     flex: 1;
@@ -511,26 +563,25 @@
     justify-content: center;
     touch-action: none;
     position: relative;
+    margin: 6px 0;
   }
   .fs-stage {
     transform-origin: center center;
     transition: transform 0.08s ease-out;
-    max-width: 100%;
-    max-height: 100%;
   }
   .fs-stage img {
     max-width: 96vw;
-    max-height: 54vh;
+    max-height: 50vh;
     object-fit: contain;
     display: block;
     border-radius: 12px;
   }
   .fs-album-panel {
-    background: rgba(17, 24, 39, 0.94);
-    border: 1.5px solid rgba(168, 85, 247, 0.65);
+    background: rgba(17, 24, 39, 0.96);
+    border: 1.5px solid rgba(192, 132, 252, 0.7);
     border-radius: 18px;
     padding: 10px 12px;
-    z-index: 5;
+    z-index: 10;
   }
   .fs-sl-row {
     display: flex;
@@ -540,7 +591,7 @@
   }
   .fs-sl-row + input { width: 100%; margin: 2px 0 5px; }
 
-  /* Stylish Camera Modal (video_4 style scanner ring + FLIP front/back selfie + capture) */
+  /* Camera Modal (with proper upright orientation for both Front Selfie & Rear Camera) */
   .cam-modal {
     display: none;
     position: fixed;
@@ -559,7 +610,7 @@
     margin: 10px 0;
     border-radius: 22px;
     overflow: hidden;
-    border: 2px solid rgba(56, 189, 248, 0.75);
+    border: 2px solid rgba(192, 132, 252, 0.8);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -569,24 +620,16 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-  .cam-hud-ring {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    border: 2px dashed rgba(56, 189, 248, 0.8);
-    animation: hudSpin 9s linear infinite;
-    pointer-events: none;
+    transform: none;
   }
   .cam-shutter-btn {
     width: 66px;
     height: 66px;
     border-radius: 50%;
     border: 4px solid #ffffff;
-    background: radial-gradient(circle, #38bdf8, #8b5cf6);
+    background: radial-gradient(circle, #c084fc, #ec4899);
     cursor: pointer;
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.85);
+    box-shadow: 0 0 22px rgba(192, 132, 252, 0.85);
   }
 
   .nav-3 {
@@ -618,7 +661,7 @@
   .nav-3 button.active {
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     color: #ffffff;
-    animation: video3SwitchGlow 2.4s ease-in-out infinite;
+    animation: artSwitchPulse 2.4s ease-in-out infinite;
   }
 </style>
 </head>
@@ -631,6 +674,13 @@
   </div>
   <div style="font-size:22px; font-weight:900;">⚡ Ayunshi AI ✨</div>
   <div style="font-size:12px; font-weight:700; color:#f5d0fe;">Cute Sketch &amp; Art Studio • By Ruhan</div>
+</div>
+
+<!-- Sketch Generating Animation Clip -->
+<div class="gen-clip-modal" id="genClipModal">
+  <div class="pencil-clip-badge">✏️</div>
+  <div style="font-size:17px; font-weight:900;">Generating Sketch Clip...</div>
+  <div style="font-size:12px; color:#e9d5ff;">Crafting hand-drawn pencil strokes</div>
 </div>
 
 <!-- Offline Gate -->
@@ -646,7 +696,7 @@
 <audio id="songAudio" preload="none" loop></audio>
 
 <div class="app">
-  <!-- Top Header -->
+  <!-- Header -->
   <div class="box hdr">
     <div style="display:flex; align-items:center; gap:10px;">
       <div class="dp-area">
@@ -664,46 +714,44 @@
     </button>
   </div>
 
-  <!-- PAGE 1: HOME (Full of features & big buttons) -->
+  <!-- PAGE 1: HOME (4-Button Folders + Full Controls) -->
   <div class="section active" id="sec-home">
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <strong>Home Command Deck</strong>
-        <span class="btn active" id="homeThLabel">Vanta Neon</span>
+        <strong>Home Folders</strong>
+        <span class="btn active" id="homeThLabel">Purple Glass</span>
       </div>
 
-      <div class="grid-2" style="margin-bottom:8px;">
+      <!-- Folder 1 (4 Buttons) -->
+      <div class="folder-4" style="margin-bottom:8px;">
         <button class="sw-tile on" id="hSwEdge" type="button"><span>🌈 RGB Edge</span><span class="pill"></span></button>
         <button class="sw-tile on" id="hSwSound" type="button"><span>🔊 Tap Sound</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Art Frame</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwBorder" type="button"><span>🖼️ Frame</span><span class="pill"></span></button>
         <button class="sw-tile" id="hSwGlow" type="button"><span>✨ Soft Glow</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip Mirror</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Vignette</span><span class="pill"></span></button>
-        <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Hatch Lines</span><span class="pill"></span></button>
-        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Data Guard</span><span class="pill"></span></button>
       </div>
 
-      <div class="grid-4" style="margin-bottom:8px;">
+      <!-- Folder 2 (4 Buttons) -->
+      <div class="folder-4" style="margin-bottom:8px;">
+        <button class="sw-tile" id="hSwMirror" type="button"><span>🪞 Flip</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwVignette" type="button"><span>🌑 Vignette</span><span class="pill"></span></button>
+        <button class="sw-tile" id="hSwHatch" type="button"><span>✏️ Hatch</span><span class="pill"></span></button>
+        <button class="sw-tile on" id="hSwSaver" type="button"><span>⚡ Data Save</span><span class="pill"></span></button>
+      </div>
+
+      <!-- Folder 3: 4 Sketch Modes (4 Buttons) -->
+      <div class="folder-4" style="margin-bottom:8px;">
         <button class="btn" data-jump="pro_sketch" type="button">👑 Pro Sketch</button>
-        <button class="btn" data-jump="hand_sketch" type="button">✏️ Hand</button>
+        <button class="btn" data-jump="hand_sketch" type="button">✏️ Hand Sketch</button>
         <button class="btn" data-jump="ink_art" type="button">✒️ Ink Art</button>
         <button class="btn" data-jump="pastel" type="button">🎨 Pastel</button>
-        <button class="btn" id="homeOpenCam" type="button">📷 Camera</button>
-        <button class="btn" id="homeOpenStudio" type="button">🖼️ Studio</button>
-        <button class="btn" id="homeOpenThemes" type="button">🎭 4 Themes</button>
-        <button class="btn" id="homeCuteTest" type="button">🍬 Cute Tap</button>
-        <button class="btn" id="homeReverifyBtn" type="button">🔄 Re-Verify</button>
-        <button class="btn" id="homeResetBtn" type="button">♻️ Reset All</button>
       </div>
 
-      <div class="box" style="margin-bottom:8px;">
-        <div style="font-size:11.5px; font-weight:800; margin-bottom:6px;">Instant Theme Switcher</div>
-        <div class="grid-2">
-          <button class="btn" data-quick-th="t1" type="button">1. Vanta Neon</button>
-          <button class="btn" data-quick-th="t2" type="button">2. Tidy Glass</button>
-          <button class="btn" data-quick-th="t3" type="button">3. Lavender Glass</button>
-          <button class="btn" data-quick-th="t4" type="button">4. Tidy Focus</button>
-        </div>
+      <!-- Folder 4: 4 App Actions (4 Buttons) -->
+      <div class="folder-4" style="margin-bottom:8px;">
+        <button class="btn" id="homeOpenCam" type="button">📷 Camera</button>
+        <button class="btn" id="homeOpenStudio" type="button">🖼️ Studio</button>
+        <button class="btn" id="homeCuteTest" type="button">🍬 Cute Tap</button>
+        <button class="btn" id="homeReverifyBtn" type="button">🔄 Re-Verify</button>
       </div>
 
       <!-- Bottom Contact Row -->
@@ -715,7 +763,7 @@
     </div>
   </div>
 
-  <!-- PAGE 2: STUDIO (Songs -> Short Modes + Pro Sketch -> Volume + Cute Sounds -> Choose Image [Camera + Gallery] -> Generate Sketch) -->
+  <!-- PAGE 2: STUDIO (Songs -> 4 Modes Folder -> Volume & Cute Sound Folder -> Choose Image -> Camera/Gallery -> Generate Sketch) -->
   <div class="section" id="sec-studio">
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; margin-bottom:6px;">
@@ -732,19 +780,19 @@
 
     <div class="box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
-        <strong>Sketch Modes</strong>
+        <strong>Sketch Modes Folder</strong>
         <span class="btn active" id="activeModeTag">Pro Sketch</span>
       </div>
 
-      <!-- Short Mode Names + Pro Sketch (Selecting only highlights; Generate Sketch creates sketch) -->
-      <div class="grid-2" id="modesGrid" style="margin-bottom:8px;">
+      <!-- Folder with 4 Sketch Modes -->
+      <div class="folder-4" id="modesFolder" style="margin-bottom:8px;">
         <button class="btn active" data-mode="pro_sketch" type="button">👑 Pro Sketch</button>
         <button class="btn" data-mode="hand_sketch" type="button">✏️ Hand Sketch</button>
         <button class="btn" data-mode="ink_art" type="button">✒️ Ink Art</button>
         <button class="btn" data-mode="pastel" type="button">🎨 Pastel</button>
       </div>
 
-      <!-- Tap Sound Volume (0-100%) + Cute Tap Sound Choices -->
+      <!-- Tap Volume + 4 Cute Tap Sounds Folder -->
       <div class="box" style="margin-bottom:8px;">
         <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;">
           <span>🔊 Tap Volume</span>
@@ -752,8 +800,8 @@
         </div>
         <input type="range" id="volRange" min="0" max="100" value="90" style="width:100%; margin:4px 0 8px;" />
 
-        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">🍬 Cute Tap Sound</div>
-        <div class="grid-4" id="cuteSoundGrid">
+        <div style="font-size:11px; font-weight:800; margin-bottom:5px;">🍬 Cute Tap Sound Folder (4 Sounds)</div>
+        <div class="folder-4" id="cuteSoundFolder">
           <button class="btn active" data-snd="pop" type="button">Cute Pop</button>
           <button class="btn" data-snd="chime" type="button">Sweet Chime</button>
           <button class="btn" data-snd="bubble" type="button">Bubble</button>
@@ -761,18 +809,21 @@
         </div>
       </div>
 
-      <!-- Large Choose Image Box (Tap opens Stylish Camera + Gallery choice) -->
+      <!-- Choose Image Box (Opens Gallery cleanly without opening camera unexpectedly) -->
       <div class="rgb-auto-box" style="margin-bottom:8px;">
-        <div class="rgb-auto-inner big-choose-box" id="chooseImageTrigger">
+        <label class="rgb-auto-inner big-choose-box" for="photoInput">
           <span class="btn active">Choose Image</span>
-          <span id="fileNameInfo" style="font-size:11.5px; color:var(--muted); font-weight:700;">Tap for Stylish Camera or Gallery</span>
+          <span id="fileNameInfo" style="font-size:11.5px; color:var(--muted); font-weight:700;">Tap to choose photo from gallery</span>
           <input type="file" id="photoInput" accept="image/*" hidden />
-        </div>
+        </label>
       </div>
 
-      <div class="grid-2" style="margin-bottom:8px;">
-        <button class="btn" id="openCameraDirectBtn" type="button">📷 Open Camera</button>
-        <button class="btn" id="openGalleryDirectBtn" type="button">🖼️ Pick Gallery</button>
+      <!-- 4-Button Folder for Camera & Studio Tools -->
+      <div class="folder-4" style="margin-bottom:8px;">
+        <button class="btn" id="openCameraDirectBtn" type="button">📷 Camera</button>
+        <button class="btn" id="openGalleryDirectBtn" type="button">🖼️ Gallery</button>
+        <button class="btn" id="stSoundTestBtn" type="button">🔔 Sound Test</button>
+        <button class="btn" id="stClearBtn" type="button">🗑️ Clear</button>
       </div>
 
       <!-- Generate Sketch Box at Bottom -->
@@ -782,10 +833,9 @@
         </div>
       </div>
 
-      <!-- Generated Sketch Preview (Tap to open Full-Screen Zoom + Bottom Album Adjust) -->
       <div id="resultArea" style="display:none; margin-top:8px;">
         <div style="font-size:11px; color:var(--muted); font-weight:700; text-align:center;">
-          Tap sketch for Full-Screen Zoom &amp; Album Adjust
+          Tap sketch to open Full-Screen Zoom &amp; Album Adjust
         </div>
         <canvas id="outCanvas"></canvas>
         <div class="grid-3" style="margin-top:8px;">
@@ -797,19 +847,20 @@
     </div>
   </div>
 
-  <!-- PAGE 3: SETTINGS (4 Image-Matched Themes + Extra Buttons + Gemini Key Verify) -->
+  <!-- PAGE 3: SETTINGS (4 Themes Folder + Edge Folder + Actions Folder + Gemini Key Verify) -->
   <div class="section" id="sec-settings">
     <div class="box">
-      <h3 style="margin:0 0 4px;">4 Themes &amp; Controls</h3>
+      <h3 style="margin:0 0 4px;">Themes &amp; Controls</h3>
       <div style="font-size:11px; color:var(--muted); margin-bottom:8px;">
-        Theme badalte hi background, weights, cards aur buttons sab change hote hain.
+        Theme badalte hi background, card weight, folders aur buttons sab change hote hain.
       </div>
 
-      <div class="grid-2" id="fourThemeGrid" style="margin-bottom:8px;">
-        <button class="btn active" data-th="t1" type="button">1. Vanta Neon</button>
+      <!-- Folder with 4 Themes -->
+      <div class="folder-4" id="fourThemeFolder" style="margin-bottom:8px;">
+        <button class="btn active" data-th="t1" type="button">1. Purple Glass</button>
         <button class="btn" data-th="t2" type="button">2. Tidy Glass</button>
-        <button class="btn" data-th="t3" type="button">3. Lavender Glass</button>
-        <button class="btn" data-th="t4" type="button">4. Tidy Focus</button>
+        <button class="btn" data-th="t3" type="button">3. Midnight Neon</button>
+        <button class="btn" data-th="t4" type="button">4. Rose Velvet</button>
       </div>
 
       <div class="box" style="margin-bottom:8px;">
@@ -817,16 +868,19 @@
           <span>🌈 RGB Edge Thickness</span>
           <span id="edgeVal">5px</span>
         </div>
-        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:4px;" />
-        <div class="grid-4" style="margin-top:7px;">
-          <button class="btn" id="edgeLow" type="button">3px</button>
-          <button class="btn" id="edgeMid" type="button">6px</button>
-          <button class="btn" id="edgeHigh" type="button">10px</button>
-          <button class="btn" id="edgeOff" type="button">0px</button>
+        <input type="range" id="edgeRange" min="0" max="12" value="5" style="width:100%; margin-top:4px 0 8px;" />
+
+        <!-- Folder with 4 Edge Presets -->
+        <div class="folder-4">
+          <button class="btn" id="edgeLow" type="button">3px Thin</button>
+          <button class="btn" id="edgeMid" type="button">6px Medium</button>
+          <button class="btn" id="edgeHigh" type="button">10px Bold</button>
+          <button class="btn" id="edgeOff" type="button">0px Off</button>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-bottom:8px;">
+      <!-- Folder with 4 Settings Actions -->
+      <div class="folder-4" style="margin-bottom:8px;">
         <button class="btn" id="setReverifyBtn" type="button">🔄 Verify Online</button>
         <button class="btn" id="setDefBtn" type="button">♻️ Default Theme</button>
         <button class="btn" id="setCopyBtn" type="button">📧 Copy Email</button>
@@ -852,15 +906,14 @@
   <button data-page="settings" type="button">⚙️ Settings</button>
 </nav>
 
-<!-- Stylish Camera Modal (video_4 HUD + FLIP Selfie/Back + Shutter) -->
+<!-- Stylish Camera Modal (upright orientation for front selfie & rear camera) -->
 <div class="cam-modal" id="camModal">
   <div style="display:flex; justify-content:space-between; align-items:center;">
     <strong>📷 Stylish Camera • <span id="camFacingLabel">Front Selfie</span></strong>
-    <button class="btn" id="closeCamBtn" type="button" style="min-height:36px; padding:6px 12px;">✕ Close</button>
+    <button class="btn" id="closeCamBtn" type="button" style="min-height:38px; padding:6px 12px;">✕ Close</button>
   </div>
   <div class="cam-preview-box">
     <video id="camVideo" autoplay playsinline muted></video>
-    <div class="cam-hud-ring"></div>
   </div>
   <div style="display:flex; align-items:center; justify-content:space-around;">
     <button class="btn" id="flipCamBtn" type="button">🔄 FLIP</button>
@@ -869,12 +922,15 @@
   </div>
 </div>
 
-<!-- Full-Screen Sketch Zoom Viewer + Bottom Album Adjust Controls -->
+<!-- Full-Screen Sketch Zoom Viewer with Clear Close Option + Bottom Album Adjust -->
 <div class="fs-viewer" id="fsViewer">
   <div class="fs-top">
-    <button class="btn" id="fsCloseBtn" type="button" style="min-height:36px; padding:6px 12px;">✕ Back</button>
+    <button class="btn active" id="fsCloseBtn" type="button" style="min-height:38px; padding:6px 14px;">✕ Close</button>
     <span style="font-size:12px; font-weight:800;">Zoom: <span id="fsZoomPct">100%</span></span>
-    <button class="btn" id="fsZoomResetBtn" type="button" style="min-height:36px; padding:6px 10px;">1x Reset</button>
+    <div style="display:flex; gap:6px;">
+      <button class="btn" id="fsZoomResetBtn" type="button" style="min-height:38px; padding:6px 10px;">1x</button>
+      <button class="btn" id="fsSaveBtn" type="button" style="min-height:38px; padding:6px 10px;">⬇️ Save</button>
+    </div>
   </div>
 
   <div class="fs-stage-wrap" id="fsStageWrap">
@@ -886,7 +942,7 @@
   <div class="fs-album-panel">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
       <strong style="font-size:12px;">🎛️ Album Adjust</strong>
-      <button class="btn" id="fsAdjResetBtn" type="button" style="min-height:28px; padding:3px 9px; font-size:10.5px;">Reset</button>
+      <button class="btn" id="fsAdjResetBtn" type="button" style="min-height:30px; padding:3px 10px; font-size:10.5px;">Reset</button>
     </div>
     <div class="fs-sl-row"><span>Saturation</span><span id="fsValSat">100%</span></div>
     <input type="range" id="fsSat" min="0" max="200" value="100" />
@@ -912,11 +968,9 @@
   const dpGreenLight = document.getElementById('dpGreenLight');
   const onlineVerifyBadge = document.getElementById('onlineVerifyBadge');
   let isPlayingSong = false;
-  let wasOffline = !navigator.onLine;
 
   async function reverifyOnlineStatus() {
     if (!navigator.onLine) {
-      wasOffline = true;
       document.body.classList.add('is-offline');
       dpGreenLight.style.display = 'none';
       if (isPlayingSong) {
@@ -935,7 +989,6 @@
     onlineVerifyBadge.textContent = 'Online Verified ✓ • By Ruhan';
     const savedKey = localStorage.getItem('ayunshi_gemini_key');
     if (savedKey) verifyGeminiKeyValue(savedKey, false);
-    wasOffline = false;
   }
 
   window.addEventListener('online', reverifyOnlineStatus);
@@ -1004,17 +1057,18 @@
     playCuteTap(true);
   });
 
-  document.querySelectorAll('#cuteSoundGrid .btn').forEach(btn => {
+  document.querySelectorAll('#cuteSoundFolder .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
       cuteSoundType = btn.dataset.snd;
-      document.querySelectorAll('#cuteSoundGrid .btn').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('#cuteSoundFolder .btn').forEach(b => b.classList.toggle('active', b === btn));
       playCuteTap(true);
     });
   });
 
   document.getElementById('homeCuteTest').addEventListener('click', () => playCuteTap(true));
   document.getElementById('setTestSoundBtn').addEventListener('click', () => playCuteTap(true));
+  document.getElementById('stSoundTestBtn').addEventListener('click', () => playCuteTap(true));
 
   // 3-Page Navigation
   function goPage(name) {
@@ -1026,7 +1080,6 @@
   }
   document.querySelectorAll('.nav-3 button').forEach(b => b.addEventListener('click', () => goPage(b.dataset.page)));
   document.getElementById('homeOpenStudio').addEventListener('click', () => goPage('studio'));
-  document.getElementById('homeOpenThemes').addEventListener('click', () => goPage('settings'));
 
   // Songs
   let selectedTrack = '/static/people.mp3';
@@ -1095,29 +1148,21 @@
   bindSw('hSwHatch');
   bindSw('hSwSaver');
 
-  // 4 Image-Matched Themes
+  // 4 Themes (updates background, card weight, folder style, text & buttons)
   function applyTheme(thKey) {
     document.body.setAttribute('data-th', thKey);
-    document.querySelectorAll('#fourThemeGrid .btn').forEach(b => {
+    document.querySelectorAll('#fourThemeFolder .btn').forEach(b => {
       const match = b.dataset.th === thKey;
       b.classList.toggle('active', match);
       if (match) document.getElementById('homeThLabel').textContent = b.textContent.replace(/^\d+\.\s*/, '');
     });
   }
 
-  document.querySelectorAll('#fourThemeGrid .btn').forEach(btn => {
+  document.querySelectorAll('#fourThemeFolder .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
       playCuteTap(false);
       applyTheme(btn.dataset.th);
-    });
-  });
-
-  document.querySelectorAll('[data-quick-th]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (!navigator.onLine) return;
-      playCuteTap(false);
-      applyTheme(btn.dataset.quickTh);
     });
   });
 
@@ -1141,24 +1186,40 @@
     setEdgePx(5);
   });
 
-  document.getElementById('homeResetBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    applyTheme('t1');
-    setEdgePx(5);
-    resetFsAdjust();
+  // Gallery Image Picker (single tap clean selection without camera interference)
+  const photoInput = document.getElementById('photoInput');
+  let loadedPhoto = null;
+
+  photoInput.addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    document.getElementById('fileNameInfo').textContent = file.name;
+    const url = URL.createObjectURL(file);
+    const im = new Image();
+    im.onload = () => {
+      loadedPhoto = im;
+      URL.revokeObjectURL(url);
+    };
+    im.src = url;
   });
 
-  // Stylish Camera with FLIP (Front Selfie / Back Camera) + Gallery Picker
+  document.getElementById('openGalleryDirectBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(false);
+    photoInput.value = '';
+    photoInput.click();
+  });
+
+  // Stylish Camera Modal (upright orientation for selfie & rear camera)
   const camModal = document.getElementById('camModal');
   const camVideo = document.getElementById('camVideo');
   const camFacingLabel = document.getElementById('camFacingLabel');
-  const photoInput = document.getElementById('photoInput');
   let camStream = null;
-  let facingMode = 'user'; // starts front selfie or flips easily
+  let facingMode = 'user';
 
-  async function startStylishCamera() {
+  async function startCameraView() {
     if (!navigator.onLine) return;
-    stopCameraStream();
+    stopCameraView();
     camFacingLabel.textContent = facingMode === 'user' ? 'Front Selfie' : 'Rear Camera';
     camModal.classList.add('open');
     try {
@@ -1173,94 +1234,61 @@
     }
   }
 
-  function stopCameraStream() {
+  function stopCameraView() {
     if (camStream) {
       camStream.getTracks().forEach(t => t.stop());
       camStream = null;
     }
   }
 
-  document.getElementById('chooseImageTrigger').addEventListener('click', () => {
-    if (!navigator.onLine) return;
-    playCuteTap(false);
-    startStylishCamera();
-  });
-  document.getElementById('openCameraDirectBtn').addEventListener('click', () => { playCuteTap(false); startStylishCamera(); });
-  document.getElementById('homeOpenCam').addEventListener('click', () => { playCuteTap(false); goPage('studio'); startStylishCamera(); });
-
-  document.getElementById('openGalleryDirectBtn').addEventListener('click', () => { playCuteTap(false); photoInput.click(); });
-  document.getElementById('camPickGalleryBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    stopCameraStream();
-    camModal.classList.remove('open');
-    photoInput.click();
-  });
-
-  document.getElementById('closeCamBtn').addEventListener('click', () => {
-    playCuteTap(false);
-    stopCameraStream();
-    camModal.classList.remove('open');
-  });
+  document.getElementById('openCameraDirectBtn').addEventListener('click', () => { playCuteTap(false); startCameraView(); });
+  document.getElementById('homeOpenCam').addEventListener('click', () => { playCuteTap(false); goPage('studio'); startCameraView(); });
+  document.getElementById('closeCamBtn').addEventListener('click', () => { playCuteTap(false); stopCameraView(); camModal.classList.remove('open'); });
+  document.getElementById('camPickGalleryBtn').addEventListener('click', () => { playCuteTap(false); stopCameraView(); camModal.classList.remove('open'); photoInput.click(); });
 
   document.getElementById('flipCamBtn').addEventListener('click', async () => {
     playCuteTap(false);
     facingMode = facingMode === 'user' ? 'environment' : 'user';
-    await startStylishCamera();
+    await startCameraView();
   });
 
   document.getElementById('snapPhotoBtn').addEventListener('click', () => {
     playCuteTap(true);
     if (!camVideo.videoWidth) return;
-    const snapCan = document.createElement('canvas');
-    snapCan.width = camVideo.videoWidth;
-    snapCan.height = camVideo.videoHeight;
-    const sctx = snapCan.getContext('2d');
-    if (facingMode === 'user') {
-      sctx.translate(snapCan.width, 0);
-      sctx.scale(-1, 1);
-    }
+    const c = document.createElement('canvas');
+    c.width = camVideo.videoWidth;
+    c.height = camVideo.videoHeight;
+    const sctx = c.getContext('2d');
+    // Upright non-inverted capture
     sctx.drawImage(camVideo, 0, 0);
     const im = new Image();
     im.onload = () => {
       loadedPhoto = im;
-      document.getElementById('fileNameInfo').textContent = facingMode === 'user' ? 'Selfie Captured ✓' : 'Camera Photo ✓';
+      document.getElementById('fileNameInfo').textContent = facingMode === 'user' ? 'Selfie Ready ✓' : 'Photo Ready ✓';
     };
-    im.src = snapCan.toDataURL('image/png');
-    stopCameraStream();
+    im.src = c.toDataURL('image/png');
+    stopCameraView();
     camModal.classList.remove('open');
   });
 
-  photoInput.addEventListener('change', e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    document.getElementById('fileNameInfo').textContent = file.name;
-    const reader = new FileReader();
-    reader.onload = ev => {
-      const im = new Image();
-      im.onload = () => { loadedPhoto = im; };
-      im.src = ev.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-
-  // 4 Short Modes (Pro Sketch, Hand Sketch, Ink Art, Pastel) - ONLY generates when Generate Sketch is pressed
+  // 4 Sketch Modes (only generates when Generate Sketch button is tapped)
   let currentMode = 'pro_sketch';
-  let loadedPhoto = null;
   let sketchGenerated = false;
   let showBefore = false;
   let baseSketchDataUrl = '';
 
   const outCanvas = document.getElementById('outCanvas');
   const octx = outCanvas.getContext('2d', { willReadFrequently: true });
+  const genClipModal = document.getElementById('genClipModal');
 
   function selectModeOnly(m) {
     currentMode = m;
-    document.querySelectorAll('#modesGrid .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
-    const activeBtn = document.querySelector(`#modesGrid .btn[data-mode="${m}"]`);
+    document.querySelectorAll('#modesFolder .btn').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+    const activeBtn = document.querySelector(`#modesFolder .btn[data-mode="${m}"]`);
     if (activeBtn) document.getElementById('activeModeTag').textContent = activeBtn.textContent.replace(/^[^\s]+\s/, '');
   }
 
-  document.querySelectorAll('#modesGrid .btn').forEach(btn => {
+  document.querySelectorAll('#modesFolder .btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (!navigator.onLine) return;
       playCuteTap(false);
@@ -1277,7 +1305,7 @@
     });
   });
 
-  function buildSketchCanvas(origFlag) {
+  function renderSketchNow(origFlag) {
     if (!loadedPhoto) return;
     const maxPx = 640;
     let w = loadedPhoto.width, h = loadedPhoto.height;
@@ -1323,26 +1351,26 @@
                  + lum[(y - 1) * w + (x + 1)] + 2 * lum[y * w + (x + 1)] + lum[(y + 1) * w + (x + 1)];
         const gy = -lum[(y - 1) * w + (x - 1)] - 2 * lum[(y - 1) * w + x] - lum[(y - 1) * w + (x + 1)]
                  + lum[(y + 1) * w + (x - 1)] + 2 * lum[(y + 1) * w + x] + lum[(y + 1) * w + (x + 1)];
-        const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
+        const edge = Math.min(255, Math.hypot(gx, gy) * 1.1);
         const p = idx * 4;
 
         if (currentMode === 'pro_sketch') {
-          // Clean, bright, realistic portrait pencil shading (not dark/ghostly)
-          const softTone = lum[idx] < 190 ? (190 - lum[idx]) * 0.26 : 0;
-          const fineStroke = ((x + y) % 6 === 0 && lum[idx] < 130) ? 14 : 0;
-          const v = Math.max(12, Math.min(255, 255 - edge * 0.92 - softTone - fineStroke));
+          // Fine hand-drawn pencil sketch with smooth shading & hair/cloth detail
+          const shade = lum[idx] < 195 ? (195 - lum[idx]) * 0.24 : 0;
+          const stroke = ((x + y) % 5 === 0 && lum[idx] < 135) ? 12 : 0;
+          const v = Math.max(16, Math.min(255, 255 - edge * 0.88 - shade - stroke));
           out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'hand_sketch') {
-          const v = Math.max(20, Math.min(255, 255 - edge * 0.78 - (lum[idx] < 150 ? 18 : 0)));
+          const v = Math.max(24, Math.min(255, 255 - edge * 0.72 - (lum[idx] < 145 ? 14 : 0)));
           out[p] = v; out[p + 1] = v; out[p + 2] = v; out[p + 3] = 255;
         } else if (currentMode === 'ink_art') {
-          const ink = (edge > 78 || lum[idx] < 58) ? 16 : 255;
+          const ink = (edge > 76 || lum[idx] < 56) ? 14 : 255;
           out[p] = ink; out[p + 1] = ink; out[p + 2] = ink; out[p + 3] = 255;
         } else {
           // pastel
-          out[p] = Math.min(255, d[p] * 0.58 + 105);
-          out[p + 1] = Math.min(255, d[p + 1] * 0.58 + 100);
-          out[p + 2] = Math.min(255, d[p + 2] * 0.58 + 110);
+          out[p] = Math.min(255, d[p] * 0.56 + 108);
+          out[p + 1] = Math.min(255, d[p + 1] * 0.56 + 102);
+          out[p + 2] = Math.min(255, d[p + 2] * 0.56 + 112);
           out[p + 3] = 255;
         }
       }
@@ -1359,7 +1387,7 @@
     }
     if (document.getElementById('hSwVignette').classList.contains('on')) {
       const vg = octx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.75);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,23,42,0.28)');
+      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(15,23,42,0.25)');
       octx.fillStyle = vg; octx.fillRect(0, 0, w, h);
     }
     if (document.getElementById('hSwGlow').classList.contains('on')) {
@@ -1374,31 +1402,47 @@
 
   document.getElementById('generateSketchBtn').addEventListener('click', () => {
     if (!navigator.onLine) return;
-    playCuteTap(false);
+    playCuteTap(true);
     if (!loadedPhoto) {
-      startStylishCamera();
+      photoInput.click();
       return;
     }
-    showBefore = false;
-    buildSketchCanvas(false);
-    sketchGenerated = true;
-    document.getElementById('resultArea').style.display = 'block';
+    genClipModal.classList.add('open');
+    setTimeout(() => {
+      showBefore = false;
+      renderSketchNow(false);
+      sketchGenerated = true;
+      document.getElementById('resultArea').style.display = 'block';
+      genClipModal.classList.remove('open');
+    }, 650);
   });
 
   document.getElementById('toggleOrigBtn').addEventListener('click', () => {
     if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
     showBefore = !showBefore;
-    buildSketchCanvas(showBefore);
+    renderSketchNow(showBefore);
   });
 
-  document.getElementById('saveImgBtn').addEventListener('click', () => {
+  function downloadSketchPng() {
     if (!navigator.onLine || !sketchGenerated) return;
     playCuteTap(false);
     const a = document.createElement('a');
     a.download = `Ayunshi-${currentMode}.png`;
-    a.href = outCanvas.toDataURL('image/png');
+    a.href = baseSketchDataUrl || outCanvas.toDataURL('image/png');
     a.click();
+  }
+  document.getElementById('saveImgBtn').addEventListener('click', downloadSketchPng);
+  document.getElementById('fsSaveBtn').addEventListener('click', downloadSketchPng);
+
+  document.getElementById('stClearBtn').addEventListener('click', () => {
+    if (!navigator.onLine) return;
+    playCuteTap(false);
+    sketchGenerated = false;
+    loadedPhoto = null;
+    photoInput.value = '';
+    document.getElementById('fileNameInfo').textContent = 'Tap to choose photo from gallery';
+    document.getElementById('resultArea').style.display = 'none';
   });
 
   // Full-Screen Sketch Zoom Viewer + Bottom Album Adjust Controls
@@ -1460,7 +1504,6 @@
     fsViewer.classList.remove('open');
   });
 
-  // Double-tap & 2-finger pinch zoom inside full-screen viewer
   let lastFsTap = 0;
   fsStageWrap.addEventListener('touchend', e => {
     if (e.touches.length === 0) {
