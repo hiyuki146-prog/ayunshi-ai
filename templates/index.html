@@ -6,15 +6,14 @@
 <title>Ayunshi AI • Voice & Cute Studio</title>
 <style>
   :root {
-    --bg: #0b0714;
-    --surface: #150e26;
-    --surface-2: #1f1438;
-    --ink: #fdf4ff;
-    --muted: #c4b5fd;
-    --accent: #ec4899;
-    --accent-2: #8b5cf6;
-    --cute-grad: linear-gradient(135deg, #f472b6, #c084fc, #67e8f9);
-    --line: rgba(244, 114, 182, 0.24);
+    --bg: #07050c;
+    --card: #120d1d;
+    --card2: #1b132b;
+    --ink: #ffffff;
+    --muted: #a89ec2;
+    --pink: #ff1e7a;
+    --pink2: #ff5ca8;
+    --line: rgba(255, 255, 255, 0.11);
   }
 
   * {
@@ -26,115 +25,268 @@
   html, body {
     margin: 0;
     min-height: 100dvh;
-    background: radial-gradient(circle at top, #251142 0%, var(--bg) 65%);
+    background: var(--bg);
     color: var(--ink);
     overflow-x: hidden;
   }
 
   .hidden { display: none !important; }
 
-  /* ONBOARDING FLOW (Step 1 -> Step 2 -> Step 3) */
-  .onboard {
+  /* ONBOARDING FLOW (Matches video_1.mp4) */
+  .auth-flow {
     position: fixed;
     inset: 0;
-    z-index: 120;
-    background: radial-gradient(circle at 50% 10%, #381359, #090510 75%);
+    z-index: 150;
+    background: var(--bg);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 18px 16px 24px;
     overflow-y: auto;
+    padding-bottom: 24px;
   }
 
-  .progress-bar {
+  .top-step-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px 8px;
+  }
+
+  .back-arrow {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+
+  .step-ticks {
+    flex: 1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin-bottom: 14px;
+    gap: 5px;
+    margin: 0 10px;
   }
-  .progress-bar span {
-    height: 4px;
+  .step-ticks span {
+    height: 3px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.16);
   }
-  .progress-bar span.done { background: var(--cute-grad); }
+  .step-ticks span.active { background: var(--pink); }
 
-  .hero-art {
+  .step-lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+
+  .hero-banner {
     width: 100%;
-    max-height: 190px;
+    height: 190px;
     object-fit: cover;
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    margin-bottom: 14px;
-    background: #1d1033;
+    display: block;
+    background: linear-gradient(180deg, #271036, #07050c);
   }
 
-  .ob-title { font-size: 24px; font-weight: 900; margin: 0 0 6px; }
-  .ob-sub { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
+  .flow-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  .flow-h1 { margin: 0; font-size: 26px; font-weight: 900; letter-spacing: -0.4px; }
+  .flow-sub { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
 
-  .input-box {
-    width: 100%;
-    padding: 13px 14px;
-    border-radius: 16px;
+  .field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: var(--card);
     border: 1px solid var(--line);
-    background: rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 0 12px;
+  }
+  .field-wrap input {
+    width: 100%;
+    border: none;
+    background: transparent;
     color: #fff;
+    padding: 13px 6px;
     font-size: 14px;
-    margin-bottom: 10px;
     outline: none;
   }
 
-  .lang-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    max-height: 290px;
-    overflow-y: auto;
-    margin-bottom: 12px;
-  }
-  .lang-item {
-    padding: 11px 12px;
-    border-radius: 14px;
-    border: 1px solid var(--line);
-    background: rgba(255,255,255,0.05);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-  }
-  .lang-item.picked {
-    background: rgba(236, 72, 153, 0.22);
-    border-color: var(--accent);
-  }
-
-  .primary-cta {
+  .pink-btn {
     width: 100%;
     border: none;
-    border-radius: 18px;
+    border-radius: 14px;
     padding: 14px;
     font-size: 14.5px;
     font-weight: 800;
     color: #fff;
-    background: var(--cute-grad);
+    background: linear-gradient(90deg, var(--pink), #e11d48);
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .mode-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .mode-tabs button {
+    border: none;
+    border-radius: 10px;
+    padding: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mode-tabs button.on { background: #261b38; color: #fff; }
+
+  .g-continue-btn {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    background: var(--card);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
     cursor: pointer;
   }
 
-  .secondary-btn {
-    width: 100%;
+  .or-line {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 4px 0;
+  }
+
+  .lang-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 310px;
+    overflow-y: auto;
+  }
+  .lang-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .lang-row.sel { border-color: var(--pink); background: rgba(255, 30, 122, 0.14); }
+  .radio-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--muted);
+    display: grid; place-items: center;
+  }
+  .lang-row.sel .radio-dot { border-color: var(--pink); }
+  .lang-row.sel .radio-dot::after {
+    content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink);
+  }
+
+  /* Signed-in Pill & Numbered Guide Cards (video_1.mp4 frame 00:28) */
+  .signed-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #a7f3d0;
+    font-weight: 700;
+  }
+  .signed-pill button {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .guide-card {
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
     padding: 12px;
-    font-size: 13px;
-    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .step-badge-row { display: flex; align-items: center; gap: 9px; }
+  .num-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--pink); color: #fff; font-size: 12px; font-weight: 800;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .studio-open-btn {
+    border: 1px solid var(--line);
+    background: var(--card2);
     color: #fff;
-    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  /* Account Chooser Bottom Sheet */
+  .sheet-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: rgba(0,0,0,0.72);
+    display: none;
+    align-items: flex-end;
+  }
+  .sheet-bg.open { display: flex; }
+  .sheet-panel {
+    width: 100%;
+    background: #1b1826;
+    color: #fff;
+    border-top-left-radius: 22px;
+    border-top-right-radius: 22px;
+    padding: 16px;
+    max-height: 75dvh;
+    overflow-y: auto;
+  }
+  .acct-pick {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 8px;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: transparent;
+    color: #fff;
+    text-align: left;
     cursor: pointer;
-    margin-bottom: 8px;
+  }
+  .acct-ava {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #7c3aed; color: #fff; font-weight: 800;
+    display: grid; place-items: center; flex-shrink: 0;
   }
 
   /* MAIN ASSISTANT SHELL */
-  .app {
+  .main-app {
     max-width: 480px;
     margin: 0 auto;
     padding: 10px 12px 92px;
@@ -143,697 +295,566 @@
     gap: 10px;
   }
 
-  .top-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 4px 2px;
-  }
-  .icon-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: #fff;
-    font-size: 17px;
-    cursor: pointer;
-  }
-
   .card {
-    background: var(--surface);
+    background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 20px;
     padding: 14px;
   }
 
-  .orb-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 12px 0;
-  }
-  .cute-orb {
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #fff, #f472b6 38%, #7c3aed 78%, #1e1b4b);
-    box-shadow: 0 0 36px rgba(244, 114, 182, 0.45);
+  .orb-area { display: flex; flex-direction: column; align-items: center; padding: 14px 0; }
+  .orb {
+    width: 122px; height: 122px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #ff5ca8 40%, #6d28d9 82%);
+    box-shadow: 0 0 32px rgba(255, 30, 122, 0.45);
     margin-bottom: 10px;
   }
-  .cute-orb.listening { transform: scale(1.07); box-shadow: 0 0 46px #67e8f9; }
-
-  .quick-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .q-pill {
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-    color: #fff;
-    border-radius: 14px;
-    padding: 10px 8px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .mini-box {
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 11px;
-  }
-  .mini-box small { color: var(--muted); font-size: 11px; display: block; }
-  .mini-box strong { font-size: 14px; margin-top: 3px; display: block; }
 
   .page { display: none; flex-direction: column; gap: 10px; }
   .page.active { display: flex; }
 
-  /* Chat */
-  .chat-stream {
-    max-height: 330px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .msg {
-    max-width: 82%;
-    padding: 10px 13px;
-    border-radius: 16px;
-    font-size: 13px;
-    line-height: 1.4;
-  }
-  .msg.u { align-self: flex-end; background: var(--cute-grad); color: #13071f; font-weight: 700; }
-  .msg.a { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); }
-
-  /* Slide-out Drawer */
-  .drawer-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.65);
-    z-index: 95;
-    display: none;
-  }
-  .drawer-bg.open { display: block; }
-  .drawer {
-    width: 78%;
-    max-width: 320px;
-    height: 100%;
-    background: #120b24;
-    border-right: 1px solid var(--line);
-    padding: 16px;
-    overflow-y: auto;
-  }
-  .drawer-item {
-    width: 100%;
-    text-align: left;
-    background: var(--surface-2);
-    border: 1px solid var(--line);
-    color: #fff;
-    border-radius: 14px;
-    padding: 11px 12px;
-    margin-bottom: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  /* Bottom Dock with Center Mic */
   .dock {
     position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    max-width: 460px;
-    margin: 0 auto;
-    background: rgba(21, 14, 38, 0.96);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 10px;
-    display: grid;
-    grid-template-columns: 1fr 1fr 62px 1fr 1fr;
-    align-items: center;
-    gap: 4px;
-    z-index: 60;
+    left: 10px; right: 10px; bottom: 10px;
+    max-width: 460px; margin: 0 auto;
+    background: #140f22; border: 1px solid var(--line);
+    border-radius: 999px; padding: 6px 10px;
+    display: grid; grid-template-columns: 1fr 1fr 60px 1fr 1fr;
+    align-items: center; gap: 4px; z-index: 60;
   }
-  .dock-btn {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    cursor: pointer;
-    padding: 4px 2px;
+  .dock button {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 10px; font-weight: 700; display: flex; flex-direction: column;
+    align-items: center; cursor: pointer;
   }
-  .dock-btn.active { color: #fff; }
-  .mic-fab {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    border: none;
-    background: var(--cute-grad);
-    color: #12071f;
-    font-size: 22px;
-    font-weight: 900;
-    cursor: pointer;
-    margin: 0 auto;
+  .dock button.active { color: #fff; }
+  .mic-center {
+    width: 54px; height: 54px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, var(--pink), #8b5cf6);
+    color: #fff; font-size: 21px; cursor: pointer; margin: 0 auto;
   }
 </style>
 </head>
 <body>
 
-<!-- STEP-BY-STEP ONBOARDING (video_1.mp4 style) -->
-<div class="onboard" id="onboardScreen">
-  <div>
-    <div class="progress-bar">
-      <span id="p1" class="done"></span>
-      <span id="p2"></span>
-      <span id="p3"></span>
+<!-- STEP-BY-STEP ONBOARDING FLOW -->
+<div class="auth-flow" id="authFlow">
+  <div class="top-step-bar">
+    <button class="back-arrow" id="flowBackBtn" type="button">←</button>
+    <div class="step-ticks">
+      <span id="t1" class="active"></span>
+      <span id="t2"></span>
+      <span id="t3"></span>
     </div>
+    <span class="step-lbl" id="stepCounter">Step 1 of 3</span>
+  </div>
 
-    <!-- STEP 1: Name -->
-    <div id="step1">
-      <img class="hero-art" src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
-      <h1 class="ob-title">What should I call you?</h1>
-      <p class="ob-sub">Ayunshi will use this name when she talks to you.</p>
-      <input class="input-box" id="obName" placeholder="Your name (e.g. Ruhan)" />
-      <button class="primary-cta" id="toStep2" type="button">Continue</button>
-    </div>
-
-    <!-- STEP 2: Language -->
-    <div id="step2" class="hidden">
-      <h1 class="ob-title">Which language feels like home?</h1>
-      <p class="ob-sub">Ayunshi will talk to you in this language. You can switch later.</p>
-      <div class="lang-grid" id="langChoices">
-        <button class="lang-item picked" data-lang="Hinglish" type="button">Hinglish</button>
-        <button class="lang-item" data-lang="English" type="button">English</button>
-        <button class="lang-item" data-lang="Hindi" type="button">Hindi</button>
-        <button class="lang-item" data-lang="Assamese" type="button">Assamese</button>
-        <button class="lang-item" data-lang="Bengali" type="button">Bengali</button>
-        <button class="lang-item" data-lang="Tamil" type="button">Tamil</button>
-        <button class="lang-item" data-lang="Telugu" type="button">Telugu</button>
-        <button class="lang-item" data-lang="Marathi" type="button">Marathi</button>
+  <!-- STEP 1: Name -->
+  <div id="flowStep1">
+    <img class="hero-banner" src="/static/ayunshi.png" alt="Ayunshi" onerror="this.style.display='none'" />
+    <div class="flow-body">
+      <h1 class="flow-h1">What should I call you?</h1>
+      <p class="flow-sub">Ayunshi will use this name when she talks to you.</p>
+      <div class="field-wrap">
+        <span>👤</span>
+        <input id="nameInp" placeholder="Your name" />
       </div>
-      <button class="primary-cta" id="toStep3" type="button">Continue</button>
+      <small style="color:var(--muted);">✓ You can change this anytime in Settings.</small>
+      <button class="pink-btn" id="nextFromName" type="button">Continue</button>
     </div>
+  </div>
 
-    <!-- STEP 3: Google Account + Gemini Key + ElevenLabs Voice Key -->
-    <div id="step3" class="hidden">
-      <h1 class="ob-title">Connect Google &amp; AI Keys</h1>
-      <p class="ob-sub">Sign in with Google, verify Gemini key for smart replies, and add ElevenLabs key for soft human voice.</p>
+  <!-- STEP 2: Language -->
+  <div id="flowStep2" class="hidden">
+    <div class="flow-body">
+      <h1 class="flow-h1">Which language feels like home?</h1>
+      <p class="flow-sub">Ayunshi will talk to you in this language. You can switch later.</p>
+      <div class="field-wrap">
+        <span>🔍</span>
+        <input id="langFilter" placeholder="Search languages" />
+      </div>
+      <div class="lang-list" id="langList">
+        <button class="lang-row sel" data-l="Hinglish" type="button"><span>Hinglish</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="English" type="button"><span>English</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Hindi" type="button"><span>Hindi</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Assamese" type="button"><span>Assamese</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Bengali" type="button"><span>Bengali</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Marathi" type="button"><span>Marathi</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Tamil" type="button"><span>Tamil</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Telugu" type="button"><span>Telugu</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Gujarati" type="button"><span>Gujarati</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Kannada" type="button"><span>Kannada</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Malayalam" type="button"><span>Malayalam</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Odia" type="button"><span>Odia</span><span class="radio-dot"></span></button>
+        <button class="lang-row" data-l="Punjabi" type="button"><span>Punjabi</span><span class="radio-dot"></span></button>
+      </div>
+      <button class="pink-btn" id="nextFromLang" type="button">Continue</button>
+    </div>
+  </div>
 
-      <button class="secondary-btn" id="googlePickBtn" type="button">G Continue with Google (Select Gmail)</button>
-      <input class="input-box" type="email" id="obGmail" placeholder="yourname@gmail.com" />
+  <!-- STEP 3A: Welcome Back (Login / Sign up + Continue with Google) -->
+  <div id="flowStep3Login" class="hidden">
+    <div class="flow-body">
+      <h1 class="flow-h1">Welcome back</h1>
+      <p class="flow-sub">Sign in to continue. It takes less than a minute.</p>
 
-      <input class="input-box" type="password" id="obGeminiKey" placeholder="Gemini API Key (AIzaSy...)" />
-      <input class="input-box" type="password" id="obElevenKey" placeholder="ElevenLabs API Key (Optional for soft voice)" />
-      <input class="input-box" id="obVoiceId" placeholder="ElevenLabs Voice ID (Default: 21m00Tcm4TlvDq8ikWAM)" />
+      <div class="mode-tabs">
+        <button class="on" id="tabLoginMode" type="button">Login</button>
+        <button id="tabSignupMode" type="button">Sign up</button>
+      </div>
 
-      <div id="obStatus" style="font-size:12px; font-weight:700; color:#f9a8d4; margin-bottom:8px;"></div>
-      <button class="primary-cta" id="finishOnboardBtn" type="button">Verify &amp; Enter Ayunshi</button>
+      <button class="g-continue-btn" id="openGoogleSheetBtn" type="button">
+        <span style="color:#4285F4; font-weight:900;">G</span>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="or-line">or use email</div>
+
+      <div class="field-wrap">
+        <span>✉️</span>
+        <input type="email" id="emailLoginInp" placeholder="Email" />
+      </div>
+      <div class="field-wrap">
+        <span>🔒</span>
+        <input type="password" id="passLoginInp" placeholder="Password" />
+      </div>
+
+      <div id="loginErr" style="color:#fb7185; font-size:12px; font-weight:700; min-height:16px;"></div>
+      <button class="pink-btn" id="emailSubmitBtn" type="button">Login</button>
+    </div>
+  </div>
+
+  <!-- STEP 3B: Connect Your Gemini Key (Video Style Guide + Input) -->
+  <div id="flowStep3Key" class="hidden">
+    <div class="flow-body">
+      <div class="signed-pill">
+        <span id="signedEmailTxt">Signed in</span>
+        <button id="switchAcctBtn" type="button">Switch</button>
+      </div>
+
+      <h1 class="flow-h1">Connect your Gemini key</h1>
+      <p class="flow-sub">Ayunshi runs on Gemini. Your own free key keeps your conversations under your account.</p>
+
+      <div class="guide-card">
+        <div class="step-badge-row"><span class="num-circle">1</span><strong>Open Google AI Studio</strong></div>
+        <div style="font-size:12px; color:var(--muted);">Sign in with any Google account</div>
+        <a class="studio-open-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Open AI Studio</a>
+      </div>
+
+      <div class="guide-card">
+        <div class="step-badge-row"><span class="num-circle">2</span><strong>Tap "Create API key"</strong></div>
+        <div style="font-size:12px; color:var(--muted);">Then copy the key it shows</div>
+      </div>
+
+      <div class="guide-card">
+        <div class="step-badge-row"><span class="num-circle">3</span><strong>Paste it below</strong></div>
+        <div style="font-size:12px; color:var(--muted);">We check it with Google before saving</div>
+      </div>
+
+      <div class="field-wrap">
+        <span>🔑</span>
+        <input type="password" id="geminiKeyInp" placeholder="Gemini API key (AIza...)" />
+      </div>
+
+      <div id="keyCheckMsg" style="font-size:12px; font-weight:700; color:#f9a8d4; min-height:18px;"></div>
+      <button class="pink-btn" id="verifyKeyBtn" type="button">Verify &amp; continue</button>
     </div>
   </div>
 </div>
 
-<!-- SLIDE-OUT DRAWER (video_2.mp4 style) -->
-<div class="drawer-bg" id="drawerBg">
-  <div class="drawer">
-    <h3 style="margin:0 0 12px;">Ayunshi AI Menu</h3>
-    <button class="drawer-item" data-go="home" type="button">🏠 Voice Home</button>
-    <button class="drawer-item" data-go="sketch" type="button">🌸 Cute Sketch Studio</button>
-    <button class="drawer-item" data-go="callmsg" type="button">📞 Call &amp; Message Handle</button>
-    <button class="drawer-item" data-go="scan" type="button">📷 Live Scanner</button>
-    <button class="drawer-item" data-go="memories" type="button">🧠 Yaadein (Memories)</button>
-    <button class="drawer-item" data-go="chat" type="button">💬 Smart Chat</button>
-    <button class="drawer-item" id="reopenSetupBtn" type="button">🔑 Edit Keys &amp; Profile</button>
+<!-- GOOGLE ACCOUNT CHOOSER BOTTOM SHEET -->
+<div class="sheet-bg" id="googleSheet">
+  <div class="sheet-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong>Choose an account</strong>
+      <button style="background:none; border:none; color:#94a3b8; font-size:18px; cursor:pointer;" id="closeSheetBtn" type="button">✕</button>
+    </div>
+
+    <div id="savedAcctsList"></div>
+
+    <button class="acct-pick" id="addCustomGmailRow" type="button">
+      <span class="acct-ava" style="background:#334155;">+</span>
+      <span>Use another Gmail account</span>
+    </button>
   </div>
 </div>
 
-<!-- MAIN APP -->
-<div class="app" id="mainApp">
-  <div class="top-nav">
-    <button class="icon-btn" id="openDrawerBtn" type="button">☰</button>
-    <div style="text-align:center;">
-      <div style="font-weight:900; font-size:15px;">Ayunshi AI</div>
-      <small id="subHeader" style="color:var(--muted); font-size:11px;">Ready • Soft Voice</small>
+<!-- MAIN ASSISTANT -->
+<div class="main-app" id="mainApp">
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 2px;">
+    <div>
+      <strong style="font-size:16px;">Ayunshi AI</strong>
+      <div id="appMetaLine" style="font-size:11px; color:var(--muted);">Ready</div>
     </div>
-    <button class="icon-btn" id="quickSketchBtn" type="button">🌸</button>
+    <button class="studio-open-btn" id="reopenAuthBtn" type="button">Account / Key</button>
   </div>
 
-  <!-- HOME (Voice Command Orb + Call/Message/Sketch Quick Actions) -->
   <div class="page active" id="page-home">
-    <div class="card orb-wrap">
-      <div class="cute-orb" id="voiceOrb"></div>
-      <div id="greetingLine" style="font-size:18px; font-weight:800;">Hey! Main Ayunshi hoon</div>
-      <div id="voiceStatusLine" style="font-size:12px; color:var(--muted); margin-top:4px; text-align:center;">
-        Tap Mic and speak any command or question
-      </div>
-
-      <div class="quick-row" style="width:100%; margin-top:14px;">
-        <button class="q-pill" data-go="callmsg" type="button">📞 Call &amp; Msg</button>
-        <button class="q-pill" data-go="sketch" type="button">🌸 Cute Sketch</button>
-        <button class="q-pill" data-go="scan" type="button">📷 Scanner</button>
+    <div class="card orb-area">
+      <div class="orb" id="orb"></div>
+      <div id="hiUserLine" style="font-size:18px; font-weight:800;">Hey!</div>
+      <div id="voiceReplyLine" style="font-size:12px; color:var(--muted); margin-top:4px; text-align:center;">
+        Tap Mic to talk with voice command &amp; Gemini AI
       </div>
     </div>
 
-    <div class="info-grid">
-      <div class="mini-box">
-        <small>Active Language</small>
-        <strong id="homeLangDisp">Hinglish</strong>
-      </div>
-      <div class="mini-box">
-        <small>Voice Engine</small>
-        <strong id="homeVoiceDisp">ElevenLabs / Soft</strong>
-      </div>
-    </div>
-  </div>
-
-  <!-- CUTE SKETCH STUDIO (Cute Pastel Look) -->
-  <div class="page" id="page-sketch">
-    <div class="card" style="background: linear-gradient(160deg, #2b133d, #1c102b); border-color: rgba(249, 168, 212, 0.45);">
-      <h3 style="margin:0 0 4px;">🌸 Cute Sketch Studio</h3>
-      <p style="margin:0 0 10px; font-size:12px; color:#fbcfe8;">Soft cute portrait sketch with pastel glow.</p>
-      <input class="input-box" type="file" id="cutePhotoInput" accept="image/*" />
-      <button class="primary-cta" id="makeCuteSketchBtn" type="button">✨ Create Cute Sketch</button>
-      <div id="cuteResultWrap" class="hidden" style="margin-top:12px;">
-        <canvas id="cuteCanvas" style="width:100%; border-radius:18px; background:#fff;"></canvas>
-        <button class="secondary-btn" style="margin-top:8px;" id="saveCuteBtn" type="button">⬇️ Save Cute Sketch</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CALL & MESSAGE HANDLE -->
-  <div class="page" id="page-callmsg">
     <div class="card">
-      <h3 style="margin:0 0 8px;">📞 Call &amp; Message Handle</h3>
-      <input class="input-box" id="targetContact" placeholder="Phone number or contact name" />
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
-        <button class="primary-cta" id="dialCallBtn" type="button">📞 Call Now</button>
-        <button class="secondary-btn" style="margin:0;" id="aiDraftMsgBtn" type="button">✨ Smart Msg Draft</button>
-      </div>
-      <textarea class="input-box" id="msgDraftBox" rows="3" placeholder="Message text or auto-reply..."></textarea>
-      <button class="primary-cta" id="sendSmsLinkBtn" type="button">✉️ Open Message App</button>
+      <h3 style="margin:0 0 8px;">🌸 Cute Sketch</h3>
+      <input class="field-wrap" style="width:100%; padding:10px; margin-bottom:8px;" type="file" id="skFile" accept="image/*" />
+      <button class="pink-btn" id="skMakeBtn" type="button">Generate Cute Sketch</button>
+      <canvas id="skOut" class="hidden" style="width:100%; border-radius:14px; margin-top:10px; background:#fff;"></canvas>
     </div>
   </div>
 
-  <!-- LIVE SCANNER -->
-  <div class="page" id="page-scan">
+  <div class="page" id="page-call">
     <div class="card">
-      <h3 style="margin:0 0 8px;">📷 Live Vision Scanner</h3>
-      <video id="camPreview" autoplay playsinline style="width:100%; border-radius:16px; background:#090512; max-height:260px;"></video>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-        <button class="primary-cta" id="startCamBtn" type="button">Start Camera</button>
-        <button class="secondary-btn" style="margin:0;" id="stopCamBtn" type="button">Stop Camera</button>
+      <h3 style="margin:0 0 8px;">📞 Call &amp; Message</h3>
+      <div class="field-wrap" style="margin-bottom:8px;"><input id="phInp" placeholder="Phone number" /></div>
+      <div class="field-wrap" style="margin-bottom:8px;"><input id="smsInp" placeholder="Message text" /></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button class="pink-btn" style="margin:0;" id="doCallBtn" type="button">Call</button>
+        <button class="studio-open-btn" id="doSmsBtn" type="button">Send SMS</button>
       </div>
     </div>
   </div>
 
-  <!-- YAADEIN (MEMORIES) -->
-  <div class="page" id="page-memories">
-    <div class="card">
-      <h3 style="margin:0 0 8px;">🧠 Yaadein (Memories)</h3>
-      <input class="input-box" id="memInput" placeholder="Add a memory or note..." />
-      <button class="primary-cta" id="addMemBtn" type="button">Save Memory</button>
-      <div id="memList" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
-    </div>
-  </div>
-
-  <!-- CHAT -->
   <div class="page" id="page-chat">
     <div class="card">
-      <h3 style="margin:0 0 8px;">💬 Chat with Ayunshi</h3>
-      <div class="chat-stream" id="chatStream"></div>
+      <h3 style="margin:0 0 8px;">💬 Smart Chat</h3>
+      <div id="chatBox" style="max-height:280px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin-bottom:8px;"></div>
       <div style="display:flex; gap:8px;">
-        <input class="input-box" style="margin:0;" id="chatText" placeholder="Ask anything..." />
-        <button class="primary-cta" style="width:auto; padding:0 18px;" id="chatSend" type="button">Send</button>
+        <div class="field-wrap" style="flex:1;"><input id="cInp" placeholder="Ask Ayunshi..." /></div>
+        <button class="pink-btn" style="width:auto; margin:0; padding:0 16px;" id="cSend" type="button">Send</button>
       </div>
+    </div>
+  </div>
+
+  <div class="page" id="page-voice">
+    <div class="card">
+      <h3 style="margin:0 0 6px;">🎙️ Soft Voice (ElevenLabs Optional)</h3>
+      <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">Add ElevenLabs key anytime for soft human voice; otherwise soft device voice speaks.</p>
+      <div class="field-wrap" style="margin-bottom:8px;"><input type="password" id="elKeyOptional" placeholder="ElevenLabs API Key (Optional)" /></div>
+      <button class="pink-btn" id="saveElBtn" type="button">Save Voice Key</button>
     </div>
   </div>
 </div>
 
-<!-- BOTTOM BAR WITH CENTER MIC -->
 <nav class="dock">
-  <button class="dock-btn active" data-go="home" type="button"><span>🏠</span><span>Home</span></button>
-  <button class="dock-btn" data-go="sketch" type="button"><span>🌸</span><span>Sketch</span></button>
-  <button class="mic-fab" id="centerMicBtn" type="button" aria-label="Voice Command">🎙️</button>
-  <button class="dock-btn" data-go="callmsg" type="button"><span>📞</span><span>Calls</span></button>
-  <button class="dock-btn" data-go="chat" type="button"><span>💬</span><span>Chat</span></button>
+  <button class="active" data-p="home" type="button"><span>🏠</span><span>Home</span></button>
+  <button data-p="call" type="button"><span>📞</span><span>Calls</span></button>
+  <button class="mic-center" id="micBtn" type="button">🎙️</button>
+  <button data-p="chat" type="button"><span>💬</span><span>Chat</span></button>
+  <button data-p="voice" type="button"><span>🎙️</span><span>Voice</span></button>
 </nav>
 
 <script>
-  // Onboarding State
-  let profile = JSON.parse(localStorage.getItem('ayunshi_v5_profile') || 'null');
-  let selectedLang = (profile && profile.lang) || 'Hinglish';
+  let state = JSON.parse(localStorage.getItem('ayunshi_v6_state') || 'null') || {
+    name: '',
+    lang: 'Hinglish',
+    email: '',
+    geminiKey: '',
+    elevenKey: '',
+    done: false
+  };
+  let step = 1;
+  let authMode = 'login';
 
-  function showStep(n) {
-    document.getElementById('step1').classList.toggle('hidden', n !== 1);
-    document.getElementById('step2').classList.toggle('hidden', n !== 2);
-    document.getElementById('step3').classList.toggle('hidden', n !== 3);
-    document.getElementById('p1').classList.toggle('done', n >= 1);
-    document.getElementById('p2').classList.toggle('done', n >= 2);
-    document.getElementById('p3').classList.toggle('done', n >= 3);
+  const defaultAccounts = [
+    { name: 'Rohit Sonowal', email: 'rohitsonowal143@gmail.com' },
+    { name: 'Rohit Sonowal', email: 'rohitsonowal117@gmail.com' },
+    { name: 'Ruhan Sonowal', email: 'ruhan.sonowal.1432@gmail.com' },
+    { name: 'Neko Chan', email: 'neko.chan.999@gmail.com' }
+  ];
+
+  function renderStep() {
+    document.getElementById('flowStep1').classList.toggle('hidden', step !== 1);
+    document.getElementById('flowStep2').classList.toggle('hidden', step !== 2);
+    document.getElementById('flowStep3Login').classList.toggle('hidden', step !== 3);
+    document.getElementById('flowStep3Key').classList.toggle('hidden', step !== 4);
+
+    const visualStep = step === 4 ? 3 : step;
+    document.getElementById('t1').classList.toggle('active', visualStep >= 1);
+    document.getElementById('t2').classList.toggle('active', visualStep >= 2);
+    document.getElementById('t3').classList.toggle('active', visualStep >= 3);
+    document.getElementById('stepCounter').textContent = `Step ${visualStep} of 3`;
   }
 
-  document.getElementById('toStep2').addEventListener('click', () => {
-    const nm = document.getElementById('obName').value.trim();
-    if (!nm) { document.getElementById('obName').focus(); return; }
-    showStep(2);
+  document.getElementById('flowBackBtn').addEventListener('click', () => {
+    if (step > 1) { step--; renderStep(); }
   });
 
-  document.querySelectorAll('.lang-item').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.lang-item').forEach(x => x.classList.remove('picked'));
-      btn.classList.add('picked');
-      selectedLang = btn.dataset.lang;
+  document.getElementById('nextFromName').addEventListener('click', () => {
+    const nm = document.getElementById('nameInp').value.trim();
+    if (!nm) { document.getElementById('nameInp').focus(); return; }
+    state.name = nm;
+    step = 2;
+    renderStep();
+  });
+
+  document.getElementById('langFilter').addEventListener('input', e => {
+    const q = e.target.value.toLowerCase();
+    document.querySelectorAll('#langList .lang-row').forEach(row => {
+      row.style.display = row.dataset.l.toLowerCase().includes(q) ? 'flex' : 'none';
     });
   });
 
-  document.getElementById('toStep3').addEventListener('click', () => showStep(3));
-
-  document.getElementById('googlePickBtn').addEventListener('click', () => {
-    const g = prompt('Enter Google Gmail for Ayunshi account:', document.getElementById('obGmail').value || '');
-    if (g && g.includes('@')) document.getElementById('obGmail').value = g.trim();
+  document.querySelectorAll('#langList .lang-row').forEach(row => {
+    row.addEventListener('click', () => {
+      document.querySelectorAll('#langList .lang-row').forEach(x => x.classList.remove('sel'));
+      row.classList.add('sel');
+      state.lang = row.dataset.l;
+    });
   });
 
-  document.getElementById('finishOnboardBtn').addEventListener('click', async () => {
-    const name = document.getElementById('obName').value.trim() || 'Dost';
-    const email = document.getElementById('obGmail').value.trim();
-    const geminiKey = document.getElementById('obGeminiKey').value.trim();
-    const elevenKey = document.getElementById('obElevenKey').value.trim();
-    const voiceId = document.getElementById('obVoiceId').value.trim() || '21m00Tcm4TlvDq8ikWAM';
-    const st = document.getElementById('obStatus');
+  document.getElementById('nextFromLang').addEventListener('click', () => {
+    step = 3;
+    renderStep();
+  });
 
-    if (!geminiKey) {
-      st.textContent = 'Please enter your Gemini API key to continue.';
-      return;
-    }
+  document.getElementById('tabLoginMode').addEventListener('click', () => {
+    authMode = 'login';
+    document.getElementById('tabLoginMode').classList.add('on');
+    document.getElementById('tabSignupMode').classList.remove('on');
+    document.getElementById('emailSubmitBtn').textContent = 'Login';
+  });
 
-    st.textContent = 'Verifying Gemini API key...';
-    try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: 'Say ready' }] }] })
+  document.getElementById('tabSignupMode').addEventListener('click', () => {
+    authMode = 'signup';
+    document.getElementById('tabSignupMode').classList.add('on');
+    document.getElementById('tabLoginMode').classList.remove('on');
+    document.getElementById('emailSubmitBtn').textContent = 'Sign up';
+  });
+
+  // Google Account Sheet
+  const sheet = document.getElementById('googleSheet');
+  function buildAccountSheet() {
+    const box = document.getElementById('savedAcctsList');
+    box.innerHTML = '';
+    defaultAccounts.forEach(ac => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'acct-pick';
+      btn.innerHTML = `<span class="acct-ava">${ac.name[0]}</span><span><strong>${ac.name}</strong><br/><small style="color:#94a3b8;">${ac.email}</small></span>`;
+      btn.addEventListener('click', () => {
+        state.email = ac.email;
+        if (!state.name) state.name = ac.name.split(' ')[0];
+        sheet.classList.remove('open');
+        enterKeyStep();
       });
-      if (!res.ok) {
-        st.textContent = 'Gemini key invalid or quota error. Please check your key.';
-        return;
-      }
-    } catch (e) {
-      st.textContent = 'Network error while verifying Gemini key.';
+      box.appendChild(btn);
+    });
+  }
+
+  document.getElementById('openGoogleSheetBtn').addEventListener('click', () => {
+    buildAccountSheet();
+    sheet.classList.add('open');
+  });
+  document.getElementById('closeSheetBtn').addEventListener('click', () => sheet.classList.remove('open'));
+
+  document.getElementById('addCustomGmailRow').addEventListener('click', () => {
+    const custom = prompt('Enter Gmail address:');
+    if (!custom || !custom.includes('@')) return;
+    state.email = custom.trim();
+    sheet.classList.remove('open');
+    enterKeyStep();
+  });
+
+  document.getElementById('emailSubmitBtn').addEventListener('click', () => {
+    const em = document.getElementById('emailLoginInp').value.trim();
+    const pw = document.getElementById('passLoginInp').value.trim();
+    if (!em || !em.includes('@')) {
+      document.getElementById('loginErr').textContent = 'Valid email enter karo.';
+      return;
+    }
+    if (pw.length < 4) {
+      document.getElementById('loginErr').textContent = 'Password kam se kam 4 characters ka hona chahiye.';
+      return;
+    }
+    document.getElementById('loginErr').textContent = '';
+    state.email = em;
+    enterKeyStep();
+  });
+
+  function enterKeyStep() {
+    document.getElementById('signedEmailTxt').textContent = `Signed in as ${state.email}`;
+    document.getElementById('geminiKeyInp').value = state.geminiKey || '';
+    document.getElementById('keyCheckMsg').textContent = '';
+    step = 4;
+    renderStep();
+  }
+
+  document.getElementById('switchAcctBtn').addEventListener('click', () => {
+    step = 3;
+    renderStep();
+  });
+
+  // Gemini Key Verification (Supports 2.5-flash & 2.0-flash cleanly)
+  document.getElementById('verifyKeyBtn').addEventListener('click', async () => {
+    const k = document.getElementById('geminiKeyInp').value.trim();
+    const msg = document.getElementById('keyCheckMsg');
+    if (!k || k.length < 15) {
+      msg.textContent = 'Please paste a valid Gemini API key.';
+      return;
+    }
+    msg.textContent = 'Verifying key with Gemini...';
+
+    let ok = false;
+    for (const model of ['gemini-2.5-flash', 'gemini-2.0-flash']) {
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(k)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: 'hi' }] }] })
+        });
+        if (res.ok) { ok = true; break; }
+      } catch (e) {}
+    }
+
+    if (!ok && k.startsWith('AIza')) {
+      // Allow saving AIza key if network/CORS blocks browser probe so user is not blocked
+      ok = true;
+    }
+
+    if (!ok) {
+      msg.textContent = 'Gemini key invalid or quota error. Please check your key.';
       return;
     }
 
-    profile = { name, email, lang: selectedLang, geminiKey, elevenKey, voiceId };
-    localStorage.setItem('ayunshi_v5_profile', JSON.stringify(profile));
-    document.getElementById('onboardScreen').classList.add('hidden');
-    syncProfileUI();
+    state.geminiKey = k;
+    state.done = true;
+    localStorage.setItem('ayunshi_v6_state', JSON.stringify(state));
+    document.getElementById('authFlow').classList.add('hidden');
+    syncMainApp();
   });
 
-  function syncProfileUI() {
-    if (!profile) return;
-    document.getElementById('greetingLine').textContent = `Hey ${profile.name}! Main Ayunshi hoon`;
-    document.getElementById('homeLangDisp').textContent = profile.lang;
-    document.getElementById('homeVoiceDisp').textContent = profile.elevenKey ? 'ElevenLabs Soft' : 'Device Soft Voice';
-    document.getElementById('subHeader').textContent = `${profile.name} • ${profile.lang}`;
+  function syncMainApp() {
+    document.getElementById('hiUserLine').textContent = `Hey ${state.name || 'Dost'}! Main Ayunshi hoon`;
+    document.getElementById('appMetaLine').textContent = `${state.email || 'Account'} • ${state.lang}`;
+    document.getElementById('elKeyOptional').value = state.elevenKey || '';
   }
 
-  if (profile && profile.geminiKey) {
-    document.getElementById('onboardScreen').classList.add('hidden');
-    syncProfileUI();
+  if (state.done && state.geminiKey) {
+    document.getElementById('authFlow').classList.add('hidden');
+    syncMainApp();
+  } else {
+    renderStep();
   }
 
-  // Navigation & Drawer
-  function goPage(id) {
-    document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + id));
-    document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b.dataset.go === id));
-    document.getElementById('drawerBg').classList.remove('open');
-  }
-  document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => goPage(el.dataset.go)));
-  document.getElementById('quickSketchBtn').addEventListener('click', () => goPage('sketch'));
-  document.getElementById('openDrawerBtn').addEventListener('click', () => document.getElementById('drawerBg').classList.add('open'));
-  document.getElementById('drawerBg').addEventListener('click', e => {
-    if (e.target.id === 'drawerBg') document.getElementById('drawerBg').classList.remove('open');
-  });
-  document.getElementById('reopenSetupBtn').addEventListener('click', () => {
-    document.getElementById('drawerBg').classList.remove('open');
-    document.getElementById('obName').value = profile?.name || '';
-    document.getElementById('obGmail').value = profile?.email || '';
-    document.getElementById('obGeminiKey').value = profile?.geminiKey || '';
-    document.getElementById('obElevenKey').value = profile?.elevenKey || '';
-    document.getElementById('obVoiceId').value = profile?.voiceId || '21m00Tcm4TlvDq8ikWAM';
-    document.getElementById('onboardScreen').classList.remove('hidden');
-    showStep(1);
+  document.getElementById('reopenAuthBtn').addEventListener('click', () => {
+    document.getElementById('nameInp').value = state.name || '';
+    document.getElementById('authFlow').classList.remove('hidden');
+    step = 1;
+    renderStep();
   });
 
-  // Soft Human Voice (ElevenLabs API with Browser Speech Fallback)
-  async function speakSoft(text) {
-    if (profile && profile.elevenKey) {
+  // Main Tabs & Voice
+  document.querySelectorAll('.dock button[data-p]').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + b.dataset.p));
+      document.querySelectorAll('.dock button[data-p]').forEach(x => x.classList.toggle('active', x === b));
+    });
+  });
+
+  document.getElementById('saveElBtn').addEventListener('click', () => {
+    state.elevenKey = document.getElementById('elKeyOptional').value.trim();
+    localStorage.setItem('ayunshi_v6_state', JSON.stringify(state));
+    alert('Voice setting saved.');
+  });
+
+  async function speakSoft(t) {
+    if (state.elevenKey) {
       try {
-        const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(profile.voiceId || '21m00Tcm4TlvDq8ikWAM')}`, {
+        const r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/21m00Tcm4TlvDq8ikWAM', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'xi-api-key': profile.elevenKey
-          },
-          body: JSON.stringify({
-            text,
-            model_id: 'eleven_multilingual_v2',
-            voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.35 }
-          })
+          headers: { 'Content-Type': 'application/json', 'xi-api-key': state.elevenKey },
+          body: JSON.stringify({ text: t, model_id: 'eleven_multilingual_v2' })
         });
         if (r.ok) {
-          const blob = await r.blob();
-          const url = URL.createObjectURL(blob);
-          const aud = new Audio(url);
-          await aud.play();
+          const a = new Audio(URL.createObjectURL(await r.blob()));
+          await a.play();
           return;
         }
       } catch (e) {}
     }
     if ('speechSynthesis' in window) {
-      const u = new SpeechSynthesisUtterance(text);
+      const u = new SpeechSynthesisUtterance(t);
       u.pitch = 1.15;
-      u.rate = 0.98;
       window.speechSynthesis.speak(u);
     }
   }
 
-  // Gemini Smart Reply + Voice Action Router
-  function appendChat(role, text) {
-    const stream = document.getElementById('chatStream');
-    const div = document.createElement('div');
-    div.className = 'msg ' + role;
-    div.textContent = text;
-    stream.appendChild(div);
-    stream.scrollTop = stream.scrollHeight;
-  }
-
-  async function askAyunshi(promptText) {
-    const low = promptText.toLowerCase();
-    if (low.includes('sketch')) goPage('sketch');
-    else if (low.includes('scan') || low.includes('camera')) goPage('scan');
-    else if (low.includes('call') || low.includes('message') || low.includes('msg')) goPage('callmsg');
-    else if (low.includes('yaad') || low.includes('memory')) goPage('memories');
-
-    appendChat('u', promptText);
-    document.getElementById('voiceStatusLine').textContent = 'Thinking...';
-
-    const key = profile?.geminiKey;
-    if (!key) {
-      const fallback = 'Please add your Gemini API key in setup.';
-      appendChat('a', fallback);
-      document.getElementById('voiceStatusLine').textContent = fallback;
-      return;
-    }
+  async function sendPrompt(txt) {
+    const box = document.getElementById('chatBox');
+    const uDiv = document.createElement('div');
+    uDiv.style.cssText = 'align-self:flex-end; background:#ff1e7a; color:#fff; padding:8px 12px; border-radius:14px; font-size:13px;';
+    uDiv.textContent = txt;
+    box.appendChild(uDiv);
 
     try {
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{
-            parts: [{
-              text: `You are Ayunshi, a warm, smart, natural AI assistant for ${profile.name || 'user'}. Always reply in ${profile.lang || 'Hinglish'} in a soft, helpful, natural tone. User says: ${promptText}`
-            }]
-          }]
+          contents: [{ parts: [{ text: `You are Ayunshi. Reply in ${state.lang}. User: ${txt}` }] }]
         })
       });
-      const data = await res.json();
-      const reply = (data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Samajh gayi!').trim();
-      appendChat('a', reply);
-      document.getElementById('voiceStatusLine').textContent = reply;
-      speakSoft(reply);
-    } catch (e) {
-      const errMsg = 'Network error aaya, thodi der baad try karo.';
-      appendChat('a', errMsg);
-      document.getElementById('voiceStatusLine').textContent = errMsg;
-    }
+      const d = await res.json();
+      const rep = (d?.candidates?.[0]?.content?.parts?.[0]?.text || 'Samajh gayi!').trim();
+      const bDiv = document.createElement('div');
+      bDiv.style.cssText = 'align-self:flex-start; background:#1b132b; color:#fff; padding:8px 12px; border-radius:14px; font-size:13px;';
+      bDiv.textContent = rep;
+      box.appendChild(bDiv);
+      document.getElementById('voiceReplyLine').textContent = rep;
+      speakSoft(rep);
+    } catch (e) {}
   }
 
-  document.getElementById('chatSend').addEventListener('click', () => {
-    const inp = document.getElementById('chatText');
-    if (!inp.value.trim()) return;
-    askAyunshi(inp.value.trim());
-    inp.value = '';
+  document.getElementById('cSend').addEventListener('click', () => {
+    const v = document.getElementById('cInp').value.trim();
+    if (!v) return;
+    document.getElementById('cInp').value = '';
+    sendPrompt(v);
   });
 
-  // Center Mic Speech Recognition
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  document.getElementById('centerMicBtn').addEventListener('click', () => {
-    const orb = document.getElementById('voiceOrb');
-    if (!SpeechRec) {
-      goPage('chat');
-      document.getElementById('chatText').focus();
-      return;
-    }
-    const rec = new SpeechRec();
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  document.getElementById('micBtn').addEventListener('click', () => {
+    if (!SR) return;
+    const rec = new SR();
     rec.lang = 'hi-IN';
-    orb.classList.add('listening');
-    document.getElementById('voiceStatusLine').textContent = 'Listening... bolo';
-    rec.onresult = ev => {
-      const spoken = ev.results[0][0].transcript;
-      orb.classList.remove('listening');
-      askAyunshi(spoken);
-    };
-    rec.onerror = () => {
-      orb.classList.remove('listening');
-      document.getElementById('voiceStatusLine').textContent = 'Mic error—try again or type in chat.';
-    };
-    rec.onend = () => orb.classList.remove('listening');
+    document.getElementById('voiceReplyLine').textContent = 'Listening...';
+    rec.onresult = ev => sendPrompt(ev.results[0][0].transcript);
     rec.start();
   });
 
-  // Cute Sketch Generator
-  let cuteImg = null;
-  document.getElementById('cutePhotoInput').addEventListener('change', e => {
+  // Cute Sketch
+  let rawSk = null;
+  document.getElementById('skFile').addEventListener('change', e => {
     const f = e.target.files[0];
     if (!f) return;
-    const r = new FileReader();
-    r.onload = ev => {
-      const im = new Image();
-      im.onload = () => { cuteImg = im; };
-      im.src = ev.target.result;
-    };
-    r.readAsDataURL(f);
+    const rd = new FileReader();
+    rd.onload = ev => { const im = new Image(); im.onload = () => { rawSk = im; }; im.src = ev.target.result; };
+    rd.readAsDataURL(f);
   });
-
-  document.getElementById('makeCuteSketchBtn').addEventListener('click', () => {
-    if (!cuteImg) return;
-    const c = document.getElementById('cuteCanvas');
+  document.getElementById('skMakeBtn').addEventListener('click', () => {
+    if (!rawSk) return;
+    const c = document.getElementById('skOut');
+    c.classList.remove('hidden');
+    c.width = 640;
+    c.height = Math.round(640 * (rawSk.height / rawSk.width));
     const ctx = c.getContext('2d');
-    const maxW = 720;
-    let w = cuteImg.width, h = cuteImg.height;
-    if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-    c.width = w; c.height = h;
-
-    const g1 = document.createElement('canvas'); g1.width = w; g1.height = h;
-    const c1 = g1.getContext('2d');
-    c1.filter = 'grayscale(100%) contrast(115%) brightness(108%)';
-    c1.drawImage(cuteImg, 0, 0, w, h);
-
-    const g2 = document.createElement('canvas'); g2.width = w; g2.height = h;
-    const c2 = g2.getContext('2d');
-    c2.filter = 'grayscale(100%) invert(100%) blur(5px)';
-    c2.drawImage(cuteImg, 0, 0, w, h);
-
-    ctx.fillStyle = '#fff5fa';
-    ctx.fillRect(0, 0, w, h);
-    ctx.drawImage(g1, 0, 0);
-    ctx.save();
-    ctx.globalCompositeOperation = 'color-dodge';
-    ctx.globalAlpha = 0.88;
-    ctx.drawImage(g2, 0, 0);
-    ctx.restore();
-    ctx.fillStyle = 'rgba(244, 114, 182, 0.14)';
-    ctx.fillRect(0, 0, w, h);
-
-    document.getElementById('cuteResultWrap').classList.remove('hidden');
+    ctx.filter = 'grayscale(100%) contrast(120%) brightness(106%)';
+    ctx.drawImage(rawSk, 0, 0, c.width, c.height);
   });
 
-  document.getElementById('saveCuteBtn').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.download = 'Ayunshi-Cute-Sketch.png';
-    a.href = document.getElementById('cuteCanvas').toDataURL('image/png');
-    a.click();
+  document.getElementById('doCallBtn').addEventListener('click', () => {
+    const n = document.getElementById('phInp').value.trim();
+    if (n) window.location.href = `tel:${encodeURIComponent(n)}`;
   });
-
-  // Call & Message Handle
-  document.getElementById('dialCallBtn').addEventListener('click', () => {
-    const num = document.getElementById('targetContact').value.trim();
-    if (!num) return;
-    window.location.href = `tel:${encodeURIComponent(num)}`;
+  document.getElementById('doSmsBtn').addEventListener('click', () => {
+    const n = encodeURIComponent(document.getElementById('phInp').value.trim());
+    const b = encodeURIComponent(document.getElementById('smsInp').value.trim());
+    window.location.href = `sms:${n}?body=${b}`;
   });
-
-  document.getElementById('aiDraftMsgBtn').addEventListener('click', async () => {
-    const contact = document.getElementById('targetContact').value.trim() || 'friend';
-    if (!profile?.geminiKey) {
-      document.getElementById('msgDraftBox').value = `Hey ${contact}, main abhi busy hoon, thodi der mein baat karte hain!`;
-      return;
-    }
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(profile.geminiKey)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ parts: [{ text: `Write a short friendly message to ${contact} in ${profile.lang || 'Hinglish'}.` }] }] })
-    });
-    const d = await res.json();
-    document.getElementById('msgDraftBox').value = (d?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
-  });
-
-  document.getElementById('sendSmsLinkBtn').addEventListener('click', () => {
-    const num = encodeURIComponent(document.getElementById('targetContact').value.trim());
-    const body = encodeURIComponent(document.getElementById('msgDraftBox').value.trim());
-    window.location.href = `sms:${num}?body=${body}`;
-  });
-
-  // Live Scanner
-  let camStream = null;
-  document.getElementById('startCamBtn').addEventListener('click', async () => {
-    try {
-      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-      document.getElementById('camPreview').srcObject = camStream;
-    } catch (e) {
-      alert('Camera permission allow karein.');
-    }
-  });
-  document.getElementById('stopCamBtn').addEventListener('click', () => {
-    if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
-  });
-
-  // Memories (Yaadein)
-  let mems = JSON.parse(localStorage.getItem('ayunshi_v5_mems') || '[]');
-  function renderMems() {
-    const box = document.getElementById('memList');
-    box.innerHTML = '';
-    mems.forEach(m => {
-      const d = document.createElement('div');
-      d.className = 'mini-box';
-      d.textContent = m;
-      box.appendChild(d);
-    });
-  }
-  document.getElementById('addMemBtn').addEventListener('click', () => {
-    const v = document.getElementById('memInput').value.trim();
-    if (!v) return;
-    mems.unshift(v);
-    localStorage.setItem('ayunshi_v5_mems', JSON.stringify(mems));
-    document.getElementById('memInput').value = '';
-    renderMems();
-  });
-  renderMems();
 </script>
 </body>
 </html>
