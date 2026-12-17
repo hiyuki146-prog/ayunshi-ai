@@ -10,9 +10,9 @@
     --card: #ffffff;
     --text: #1b2236;
     --muted: #6b7280;
-    --orb-color: #ec4899;
-    --edge-size: 4px;
-    --edge-radius: 28px;
+    --orb-color: #38bdf8;
+    --edge-size: 6px;
+    --edge-radius: 26px;
   }
 
   * {
@@ -32,12 +32,17 @@
     50% { transform: translateY(-8px) rotate(6deg); }
   }
 
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 0.92; filter: blur(0.4px) drop-shadow(0 0 8px rgba(56, 189, 248, 0.7)); }
+    50% { opacity: 1; filter: blur(0.8px) drop-shadow(0 0 14px rgba(236, 72, 153, 0.85)); }
+  }
+
   body {
     margin: 0;
     min-height: 100vh;
     background: linear-gradient(160deg, #fdf2f8 0%, #f5f3ff 48%, #eff6ff 100%);
     color: var(--text);
-    padding: 16px 14px 40px;
+    padding: 14px 14px 86px;
     overflow-x: hidden;
     position: relative;
   }
@@ -53,7 +58,7 @@
   .doodle {
     position: absolute;
     font-size: 18px;
-    opacity: 0.28;
+    opacity: 0.24;
     animation: floatCute 5s ease-in-out infinite;
   }
 
@@ -61,38 +66,52 @@
   .doodle.d2 { top: 22%; right: 7%; animation-delay: 1.1s; }
   .doodle.d3 { top: 52%; left: 4%; animation-delay: 2.2s; }
   .doodle.d4 { top: 74%; right: 5%; animation-delay: 1.7s; }
-  .doodle.d5 { bottom: 8%; left: 12%; animation-delay: 0.7s; }
+  .doodle.d5 { bottom: 14%; left: 12%; animation-delay: 0.7s; }
 
-  .perimeter-light {
+  /* Screen Edge Lighting + Moving Orb Spot like video_1.mp4 */
+  .edge-system {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 45;
+    transition: opacity 0.28s ease;
+  }
+
+  .edge-system.off {
+    opacity: 0;
+  }
+
+  .perimeter-light {
+    position: absolute;
+    inset: 0;
     padding: var(--edge-size);
     border-radius: var(--edge-radius);
     background: linear-gradient(
-      120deg,
-      #ff7eb3,
+      125deg,
+      #ff4d8d,
       #ffb347,
       #ffe66d,
-      #4ade80,
+      #22c55e,
       #38bdf8,
-      #c084fc,
-      #ff7eb3
+      #a855f7,
+      #ff4d8d
     );
     background-size: 380% 380%;
-    animation: smoothRgbPan 8s ease-in-out infinite;
+    animation: smoothRgbPan 6s ease-in-out infinite, pulseGlow 3.2s ease-in-out infinite;
     -webkit-mask:
       linear-gradient(#fff 0 0) content-box,
       linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    opacity: 0.92;
-    transition: opacity 0.3s ease, border-radius 0.25s ease;
+    transition: padding 0.2s ease, border-radius 0.25s ease;
   }
 
-  .perimeter-light.off {
-    opacity: 0;
+  .edge-orb-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   .app {
@@ -105,10 +124,21 @@
     z-index: 2;
   }
 
+  .page-section {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .page-section.active {
+    display: flex;
+    animation: fadeUp 0.24s ease;
+  }
+
   .box-3d {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 28px;
-    padding: 18px;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 26px;
+    padding: 17px;
     border: 1.5px solid #ffffff;
     box-shadow:
       0 12px 26px rgba(139, 92, 246, 0.08),
@@ -119,9 +149,9 @@
   }
 
   .header-card {
-    background: rgba(255, 255, 255, 0.96);
-    border-radius: 26px;
-    padding: 13px 15px;
+    background: rgba(255, 255, 255, 0.97);
+    border-radius: 24px;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -134,13 +164,13 @@
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
   }
 
   .dp-wrap {
-    width: 52px;
-    height: 52px;
-    border-radius: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 18px;
     padding: 2.5px;
     background: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8);
     background-size: 260% 260%;
@@ -153,14 +183,14 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 17.5px;
+    border-radius: 15.5px;
     display: block;
   }
 
   .dp-fallback {
     position: absolute;
     inset: 2.5px;
-    border-radius: 17.5px;
+    border-radius: 15.5px;
     background: linear-gradient(135deg, #ec4899, #8b5cf6);
     display: none;
     place-items: center;
@@ -171,14 +201,14 @@
 
   .brand h1 {
     margin: 0;
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 800;
     color: var(--text);
   }
 
   .brand p {
     margin: 2px 0 0;
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     font-weight: 500;
   }
@@ -186,14 +216,14 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }
 
   .btn-3d {
     position: relative;
     overflow: hidden;
-    border-radius: 15px;
-    padding: 8px 13px;
+    border-radius: 14px;
+    padding: 8px 12px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -226,8 +256,8 @@
   }
 
   .banner {
-    border-radius: 24px;
-    padding: 14px 16px;
+    border-radius: 22px;
+    padding: 13px 15px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -252,16 +282,38 @@
     font-weight: 600;
   }
 
+  .quick-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .quick-card {
+    background: #fcfaff;
+    border: 1.5px solid rgba(168, 85, 247, 0.12);
+    border-radius: 20px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(139, 92, 246, 0.06);
+    transition: transform 0.15s ease;
+  }
+
+  .quick-card:active { transform: scale(0.96); }
+  .quick-card .qc-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+  .quick-card strong { font-size: 13px; display: block; color: var(--text); }
+  .quick-card small { font-size: 11px; color: var(--muted); }
+
   .card-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
 
   .card-head h3 {
     margin: 0;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: 800;
   }
 
@@ -270,20 +322,20 @@
     font-weight: 700;
     color: #be185d;
     background: #fce7f3;
-    padding: 4px 11px;
+    padding: 4px 10px;
     border-radius: 13px;
   }
 
   .mode-bar {
     display: flex;
-    gap: 8px;
+    gap: 7px;
     overflow-x: auto;
     padding: 6px;
     background: #f3f0ff;
-    border-radius: 20px;
+    border-radius: 19px;
     box-shadow: inset 2px 2px 6px rgba(139, 92, 246, 0.09);
     scrollbar-width: none;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
   .mode-bar::-webkit-scrollbar { display: none; }
 
@@ -292,14 +344,14 @@
     border: none;
     background: transparent;
     color: #4b5563;
-    padding: 9px 14px;
-    border-radius: 14px;
-    font-size: 12.5px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
     overflow: hidden;
-    transition: all 0.22s ease;
+    transition: all 0.2s ease;
   }
 
   .mode-btn.active {
@@ -328,14 +380,14 @@
   .upload-card {
     border: 2px dashed #f9a8d4;
     background: #fffafd;
-    border-radius: 20px;
-    padding: 13px 14px;
+    border-radius: 19px;
+    padding: 12px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
-    margin-bottom: 14px;
+    margin-bottom: 13px;
   }
 
   .upload-left {
@@ -350,13 +402,13 @@
     color: #ffffff;
     font-weight: 700;
     font-size: 12px;
-    padding: 8px 13px;
+    padding: 8px 12px;
     border-radius: 12px;
     flex-shrink: 0;
   }
 
   .file-label {
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--muted);
     font-weight: 600;
     white-space: nowrap;
@@ -367,14 +419,14 @@
   .switch-list {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 9px;
     margin-bottom: 12px;
   }
 
   .switch-tile {
     background: #fcfaff;
     border: 1px solid rgba(168, 85, 247, 0.1);
-    border-radius: 19px;
+    border-radius: 18px;
     padding: 10px 11px;
     display: flex;
     align-items: center;
@@ -395,8 +447,8 @@
   .switch-tile:active { transform: scale(0.96); }
 
   .pill-switch {
-    width: 46px;
-    height: 24px;
+    width: 44px;
+    height: 23px;
     border-radius: 999px;
     background: #e2e8f0;
     box-shadow: inset 1px 2px 4px rgba(15, 23, 42, 0.16);
@@ -406,8 +458,8 @@
   }
 
   .gloss-orb {
-    width: 20px;
-    height: 20px;
+    width: 19px;
+    height: 19px;
     border-radius: 50%;
     position: absolute;
     top: 2px;
@@ -422,7 +474,7 @@
   }
 
   .switch-tile.on .gloss-orb {
-    transform: translateX(22px);
+    transform: translateX(21px);
     background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--orb-color) 68%, #334155 100%);
   }
 
@@ -442,10 +494,10 @@
 
   .custom-box {
     background: #fcfaff;
-    border: 1px solid rgba(168, 85, 247, 0.1);
-    border-radius: 19px;
+    border: 1px solid rgba(168, 85, 247, 0.12);
+    border-radius: 18px;
     padding: 12px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
     display: grid;
     gap: 10px;
     font-size: 12px;
@@ -476,7 +528,7 @@
   }
 
   .custom-box input[type="range"] {
-    width: 110px;
+    width: 105px;
     accent-color: #ec4899;
   }
 
@@ -492,9 +544,9 @@
   .generate-cta {
     width: 100%;
     border: none;
-    border-radius: 20px;
-    padding: 15px;
-    font-size: 15px;
+    border-radius: 19px;
+    padding: 14px;
+    font-size: 14.5px;
     font-weight: 800;
     color: #ffffff;
     background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
@@ -523,7 +575,7 @@
   }
 
   .clip-stage {
-    height: 112px;
+    height: 108px;
     border-radius: 16px;
     background: linear-gradient(135deg, #fce7f3, #ede9fe);
     display: grid;
@@ -532,14 +584,14 @@
   }
 
   .orbit-card {
-    width: 68px;
-    height: 68px;
-    border-radius: 22px;
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
     background: #ffffff;
     box-shadow: 0 8px 20px rgba(236, 72, 153, 0.22);
     display: grid;
     place-items: center;
-    font-size: 30px;
+    font-size: 28px;
     animation: floatTilt 1.3s ease-in-out infinite alternate;
   }
 
@@ -566,10 +618,10 @@
 
   .output-box {
     display: none;
-    margin-top: 16px;
+    margin-top: 15px;
     background: #fcfaff;
     border: 1px solid rgba(168, 85, 247, 0.12);
-    border-radius: 22px;
+    border-radius: 20px;
     padding: 12px;
   }
 
@@ -654,7 +706,7 @@
   .preset-row {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 9px;
   }
 
   .preset-tile {
@@ -662,8 +714,8 @@
     overflow: hidden;
     background: #fffafd;
     border: 1px solid rgba(236, 72, 153, 0.12);
-    border-radius: 20px;
-    padding: 12px 10px;
+    border-radius: 18px;
+    padding: 12px 8px;
     text-align: center;
     cursor: pointer;
     box-shadow: 0 5px 14px rgba(236, 72, 153, 0.06);
@@ -671,7 +723,7 @@
   }
 
   .preset-tile:active { transform: scale(0.95); }
-  .preset-tile span { font-size: 22px; display: block; margin-bottom: 4px; }
+  .preset-tile span { font-size: 21px; display: block; margin-bottom: 4px; }
   .preset-tile strong { font-size: 12px; display: block; color: #1b2236; }
   .preset-tile small { font-size: 10.5px; color: var(--muted); }
 
@@ -686,10 +738,22 @@
     display: none;
   }
 
+  .settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 4px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .settings-item:last-child { border-bottom: none; }
+
   .footer-box {
     background: rgba(255, 255, 255, 0.95);
-    border-radius: 24px;
-    padding: 14px;
+    border-radius: 22px;
+    padding: 13px;
     text-align: center;
     font-size: 12px;
     color: var(--muted);
@@ -702,8 +766,50 @@
     justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
+
+  /* Bottom App Navigation Bar */
+  .bottom-nav {
+    position: fixed;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid #ffffff;
+    border-radius: 22px;
+    padding: 7px 8px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    z-index: 50;
+  }
+
+  .nav-btn {
+    border: none;
+    background: transparent;
+    border-radius: 15px;
+    padding: 7px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(135deg, #fce7f3, #ede9fe);
+    color: #7c3aed;
+  }
+
+  .nav-btn span.ico { font-size: 16px; line-height: 1.1; }
 
   .modal-bg {
     display: none;
@@ -800,7 +906,11 @@
   <span class="doodle d4">💖</span>
   <span class="doodle d5">⭐</span>
 </div>
-<div class="perimeter-light" id="perimeterLight"></div>
+
+<div class="edge-system" id="edgeSystem">
+  <div class="perimeter-light" id="perimeterLight"></div>
+  <canvas class="edge-orb-canvas" id="edgeOrbCanvas"></canvas>
+</div>
 
 <audio id="bgSongAudio" src="/static/people.jpg.mp3" loop preload="auto"></audio>
 
@@ -822,158 +932,255 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn-3d accent-soft" id="aiKeyBtn">✨ AI Key</button>
+      <button class="btn-3d accent-soft" id="topSettingsBtn">⚙️ Settings</button>
       <span class="btn-3d">By Ruhan</span>
     </div>
   </div>
 
-  <div class="banner">
-    <div>
-      <h2>Live Sketch Tuner Active</h2>
-      <p>Cute 3D Studio • Pinch Zoom • Clean Pencil Art</p>
-    </div>
-    <span style="font-size: 22px;">🎀</span>
-  </div>
-
-  <div class="box-3d">
-    <div class="card-head">
-      <h3>Pencil Shading Studio</h3>
-      <span class="online-tag">● Cute Studio</span>
+  <!-- HOME TAB -->
+  <div class="page-section active" id="tab-home">
+    <div class="banner">
+      <div>
+        <h2>Welcome to Ayunshi AI Studio</h2>
+        <p>5 Distinct Sketch Modes • Edge Glow • Song Toggle</p>
+      </div>
+      <span style="font-size: 22px;">🎀</span>
     </div>
 
-    <div class="mode-bar" id="modeBar">
-      <button class="mode-btn active" data-mode="3d">3D Pencil</button>
-      <button class="mode-btn" data-mode="color">Color Sketch</button>
-      <button class="mode-btn" data-mode="hand">Hand Sketch</button>
-      <button class="mode-btn" data-mode="charcoal">Charcoal</button>
-      <button class="mode-btn" data-mode="anime">Anime Line</button>
-    </div>
-
-    <label class="upload-card">
-      <div class="upload-left">
-        <span class="choose-tag">Choose Image</span>
-        <span class="file-label" id="fileLabel">Tap to select any photo</span>
+    <div class="box-3d">
+      <div class="card-head">
+        <h3>Quick Start</h3>
+        <span class="online-tag">● Ready</span>
       </div>
-      <span style="font-size: 18px;">🖼️</span>
-      <input type="file" id="imageInput" accept="image/*" hidden />
-    </label>
-
-    <div class="switch-list">
-      <div class="switch-tile" id="swSong">
-        <span>🎶 Song</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
-      </div>
-      <div class="switch-tile on" id="swSound">
-        <span>🎵 Cute Sound</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
-      </div>
-      <div class="switch-tile" id="swLines">
-        <span>✏️ Sketch Lines</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
-      </div>
-      <div class="switch-tile" id="swPaper">
-        <span>📜 Paper Grain</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
-      </div>
-      <div class="switch-tile on" id="swHd">
-        <span>⚡ HD Boost</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
-      </div>
-      <div class="switch-tile on" id="swEdge">
-        <span>🌈 Edge Light</span>
-        <div class="pill-switch"><div class="gloss-orb"></div></div>
+      <div class="quick-nav-grid">
+        <button class="quick-card" data-go="studio">
+          <span class="qc-icon">✏️</span>
+          <strong>Open Sketch Studio</strong>
+          <small>Photo to 5 sketch styles</small>
+        </button>
+        <button class="quick-card" data-go="presets">
+          <span class="qc-icon">✨</span>
+          <strong>Studio Presets</strong>
+          <small>3D, Anime & Hand presets</small>
+        </button>
+        <button class="quick-card" data-go="settings">
+          <span class="qc-icon">⚙️</span>
+          <strong>App Settings</strong>
+          <small>Edge light, song & AI key</small>
+        </button>
+        <button class="quick-card" id="homeSongQuickBtn">
+          <span class="qc-icon">🎶</span>
+          <strong id="homeSongLabel">Song: OFF</strong>
+          <small>people.jpg.mp3</small>
+        </button>
       </div>
     </div>
 
-    <div class="song-status" id="songStatusBar">
-      <span>🎧 people.jpg.mp3</span>
-      <span id="songStatusText">OFF</span>
-    </div>
-
-    <div class="custom-box">
-      <div class="custom-row">
-        <span>🎨 Multi-Colour</span>
-        <div class="swatch-group">
-          <div class="color-dot" style="background:linear-gradient(135deg,#ff7eb3,#38bdf8);" data-col="rainbow" title="Rainbow"></div>
-          <div class="color-dot" style="background:#ec4899;" data-col="#ec4899"></div>
-          <div class="color-dot" style="background:#8b5cf6;" data-col="#8b5cf6"></div>
-          <div class="color-dot" style="background:#3b82f6;" data-col="#3b82f6"></div>
-          <div class="color-dot" style="background:#22c55e;" data-col="#22c55e"></div>
-          <input type="color" id="customColorInput" value="#ec4899" />
+    <div class="box-3d">
+      <div class="card-head" style="margin-bottom: 10px;">
+        <h3>Popular Styles</h3>
+        <span style="font-size:11px; color:var(--muted);">Tap to use in Studio</span>
+      </div>
+      <div class="preset-row">
+        <div class="preset-tile" data-preset="portrait">
+          <span>🥰</span>
+          <strong>3D Pencil</strong>
+          <small>3D shading</small>
         </div>
-      </div>
-      <div class="custom-row">
-        <span>📏 Light Size: <strong id="edgeSizeVal">4px</strong></span>
-        <input type="range" id="edgeSizeSlider" min="2" max="12" value="4" />
-        <button class="btn-3d" id="edgeShapeBtn" style="padding:5px 10px;">Shape: Rounded</button>
-      </div>
-    </div>
-
-    <button class="generate-cta" id="generateBtn">✨ Generate Shading Sketch</button>
-
-    <div class="clip-box" id="clipBox">
-      <div class="clip-stage">
-        <div class="orbit-card">✏️</div>
-      </div>
-      <div id="clipText" style="font-size: 13px; font-weight: 700; color: #8b5cf6;">
-        Drawing pencil shading...
-      </div>
-      <div class="meter-track">
-        <div class="meter-bar" id="meterBar"></div>
-      </div>
-    </div>
-
-    <div class="output-box" id="outputBox">
-      <div class="active-style-badge" id="activeStyleBadge">Style: 3D Pencil</div>
-      <div class="canvas-box" id="zoomTrigger">
-        <canvas id="sketchCanvas"></canvas>
-        <span class="zoom-tag">🤏 Pinch to Zoom</span>
-      </div>
-
-      <div class="sliders-wrap">
-        <div class="slider-item">
-          <div style="display:flex;justify-content:space-between;">
-            <span>Shading Depth & Contrast</span><span id="contrastVal">115%</span>
-          </div>
-          <input type="range" id="contrastSlider" min="80" max="165" value="115" />
+        <div class="preset-tile" data-preset="anime">
+          <span>✨</span>
+          <strong>Anime Line</strong>
+          <small>Bold ink</small>
         </div>
-        <div class="slider-item">
-          <div style="display:flex;justify-content:space-between;">
-            <span>Paper Brightness</span><span id="brightVal">102%</span>
-          </div>
-          <input type="range" id="brightSlider" min="85" max="125" value="102" />
+        <div class="preset-tile" data-preset="hand">
+          <span>✏️</span>
+          <strong>Hand Sketch</strong>
+          <small>Pencil art</small>
         </div>
-      </div>
-
-      <div class="ai-box" id="aiBox"></div>
-
-      <div class="btn-pair">
-        <button class="btn-3d" id="holdOrigBtn">👁️ Hold Original</button>
-        <button class="btn-3d save-btn" id="saveBtn">⬇️ Save HD Sketch</button>
       </div>
     </div>
   </div>
 
-  <div class="box-3d">
-    <div class="card-head" style="margin-bottom: 10px;">
-      <h3>Quick Studio Presets</h3>
-      <span style="font-size:11px; color:var(--muted);">Select & Tap Generate</span>
+  <!-- STUDIO TAB -->
+  <div class="page-section" id="tab-studio">
+    <div class="box-3d">
+      <div class="card-head">
+        <h3>Pencil Shading Studio</h3>
+        <span class="online-tag">● Cute Studio</span>
+      </div>
+
+      <div class="mode-bar" id="modeBar">
+        <button class="mode-btn active" data-mode="3d">3D Pencil</button>
+        <button class="mode-btn" data-mode="color">Color Sketch</button>
+        <button class="mode-btn" data-mode="hand">Hand Sketch</button>
+        <button class="mode-btn" data-mode="charcoal">Charcoal</button>
+        <button class="mode-btn" data-mode="anime">Anime Line</button>
+      </div>
+
+      <label class="upload-card">
+        <div class="upload-left">
+          <span class="choose-tag">Choose Image</span>
+          <span class="file-label" id="fileLabel">Tap to select any photo</span>
+        </div>
+        <span style="font-size: 18px;">🖼️</span>
+        <input type="file" id="imageInput" accept="image/*" hidden />
+      </label>
+
+      <div class="switch-list">
+        <div class="switch-tile" id="swSong">
+          <span>🎶 Song</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swSound">
+          <span>🎵 Cute Sound</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile" id="swLines">
+          <span>✏️ Sketch Lines</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile" id="swPaper">
+          <span>📜 Paper Grain</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swHd">
+          <span>⚡ HD Boost</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swEdge">
+          <span>🌈 Edge Light</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+      </div>
+
+      <div class="song-status" id="songStatusBar">
+        <span>🎧 people.jpg.mp3</span>
+        <span id="songStatusText">OFF</span>
+      </div>
+
+      <button class="generate-cta" id="generateBtn">✨ Generate Shading Sketch</button>
+
+      <div class="clip-box" id="clipBox">
+        <div class="clip-stage">
+          <div class="orbit-card">✏️</div>
+        </div>
+        <div id="clipText" style="font-size: 13px; font-weight: 700; color: #8b5cf6;">
+          Drawing pencil shading...
+        </div>
+        <div class="meter-track">
+          <div class="meter-bar" id="meterBar"></div>
+        </div>
+      </div>
+
+      <div class="output-box" id="outputBox">
+        <div class="active-style-badge" id="activeStyleBadge">Style: 3D Pencil</div>
+        <div class="canvas-box" id="zoomTrigger">
+          <canvas id="sketchCanvas"></canvas>
+          <span class="zoom-tag">🤏 Pinch to Zoom</span>
+        </div>
+
+        <div class="sliders-wrap">
+          <div class="slider-item">
+            <div style="display:flex;justify-content:space-between;">
+              <span>Shading Depth & Contrast</span><span id="contrastVal">115%</span>
+            </div>
+            <input type="range" id="contrastSlider" min="80" max="165" value="115" />
+          </div>
+          <div class="slider-item">
+            <div style="display:flex;justify-content:space-between;">
+              <span>Paper Brightness</span><span id="brightVal">102%</span>
+            </div>
+            <input type="range" id="brightSlider" min="85" max="125" value="102" />
+          </div>
+        </div>
+
+        <div class="ai-box" id="aiBox"></div>
+
+        <div class="btn-pair">
+          <button class="btn-3d" id="holdOrigBtn">👁️ Hold Original</button>
+          <button class="btn-3d save-btn" id="saveBtn">⬇️ Save HD Sketch</button>
+        </div>
+      </div>
     </div>
-    <div class="preset-row">
-      <div class="preset-tile" data-preset="portrait">
-        <span>🥰</span>
-        <strong>3D Portrait</strong>
-        <small>Soft shade</small>
+  </div>
+
+  <!-- PRESETS TAB -->
+  <div class="page-section" id="tab-presets">
+    <div class="box-3d">
+      <div class="card-head">
+        <h3>Quick Studio Presets</h3>
+        <span class="online-tag">● 1-Tap Select</span>
       </div>
-      <div class="preset-tile" data-preset="anime">
-        <span>✨</span>
-        <strong>Anime Line</strong>
-        <small>Crisp ink</small>
+      <p style="margin:0 0 12px; font-size:12px; color:var(--muted);">
+        Kisi bhi preset par tap karo—mode aur sliders automatically set ho jaayenge, phir Studio mein jaakar Generate dabao.
+      </p>
+      <div class="preset-row">
+        <div class="preset-tile" data-preset="portrait">
+          <span>🥰</span>
+          <strong>3D Pencil</strong>
+          <small>Soft 3D shade</small>
+        </div>
+        <div class="preset-tile" data-preset="anime">
+          <span>✨</span>
+          <strong>Anime Line</strong>
+          <small>Bold ink line</small>
+        </div>
+        <div class="preset-tile" data-preset="hand">
+          <span>✏️</span>
+          <strong>Hand Sketch</strong>
+          <small>Pencil sketch</small>
+        </div>
       </div>
-      <div class="preset-tile" data-preset="hand">
-        <span>✏️</span>
-        <strong>Hand Sketch</strong>
-        <small>Pencil art</small>
+      <div class="preset-row" style="margin-top:10px; grid-template-columns: repeat(2, 1fr);">
+        <div class="preset-tile" data-preset="color">
+          <span>🎨</span>
+          <strong>Color Sketch</strong>
+          <small>Color pencil art</small>
+        </div>
+        <div class="preset-tile" data-preset="charcoal">
+          <span>🖤</span>
+          <strong>Charcoal</strong>
+          <small>Deep dark tone</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div class="page-section" id="tab-settings">
+    <div class="box-3d">
+      <div class="card-head">
+        <h3>App Settings</h3>
+        <span class="online-tag">● Controls</span>
+      </div>
+
+      <div class="custom-box">
+        <div class="custom-row">
+          <span>🌈 Edge Light Color</span>
+          <div class="swatch-group">
+            <div class="color-dot" style="background:linear-gradient(135deg,#ff7eb3,#38bdf8);" data-col="rainbow" title="Rainbow"></div>
+            <div class="color-dot" style="background:#38bdf8;" data-col="#38bdf8"></div>
+            <div class="color-dot" style="background:#ec4899;" data-col="#ec4899"></div>
+            <div class="color-dot" style="background:#8b5cf6;" data-col="#8b5cf6"></div>
+            <div class="color-dot" style="background:#22c55e;" data-col="#22c55e"></div>
+            <input type="color" id="customColorInput" value="#38bdf8" />
+          </div>
+        </div>
+        <div class="custom-row">
+          <span>📏 Light Size: <strong id="edgeSizeVal">6px</strong></span>
+          <input type="range" id="edgeSizeSlider" min="3" max="14" value="6" />
+          <button class="btn-3d" id="edgeShapeBtn" style="padding:5px 10px;">Shape: Rounded</button>
+        </div>
+      </div>
+
+      <div class="settings-item">
+        <span>✨ Gemini API Key</span>
+        <button class="btn-3d accent-soft" id="aiKeyBtn">Set Key</button>
+      </div>
+
+      <div class="settings-item">
+        <span>🔄 Reset Studio Defaults</span>
+        <button class="btn-3d" id="resetDefaultsBtn">Reset</button>
       </div>
     </div>
   </div>
@@ -987,6 +1194,26 @@
     <div>Ayunshi AI • Built by Ruhan</div>
   </div>
 </div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="App Navigation">
+  <button class="nav-btn active" data-tab="home">
+    <span class="ico">🏠</span>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" data-tab="studio">
+    <span class="ico">✏️</span>
+    <span>Studio</span>
+  </button>
+  <button class="nav-btn" data-tab="presets">
+    <span class="ico">🎨</span>
+    <span>Presets</span>
+  </button>
+  <button class="nav-btn" data-tab="settings">
+    <span class="ico">⚙️</span>
+    <span>Settings</span>
+  </button>
+</nav>
 
 <div class="zoom-modal" id="zoomModal">
   <div class="zoom-top">
@@ -1068,15 +1295,141 @@
     setTimeout(() => wave.remove(), 650);
   }
 
-  const orbColors = ['#ec4899', '#8b5cf6', '#3b82f6', '#22c55e', '#f59e0b', '#06b6d4'];
+  // Tab Navigation (Home / Studio / Presets / Settings)
+  function switchTab(tabName) {
+    document.querySelectorAll('.page-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'tab-' + tabName);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      addWaterWave(btn, e);
+      playCutePop('pop');
+      switchTab(btn.dataset.tab);
+    });
+  });
+
+  document.querySelectorAll('.quick-card[data-go]').forEach(card => {
+    card.addEventListener('click', () => {
+      playCutePop('pop');
+      switchTab(card.dataset.go);
+    });
+  });
+
+  document.getElementById('topSettingsBtn').addEventListener('click', e => {
+    addWaterWave(e.currentTarget, e);
+    playCutePop('pop');
+    switchTab('settings');
+  });
+
+  // Animated Orb traveling along perimeter like video_1.mp4
+  const orbCanvas = document.getElementById('edgeOrbCanvas');
+  const orbCtx = orbCanvas.getContext('2d');
+  const edgeSystem = document.getElementById('edgeSystem');
+  const orbColors = ['#38bdf8', '#ec4899', '#22c55e', '#f59e0b', '#a855f7'];
   let orbIdx = 0;
   let pickedColor = null;
+  let edgeOn = true;
+  let orbProgress = 0;
+
+  function resizeOrbCanvas() {
+    orbCanvas.width = window.innerWidth;
+    orbCanvas.height = window.innerHeight;
+  }
+  resizeOrbCanvas();
+  window.addEventListener('resize', resizeOrbCanvas);
 
   setInterval(() => {
     if (pickedColor) return;
     orbIdx = (orbIdx + 1) % orbColors.length;
     document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
-  }, 1000);
+  }, 1100);
+
+  function getPointOnRoundedRect(t, w, h, pad, r) {
+    const x0 = pad;
+    const y0 = pad;
+    const rw = Math.max(20, w - pad * 2);
+    const rh = Math.max(20, h - pad * 2);
+    const rad = Math.min(r, rw / 2, rh / 2);
+
+    const straightW = Math.max(0, rw - 2 * rad);
+    const straightH = Math.max(0, rh - 2 * rad);
+    const arcLen = 0.5 * Math.PI * rad;
+    const perim = 2 * (straightW + straightH) + 4 * arcLen;
+    let dist = ((t % 1) + 1) % 1 * perim;
+
+    // Top edge left->right
+    if (dist <= straightW) {
+      return { x: x0 + rad + dist, y: y0 };
+    }
+    dist -= straightW;
+    // Top-right corner
+    if (dist <= arcLen) {
+      const a = -Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    // Right edge top->bottom
+    if (dist <= straightH) {
+      return { x: x0 + rw, y: y0 + rad + dist };
+    }
+    dist -= straightH;
+    // Bottom-right corner
+    if (dist <= arcLen) {
+      const a = 0 + (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    // Bottom edge right->left
+    if (dist <= straightW) {
+      return { x: x0 + rw - rad - dist, y: y0 + rh };
+    }
+    dist -= straightW;
+    // Bottom-left corner
+    if (dist <= arcLen) {
+      const a = Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    // Left edge bottom->top
+    if (dist <= straightH) {
+      return { x: x0, y: y0 + rh - rad - dist };
+    }
+    dist -= straightH;
+    // Top-left corner
+    const a = Math.PI + (dist / arcLen) * (Math.PI / 2);
+    return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
+  }
+
+  function animateEdgeOrb() {
+    orbCtx.clearRect(0, 0, orbCanvas.width, orbCanvas.height);
+    if (edgeOn) {
+      orbProgress = (orbProgress + 0.0024) % 1;
+      const radVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-radius')) || 26;
+      const sizeVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-size')) || 6;
+      const pt = getPointOnRoundedRect(orbProgress, orbCanvas.width, orbCanvas.height, sizeVal * 0.5, radVal);
+
+      const glowColor = pickedColor || orbColors[orbIdx];
+      const grad = orbCtx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 26 + sizeVal * 2.2);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, glowColor);
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+
+      orbCtx.save();
+      orbCtx.fillStyle = grad;
+      orbCtx.beginPath();
+      orbCtx.arc(pt.x, pt.y, 26 + sizeVal * 2.2, 0, Math.PI * 2);
+      orbCtx.fill();
+      orbCtx.restore();
+    }
+    requestAnimationFrame(animateEdgeOrb);
+  }
+  animateEdgeOrb();
 
   const perimeterLight = document.getElementById('perimeterLight');
   function applyEdgeColor(val) {
@@ -1109,7 +1462,7 @@
   });
 
   const shapes = [
-    { label: 'Rounded', radius: '28px' },
+    { label: 'Rounded', radius: '26px' },
     { label: 'Pill', radius: '44px' },
     { label: 'Sharp', radius: '6px' }
   ];
@@ -1122,36 +1475,44 @@
     document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
   });
 
+  // Song Switch (people.jpg.mp3)
   const bgSong = document.getElementById('bgSongAudio');
   const swSong = document.getElementById('swSong');
   const songStatusText = document.getElementById('songStatusText');
+  const homeSongLabel = document.getElementById('homeSongLabel');
   let songOn = false;
 
   bgSong.addEventListener('error', () => {
     songStatusText.textContent = 'File not found (/static/people.jpg.mp3)';
   });
 
-  swSong.addEventListener('click', async e => {
-    addWaterWave(swSong, e);
+  async function toggleSong(e) {
+    if (e) addWaterWave(swSong, e);
     if (!songOn) {
       try {
         await bgSong.play();
         songOn = true;
         swSong.classList.add('on');
         songStatusText.textContent = 'Playing ♪';
+        homeSongLabel.textContent = 'Song: ON ♪';
       } catch (err) {
         songOn = false;
         swSong.classList.remove('on');
         songStatusText.textContent = 'Check /static/people.jpg.mp3';
+        homeSongLabel.textContent = 'Song: OFF';
       }
     } else {
       bgSong.pause();
       songOn = false;
       swSong.classList.remove('on');
       songStatusText.textContent = 'OFF';
+      homeSongLabel.textContent = 'Song: OFF';
     }
     playCutePop('switch');
-  });
+  }
+
+  swSong.addEventListener('click', toggleSong);
+  document.getElementById('homeSongQuickBtn').addEventListener('click', () => toggleSong(null));
 
   const modeNames = {
     '3d': '3D Pencil',
@@ -1187,10 +1548,19 @@
     el.addEventListener('click', e => {
       el.classList.toggle('on');
       const isOn = el.classList.contains('on');
-      if (key === 'sound') soundOn = isOn;
-      else if (key === 'edge') {
+      if (key === 'sound') {
+        soundOn = isOn;
+      } else if (key === 'edge') {
         state.edge = isOn;
-        perimeterLight.classList.toggle('off', !isOn);
+        edgeOn = isOn;
+        edgeSystem.classList.toggle('off', !isOn);
+      } else if (key === 'lines') {
+        state.lines = isOn;
+        // Toggle sketch lines immediately on existing sketch without changing mode
+        if (generated) renderSketch(false);
+      } else if (key === 'paper') {
+        state.paper = isOn;
+        if (generated) renderSketch(false);
       } else {
         state[key] = isOn;
       }
@@ -1226,96 +1596,115 @@
     reader.readAsDataURL(file);
   });
 
-  function applyDistinctSketchAlgorithm(imgData, modeName, contrastFactor, brightFactor) {
-    const d = imgData.data;
-    const len = d.length;
+  // Truly distinct sketch engines for each button
+  function renderModeBase(w, h, modeName, contrastFactor, brightFactor) {
+    const outCan = document.createElement('canvas');
+    outCan.width = w;
+    outCan.height = h;
+    const octx = outCan.getContext('2d');
 
     if (modeName === 'color') {
-      for (let i = 0; i < len; i += 4) {
-        let r = d[i];
-        let g = d[i + 1];
-        let b = d[i + 2];
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        r = lum + (r - lum) * 1.48;
-        g = lum + (g - lum) * 1.42;
-        b = lum + (b - lum) * 1.52;
-        r = ((r - 128) * contrastFactor + 128) * brightFactor;
-        g = ((g - 128) * contrastFactor + 128) * brightFactor;
-        b = ((b - 128) * contrastFactor + 128) * brightFactor;
-        d[i] = Math.max(0, Math.min(255, r));
-        d[i + 1] = Math.max(0, Math.min(255, g));
-        d[i + 2] = Math.max(0, Math.min(255, b));
-      }
-      return;
-    }
+      // Color Sketch: color-pencil & pastel sketch blend
+      octx.filter = `saturate(155%) contrast(${Math.round(contrastFactor * 108)}%) brightness(${Math.round(brightFactor * 104)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
 
-    if (modeName === 'charcoal') {
-      for (let i = 0; i < len; i += 4) {
-        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        let norm = Math.pow(gray / 255, 1.35);
-        gray = ((norm * 255 - 120) * (contrastFactor * 1.22) + 115) * (brightFactor * 0.92);
-        gray = Math.max(0, Math.min(255, gray));
-        d[i] = d[i + 1] = d[i + 2] = gray;
-      }
-      return;
-    }
+      const softEdge = document.createElement('canvas');
+      softEdge.width = w;
+      softEdge.height = h;
+      const sctx = softEdge.getContext('2d');
+      sctx.filter = 'grayscale(100%) invert(100%) blur(2.2px)';
+      sctx.drawImage(loadedImg, 0, 0, w, h);
 
-    if (modeName === 'anime') {
-      for (let i = 0; i < len; i += 4) {
-        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        gray = ((gray - 128) * (contrastFactor * 1.15) + 128) * brightFactor;
-        const levels = 5;
-        const step = 255 / (levels - 1);
-        const cel = Math.round(Math.max(0, Math.min(255, gray)) / step) * step;
-        const blended = gray * 0.35 + cel * 0.65;
-        d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, blended));
-      }
-      return;
+      octx.save();
+      octx.globalCompositeOperation = 'color-dodge';
+      octx.globalAlpha = 0.22;
+      octx.drawImage(softEdge, 0, 0);
+      octx.restore();
+      return outCan;
     }
 
     if (modeName === 'hand') {
-      for (let i = 0; i < len; i += 4) {
-        let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-        gray = ((gray - 128) * (contrastFactor * 1.08) + 136) * brightFactor;
-        d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, gray));
+      // Hand Sketch: classic pencil dodge sketch (light paper + crisp pencil strokes)
+      const baseGray = document.createElement('canvas');
+      baseGray.width = w;
+      baseGray.height = h;
+      const bctx = baseGray.getContext('2d');
+      bctx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 105)}%) brightness(${Math.round(brightFactor * 106)}%)`;
+      bctx.drawImage(loadedImg, 0, 0, w, h);
+
+      const invBlur = document.createElement('canvas');
+      invBlur.width = w;
+      invBlur.height = h;
+      const ictx = invBlur.getContext('2d');
+      ictx.filter = 'grayscale(100%) invert(100%) blur(2.4px)';
+      ictx.drawImage(loadedImg, 0, 0, w, h);
+
+      octx.drawImage(baseGray, 0, 0);
+      octx.save();
+      octx.globalCompositeOperation = 'color-dodge';
+      octx.globalAlpha = 0.72;
+      octx.drawImage(invBlur, 0, 0);
+      octx.restore();
+      return outCan;
+    }
+
+    if (modeName === 'charcoal') {
+      // Charcoal: deep rich dark shadows + dramatic charcoal contrast
+      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 145)}%) brightness(${Math.round(brightFactor * 78)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
+
+      const d = octx.getImageData(0, 0, w, h);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const v = Math.pow(d.data[i] / 255, 1.38) * 255;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, v));
       }
-      return;
+      octx.putImageData(d, 0, 0);
+      return outCan;
     }
 
-    for (let i = 0; i < len; i += 4) {
-      let gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      const x = gray / 255;
-      const smooth3d = x * x * (3 - 2 * x) * 255;
-      gray = ((smooth3d - 128) * contrastFactor + 128) * brightFactor;
-      d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, gray));
+    if (modeName === 'anime') {
+      // Anime Line: quantized cel tones + crisp ink contour
+      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 125)}%) brightness(${Math.round(brightFactor * 102)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
+
+      const d = octx.getImageData(0, 0, w, h);
+      const levels = 4;
+      const step = 255 / (levels - 1);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const cel = Math.round(d.data[i] / step) * step;
+        const mixed = d.data[i] * 0.25 + cel * 0.75;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, mixed));
+      }
+      octx.putImageData(d, 0, 0);
+
+      // Bold ink lines for Anime
+      const ink = document.createElement('canvas');
+      ink.width = w;
+      ink.height = h;
+      const ikctx = ink.getContext('2d');
+      ikctx.filter = 'grayscale(100%) invert(100%) blur(1.1px)';
+      ikctx.drawImage(loadedImg, 0, 0, w, h);
+
+      octx.save();
+      octx.globalCompositeOperation = 'color-dodge';
+      octx.globalAlpha = 0.45;
+      octx.drawImage(ink, 0, 0);
+      octx.restore();
+      return outCan;
     }
-  }
 
-  function buildEdgeOverlay(w, h, modeName) {
-    const work = document.createElement('canvas');
-    work.width = w;
-    work.height = h;
-    const wctx = work.getContext('2d');
-    wctx.filter = 'grayscale(100%)';
-    wctx.drawImage(loadedImg, 0, 0, w, h);
+    // Default: '3d' -> 3D Pencil Shading: smooth tonal relief + soft 3D depth
+    octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 112)}%) brightness(${Math.round(brightFactor * 100)}%)`;
+    octx.drawImage(loadedImg, 0, 0, w, h);
 
-    const inv = document.createElement('canvas');
-    inv.width = w;
-    inv.height = h;
-    const ictx = inv.getContext('2d');
-    const blurPx = modeName === 'anime' ? 1.4 : modeName === 'hand' ? 2.5 : modeName === 'charcoal' ? 3.5 : 5.0;
-    ictx.filter = `grayscale(100%) invert(100%) blur(${blurPx}px)`;
-    ictx.drawImage(loadedImg, 0, 0, w, h);
-
-    const edgeCan = document.createElement('canvas');
-    edgeCan.width = w;
-    edgeCan.height = h;
-    const ectx = edgeCan.getContext('2d');
-    ectx.drawImage(work, 0, 0);
-    ectx.globalCompositeOperation = 'color-dodge';
-    ectx.drawImage(inv, 0, 0);
-
-    return edgeCan;
+    const d = octx.getImageData(0, 0, w, h);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const x = d.data[i] / 255;
+      const s3d = (x * x * (3 - 2 * x)) * 255;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, s3d));
+    }
+    octx.putImageData(d, 0, 0);
+    return outCan;
   }
 
   function renderSketch(showOriginal = false) {
@@ -1341,47 +1730,18 @@
     const contrastFactor = Number(document.getElementById('contrastSlider').value) / 100;
     const brightFactor = Number(document.getElementById('brightSlider').value) / 100;
 
-    const temp = document.createElement('canvas');
-    temp.width = w;
-    temp.height = h;
-    const tctx = temp.getContext('2d');
-    tctx.drawImage(loadedImg, 0, 0, w, h);
+    const styled = renderModeBase(w, h, renderedMode, contrastFactor, brightFactor);
+    ctx.drawImage(styled, 0, 0);
 
-    const imgData = tctx.getImageData(0, 0, w, h);
-    applyDistinctSketchAlgorithm(imgData, renderedMode, contrastFactor, brightFactor);
-    tctx.putImageData(imgData, 0, 0);
-
-    ctx.drawImage(temp, 0, 0);
-
-    const edgeCan = buildEdgeOverlay(w, h, renderedMode);
-    ctx.save();
-    if (renderedMode === 'anime') {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.65;
-    } else if (renderedMode === 'hand') {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.55;
-    } else if (renderedMode === 'charcoal') {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.42;
-    } else if (renderedMode === 'color') {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.28;
-    } else {
-      ctx.globalCompositeOperation = 'multiply';
-      ctx.globalAlpha = 0.34;
-    }
-    ctx.drawImage(edgeCan, 0, 0);
-    ctx.restore();
-
+    // Sketch lines ONLY when state.lines is true (OFF = 0 lines)
     if (state.lines) {
       ctx.save();
-      ctx.strokeStyle = renderedMode === 'color' ? 'rgba(15, 23, 42, 0.2)' : 'rgba(30, 41, 59, 0.22)';
-      ctx.lineWidth = 1.1;
-      for (let i = -h; i < w + h; i += 11) {
+      ctx.strokeStyle = renderedMode === 'charcoal' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(30, 41, 59, 0.2)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w + h; i += 12) {
         ctx.beginPath();
         ctx.moveTo(i, 0);
-        ctx.lineTo(i + h * 0.55, h);
+        ctx.lineTo(i + h * 0.5, h);
         ctx.stroke();
       }
       ctx.restore();
@@ -1390,7 +1750,7 @@
     if (state.paper) {
       ctx.save();
       ctx.globalCompositeOperation = 'multiply';
-      ctx.fillStyle = 'rgba(246, 236, 216, 0.35)';
+      ctx.fillStyle = 'rgba(246, 236, 216, 0.34)';
       ctx.fillRect(0, 0, w, h);
       ctx.restore();
     }
@@ -1423,7 +1783,7 @@
     setTimeout(() => {
       bar.style.width = '68%';
       txt.textContent = `Applying ${modeNames[renderedMode]} shading & details...`;
-    }, 320);
+    }, 300);
 
     setTimeout(() => {
       bar.style.width = '100%';
@@ -1433,16 +1793,18 @@
       renderSketch(false);
       playCutePop('done');
       runGeminiNote();
-    }, 720);
+    }, 680);
   }
 
   document.getElementById('generateBtn').addEventListener('click', triggerGenerate);
 
   document.getElementById('contrastSlider').addEventListener('input', e => {
     document.getElementById('contrastVal').textContent = e.target.value + '%';
+    if (generated) renderSketch(false);
   });
   document.getElementById('brightSlider').addEventListener('input', e => {
     document.getElementById('brightVal').textContent = e.target.value + '%';
+    if (generated) renderSketch(false);
   });
 
   const holdBtn = document.getElementById('holdOrigBtn');
@@ -1464,22 +1826,47 @@
       addWaterWave(tile, e);
       playCutePop('pop');
       const p = tile.dataset.preset;
+      selectModeOnly(p === 'portrait' ? '3d' : p);
+
       if (p === 'portrait') {
-        selectModeOnly('3d');
         document.getElementById('contrastSlider').value = 115;
         document.getElementById('brightSlider').value = 102;
       } else if (p === 'anime') {
-        selectModeOnly('anime');
-        document.getElementById('contrastSlider').value = 128;
-        document.getElementById('brightSlider').value = 101;
+        document.getElementById('contrastSlider').value = 126;
+        document.getElementById('brightSlider').value = 102;
       } else if (p === 'hand') {
-        selectModeOnly('hand');
-        document.getElementById('contrastSlider').value = 120;
-        document.getElementById('brightSlider').value = 100;
+        document.getElementById('contrastSlider').value = 118;
+        document.getElementById('brightSlider').value = 103;
+      } else if (p === 'color') {
+        document.getElementById('contrastSlider').value = 112;
+        document.getElementById('brightSlider').value = 104;
+      } else if (p === 'charcoal') {
+        document.getElementById('contrastSlider').value = 132;
+        document.getElementById('brightSlider').value = 95;
       }
+
       document.getElementById('contrastVal').textContent = document.getElementById('contrastSlider').value + '%';
       document.getElementById('brightVal').textContent = document.getElementById('brightSlider').value + '%';
+      switchTab('studio');
     });
+  });
+
+  document.getElementById('resetDefaultsBtn').addEventListener('click', e => {
+    addWaterWave(e.currentTarget, e);
+    playCutePop('switch');
+    selectModeOnly('3d');
+    document.getElementById('contrastSlider').value = 115;
+    document.getElementById('brightSlider').value = 102;
+    document.getElementById('contrastVal').textContent = '115%';
+    document.getElementById('brightVal').textContent = '102%';
+    applyEdgeColor('rainbow');
+    document.getElementById('edgeSizeSlider').value = 6;
+    document.getElementById('edgeSizeVal').textContent = '6px';
+    document.documentElement.style.setProperty('--edge-size', '6px');
+    shapeIdx = 0;
+    document.getElementById('edgeShapeBtn').textContent = 'Shape: Rounded';
+    document.documentElement.style.setProperty('--edge-radius', '26px');
+    if (generated) renderSketch(false);
   });
 
   const zoomModal = document.getElementById('zoomModal');
