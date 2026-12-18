@@ -782,7 +782,7 @@
     border-radius: 22px;
     padding: 6px 8px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 6px;
     box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
     z-index: 50;
@@ -907,7 +907,7 @@
     <div class="brand">
       <div class="dp-wrap">
         <img
-          src="/static/ayunshii.png"
+          src="/static/ayunshi.png"
           alt="Ayunshi AI"
           onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
         />
@@ -1100,6 +1100,48 @@
     </div>
   </div>
 
+  <!-- PRESETS TAB -->
+  <div class="page-section" id="tab-presets">
+    <div class="cotton-card">
+      <div class="card-head">
+        <h3>Quick Studio Presets</h3>
+        <span class="online-tag">● 1-Tap Select</span>
+      </div>
+      <p style="margin:0 0 11px; font-size:12px; color:var(--muted);">
+        Kisi bhi preset par tap karo—mode aur sliders set ho jaayenge, phir Studio mein Generate dabao.
+      </p>
+      <div class="preset-row">
+        <div class="preset-tile" data-preset="portrait">
+          <span>🥰</span>
+          <strong>3D Pencil</strong>
+          <small>Soft 3D shade</small>
+        </div>
+        <div class="preset-tile" data-preset="anime">
+          <span>✨</span>
+          <strong>Anime Line</strong>
+          <small>Bold ink line</small>
+        </div>
+        <div class="preset-tile" data-preset="hand">
+          <span>✏️</span>
+          <strong>Hand Sketch</strong>
+          <small>Pencil sketch</small>
+        </div>
+      </div>
+      <div class="preset-row" style="margin-top:8px; grid-template-columns: repeat(2, 1fr);">
+        <div class="preset-tile" data-preset="color">
+          <span>🎨</span>
+          <strong>Color Sketch</strong>
+          <small>Color pencil art</small>
+        </div>
+        <div class="preset-tile" data-preset="charcoal">
+          <span>🖤</span>
+          <strong>Charcoal</strong>
+          <small>Deep dark tone</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SETTINGS TAB (Customisation strictly inside Settings) -->
   <div class="page-section" id="tab-settings">
     <div class="cotton-card">
@@ -1150,6 +1192,10 @@
   <button class="nav-btn" data-tab="studio" type="button">
     <span class="ico">✏️</span>
     <span>Studio</span>
+  </button>
+  <button class="nav-btn" data-tab="presets" type="button">
+    <span class="ico">🎨</span>
+    <span>Presets</span>
   </button>
   <button class="nav-btn" data-tab="settings" type="button">
     <span class="ico">⚙️</span>
@@ -1989,151 +2035,6 @@
     e.currentTarget.textContent = 'Copied!';
     setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
   };
-
-async function ayunshiRealisticSketch(file, outputCanvas) {
-    const img = new Image();
-    const imageURL = URL.createObjectURL(file);
-    try {
-        await new Promise((resolve, reject) => {
-            img.onload = resolve;
-            img.onerror = reject;
-            img.src = imageURL;
-        });
-
-        const MAX_SIZE = 1400;
-        const scale = Math.min(1, MAX_SIZE / Math.max(img.naturalWidth, img.naturalHeight));
-        const width = Math.max(1, Math.round(img.naturalWidth * scale));
-        const height = Math.max(1, Math.round(img.naturalHeight * scale));
-
-        const source = document.createElement("canvas");
-        source.width = width;
-        source.height = height;
-        const ctx = source.getContext("2d", { willReadFrequently: true });
-        ctx.drawImage(img, 0, 0, width, height);
-
-        const pixels = ctx.getImageData(0, 0, width, height).data;
-        const gray = new Uint8ClampedArray(width * height);
-        for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
-            gray[p] = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
-        }
-
-        const inverted = document.createElement("canvas");
-        inverted.width = width;
-        inverted.height = height;
-        const ictx = inverted.getContext("2d", { willReadFrequently: true });
-        const invData = ictx.createImageData(width, height);
-        for (let p = 0; p < gray.length; p++) {
-            const value = 255 - gray[p];
-            const i = p * 4;
-            invData.data[i] = value;
-            invData.data[i + 1] = value;
-            invData.data[i + 2] = value;
-            invData.data[i + 3] = 255;
-        }
-        ictx.putImageData(invData, 0, 0);
-
-        const blurCanvas = document.createElement("canvas");
-        blurCanvas.width = width;
-        blurCanvas.height = height;
-        const bctx = blurCanvas.getContext("2d", { willReadFrequently: true });
-        bctx.filter = "blur(10px)";
-        bctx.drawImage(inverted, 0, 0);
-        bctx.filter = "none";
-        const blurred = bctx.getImageData(0, 0, width, height).data;
-
-        const result = ctx.createImageData(width, height);
-        const output = result.data;
-        for (let y = 1; y < height - 1; y++) {
-            for (let x = 1; x < width - 1; x++) {
-                const p = y * width + x;
-                const i = p * 4;
-                const base = gray[p];
-                const blur = blurred[i];
-                const denominator = Math.max(12, 255 - blur);
-                let shade = Math.min(255, (base * 255) / denominator);
-
-                const gx = -gray[p - width - 1] - 2 * gray[p - 1] - gray[p + width - 1]
-                         + gray[p - width + 1] + 2 * gray[p + 1] + gray[p + width + 1];
-                const gy = -gray[p - width - 1] - 2 * gray[p - width] - gray[p - width + 1]
-                         + gray[p + width - 1] + 2 * gray[p + width] + gray[p + width + 1];
-                const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) / 850);
-
-                shade = shade * 0.88 + base * 0.12;
-                shade *= (1 - edge * 0.48);
-                const grain = (((x * 17 + y * 31) % 13) / 13 - 0.5) * 2;
-                shade = Math.max(0, Math.min(255, shade + grain));
-
-                output[i] = output[i + 1] = output[i + 2] = shade;
-                output[i + 3] = 255;
-            }
-        }
-
-        for (let x = 0; x < width; x++) {
-            for (const y of [0, height - 1]) {
-                const p = (y * width + x) * 4;
-                const v = gray[y * width + x];
-                output[p] = output[p + 1] = output[p + 2] = v;
-                output[p + 3] = 255;
-            }
-        }
-        for (let y = 0; y < height; y++) {
-            for (const x of [0, width - 1]) {
-                const p = (y * width + x) * 4;
-                const v = gray[y * width + x];
-                output[p] = output[p + 1] = output[p + 2] = v;
-                output[p + 3] = 255;
-            }
-        }
-
-        outputCanvas.width = width;
-        outputCanvas.height = height;
-        outputCanvas.getContext("2d").putImageData(result, 0, 0);
-        outputCanvas.style.width = "100%";
-        outputCanvas.style.height = "auto";
-        outputCanvas.style.display = "block";
-        return true;
-    } finally {
-        URL.revokeObjectURL(imageURL);
-    }
-}
-
-document.addEventListener("click", async function (event) {
-    const button = event.target.closest("#genBtn, button");
-    if (!button) return;
-    const isGen = button.id === "genBtn" || /Generate\s*(Shading\s*)?Sketch/i.test(button.textContent || "");
-    if (!isGen) return;
-
-    event.preventDefault();
-    event.stopImmediatePropagation();
-
-    const input = document.getElementById("imageInput");
-    const canvas = document.getElementById("outCanvas");
-    if (!input || !input.files || !input.files[0]) {
-        if (typeof pickFile === "function") pickFile();
-        else alert("Please choose an image first!");
-        return;
-    }
-
-    button.disabled = true;
-    const oldText = button.textContent;
-    button.textContent = "✨ Creating Pencil Sketch...";
-    try {
-        await ayunshiRealisticSketch(input.files[0], canvas);
-        if (typeof playTap === "function") playTap(true);
-        try { hasOut = true; showOrig = false; } catch (e) {}
-        const badge = document.getElementById("activeModeBadge");
-        if (badge) badge.textContent = "Realistic Graphite Sketch ✨";
-        const resultCard = document.getElementById("resultCard");
-        if (resultCard) resultCard.style.display = "block";
-    } catch (error) {
-        console.error("Sketch error:", error);
-        alert("Sketch generation failed. Please try another image.");
-    } finally {
-        button.disabled = false;
-        button.textContent = oldText;
-    }
-}, true);
-
 </script>
 </body>
 </html>
