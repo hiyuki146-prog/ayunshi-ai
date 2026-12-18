@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Ayunshi AI • 3D Pencil Shading &amp; Sketch Studio</title>
+<title>Ayunshi AI • 3D Pencil Shading & Sketch Studio</title>
 <style>
   :root {
     --bg: #f3f7ff;
@@ -33,24 +33,28 @@
     50% { transform: translateY(-4px); }
   }
 
-  @keyframes smoothFadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
   body {
     margin: 0;
     background: radial-gradient(circle at top, #ffffff 0%, #eef4ff 52%, #fdf2f8 100%);
     color: var(--text);
     padding: 12px 12px 78px;
     overflow-x: hidden;
+    position: relative;
+    transition: background 0.45s var(--ease-smooth), color 0.35s var(--ease-smooth);
   }
 
+  /* RGB Edge Light + Moving Spot */
   .edge-system {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 45;
+    opacity: 1;
+    transition: opacity 0.35s var(--ease-smooth);
+  }
+
+  .edge-system.off {
+    opacity: 0;
   }
 
   .perimeter-light {
@@ -58,12 +62,32 @@
     inset: 0;
     padding: var(--edge-size);
     border-radius: var(--edge-radius);
-    background: linear-gradient(125deg, #ff4d8d, #ffb347, #ffe66d, #22c55e, #38bdf8, #a855f7, #ff4d8d);
+    background: linear-gradient(
+      125deg,
+      #ff4d8d,
+      #ffb347,
+      #ffe66d,
+      #22c55e,
+      #38bdf8,
+      #a855f7,
+      #ff4d8d
+    );
     background-size: 380% 380%;
     animation: smoothRgbPan 6.5s ease-in-out infinite;
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
+    transition: padding 0.3s var(--ease-smooth), border-radius 0.35s var(--ease-smooth), opacity 0.35s var(--ease-smooth);
+  }
+
+  .edge-orb-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   .app {
@@ -76,79 +100,297 @@
     z-index: 2;
   }
 
-  .cotton-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
-    border-radius: 26px;
-    padding: 14px;
-    border: 2px solid rgba(255, 255, 255, 0.95);
-    box-shadow: 0 12px 24px rgba(148, 163, 184, 0.14), inset 0 3px 8px #ffffff;
+  .page-section {
+    display: none;
+    flex-direction: column;
+    gap: 11px;
   }
 
-  .header-card {
+  .page-section.active {
+    display: flex;
+    animation: smoothFadeIn 0.28s var(--ease-smooth);
+  }
+
+  @keyframes smoothFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 3D Fluffy Cotton Card Style */
+  .cotton-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 28px;
+    padding: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+      0 14px 28px rgba(148, 163, 184, 0.16),
+      0 5px 12px rgba(139, 92, 246, 0.06),
+      inset 0 4px 10px rgba(255, 255, 255, 1),
+      inset 0 -4px 10px rgba(219, 234, 254, 0.55);
+    position: relative;
+    transition: transform 0.28s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth);
+  }
+
+  .cotton-hero {
+    border-radius: 26px;
+    padding: 14px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    padding: 16px 15px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(224,242,254,0.9), rgba(252,231,243,0.9));
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 12px 24px rgba(56, 189, 248, 0.14),
+      inset 0 4px 10px #ffffff,
+      inset 0 -3px 8px rgba(186, 230, 253, 0.5);
+    animation: cottonFloat 4.5s ease-in-out infinite;
   }
 
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .cotton-hero h2 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .cotton-hero p {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .header-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 25px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 2px solid #ffffff;
+    box-shadow:
+      0 10px 22px rgba(148, 163, 184, 0.14),
+      inset 0 3px 8px #ffffff;
+    transition: all 0.3s var(--ease-smooth);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
   .dp-wrap {
-    width: 46px; height: 46px; border-radius: 16px; padding: 2px;
+    width: 48px;
+    height: 48px;
+    border-radius: 18px;
+    padding: 2.5px;
     background: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8);
+    background-size: 260% 260%;
+    animation: smoothRgbPan 6s ease infinite;
+    position: relative;
     flex-shrink: 0;
   }
-  .dp-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
-  .brand h1 { margin: 0; font-size: 17px; font-weight: 800; }
-  .brand p { margin: 1px 0 0; font-size: 11px; color: var(--muted); font-weight: 600; }
+
+  .dp-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15.5px;
+    display: block;
+  }
+
+  .dp-fallback {
+    position: absolute;
+    inset: 2.5px;
+    border-radius: 15.5px;
+    background: linear-gradient(135deg, #ec4899, #8b5cf6);
+    display: none;
+    place-items: center;
+    font-weight: 800;
+    font-size: 19px;
+    color: #fff;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .brand p {
+    margin: 1px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
   .btn-3d {
-    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
     padding: 8px 12px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    border: 1.5px solid #e2e8f0;
+    border: 1.5px solid #ffffff;
     background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     color: #1e293b;
+    box-shadow:
+      0 6px 14px rgba(148, 163, 184, 0.18),
+      inset 0 2px 4px #ffffff;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background 0.3s var(--ease-smooth);
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: transform 0.18s var(--ease-smooth);
-  }
-  .btn-3d:active { transform: scale(0.96); }
-  .btn-3d.active {
-    background: linear-gradient(135deg, #ec4899, #8b5cf6);
-    color: #ffffff;
-    border-color: transparent;
   }
 
-  .song-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-  .song-status {
-    margin-top: 10px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #7c3aed;
-    background: #f5f3ff;
-    border: 1px solid #e9d5ff;
-    border-radius: 14px;
-    padding: 7px 12px;
+  .btn-3d:hover {
+    box-shadow:
+      0 8px 18px rgba(139, 92, 246, 0.18),
+      inset 0 2px 5px #ffffff;
+  }
+
+  .btn-3d:active {
+    transform: scale(0.96);
+  }
+
+  .btn-3d.accent-soft {
+    background: linear-gradient(180deg, #fdf2f8 0%, #ede9fe 100%);
+    color: #311042;
+  }
+
+  .btn-3d.fb-chip {
+    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
+    color: #1d4ed8;
+  }
+
+  .cotton-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .cotton-tile {
+    background: linear-gradient(180deg, #ffffff 0%, #f5f8ff 100%);
+    border: 2px solid #ffffff;
+    border-radius: 22px;
+    padding: 13px 12px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow:
+      0 8px 18px rgba(148, 163, 184, 0.14),
+      inset 0 3px 7px #ffffff,
+      inset 0 -3px 6px rgba(224, 231, 255, 0.55);
+    transition: transform 0.24s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+  }
+
+  .cotton-tile:active { transform: scale(0.96); }
+  .cotton-tile .ct-ico { font-size: 21px; display: block; margin-bottom: 5px; }
+  .cotton-tile strong { font-size: 13px; display: block; color: var(--text); }
+  .cotton-tile small { font-size: 11px; color: var(--muted); }
+
+  .card-head {
     display: flex;
+    align-items: center;
     justify-content: space-between;
+    margin-bottom: 11px;
+  }
+
+  .card-head h3 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+
+  .online-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #be185d;
+    background: #fce7f3;
+    padding: 4px 10px;
+    border-radius: 13px;
+  }
+
+  .mode-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 5px;
+    background: #eef2ff;
+    border-radius: 19px;
+    box-shadow: inset 0 2px 6px rgba(148, 163, 184, 0.22);
+    scrollbar-width: none;
+    margin-bottom: 11px;
+  }
+  .mode-bar::-webkit-scrollbar { display: none; }
+
+  .mode-btn {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #475569;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.25s var(--ease-smooth);
+  }
+
+  .mode-btn.active {
+    background: #ffffff;
+    color: #7c3aed;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.14);
+  }
+
+  .water-wave {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(168, 85, 247, 0.45);
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.24) 0%, transparent 72%);
+    transform: scale(0);
+    animation: waveAnim 0.65s var(--ease-smooth);
+    pointer-events: none;
+  }
+
+  @keyframes waveAnim {
+    to {
+      transform: scale(4);
+      opacity: 0;
+    }
   }
 
   .upload-card {
     border: 2px dashed #f9a8d4;
     background: #fffafd;
     border-radius: 19px;
-    padding: 12px;
+    padding: 11px 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
     cursor: pointer;
     margin-bottom: 11px;
+    transition: all 0.25s var(--ease-smooth);
+  }
+
+  .upload-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
 
   .choose-tag {
@@ -159,6 +401,7 @@
     padding: 7px 12px;
     border-radius: 12px;
     flex-shrink: 0;
+    transition: transform 0.2s var(--ease-smooth);
   }
 
   .file-label {
@@ -170,6 +413,136 @@
     text-overflow: ellipsis;
   }
 
+  .switch-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .switch-tile {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border: 1.5px solid #ffffff;
+    border-radius: 18px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 5px 12px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth);
+  }
+
+  .switch-tile:active { transform: scale(0.96); }
+
+  .pill-switch {
+    width: 42px;
+    height: 22px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.15);
+    position: relative;
+    transition: background-color 0.32s var(--ease-smooth);
+    flex-shrink: 0;
+  }
+
+  .gloss-orb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #cbd5e1 68%, #94a3b8 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+    transition: transform 0.34s var(--ease-smooth), background 0.32s var(--ease-smooth);
+  }
+
+  .switch-tile.on .pill-switch {
+    background: #fce7f3;
+  }
+
+  .switch-tile.on .gloss-orb {
+    transform: translateX(20px);
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, var(--orb-color) 70%, #334155 100%);
+  }
+
+  .song-status {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #7c3aed;
+    background: #f5f3ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 14px;
+    padding: 7px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.25s var(--ease-smooth);
+  }
+
+  .custom-box {
+    background: #f8faff;
+    border: 1.5px solid #ffffff;
+    border-radius: 18px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: grid;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: inset 0 2px 6px rgba(148, 163, 184, 0.14);
+  }
+
+  .custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 8px;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-smooth);
+  }
+
+  .color-dot:active { transform: scale(0.9); }
+
+  .custom-box input[type="range"] {
+    width: 105px;
+    accent-color: #ec4899;
+  }
+
+  .custom-box input[type="color"] {
+    width: 28px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+  }
+
   .generate-cta {
     width: 100%;
     border: none;
@@ -179,198 +552,1587 @@
     font-weight: 800;
     color: #ffffff;
     background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+    box-shadow: 0 10px 22px rgba(139, 92, 246, 0.26);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.22s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
   }
 
-  .output-box { display: none; margin-top: 13px; animation: smoothFadeIn 0.25s var(--ease-smooth); }
-  .output-box.active { display: block; }
-  canvas { width: 100%; height: auto; display: block; border-radius: 16px; background: #ffffff; }
-  .zoom-tip { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .generate-cta:active { transform: scale(0.97); }
+
+  .clip-box {
+    display: none;
+    margin-top: 12px;
+    background: #fffafd;
+    border: 1px solid #fbcfe8;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .clip-box.active {
+    display: block;
+    animation: smoothFadeIn 0.25s var(--ease-smooth);
+  }
+
+  .clip-stage {
+    height: 92px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fce7f3, #ede9fe);
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+  }
+
+  .orbit-card {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 18px rgba(236, 72, 153, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    animation: cottonFloat 1.2s ease-in-out infinite;
+  }
+
+  .meter-track {
+    width: 100%;
+    height: 7px;
+    background: #f3e8ff;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .meter-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ec4899, #8b5cf6, #3b82f6);
+    transition: width 0.25s var(--ease-smooth);
+  }
+
+  .output-box {
+    display: none;
+    margin-top: 13px;
+    background: #f8faff;
+    border: 1.5px solid #ffffff;
+    border-radius: 20px;
+    padding: 11px;
+  }
+
+  .output-box.active {
+    display: block;
+    animation: smoothFadeIn 0.3s var(--ease-smooth);
+  }
+
+  .active-style-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7c3aed;
+    background: #f3e8ff;
+    padding: 4px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+
+  .canvas-box {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: zoom-in;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  .zoom-tag {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background: rgba(27, 34, 54, 0.8);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 11px;
+    pointer-events: none;
+  }
+
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sliders-wrap {
+    margin-top: 10px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .slider-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  .slider-item input[type="range"] {
+    width: 100%;
+    accent-color: #8b5cf6;
+  }
+
+  .btn-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 10px;
+  }
+
+  .save-btn {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6) !important;
+    color: #ffffff !important;
+    border: none !important;
+  }
+
+  .preset-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .preset-tile {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border: 1.5px solid #ffffff;
+    border-radius: 18px;
+    padding: 11px 7px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow:
+      0 5px 12px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
+    transition: transform 0.22s var(--ease-smooth);
+  }
+
+  .preset-tile:active { transform: scale(0.95); }
+  .preset-tile span { font-size: 20px; display: block; margin-bottom: 3px; }
+  .preset-tile strong { font-size: 12px; display: block; color: #1e293b; }
+  .preset-tile small { font-size: 10.5px; color: var(--muted); }
+
+  .ai-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: #fdf2f8;
+    border: 1px solid #fbcfe8;
+    color: #4a044e;
+    font-size: 12px;
+    display: none;
+  }
+
+  .settings-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .settings-item:last-child { border-bottom: none; }
+
+  .footer-box {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 22px;
+    padding: 11px 12px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--muted);
+    border: 1.5px solid #ffffff;
+    box-shadow:
+      0 8px 18px rgba(148, 163, 184, 0.12),
+      inset 0 2px 5px #ffffff;
+  }
+
+  .footer-btns {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    max-width: 480px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1.5px solid #ffffff;
+    border-radius: 22px;
+    padding: 6px 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.14);
+    z-index: 50;
+  }
+
+  .nav-btn {
+    border: none;
+    background: transparent;
+    border-radius: 15px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.25s var(--ease-smooth);
+  }
+
+  .nav-btn.active {
+    background: linear-gradient(135deg, #fce7f3, #ede9fe);
+    color: #7c3aed;
+  }
+
+  .nav-btn span.ico { font-size: 16px; line-height: 1.1; }
+
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(5px);
+    z-index: 60;
+    place-items: center;
+    padding: 16px;
+  }
+
+  .modal-bg.open { display: grid; }
+
+  .modal-panel {
+    width: 100%;
+    max-width: 420px;
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 24px;
+    padding: 18px;
+    box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+  }
+
+  .modal-panel input {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    margin: 10px 0;
+    font-size: 13px;
+  }
+
+  .zoom-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.95);
+    z-index: 80;
+    flex-direction: column;
+    padding: 14px;
+    color: #ffffff;
+  }
+
+  .zoom-modal.open { display: flex; }
+
+  .zoom-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .zoom-canvas-area {
+    flex: 1;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    touch-action: none;
+    position: relative;
+  }
+
+  .zoom-canvas-area img {
+    max-width: 100%;
+    max-height: 82vh;
+    border-radius: 14px;
+    background: #ffffff;
+    transform-origin: center center;
+    transition: transform 0.08s ease-out;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  .zoom-tip {
+    text-align: center;
+    font-size: 11.5px;
+    color: #cbd5e1;
+    padding-bottom: 6px;
+  }
 </style>
 </head>
 <body>
 <div class="edge-system" id="edgeSystem">
-  <div class="perimeter-light"></div>
+  <div class="perimeter-light" id="perimeterLight"></div>
+  <canvas class="edge-orb-canvas" id="edgeOrbCanvas"></canvas>
 </div>
 
+<audio id="bgSongAudio" src="/static/people.jpg.mp3" loop preload="auto"></audio>
+
 <div class="app">
-  <div class="cotton-card header-card">
+
+  <div class="header-card">
     <div class="brand">
       <div class="dp-wrap">
-        <img src="/static/ayunshii.png" alt="Ayunshi" loading="lazy" onerror="this.style.display='none'" />
+        <img
+          src="/static/ayunshii.png"
+          alt="Ayunshi AI"
+          onerror="this.style.display='none'; document.getElementById('dpFallback').style.display='grid';"
+        />
+        <div class="dp-fallback" id="dpFallback">A</div>
       </div>
       <div>
-        <h1>Ayunshi AI ✨</h1>
-        <p>3D Pencil Shading &amp; Sketch Studio</p>
+        <h1>Ayunshi AI</h1>
+        <p>3D Pencil Shading & Sketch Studio</p>
       </div>
     </div>
-    <button class="btn-3d" id="songToggleBtn" type="button">▶ Play</button>
+    <div class="header-actions">
+      <button class="btn-3d accent-soft" id="topSettingsBtn" type="button">⚙️ Settings</button>
+      <span class="btn-3d">By Ruhan</span>
+    </div>
   </div>
 
-  <div class="cotton-card">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <strong style="font-size:14px;">🎵 Songs (3 Tracks)</strong>
-      <span style="font-size:11px; color:var(--muted); font-weight:700;" id="songHint">Tap to load (Low MB)</span>
+  <!-- HOME TAB (3D Cotton / Cloud Aesthetic + RGB Edge) -->
+  <div class="page-section active" id="tab-home">
+    <div class="cotton-hero">
+      <div>
+        <h2>☁️ Ayunshi Cotton Studio</h2>
+        <p>Soft 3D Clouds • RGB Edge • Hand & 3D Sketch</p>
+      </div>
+      <span style="font-size: 24px;">☁️</span>
     </div>
-    <div class="song-grid" id="songList">
-      <button class="btn-3d active" data-src="/static/people.jpg.mp3" data-name="People" type="button">People</button>
-      <button class="btn-3d" data-src="/static/montagem.mp3" data-name="Montagem" type="button">Montagem</button>
-      <button class="btn-3d" data-src="/static/mugdha.mp3" data-name="Mugdha" type="button">Mugdha</button>
-    </div>
-    <div class="song-status">
-      <span id="songName">Current: People</span>
-      <span id="songState">Stopped</span>
-    </div>
-    <audio id="bgAudio" preload="none" loop></audio>
-  </div>
 
-  <div class="cotton-card">
-    <div class="upload-card" id="uploadCard">
-      <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-        <span class="choose-tag">Choose Image</span>
-        <span class="file-label" id="fileLabel">No image selected</span>
+    <div class="cotton-card">
+      <div class="card-head">
+        <h3>Quick Start</h3>
+        <span class="online-tag">● Ready</span>
+      </div>
+      <div class="cotton-grid">
+        <button class="cotton-tile" data-go="studio" type="button">
+          <span class="ct-ico">✏️</span>
+          <strong>Open Studio</strong>
+          <small>Photo to 5 sketch modes</small>
+        </button>
+        <button class="cotton-tile" data-go="presets" type="button">
+          <span class="ct-ico">✨</span>
+          <strong>Studio Presets</strong>
+          <small>3D, Anime & Hand presets</small>
+        </button>
+        <button class="cotton-tile" data-go="settings" type="button">
+          <span class="ct-ico">⚙️</span>
+          <strong>App Settings</strong>
+          <small>Customise inside Settings</small>
+        </button>
+        <button class="cotton-tile" id="homeSongQuickBtn" type="button">
+          <span class="ct-ico">🎶</span>
+          <strong id="homeSongLabel">Song: OFF</strong>
+          <small>people.jpg.mp3</small>
+        </button>
       </div>
     </div>
-    <input type="file" id="imageInput" accept="image/*" hidden />
 
-    <button class="generate-cta" id="genBtn" type="button">✨ Generate Shading Sketch ✨</button>
-
-    <div class="output-box" id="outputBox">
-      <canvas id="outCanvas"></canvas>
-      <div class="zoom-tip">Sketch ready</div>
+    <div class="cotton-card">
+      <div class="card-head" style="margin-bottom: 9px;">
+        <h3>Popular Styles</h3>
+        <span style="font-size:11px; color:var(--muted);">Tap to select</span>
+      </div>
+      <div class="preset-row">
+        <div class="preset-tile" data-preset="portrait">
+          <span>🥰</span>
+          <strong>3D Pencil</strong>
+          <small>3D shading</small>
+        </div>
+        <div class="preset-tile" data-preset="anime">
+          <span>✨</span>
+          <strong>Anime Line</strong>
+          <small>Bold ink</small>
+        </div>
+        <div class="preset-tile" data-preset="hand">
+          <span>✏️</span>
+          <strong>Hand Sketch</strong>
+          <small>Pencil art</small>
+        </div>
+      </div>
     </div>
+
+    <div class="footer-box">
+      <div class="footer-btns">
+        <button class="btn-3d" id="copyEmailBtn" type="button">📧 hiyuki146@gmail.com</button>
+        <a class="btn-3d fb-chip" href="https://facebook.com" target="_blank" rel="noopener noreferrer">f Facebook</a>
+        <button class="btn-3d" id="privacyBtn" type="button">🛡️ Privacy</button>
+      </div>
+      <div>Ayunshi AI • Built by Ruhan</div>
+    </div>
+  </div>
+
+  <!-- STUDIO TAB -->
+  <div class="page-section" id="tab-studio">
+    <div class="cotton-card">
+      <div class="card-head">
+        <h3>Pencil Shading Studio</h3>
+        <span class="online-tag">● Cute Studio</span>
+      </div>
+
+      <div class="mode-bar" id="modeBar">
+        <button class="mode-btn active" data-mode="3d" type="button">3D Pencil</button>
+        <button class="mode-btn" data-mode="color" type="button">Color Sketch</button>
+        <button class="mode-btn" data-mode="hand" type="button">Hand Sketch</button>
+        <button class="mode-btn" data-mode="charcoal" type="button">Charcoal</button>
+        <button class="mode-btn" data-mode="anime" type="button">Anime Line</button>
+      </div>
+
+      <label class="upload-card">
+        <div class="upload-left">
+          <span class="choose-tag">Choose Image</span>
+          <span class="file-label" id="fileLabel">Tap to select any photo</span>
+        </div>
+        <span style="font-size: 18px;">🖼️</span>
+        <input type="file" id="imageInput" accept="image/*" hidden />
+      </label>
+
+      <div class="switch-list">
+        <div class="switch-tile" id="swSong">
+          <span>🎶 Song</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swSound">
+          <span>🎵 Cute Sound</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile" id="swLines">
+          <span>✏️ Sketch Lines</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile" id="swPaper">
+          <span>📜 Paper Grain</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swHd">
+          <span>⚡ HD Boost</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+        <div class="switch-tile on" id="swEdge">
+          <span>🌈 Edge Light</span>
+          <div class="pill-switch"><div class="gloss-orb"></div></div>
+        </div>
+      </div>
+
+      <div class="song-status" id="songStatusBar">
+        <span>🎧 people.jpg.mp3</span>
+        <span id="songStatusText">OFF</span>
+      </div>
+
+      <button class="generate-cta" id="generateBtn" type="button">✨ Generate Shading Sketch</button>
+
+      <div class="clip-box" id="clipBox">
+        <div class="clip-stage">
+          <div class="orbit-card">✏️</div>
+        </div>
+        <div id="clipText" style="font-size: 13px; font-weight: 700; color: #8b5cf6;">
+          Drawing pencil shading...
+        </div>
+        <div class="meter-track">
+          <div class="meter-bar" id="meterBar"></div>
+        </div>
+      </div>
+
+      <div class="output-box" id="outputBox">
+        <div class="active-style-badge" id="activeStyleBadge">Style: 3D Pencil</div>
+        <div class="canvas-box" id="zoomTrigger">
+          <canvas id="sketchCanvas"></canvas>
+          <span class="zoom-tag">🤏 Pinch to Zoom</span>
+        </div>
+
+        <div class="sliders-wrap">
+          <div class="slider-item">
+            <div style="display:flex;justify-content:space-between;">
+              <span>Shading Depth & Contrast</span><span id="contrastVal">115%</span>
+            </div>
+            <input type="range" id="contrastSlider" min="80" max="165" value="115" />
+          </div>
+          <div class="slider-item">
+            <div style="display:flex;justify-content:space-between;">
+              <span>Paper Brightness</span><span id="brightVal">102%</span>
+            </div>
+            <input type="range" id="brightSlider" min="85" max="125" value="102" />
+          </div>
+        </div>
+
+        <div class="ai-box" id="aiBox"></div>
+
+        <div class="btn-pair">
+          <button class="btn-3d" id="holdOrigBtn" type="button">👁️ Hold Original</button>
+          <button class="btn-3d save-btn" id="saveBtn" type="button">⬇️ Save HD Sketch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS TAB (Customisation strictly inside Settings) -->
+  <div class="page-section" id="tab-settings">
+    <div class="cotton-card">
+      <div class="card-head">
+        <h3>App Settings</h3>
+        <span class="online-tag">● Customise</span>
+      </div>
+
+      <div class="custom-box">
+        <div class="custom-row">
+          <span>🌈 Edge Light Color</span>
+          <div class="swatch-group">
+            <div class="color-dot" style="background:linear-gradient(135deg,#ff7eb3,#38bdf8);" data-col="rainbow" title="Rainbow"></div>
+            <div class="color-dot" style="background:#38bdf8;" data-col="#38bdf8"></div>
+            <div class="color-dot" style="background:#ec4899;" data-col="#ec4899"></div>
+            <div class="color-dot" style="background:#8b5cf6;" data-col="#8b5cf6"></div>
+            <div class="color-dot" style="background:#22c55e;" data-col="#22c55e"></div>
+            <input type="color" id="customColorInput" value="#38bdf8" />
+          </div>
+        </div>
+        <div class="custom-row">
+          <span>📏 Light Size: <strong id="edgeSizeVal">6px</strong></span>
+          <input type="range" id="edgeSizeSlider" min="3" max="14" value="6" />
+          <button class="btn-3d" id="edgeShapeBtn" style="padding:5px 10px;" type="button">Shape: Rounded</button>
+        </div>
+      </div>
+
+      <div class="settings-item">
+        <span>✨ Gemini API Key</span>
+        <button class="btn-3d accent-soft" id="aiKeyBtn" type="button">Set Key</button>
+      </div>
+
+      <div class="settings-item">
+        <span>🔄 Reset Studio Defaults</span>
+        <button class="btn-3d" id="resetDefaultsBtn" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" aria-label="App Navigation">
+  <button class="nav-btn active" data-tab="home" type="button">
+    <span class="ico">🏠</span>
+    <span>Home</span>
+  </button>
+  <button class="nav-btn" data-tab="studio" type="button">
+    <span class="ico">✏️</span>
+    <span>Studio</span>
+  </button>
+  <button class="nav-btn" data-tab="settings" type="button">
+    <span class="ico">⚙️</span>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<div class="zoom-modal" id="zoomModal">
+  <div class="zoom-top">
+    <span style="font-weight:700; font-size:14px;">🤏 Zoom (<span id="zoomLabel">100%</span>)</span>
+    <button class="btn-3d save-btn" id="closeZoomBtn" type="button">✕ Close</button>
+  </div>
+  <div class="zoom-canvas-area" id="zoomArea">
+    <img id="zoomPreviewImg" alt="Sketch Preview" />
+  </div>
+  <div class="zoom-tip">Pinch with two fingers to zoom • Drag with one finger • Double-tap to reset</div>
+</div>
+
+<div class="modal-bg" id="aiModal">
+  <div class="modal-panel">
+    <h3 style="margin:0 0 6px;">✨ Smart Gemini Art Assistant</h3>
+    <p style="margin:0; font-size:12px; color:var(--muted);">
+      Optional Gemini API key adds smart art captions after sketching. Sketch generation works 100% without a key.
+    </p>
+    <input type="password" id="geminiInput" placeholder="AIzaSy... (Paste Gemini API Key)" />
+    <div class="btn-pair">
+      <button class="btn-3d" id="closeAiModal" type="button">Close</button>
+      <button class="btn-3d save-btn" id="saveAiBtn" type="button">Save Key</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="privacyModal">
+  <div class="modal-panel">
+    <h3 style="margin:0 0 8px;">🛡️ Privacy Policy — Ayunshi AI</h3>
+    <p style="font-size:12px; color:var(--muted); line-height:1.5;">
+      Ayunshi AI processes photos locally on your device to create sketches. Your photos are not stored or sold on external servers. Contact: hiyuki146@gmail.com
+    </p>
+    <button class="btn-3d save-btn" style="width:100%; margin-top:8px;" id="closePrivacyBtn" type="button">Got It</button>
   </div>
 </div>
 
 <script>
-  const audio = document.getElementById("bgAudio");
-  const toggleBtn = document.getElementById("songToggleBtn");
-  const songName = document.getElementById("songName");
-  const songState = document.getElementById("songState");
-  let currentSrc = "/static/people.jpg.mp3";
-  let currentTitle = "People";
-  let isPlaying = false;
+  let soundOn = true;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  const audioCtx = AudioCtx ? new AudioCtx() : null;
 
-  document.querySelectorAll("#songList button").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      currentSrc = btn.dataset.src;
-      currentTitle = btn.dataset.name;
-      songName.textContent = "Current: " + currentTitle;
-      document.querySelectorAll("#songList button").forEach((b) => b.classList.toggle("active", b === btn));
-      audio.src = currentSrc;
-      if (isPlaying) {
-        try { await audio.play(); songState.textContent = "Playing"; }
-        catch (e) { songState.textContent = "File missing"; }
+  function playCutePop(kind = 'pop') {
+    if (!soundOn || !audioCtx) return;
+    try {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const t = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      if (kind === 'switch') {
+        osc.frequency.setValueAtTime(650, t);
+        osc.frequency.exponentialRampToValueAtTime(1020, t + 0.08);
+      } else if (kind === 'done') {
+        osc.frequency.setValueAtTime(860, t);
+        osc.frequency.exponentialRampToValueAtTime(1280, t + 0.12);
+      } else {
+        osc.frequency.setValueAtTime(530, t);
+        osc.frequency.exponentialRampToValueAtTime(840, t + 0.07);
       }
+      gain.gain.setValueAtTime(0.001, t);
+      gain.gain.linearRampToValueAtTime(0.05, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0007, t + 0.11);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.12);
+    } catch (e) {}
+  }
+
+  function addWaterWave(el, e) {
+    const wave = document.createElement('span');
+    const r = el.getBoundingClientRect();
+    const sz = Math.max(r.width, r.height) * 0.85;
+    wave.style.width = wave.style.height = sz + 'px';
+    wave.style.left = ((e?.clientX || r.left + r.width / 2) - r.left - sz / 2) + 'px';
+    wave.style.top = ((e?.clientY || r.top + r.height / 2) - r.top - sz / 2) + 'px';
+    wave.classList.add('water-wave');
+    el.appendChild(wave);
+    setTimeout(() => wave.remove(), 650);
+  }
+
+  // Strict explicit tab switching ONLY via buttons/tabs (never accidental touch/bubbling)
+  function switchTab(tabName) {
+    const valid = ['home', 'studio', 'presets', 'settings'];
+    if (!valid.includes(tabName)) return;
+    document.querySelectorAll('.page-section').forEach(sec => {
+      sec.classList.toggle('active', sec.id === 'tab-' + tabName);
+    });
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      addWaterWave(btn, e);
+      playCutePop('pop');
+      switchTab(btn.dataset.tab);
     });
   });
 
-  toggleBtn.addEventListener("click", async () => {
-    if (!isPlaying) {
-      if (!audio.src) audio.src = currentSrc;
+  document.querySelectorAll('.cotton-tile[data-go]').forEach(card => {
+    card.addEventListener('click', e => {
+      e.stopPropagation();
+      playCutePop('pop');
+      switchTab(card.dataset.go);
+    });
+  });
+
+  document.getElementById('topSettingsBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    addWaterWave(e.currentTarget, e);
+    playCutePop('pop');
+    switchTab('settings');
+  });
+
+  // RGB Edge Light + Moving Spot
+  const orbCanvas = document.getElementById('edgeOrbCanvas');
+  const orbCtx = orbCanvas.getContext('2d');
+  const edgeSystem = document.getElementById('edgeSystem');
+  const orbColors = ['#38bdf8', '#ec4899', '#22c55e', '#f59e0b', '#a855f7'];
+  let orbIdx = 0;
+  let pickedColor = null;
+  let edgeOn = true;
+  let orbProgress = 0;
+
+  function resizeOrbCanvas() {
+    orbCanvas.width = window.innerWidth;
+    orbCanvas.height = window.innerHeight;
+  }
+  resizeOrbCanvas();
+  window.addEventListener('resize', resizeOrbCanvas);
+
+  setInterval(() => {
+    if (pickedColor) return;
+    orbIdx = (orbIdx + 1) % orbColors.length;
+    document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
+  }, 1200);
+
+  function getPointOnRoundedRect(t, w, h, pad, r) {
+    const x0 = pad, y0 = pad;
+    const rw = Math.max(20, w - pad * 2);
+    const rh = Math.max(20, h - pad * 2);
+    const rad = Math.min(r, rw / 2, rh / 2);
+    const straightW = Math.max(0, rw - 2 * rad);
+    const straightH = Math.max(0, rh - 2 * rad);
+    const arcLen = 0.5 * Math.PI * rad;
+    const perim = 2 * (straightW + straightH) + 4 * arcLen;
+    let dist = ((t % 1) + 1) % 1 * perim;
+
+    if (dist <= straightW) return { x: x0 + rad + dist, y: y0 };
+    dist -= straightW;
+    if (dist <= arcLen) {
+      const a = -Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    if (dist <= straightH) return { x: x0 + rw, y: y0 + rad + dist };
+    dist -= straightH;
+    if (dist <= arcLen) {
+      const a = (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rw - rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    if (dist <= straightW) return { x: x0 + rw - rad - dist, y: y0 + rh };
+    dist -= straightW;
+    if (dist <= arcLen) {
+      const a = Math.PI / 2 + (dist / arcLen) * (Math.PI / 2);
+      return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rh - rad + Math.sin(a) * rad };
+    }
+    dist -= arcLen;
+    if (dist <= straightH) return { x: x0, y: y0 + rh - rad - dist };
+    dist -= straightH;
+    const a = Math.PI + (dist / arcLen) * (Math.PI / 2);
+    return { x: x0 + rad + Math.cos(a) * rad, y: y0 + rad + Math.sin(a) * rad };
+  }
+
+  function animateEdgeOrb() {
+    orbCtx.clearRect(0, 0, orbCanvas.width, orbCanvas.height);
+    if (edgeOn) {
+      orbProgress = (orbProgress + 0.0022) % 1;
+      const radVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-radius')) || 26;
+      const sizeVal = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--edge-size')) || 6;
+      const pt = getPointOnRoundedRect(orbProgress, orbCanvas.width, orbCanvas.height, sizeVal * 0.5, radVal);
+      const glowColor = pickedColor || orbColors[orbIdx];
+      const grad = orbCtx.createRadialGradient(pt.x, pt.y, 1, pt.x, pt.y, 24 + sizeVal * 2);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.28, glowColor);
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      orbCtx.save();
+      orbCtx.fillStyle = grad;
+      orbCtx.beginPath();
+      orbCtx.arc(pt.x, pt.y, 24 + sizeVal * 2, 0, Math.PI * 2);
+      orbCtx.fill();
+      orbCtx.restore();
+    }
+    requestAnimationFrame(animateEdgeOrb);
+  }
+  animateEdgeOrb();
+
+  const perimeterLight = document.getElementById('perimeterLight');
+  function applyEdgeColor(val) {
+    if (val === 'rainbow') {
+      pickedColor = null;
+      perimeterLight.style.background = '';
+      document.documentElement.style.setProperty('--orb-color', orbColors[orbIdx]);
+    } else {
+      pickedColor = val;
+      perimeterLight.style.background = val;
+      document.documentElement.style.setProperty('--orb-color', val);
+    }
+  }
+
+  document.querySelectorAll('.color-dot').forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
+      playCutePop('switch');
+      applyEdgeColor(dot.dataset.col);
+    });
+  });
+
+  document.getElementById('customColorInput').addEventListener('input', e => {
+    applyEdgeColor(e.target.value);
+  });
+
+  document.getElementById('edgeSizeSlider').addEventListener('input', e => {
+    const px = e.target.value + 'px';
+    document.getElementById('edgeSizeVal').textContent = px;
+    document.documentElement.style.setProperty('--edge-size', px);
+  });
+
+  const shapes = [
+    { label: 'Rounded', radius: '26px' },
+    { label: 'Pill', radius: '44px' },
+    { label: 'Sharp', radius: '6px' }
+  ];
+  let shapeIdx = 0;
+  document.getElementById('edgeShapeBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    addWaterWave(e.currentTarget, e);
+    playCutePop('switch');
+    shapeIdx = (shapeIdx + 1) % shapes.length;
+    e.currentTarget.textContent = 'Shape: ' + shapes[shapeIdx].label;
+    document.documentElement.style.setProperty('--edge-radius', shapes[shapeIdx].radius);
+  });
+
+  // Song Switch
+  const bgSong = document.getElementById('bgSongAudio');
+  const swSong = document.getElementById('swSong');
+  const songStatusText = document.getElementById('songStatusText');
+  const homeSongLabel = document.getElementById('homeSongLabel');
+  let songOn = false;
+
+  bgSong.addEventListener('error', () => {
+    songStatusText.textContent = 'File not found (/static/people.jpg.mp3)';
+  });
+
+  async function toggleSong(e) {
+    if (e) {
+      e.stopPropagation();
+      addWaterWave(swSong, e);
+    }
+    if (!songOn) {
       try {
-        await audio.play();
-        isPlaying = true;
-        toggleBtn.textContent = "⏸ Pause";
-        toggleBtn.classList.add("active");
-        songState.textContent = "Playing";
-      } catch (e) {
-        songState.textContent = "Add MP3 in static/";
+        await bgSong.play();
+        songOn = true;
+        swSong.classList.add('on');
+        songStatusText.textContent = 'Playing ♪';
+        homeSongLabel.textContent = 'Song: ON ♪';
+      } catch (err) {
+        songOn = false;
+        swSong.classList.remove('on');
+        songStatusText.textContent = 'Check /static/people.jpg.mp3';
+        homeSongLabel.textContent = 'Song: OFF';
       }
     } else {
-      audio.pause();
-      isPlaying = false;
-      toggleBtn.textContent = "▶ Play";
-      toggleBtn.classList.remove("active");
-      songState.textContent = "Paused";
+      bgSong.pause();
+      songOn = false;
+      swSong.classList.remove('on');
+      songStatusText.textContent = 'OFF';
+      homeSongLabel.textContent = 'Song: OFF';
+    }
+    playCutePop('switch');
+  }
+
+  swSong.addEventListener('click', toggleSong);
+  document.getElementById('homeSongQuickBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    toggleSong(null);
+  });
+
+  const modeNames = {
+    '3d': '3D Pencil',
+    color: 'Color Sketch',
+    hand: 'Hand Sketch',
+    charcoal: 'Charcoal',
+    anime: 'Anime Line'
+  };
+
+  let selectedMode = '3d';
+  let renderedMode = '3d';
+  let loadedImg = null;
+  let generated = false;
+  let state = { lines: false, paper: false, hd: true, edge: true };
+
+  function selectModeOnly(newMode) {
+    selectedMode = newMode;
+    document.querySelectorAll('.mode-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === newMode);
+    });
+  }
+
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      selectModeOnly(btn.dataset.mode);
+      addWaterWave(btn, e);
+      playCutePop('pop');
+    });
+  });
+
+  function setupSwitch(id, key) {
+    const el = document.getElementById(id);
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      el.classList.toggle('on');
+      const isOn = el.classList.contains('on');
+      if (key === 'sound') {
+        soundOn = isOn;
+      } else if (key === 'edge') {
+        state.edge = isOn;
+        edgeOn = isOn;
+        edgeSystem.classList.toggle('off', !isOn);
+      } else if (key === 'lines') {
+        state.lines = isOn;
+        if (generated) renderSketch(false);
+      } else if (key === 'paper') {
+        state.paper = isOn;
+        if (generated) renderSketch(false);
+      } else {
+        state[key] = isOn;
+      }
+      addWaterWave(el, e);
+      playCutePop('switch');
+    });
+  }
+  setupSwitch('swSound', 'sound');
+  setupSwitch('swLines', 'lines');
+  setupSwitch('swPaper', 'paper');
+  setupSwitch('swHd', 'hd');
+  setupSwitch('swEdge', 'edge');
+
+  const imageInput = document.getElementById('imageInput');
+  const fileLabel = document.getElementById('fileLabel');
+  const canvas = document.getElementById('sketchCanvas');
+  const ctx = canvas.getContext('2d');
+
+  imageInput.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    playCutePop('pop');
+    fileLabel.textContent = file.name;
+    fileLabel.style.color = '#1e293b';
+    generated = false;
+    document.getElementById('outputBox').classList.remove('active');
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => { loadedImg = img; };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Authentic hand-drawn pencil line + hatching engine for 'hand' mode
+  function buildHandDrawnSketch(w, h, contrastFactor, brightFactor) {
+    const srcCan = document.createElement('canvas');
+    srcCan.width = w;
+    srcCan.height = h;
+    const sctx = srcCan.getContext('2d');
+    sctx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 105)}%) brightness(${Math.round(brightFactor * 104)}%)`;
+    sctx.drawImage(loadedImg, 0, 0, w, h);
+
+    const srcData = sctx.getImageData(0, 0, w, h).data;
+
+    // Pencil edge & tonal canvas starting on warm white drawing paper
+    const outCan = document.createElement('canvas');
+    outCan.width = w;
+    outCan.height = h;
+    const octx = outCan.getContext('2d');
+    octx.fillStyle = '#fcfaf5';
+    octx.fillRect(0, 0, w, h);
+
+    const outImg = octx.getImageData(0, 0, w, h);
+    const od = outImg.data;
+
+    // Sobel gradient magnitude for hand-drawn pencil lines + soft graphite shading
+    for (let y = 1; y < h - 1; y++) {
+      for (let x = 1; x < w - 1; x++) {
+        const idx = (y * w + x) * 4;
+        const tl = srcData[((y - 1) * w + (x - 1)) * 4];
+        const tc = srcData[((y - 1) * w + x) * 4];
+        const tr = srcData[((y - 1) * w + (x + 1)) * 4];
+        const ml = srcData[(y * w + (x - 1)) * 4];
+        const mr = srcData[(y * w + (x + 1)) * 4];
+        const bl = srcData[((y + 1) * w + (x - 1)) * 4];
+        const bc = srcData[((y + 1) * w + x) * 4];
+        const br = srcData[((y + 1) * w + (x + 1)) * 4];
+
+        const gx = -tl - 2 * ml - bl + tr + 2 * mr + br;
+        const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+        const edge = Math.min(255, Math.hypot(gx, gy) * 1.15);
+
+        const tone = srcData[idx];
+        // Soft graphite shading in mid/dark tones, keeping highlights clean paper
+        const shade = tone < 205 ? (205 - tone) * 0.42 : 0;
+        // Hand-drawn pencil stroke variation
+        const strokeJitter = (((x * 37 + y * 91) % 17) - 8) * 1.4;
+        const ink = Math.max(0, Math.min(255, 252 - edge * 0.88 - shade + strokeJitter));
+
+        od[idx] = ink;
+        od[idx + 1] = Math.max(0, ink - 3);
+        od[idx + 2] = Math.max(0, ink - 8);
+        od[idx + 3] = 255;
+      }
+    }
+    octx.putImageData(outImg, 0, 0);
+
+    // Subtle hand-sketched pencil strokes across shaded regions
+    octx.save();
+    octx.strokeStyle = 'rgba(45, 52, 68, 0.11)';
+    octx.lineWidth = 0.85;
+    for (let y = 4; y < h; y += 6) {
+      for (let x = 4; x < w; x += 14) {
+        const idx = (y * w + x) * 4;
+        if (srcData[idx] < 165) {
+          octx.beginPath();
+          octx.moveTo(x, y);
+          octx.lineTo(x + 7, y - 3.5);
+          octx.stroke();
+        }
+      }
+    }
+    octx.restore();
+
+    return outCan;
+  }
+
+  function renderModeBase(w, h, modeName, contrastFactor, brightFactor) {
+    if (modeName === 'hand') {
+      return buildHandDrawnSketch(w, h, contrastFactor, brightFactor);
+    }
+
+    const outCan = document.createElement('canvas');
+    outCan.width = w;
+    outCan.height = h;
+    const octx = outCan.getContext('2d');
+
+    if (modeName === 'color') {
+      octx.filter = `saturate(155%) contrast(${Math.round(contrastFactor * 108)}%) brightness(${Math.round(brightFactor * 104)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
+
+      const softEdge = document.createElement('canvas');
+      softEdge.width = w;
+      softEdge.height = h;
+      const sctx = softEdge.getContext('2d');
+      sctx.filter = 'grayscale(100%) invert(100%) blur(2.2px)';
+      sctx.drawImage(loadedImg, 0, 0, w, h);
+
+      octx.save();
+      octx.globalCompositeOperation = 'color-dodge';
+      octx.globalAlpha = 0.22;
+      octx.drawImage(softEdge, 0, 0);
+      octx.restore();
+      return outCan;
+    }
+
+    if (modeName === 'charcoal') {
+      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 145)}%) brightness(${Math.round(brightFactor * 78)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
+
+      const d = octx.getImageData(0, 0, w, h);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const v = Math.pow(d.data[i] / 255, 1.38) * 255;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, v));
+      }
+      octx.putImageData(d, 0, 0);
+      return outCan;
+    }
+
+    if (modeName === 'anime') {
+      octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 125)}%) brightness(${Math.round(brightFactor * 102)}%)`;
+      octx.drawImage(loadedImg, 0, 0, w, h);
+
+      const d = octx.getImageData(0, 0, w, h);
+      const levels = 4;
+      const step = 255 / (levels - 1);
+      for (let i = 0; i < d.data.length; i += 4) {
+        const cel = Math.round(d.data[i] / step) * step;
+        const mixed = d.data[i] * 0.25 + cel * 0.75;
+        d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, mixed));
+      }
+      octx.putImageData(d, 0, 0);
+
+      const ink = document.createElement('canvas');
+      ink.width = w;
+      ink.height = h;
+      const ikctx = ink.getContext('2d');
+      ikctx.filter = 'grayscale(100%) invert(100%) blur(1.1px)';
+      ikctx.drawImage(loadedImg, 0, 0, w, h);
+
+      octx.save();
+      octx.globalCompositeOperation = 'color-dodge';
+      octx.globalAlpha = 0.45;
+      octx.drawImage(ink, 0, 0);
+      octx.restore();
+      return outCan;
+    }
+
+    // '3d' -> 3D Pencil Shading
+    octx.filter = `grayscale(100%) contrast(${Math.round(contrastFactor * 112)}%) brightness(${Math.round(brightFactor * 100)}%)`;
+    octx.drawImage(loadedImg, 0, 0, w, h);
+
+    const d = octx.getImageData(0, 0, w, h);
+    for (let i = 0; i < d.data.length; i += 4) {
+      const x = d.data[i] / 255;
+      const s3d = (x * x * (3 - 2 * x)) * 255;
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, Math.min(255, s3d));
+    }
+    octx.putImageData(d, 0, 0);
+    return outCan;
+  }
+
+  function renderSketch(showOriginal = false) {
+    if (!loadedImg) return;
+    const maxDim = state.hd ? 1024 : 680;
+    let w = loadedImg.width;
+    let h = loadedImg.height;
+    if (w > maxDim || h > maxDim) {
+      const r = Math.min(maxDim / w, maxDim / h);
+      w = Math.round(w * r);
+      h = Math.round(h * r);
+    }
+    canvas.width = w;
+    canvas.height = h;
+    ctx.clearRect(0, 0, w, h);
+
+    if (showOriginal) {
+      ctx.filter = 'none';
+      ctx.drawImage(loadedImg, 0, 0, w, h);
+      return;
+    }
+
+    const contrastFactor = Number(document.getElementById('contrastSlider').value) / 100;
+    const brightFactor = Number(document.getElementById('brightSlider').value) / 100;
+
+    const styled = renderModeBase(w, h, renderedMode, contrastFactor, brightFactor);
+    ctx.drawImage(styled, 0, 0);
+
+    // Sketch lines ONLY when state.lines is true
+    if (state.lines) {
+      ctx.save();
+      ctx.strokeStyle = renderedMode === 'charcoal' ? 'rgba(255, 255, 255, 0.14)' : 'rgba(30, 41, 59, 0.2)';
+      ctx.lineWidth = 1;
+      for (let i = -h; i < w + h; i += 12) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + h * 0.5, h);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    if (state.paper) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = 'rgba(246, 236, 216, 0.34)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.restore();
+    }
+
+    document.getElementById('activeStyleBadge').textContent = 'Style: ' + (modeNames[renderedMode] || renderedMode);
+  }
+
+  function triggerGenerate(e) {
+    if (e) {
+      e.stopPropagation();
+      addWaterWave(e.currentTarget, e);
+    }
+    playCutePop('pop');
+
+    if (!loadedImg) {
+      fileLabel.textContent = 'Please select an image first!';
+      fileLabel.style.color = '#dc2626';
+      imageInput.click();
+      return;
+    }
+
+    renderedMode = selectedMode;
+    const clip = document.getElementById('clipBox');
+    const bar = document.getElementById('meterBar');
+    const txt = document.getElementById('clipText');
+    const out = document.getElementById('outputBox');
+
+    out.classList.remove('active');
+    clip.classList.add('active');
+    bar.style.width = '25%';
+    txt.textContent = `Creating ${modeNames[renderedMode]} sketch...`;
+
+    setTimeout(() => {
+      bar.style.width = '68%';
+      txt.textContent = `Applying ${modeNames[renderedMode]} shading & details...`;
+    }, 260);
+
+    setTimeout(() => {
+      bar.style.width = '100%';
+      clip.classList.remove('active');
+      out.classList.add('active');
+      generated = true;
+      renderSketch(false);
+      playCutePop('done');
+      runGeminiNote();
+    }, 580);
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', triggerGenerate);
+
+  document.getElementById('contrastSlider').addEventListener('input', e => {
+    document.getElementById('contrastVal').textContent = e.target.value + '%';
+    if (generated) renderSketch(false);
+  });
+  document.getElementById('brightSlider').addEventListener('input', e => {
+    document.getElementById('brightVal').textContent = e.target.value + '%';
+    if (generated) renderSketch(false);
+  });
+
+  const holdBtn = document.getElementById('holdOrigBtn');
+  holdBtn.addEventListener('pointerdown', () => { if (generated) renderSketch(true); });
+  holdBtn.addEventListener('pointerup', () => { if (generated) renderSketch(false); });
+  holdBtn.addEventListener('pointerleave', () => { if (generated) renderSketch(false); });
+
+  document.getElementById('saveBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    addWaterWave(e.currentTarget, e);
+    playCutePop('done');
+    const a = document.createElement('a');
+    a.download = `Ayunshi-AI-${renderedMode}-${Date.now()}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  document.querySelectorAll('.preset-tile').forEach(tile => {
+    tile.addEventListener('click', e => {
+      e.stopPropagation();
+      addWaterWave(tile, e);
+      playCutePop('pop');
+      const p = tile.dataset.preset;
+      selectModeOnly(p === 'portrait' ? '3d' : p);
+
+      if (p === 'portrait') {
+        document.getElementById('contrastSlider').value = 115;
+        document.getElementById('brightSlider').value = 102;
+      } else if (p === 'anime') {
+        document.getElementById('contrastSlider').value = 126;
+        document.getElementById('brightSlider').value = 102;
+      } else if (p === 'hand') {
+        document.getElementById('contrastSlider').value = 118;
+        document.getElementById('brightSlider').value = 103;
+      } else if (p === 'color') {
+        document.getElementById('contrastSlider').value = 112;
+        document.getElementById('brightSlider').value = 104;
+      } else if (p === 'charcoal') {
+        document.getElementById('contrastSlider').value = 132;
+        document.getElementById('brightSlider').value = 95;
+      }
+
+      document.getElementById('contrastVal').textContent = document.getElementById('contrastSlider').value + '%';
+      document.getElementById('brightVal').textContent = document.getElementById('brightSlider').value + '%';
+      switchTab('studio');
+    });
+  });
+
+  document.getElementById('resetDefaultsBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    addWaterWave(e.currentTarget, e);
+    playCutePop('switch');
+    selectModeOnly('3d');
+    document.getElementById('contrastSlider').value = 115;
+    document.getElementById('brightSlider').value = 102;
+    document.getElementById('contrastVal').textContent = '115%';
+    document.getElementById('brightVal').textContent = '102%';
+    applyEdgeColor('rainbow');
+    document.getElementById('edgeSizeSlider').value = 6;
+    document.getElementById('edgeSizeVal').textContent = '6px';
+    document.documentElement.style.setProperty('--edge-size', '6px');
+    shapeIdx = 0;
+    document.getElementById('edgeShapeBtn').textContent = 'Shape: Rounded';
+    document.documentElement.style.setProperty('--edge-radius', '26px');
+    if (generated) renderSketch(false);
+  });
+
+  const zoomModal = document.getElementById('zoomModal');
+  const zoomImg = document.getElementById('zoomPreviewImg');
+  const zoomLabel = document.getElementById('zoomLabel');
+  const zoomArea = document.getElementById('zoomArea');
+
+  let zScale = 1, zX = 0, zY = 0;
+  let pinchStartDist = 0, pinchStartScale = 1;
+  let isDragging = false, dragStartX = 0, dragStartY = 0;
+  let lastTapTime = 0;
+
+  function applyZoomTransform() {
+    zoomImg.style.transform = `translate(${zX}px, ${zY}px) scale(${zScale})`;
+    zoomLabel.textContent = Math.round(zScale * 100) + '%';
+  }
+
+  function resetZoom() {
+    zScale = 1; zX = 0; zY = 0;
+    applyZoomTransform();
+  }
+
+  document.getElementById('zoomTrigger').addEventListener('click', () => {
+    if (!generated) return;
+    playCutePop('pop');
+    resetZoom();
+    zoomImg.src = canvas.toDataURL('image/png');
+    zoomModal.classList.add('open');
+  });
+
+  document.getElementById('closeZoomBtn').onclick = () => {
+    playCutePop('pop');
+    zoomModal.classList.remove('open');
+  };
+
+  function getTouchDist(t1, t2) {
+    return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+  }
+
+  zoomArea.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      isDragging = false;
+      pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+      pinchStartScale = zScale;
+    } else if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTapTime < 280) {
+        if (zScale > 1.05) resetZoom();
+        else { zScale = 2.2; applyZoomTransform(); }
+        playCutePop('switch');
+      }
+      lastTapTime = now;
+
+      if (zScale > 1) {
+        isDragging = true;
+        dragStartX = e.touches[0].clientX - zX;
+        dragStartY = e.touches[0].clientY - zY;
+      }
+    }
+  }, { passive: false });
+
+  zoomArea.addEventListener('touchmove', e => {
+    if (e.touches.length === 2) {
+      e.preventDefault();
+      const dist = getTouchDist(e.touches[0], e.touches[1]);
+      if (pinchStartDist > 0) {
+        zScale = Math.max(0.7, Math.min(5, pinchStartScale * (dist / pinchStartDist)));
+        applyZoomTransform();
+      }
+    } else if (e.touches.length === 1 && isDragging && zScale > 1) {
+      e.preventDefault();
+      zX = e.touches[0].clientX - dragStartX;
+      zY = e.touches[0].clientY - dragStartY;
+      applyZoomTransform();
+    }
+  }, { passive: false });
+
+  zoomArea.addEventListener('touchend', e => {
+    if (e.touches.length < 2) pinchStartDist = 0;
+    if (e.touches.length === 0) {
+      isDragging = false;
+      if (zScale < 1) resetZoom();
     }
   });
 
-  const input = document.getElementById("imageInput");
-  document.getElementById("uploadCard").addEventListener("click", () => { input.value = ""; input.click(); });
-  input.addEventListener("change", () => {
-    document.getElementById("fileLabel").textContent = input.files && input.files[0] ? input.files[0].name : "No image selected";
-  });
+  const aiModal = document.getElementById('aiModal');
+  const gemInput = document.getElementById('geminiInput');
+  gemInput.value = localStorage.getItem('ayunshi_gemini_key') || '';
 
-async function ayunshiRealisticSketch(f,cv){const u=await new Promise((r,j)=>{const d=new FileReader();d.onload=()=>r(d.result);d.onerror=()=>j(new Error("Read"));d.readAsDataURL(f);});const im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=()=>j(new Error("Img"));im.src=u;});const m=1000,nw=im.naturalWidth||1,nh=im.naturalHeight||1,s=Math.min(1,m/Math.max(nw,nh)),w=Math.max(1,Math.round(nw*s)),h=Math.max(1,Math.round(nh*s));const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);const p=x.getImageData(0,0,w,h).data,g=new Uint8ClampedArray(w*h);for(let i=0,k=0;i<p.length;i+=4,k++)g[k]=.299*p[i]+.587*p[i+1]+.114*p[i+2];const iv=document.createElement("canvas");iv.width=w;iv.height=h;const ix=iv.getContext("2d",{willReadFrequently:true}),id=ix.createImageData(w,h);for(let k=0;k<g.length;k++){const v=255-g[k],i=k*4;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}ix.putImageData(id,0,0);const bl=document.createElement("canvas");bl.width=w;bl.height=h;const bx=bl.getContext("2d",{willReadFrequently:true});bx.filter="blur(8px)";bx.drawImage(iv,0,0);bx.filter="none";const bd=bx.getImageData(0,0,w,h).data,o=x.createImageData(w,h),od=o.data;for(let y=1;y<h-1;y++)for(let X=1;X<w-1;X++){const k=y*w+X,i=k*4,b=g[k],blv=bd[i];let sh=Math.min(255,(b*255)/Math.max(12,255-blv));const gx=-g[k-w-1]-2*g[k-1]-g[k+w-1]+g[k-w+1]+2*g[k+1]+g[k+w+1],gy=-g[k-w-1]-2*g[k-w]-g[k-w+1]+g[k+w-1]+2*g[k+w]+g[k+w+1],ed=Math.min(1,Math.hypot(gx,gy)/850);sh=(sh*.88+b*.12)*(1-ed*.48);const gr=(((X*17+y*31)%13)/13-.5)*2;sh=Math.max(0,Math.min(255,sh+gr));od[i]=od[i+1]=od[i+2]=sh;od[i+3]=255;}const out=cv||document.getElementById("outCanvas")||document.querySelector("canvas");if(!out)return false;out.width=w;out.height=h;out.getContext("2d").putImageData(o,0,0);out.style.width="100
-
-  const themes = {
-    cotton:  { bg: 'radial-gradient(circle at top, #ffffff 0%, #eef4ff 52%, #fdf2f8 100%)', text: '#1b2236', orb: '#38bdf8' },
-    neon:    { bg: 'radial-gradient(circle at top, #18182b 0%, #0f172a 60%, #1e1b4b 100%)', text: '#f8fafc', orb: '#22d3ee' },
-    sakura:  { bg: 'radial-gradient(circle at top, #fff5f7 0%, #ffe4e6 55%, #fae8ff 100%)', text: '#3b0724', orb: '#f472b6' },
-    mint:    { bg: 'radial-gradient(circle at top, #f0fdf4 0%, #dcfce7 55%, #e0f2fe 100%)', text: '#052e16', orb: '#10b981' },
-    sunset:  { bg: 'radial-gradient(circle at top, #fff7ed 0%, #ffedd5 55%, #fef3c7 100%)', text: '#431407', orb: '#fb923c' }
+  document.getElementById('aiKeyBtn').onclick = e => { e.stopPropagation(); addWaterWave(e.currentTarget, e); playCutePop('pop'); aiModal.classList.add('open'); };
+  document.getElementById('closeAiModal').onclick = () => aiModal.classList.remove('open');
+  document.getElementById('saveAiBtn').onclick = () => {
+    localStorage.setItem('ayunshi_gemini_key', gemInput.value.trim());
+    playCutePop('done');
+    aiModal.classList.remove('open');
   };
 
-  let edgeSpeed = 1.0;
-  const origOrbStep = 0.0022;
-  const speedSlider = document.getElementById('edgeSpeedSlider');
-  if (speedSlider) {
-    speedSlider.addEventListener('input', e => {
-      edgeSpeed = parseFloat(e.target.value) || 1.0;
-      document.getElementById('edgeSpeedVal').textContent = edgeSpeed.toFixed(1) + 'x';
-    });
+  async function runGeminiNote() {
+    const key = localStorage.getItem('ayunshi_gemini_key');
+    const box = document.getElementById('aiBox');
+    if (!key) { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+    box.textContent = 'Generating art note...';
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: `Write a short 1-line caption and shading note for a ${modeNames[renderedMode]} sketch.` }] }]
+        })
+      });
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) box.textContent = text.trim();
+      else box.style.display = 'none';
+    } catch {
+      box.style.display = 'none';
+    }
   }
 
-  document.querySelectorAll('[data-theme]').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const t = themes[btn.dataset.theme];
-      if (!t) return;
-      document.body.style.background = t.bg;
-      document.body.style.color = t.text;
-      document.documentElement.style.setProperty('--orb-color', t.orb);
-      pickedColor = t.orb;
-      playCutePop('switch');
-    });
-  });
+  const privacyModal = document.getElementById('privacyModal');
+  document.getElementById('privacyBtn').onclick = e => { e.stopPropagation(); addWaterWave(e.currentTarget, e); playCutePop('pop'); privacyModal.classList.add('open'); };
+  document.getElementById('closePrivacyBtn').onclick = () => privacyModal.classList.remove('open');
 
-  document.querySelectorAll('#songPickerRow [data-track]').forEach(btn => {
-    btn.addEventListener('click', async e => {
-      e.stopPropagation();
-      const src = btn.dataset.track;
-      const lbl = btn.dataset.label;
-      bgSong.src = src;
-      document.getElementById('songTrackLabel').textContent = '🎧 ' + lbl;
-      if (homeSongLabel) homeSongLabel.nextElementSibling && (homeSongLabel.nextElementSibling.textContent = lbl);
-      playCutePop('pop');
-      if (songOn) {
-        try { await bgSong.play(); songStatusText.textContent = 'Playing ♪'; }
-        catch { songStatusText.textContent = 'Missing ' + lbl; }
-      }
-    });
-  });
+  document.getElementById('copyEmailBtn').onclick = e => {
+    e.stopPropagation();
+    addWaterWave(e.currentTarget, e);
+    navigator.clipboard?.writeText('hiyuki146@gmail.com');
+    playCutePop('done');
+    e.currentTarget.textContent = 'Copied!';
+    setTimeout(() => (e.currentTarget.textContent = '📧 hiyuki146@gmail.com'), 1500);
+  };
 
-  let autoSaveOn = false;
-  const autoSaveBtn = document.getElementById('autoSaveBtn');
-  if (autoSaveBtn) {
-    autoSaveBtn.addEventListener('click', () => {
-      autoSaveOn = !autoSaveOn;
-      autoSaveBtn.textContent = autoSaveOn ? 'ON' : 'OFF';
-      playCutePop('switch');
-    });
-  }
+async function ayunshiRealisticSketch(file, outputCanvas) {
+    const img = new Image();
+    const imageURL = URL.createObjectURL(file);
+    try {
+        await new Promise((resolve, reject) => {
+            img.onload = resolve;
+            img.onerror = reject;
+            img.src = imageURL;
+        });
 
-  const qualityBtn = document.getElementById('qualityBtn');
-  if (qualityBtn) {
-    qualityBtn.addEventListener('click', () => {
-      state.hd = !state.hd;
-      qualityBtn.textContent = state.hd ? 'HD 1024p' : 'Lite 680p';
-      if (generated) renderSketch(false);
-      playCutePop('switch');
-    });
-  }
+        const MAX_SIZE = 1400;
+        const scale = Math.min(1, MAX_SIZE / Math.max(img.naturalWidth, img.naturalHeight));
+        const width = Math.max(1, Math.round(img.naturalWidth * scale));
+        const height = Math.max(1, Math.round(img.naturalHeight * scale));
 
-  const clearCacheBtn = document.getElementById('clearCacheBtn');
-  if (clearCacheBtn) {
-    clearCacheBtn.addEventListener('click', () => {
-      localStorage.removeItem('ayunshi_gemini_key');
-      if (gemInput) gemInput.value = '';
-      playCutePop('done');
-      clearCacheBtn.textContent = 'Cleared!';
-      setTimeout(() => (clearCacheBtn.textContent = 'Clear'), 1200);
-    });
-  }
+        const source = document.createElement("canvas");
+        source.width = width;
+        source.height = height;
+        const ctx = source.getContext("2d", { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const pixels = ctx.getImageData(0, 0, width, height).data;
+        const gray = new Uint8ClampedArray(width * height);
+        for (let i = 0, p = 0; i < pixels.length; i += 4, p++) {
+            gray[p] = 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+        }
+
+        const inverted = document.createElement("canvas");
+        inverted.width = width;
+        inverted.height = height;
+        const ictx = inverted.getContext("2d", { willReadFrequently: true });
+        const invData = ictx.createImageData(width, height);
+        for (let p = 0; p < gray.length; p++) {
+            const value = 255 - gray[p];
+            const i = p * 4;
+            invData.data[i] = value;
+            invData.data[i + 1] = value;
+            invData.data[i + 2] = value;
+            invData.data[i + 3] = 255;
+        }
+        ictx.putImageData(invData, 0, 0);
+
+        const blurCanvas = document.createElement("canvas");
+        blurCanvas.width = width;
+        blurCanvas.height = height;
+        const bctx = blurCanvas.getContext("2d", { willReadFrequently: true });
+        bctx.filter = "blur(10px)";
+        bctx.drawImage(inverted, 0, 0);
+        bctx.filter = "none";
+        const blurred = bctx.getImageData(0, 0, width, height).data;
+
+        const result = ctx.createImageData(width, height);
+        const output = result.data;
+        for (let y = 1; y < height - 1; y++) {
+            for (let x = 1; x < width - 1; x++) {
+                const p = y * width + x;
+                const i = p * 4;
+                const base = gray[p];
+                const blur = blurred[i];
+                const denominator = Math.max(12, 255 - blur);
+                let shade = Math.min(255, (base * 255) / denominator);
+
+                const gx = -gray[p - width - 1] - 2 * gray[p - 1] - gray[p + width - 1]
+                         + gray[p - width + 1] + 2 * gray[p + 1] + gray[p + width + 1];
+                const gy = -gray[p - width - 1] - 2 * gray[p - width] - gray[p - width + 1]
+                         + gray[p + width - 1] + 2 * gray[p + width] + gray[p + width + 1];
+                const edge = Math.min(1, Math.sqrt(gx * gx + gy * gy) / 850);
+
+                shade = shade * 0.88 + base * 0.12;
+                shade *= (1 - edge * 0.48);
+                const grain = (((x * 17 + y * 31) % 13) / 13 - 0.5) * 2;
+                shade = Math.max(0, Math.min(255, shade + grain));
+
+                output[i] = output[i + 1] = output[i + 2] = shade;
+                output[i + 3] = 255;
+            }
+        }
+
+        for (let x = 0; x < width; x++) {
+            for (const y of [0, height - 1]) {
+                const p = (y * width + x) * 4;
+                const v = gray[y * width + x];
+                output[p] = output[p + 1] = output[p + 2] = v;
+                output[p + 3] = 255;
+            }
+        }
+        for (let y = 0; y < height; y++) {
+            for (const x of [0, width - 1]) {
+                const p = (y * width + x) * 4;
+                const v = gray[y * width + x];
+                output[p] = output[p + 1] = output[p + 2] = v;
+                output[p + 3] = 255;
+            }
+        }
+
+        outputCanvas.width = width;
+        outputCanvas.height = height;
+        outputCanvas.getContext("2d").putImageData(result, 0, 0);
+        outputCanvas.style.width = "100%";
+        outputCanvas.style.height = "auto";
+        outputCanvas.style.display = "block";
+        return true;
+    } finally {
+        URL.revokeObjectURL(imageURL);
+    }
+}
+
+document.addEventListener("click", async function (event) {
+    const button = event.target.closest("#genBtn, button");
+    if (!button) return;
+    const isGen = button.id === "genBtn" || /Generate\s*(Shading\s*)?Sketch/i.test(button.textContent || "");
+    if (!isGen) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    const input = document.getElementById("imageInput");
+    const canvas = document.getElementById("outCanvas");
+    if (!input || !input.files || !input.files[0]) {
+        if (typeof pickFile === "function") pickFile();
+        else alert("Please choose an image first!");
+        return;
+    }
+
+    button.disabled = true;
+    const oldText = button.textContent;
+    button.textContent = "✨ Creating Pencil Sketch...";
+    try {
+        await ayunshiRealisticSketch(input.files[0], canvas);
+        if (typeof playTap === "function") playTap(true);
+        try { hasOut = true; showOrig = false; } catch (e) {}
+        const badge = document.getElementById("activeModeBadge");
+        if (badge) badge.textContent = "Realistic Graphite Sketch ✨";
+        const resultCard = document.getElementById("resultCard");
+        if (resultCard) resultCard.style.display = "block";
+    } catch (error) {
+        console.error("Sketch error:", error);
+        alert("Sketch generation failed. Please try another image.");
+    } finally {
+        button.disabled = false;
+        button.textContent = oldText;
+    }
+}, true);
 
 </script>
 </body>
