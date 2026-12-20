@@ -1473,5 +1473,208 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   // "Dandelions": "https://example.com/dandelions.mp3"
 });
 </script>
+<script id="ayunshi-playlist-az">
+(function(){
+  const list = [
+  {
+    "title": "Ager Tum Sath Ho",
+    "file": "media/ager_tum.mp3"
+  },
+  {
+    "title": "Akhiyaan Gulaab",
+    "file": "media/gulab.mp3"
+  },
+  {
+    "title": "BAILA MEJOR (Slowed)",
+    "file": "media/mejor.mp3"
+  },
+  {
+    "title": "BAILA MEJOR (SPEED)",
+    "file": "media/mejor.1.mp3"
+  },
+  {
+    "title": "Break My Heart",
+    "file": "media/heart.mp3"
+  },
+  {
+    "title": "Cheap Thrills (Original Version)",
+    "file": "media/thrills.mp3"
+  },
+  {
+    "title": "Cheap Thrills (Single Version)",
+    "file": "media/cheap.mp3"
+  },
+  {
+    "title": "Cinnamon Girl",
+    "file": "media/cinnamon.mp3"
+  },
+  {
+    "title": "DALE LENTO !",
+    "file": "media/lento.mp3"
+  },
+  {
+    "title": "Dandelions",
+    "file": "media/dandelions.mp3"
+  },
+  {
+    "title": "Harleys in Hawaii",
+    "file": "media/harleys.mp3"
+  },
+  {
+    "title": "Interlinked (Official Slowed)",
+    "file": "media/inter.mp3"
+  },
+  {
+    "title": "Interlinked (Ultra Slowed Audio)",
+    "file": "media/interlinked.mp3"
+  },
+  {
+    "title": "Ishq Wala Love",
+    "file": "media/ishq.mp3"
+  },
+  {
+    "title": "Ishq Wala Love (remix)",
+    "file": "media/student.mp3"
+  },
+  {
+    "title": "JOUBONA",
+    "file": "media/joubona.mp3"
+  },
+  {
+    "title": "Kasturi",
+    "file": "media/kasturi.mp3"
+  },
+  {
+    "title": "Le Chal",
+    "file": "media/le_chal.mp3"
+  },
+  {
+    "title": "Love Me Not",
+    "file": "media/love.mp3"
+  },
+  {
+    "title": "LUZ ROJA (SUPER SLOWED)",
+    "file": "media/roja.mp3"
+  },
+  {
+    "title": "Main Tera Main Tera",
+    "file": "media/tera.mp3"
+  },
+  {
+    "title": "Milesun Kothabur",
+    "file": "media/milesun.mp3"
+  },
+  {
+    "title": "Montagem Kaeshite",
+    "file": "media/montagem.mp3"
+  },
+  {
+    "title": "Mugdha Hiya Mur",
+    "file": "media/mugdha.mp3"
+  },
+  {
+    "title": "Nashe Si Chadh Gayi",
+    "file": "media/nashe.mp3"
+  },
+  {
+    "title": "No Lie",
+    "file": "media/lie.mp3"
+  },
+  {
+    "title": "NO PUEDO PARAR",
+    "file": "media/no.puedo.mp3"
+  },
+  {
+    "title": "One Kiss",
+    "file": "media/kiss.mp3"
+  },
+  {
+    "title": "One Love",
+    "file": "media/love.mp3"
+  },
+  {
+    "title": "People",
+    "file": "media/people.mp3"
+  },
+  {
+    "title": "PERTO (SLOWED)",
+    "file": "media/perto.mp3"
+  },
+  {
+    "title": "PERTO (SPEED)",
+    "file": "media/perto.1.mp3"
+  },
+  {
+    "title": "Phir Kabhi Reprise",
+    "file": "media/kabhi.mp3"
+  },
+  {
+    "title": "QUEDATE",
+    "file": "media/quedate.mp3"
+  },
+  {
+    "title": "QUEDATE CON",
+    "file": "media/quedate.1.mp3"
+  },
+  {
+    "title": "Rangeeni",
+    "file": "media/rangeeni.mp3"
+  },
+  {
+    "title": "Ratiyaan",
+    "file": "media/ratiyaan.mp3"
+  },
+  {
+    "title": "Sang Rahiyo (Official)",
+    "file": "media/sang.mp3"
+  },
+  {
+    "title": "Shape Of You (female version)",
+    "file": "media/shape.mp3"
+  },
+  {
+    "title": "SIN RETROCEDER",
+    "file": "media/sin.mp3"
+  },
+  {
+    "title": "Suzume",
+    "file": "media/suzume.mp3"
+  },
+  {
+    "title": "Sweet but Psycho",
+    "file": "media/sweet.mp3"
+  },
+  {
+    "title": "The Lost Soul Down X Lost Soul",
+    "file": "media/soul.mp3"
+  },
+  {
+    "title": "Udahoron",
+    "file": "media/udahoron.mp3"
+  },
+  {
+    "title": "Unforgettable Freestyle",
+    "file": "media/rock.mp3"
+  },
+  {
+    "title": "WORRY (ULTRA SLOWED)",
+    "file": "media/worry.mp3"
+  },
+  {
+    "title": "Xorstore Eti",
+    "file": "media/xorotore.mp3"
+  }
+];
+  window.AYUNSHI_PLAYLIST = list;
+  window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, Object.fromEntries(list.map(s => [s.title, s.file])));
+  if (Array.isArray(window.playlist)) {
+    window.playlist.length = 0;
+    list.forEach(s => window.playlist.push(s));
+  }
+  if (typeof window.renderPlaylist === "function") {
+    try { window.renderPlaylist(); } catch (_) {}
+  }
+})();
+</script>
 </body>
 </html>
