@@ -1345,169 +1345,110 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
 
 <script>
 (function(){
-  if (window.__ayunshiPatchV4) return;
-  window.__ayunshiPatchV4 = true;
+  if (window.__ayunshiCleanV5) return;
+  window.__ayunshiCleanV5 = true;
 
-  let wasPlaying = false;
   let manualOff = false;
-  let lastTrackSrc = "";
-  let lastUserMsg = "";
+  let resumeAfterOnline = false;
+  let lastMsg = "";
 
-  const sendSfx = new Audio("media/send.mp3");
-  const replySfx = new Audio("media/reply.mp3");
-  sendSfx.preload = "auto";
-  replySfx.preload = "auto";
+  const sfxSend = new Audio("media/send.mp3");
+  const sfxReply = new Audio("media/reply.mp3");
+  sfxSend.preload = "auto";
+  sfxReply.preload = "auto";
 
-  function playSfx(a){
+  function playOne(sfx){
     try {
-      const c = a.cloneNode(true);
-      c.volume = 0.9;
-      c.play().catch(()=>{});
+      sfx.currentTime = 0;
+      sfx.volume = 0.85;
+      sfx.play().catch(()=>{});
     } catch(e){}
   }
 
   function songAudios(){
-    return Array.from(document.querySelectorAll("audio")).filter(el => {
-      const s = String(el.currentSrc || el.src || "");
-      return !s.includes("send.mp3") && !s.includes("reply.mp3");
+    return Array.from(document.querySelectorAll("audio")).filter(a => {
+      const s = String(a.currentSrc || a.src || "");
+      return !s.endsWith("send.mp3") && !s.endsWith("reply.mp3");
     });
   }
 
-  function hardStopPlayer(){
-    manualOff = true;
-    wasPlaying = false;
-    songAudios().forEach(a => {
-      try {
-        if (a.currentSrc) lastTrackSrc = a.currentSrc;
-        a.pause();
-        a.currentTime = 0;
-        a.removeAttribute("src");
-        a.src = "";
-        a.load();
-      } catch(e){}
-    });
-    if (window.currentAudio) {
-      try {
-        if (window.currentAudio.src) lastTrackSrc = window.currentAudio.src;
-        window.currentAudio.pause();
-        window.currentAudio.currentTime = 0;
-      } catch(e){}
-    }
-    if (typeof window.stopSong === "function") {
-      try { window.stopSong(); } catch(e){}
-    }
+  function pauseOnly(){
+    songAudios().forEach(a => { try { a.pause(); } catch(e){} });
+    if (window.currentAudio) { try { window.currentAudio.pause(); } catch(e){} }
   }
 
-  function resumePlayer(){
-    if (manualOff || !navigator.onLine) return;
-    const a = songAudios()[0] || window.currentAudio;
-    const targetSrc = (a && (a.dataset.src || a.currentSrc || a.src)) || lastTrackSrc;
-    if (a && targetSrc) {
-      try {
-        if (!a.src || a.src === window.location.href) a.src = targetSrc;
-        a.load();
-        a.play().catch(()=>{});
-      } catch(e){}
-    }
-    if (typeof window.playCurrentSong === "function") {
-      try { window.playCurrentSong(); } catch(e){}
-    }
-  }
-
-  // Offline / Online sync
-  window.addEventListener("offline", () => {
-    const playing = songAudios().some(a => !a.paused) || (window.currentAudio && !window.currentAudio.paused);
-    if (playing && !manualOff) wasPlaying = true;
-    songAudios().forEach(a => {
-      try {
-        if (a.currentSrc) {
-          a.dataset.src = a.currentSrc;
-          lastTrackSrc = a.currentSrc;
-        }
-        a.pause();
-      } catch(e){}
-    });
-  });
-
-  window.addEventListener("online", () => {
-    if (!manualOff && (wasPlaying || lastTrackSrc)) {
-      setTimeout(resumePlayer, 900);
-      setTimeout(resumePlayer, 2200);
-      setTimeout(resumePlayer, 4000);
-    }
-  });
-
-  // Send button + keyboard open + Song OFF/ON
+  // Song OFF / ON ko SRC erase kiye bina sync karo
   document.addEventListener("click", (e) => {
     const btn = e.target.closest("button, a, [role='button']");
     if (!btn) return;
-    const txt = (btn.textContent || "").trim().toLowerCase();
+    const label = (btn.textContent || "").trim().toLowerCase();
 
-    if (txt.includes("song off") || txt === "off") {
-      hardStopPlayer();
-      setTimeout(hardStopPlayer, 120);
-      setTimeout(hardStopPlayer, 400);
-      return;
-    }
-    if (txt.includes("song on") || txt === "on") {
+    if (label.includes("song off") || label === "off") {
+      manualOff = true;
+      resumeAfterOnline = false;
+      pauseOnly();
+    } else if (label.includes("song on") || label === "on") {
       manualOff = false;
-      wasPlaying = true;
-      setTimeout(resumePlayer, 200);
-      return;
-    }
-    if (txt.includes("verify connection")) {
-      setTimeout(resumePlayer, 1500);
-      return;
     }
 
-    // Chat send detection + sound + keep keyboard focused
-    const input = document.querySelector("input[placeholder*='Message' i], textarea[placeholder*='Message' i], #chatInput, .chat-input input, .chat-input textarea");
-    const isSendBtn = input && (btn.closest("form") === input.closest("form") || btn.parentElement === input.parentElement || btn.matches("[data-send], .send-btn, #sendBtn"));
-    if (isSendBtn) {
-      if (input && input.value.trim()) lastUserMsg = input.value.trim().toLowerCase();
-      playSfx(sendSfx);
-      if (input) {
-        setTimeout(() => { try { input.focus(); } catch(err){} }, 60);
-        setTimeout(() => { try { input.focus(); } catch(err){} }, 260);
-      }
+    // Send sound (input focus ko chhede bina)
+    const inp = document.querySelector("input[placeholder*='Message' i], textarea[placeholder*='Message' i], #chatInput");
+    if (inp && (btn.closest("form") === inp.closest("form") || btn.parentElement === inp.parentElement)) {
+      if (inp.value && inp.value.trim()) lastMsg = inp.value.trim().toLowerCase();
+      playOne(sfxSend);
     }
   }, true);
 
-  // Smart fallback + reply sound
-  function smartFallback(msg){
-    if (/hi+|hello|hey/i.test(msg)) return "Hii dost! Bolo aaj kya chal raha hai?";
-    if (/thik|theek|fine|good/i.test(msg)) return "Badhiya hai! Aaj kya plan hai ya kuch kaam chal raha hai?";
-    if (/matlab|kyun|kya/i.test(msg)) return "Matlab ye ki abhi chat API thoda slow ya fallback mode mein hai. Kya puchhna chahte ho?";
-    return "Suno na, main yahin hoon! Thoda aur detail mein batao?";
+  window.addEventListener("offline", () => {
+    const anyPlay = songAudios().some(a => !a.paused) || (window.currentAudio && !window.currentAudio.paused);
+    if (anyPlay && !manualOff) resumeAfterOnline = true;
+    pauseOnly();
+  });
+
+  window.addEventListener("online", () => {
+    if (manualOff || !resumeAfterOnline) return;
+    resumeAfterOnline = false;
+    setTimeout(() => {
+      const a = songAudios()[0] || window.currentAudio;
+      if (a && a.paused) a.play().catch(()=>{});
+    }, 1000);
+  });
+
+  // Generic fallback ko natural banana + reply sound
+  function naturalFallback(t){
+    if (/hi+|hello|hey/i.test(t)) return "Hii dost! Bolo aaj kya chal raha hai?";
+    if (/thik|theek|fine|good/i.test(t)) return "Badhiya! Aaj kya plan hai ya kuch kaam chal raha hai?";
+    if (/matlab|kyun|kya/i.test(t)) return "Matlab ye ki abhi AI response fallback mode mein hai. Kya puchhna hai?";
+    return "Suno na, main yahin hoon! Aur batao?";
   }
 
-  const origFetch = window.fetch;
-  if (origFetch) {
+  const rawFetch = window.fetch;
+  if (rawFetch) {
     window.fetch = async function(...args){
-      const res = await origFetch.apply(this, args);
+      const resp = await rawFetch.apply(this, args);
       try {
-        const url = String(args[0] || "");
-        if (/chat|reply|gemini|message|ask/i.test(url)) {
-          const clone = res.clone();
-          const data = await clone.json().catch(()=>null);
-          if (data) {
-            let replyText = data.reply || data.text || data.message || "";
-            if (!replyText || /hmm, interesting! iske baare mein aur kya jaanna hai/i.test(replyText)) {
-              replyText = smartFallback(lastUserMsg);
-              if ("reply" in data) data.reply = replyText;
-              if ("text" in data) data.text = replyText;
-              if ("message" in data) data.message = replyText;
-              playSfx(replySfx);
-              return new Response(JSON.stringify(data), {
-                status: res.status,
+        const u = String(args[0] || "");
+        if (/chat|reply|gemini|message|ask/i.test(u)) {
+          const clone = resp.clone();
+          const json = await clone.json().catch(()=>null);
+          if (json) {
+            const cur = json.reply || json.text || json.message || "";
+            if (!cur || /hmm, interesting! iske baare mein aur kya jaanna hai/i.test(cur)) {
+              const fixed = naturalFallback(lastMsg);
+              if ("reply" in json) json.reply = fixed;
+              if ("text" in json) json.text = fixed;
+              if ("message" in json) json.message = fixed;
+              playOne(sfxReply);
+              return new Response(JSON.stringify(json), {
+                status: resp.status,
                 headers: { "Content-Type": "application/json" }
               });
             }
-            playSfx(replySfx);
+            playOne(sfxReply);
           }
         }
       } catch(e){}
-      return res;
+      return resp;
     };
   }
 })();
