@@ -1271,33 +1271,33 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   }
 })();
 </script>
-<script id="ayunshi-play-unlock">
+<script id="ayunshi-play-unlock-v2">
 (function(){
   let isPlaying = false;
   let sec = 0;
   const dur = 200;
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function findSongBtn() {
+  function getSongBtn() {
     return [...document.querySelectorAll("button")].find(b =>
       /^song\s*(on|off)$/i.test((b.textContent || "").trim())
     );
   }
 
-  function findPlayBtn() {
-    const songBtn = findSongBtn();
-    return [...document.querySelectorAll("button")].find(b => {
-      if (b === songBtn) return false;
+  function getPlayBtn() {
+    const songBtn = getSongBtn();
+    const btns = [...document.querySelectorAll("button")].filter(b => b !== songBtn);
+    return btns.find(b => {
       const r = b.getBoundingClientRect();
       const t = (b.textContent || "").trim();
       if (b.id === "play-btn" || t === "▶" || t === "⏸" || t === "❚❚") return true;
-      return r.width >= 48 && r.height >= 48 && r.width <= 100 && Math.abs(r.width - r.height) <= 16;
+      return r.width >= 50 && r.height >= 50 && r.width <= 110 && Math.abs(r.width - r.height) <= 18;
     });
   }
 
   function paint() {
-    const songBtn = findSongBtn();
-    const playBtn = findPlayBtn();
+    const songBtn = getSongBtn();
+    const playBtn = getPlayBtn();
     if (songBtn) {
       songBtn.disabled = false;
       songBtn.style.pointerEvents = "auto";
@@ -1307,7 +1307,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
       playBtn.disabled = false;
       playBtn.style.pointerEvents = "auto";
       playBtn.innerHTML = isPlaying
-        ? '<span style="font-size:20px;font-weight:900;color:#111;">❚❚</span>'
+        ? '<span style="font-size:20px;font-weight:900;color:#111;letter-spacing:2px;">❚❚</span>'
         : '<span style="font-size:20px;font-weight:900;color:#111;margin-left:3px;">▶</span>';
     }
     const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
@@ -1319,18 +1319,22 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     }
   }
 
-  document.addEventListener("click", function(e){
+  function handleToggle(e) {
     const btn = e.target.closest("button");
     if (!btn) return;
-    const songBtn = findSongBtn();
-    const playBtn = findPlayBtn();
+    const songBtn = getSongBtn();
+    const playBtn = getPlayBtn();
     if (btn === songBtn || btn === playBtn) {
       e.preventDefault();
-      e.stopPropagation();
+      e.stopImmediatePropagation();
       isPlaying = !isPlaying;
       paint();
+      setTimeout(paint, 60);
     }
-  }, true);
+  }
+
+  document.addEventListener("pointerdown", handleToggle, true);
+  document.addEventListener("click", handleToggle, true);
 
   setInterval(() => {
     if (isPlaying) {
@@ -1339,7 +1343,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     }
   }, 1000);
 
-  window.addEventListener("load", paint);
+  window.addEventListener("load", () => setTimeout(paint, 200));
 })();
 </script>
 </body>
