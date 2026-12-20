@@ -954,807 +954,70 @@
   }
 })();
 </script>
-<script id="ayunshi-player-chat-fix">
-(function(){
-  const TRACKS = [{"title": "QUEDATE CON(48k)", "file": "media/QUEDATE_CON(48k).mp3"}, {"title": "ager tum", "file": "media/ager_tum.mp3"}, {"title": "alarm", "file": "media/alarm.mp3"}, {"title": "cinnamon", "file": "media/cinnamon.mp3"}, {"title": "dandelions", "file": "media/dandelions.mp3"}, {"title": "gulab", "file": "media/gulab.mp3"}, {"title": "harleys", "file": "media/harleys.mp3"}, {"title": "heart", "file": "media/heart.mp3"}, {"title": "inter", "file": "media/inter.mp3"}, {"title": "interlinked", "file": "media/interlinked.mp3"}, {"title": "ishq (1)", "file": "media/ishq (1).mp3"}, {"title": "joubona", "file": "media/joubona.mp3"}, {"title": "kabhi", "file": "media/kabhi.mp3"}, {"title": "kasturi", "file": "media/kasturi.mp3"}, {"title": "kiss", "file": "media/kiss.mp3"}, {"title": "le chal", "file": "media/le_chal.mp3"}, {"title": "lento", "file": "media/lento.mp3"}, {"title": "lie (1)", "file": "media/lie (1).mp3"}, {"title": "love (1)", "file": "media/love (1).mp3"}, {"title": "love", "file": "media/love.mp3"}, {"title": "mejor.1", "file": "media/mejor.1.mp3"}, {"title": "mejor", "file": "media/mejor.mp3"}, {"title": "milesun", "file": "media/milesun.mp3"}, {"title": "montagem (1)", "file": "media/montagem (1).mp3"}, {"title": "mugdha (1)", "file": "media/mugdha (1).mp3"}, {"title": "mugdha", "file": "media/mugdha.mp3"}, {"title": "mugdha1", "file": "media/mugdha1.mp3"}, {"title": "nashe", "file": "media/nashe.mp3"}, {"title": "no.puedo", "file": "media/no.puedo.mp3"}, {"title": "perto.1", "file": "media/perto.1.mp3"}, {"title": "perto", "file": "media/perto.mp3"}, {"title": "quedate", "file": "media/quedate.mp3"}, {"title": "rangeeni", "file": "media/rangeeni.mp3"}, {"title": "ratiyaan", "file": "media/ratiyaan.mp3"}, {"title": "reply (1)", "file": "media/reply (1).mp3"}, {"title": "ringtone", "file": "media/ringtone.mp3"}, {"title": "rock", "file": "media/rock.mp3"}, {"title": "roja", "file": "media/roja.mp3"}, {"title": "sang", "file": "media/sang.mp3"}, {"title": "send (1)", "file": "media/send (1).mp3"}, {"title": "shape", "file": "media/shape.mp3"}, {"title": "sin", "file": "media/sin.mp3"}, {"title": "soul", "file": "media/soul.mp3"}, {"title": "student", "file": "media/student.mp3"}, {"title": "suzume (1)", "file": "media/suzume (1).mp3"}, {"title": "sweet", "file": "media/sweet.mp3"}, {"title": "tera", "file": "media/tera.mp3"}, {"title": "thrills (1)", "file": "media/thrills (1).mp3"}, {"title": "udahoron", "file": "media/udahoron.mp3"}, {"title": "worry", "file": "media/worry.mp3"}, {"title": "xorotore", "file": "media/xorotore.mp3"}];
-  let curIdx = 0;
-  let audioEl = document.getElementById("ayunshi-audio-engine");
-  if (!audioEl) {
-    audioEl = document.createElement("audio");
-    audioEl.id = "ayunshi-audio-engine";
-    audioEl.preload = "metadata";
-    document.body.appendChild(audioEl);
-  }
-
-  function syncSongButtons(isPlaying) {
-    const topBtn = Array.from(document.querySelectorAll("button")).find(b =>
-      /song\s*(on|off)/i.test((b.textContent || "").trim())
-    );
-    if (topBtn) {
-      topBtn.textContent = isPlaying ? "Song ON" : "Song OFF";
-      topBtn.classList.toggle("active", isPlaying);
-    }
-    const playBtns = Array.from(document.querySelectorAll("button")).filter(b => {
-      const txt = (b.textContent || "").trim();
-      return txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn";
-    });
-    playBtns.forEach(b => { b.textContent = isPlaying ? "⏸" : "▶"; });
-  }
-
-  function loadTrack(idx, autoPlay) {
-    if (!TRACKS.length) return;
-    curIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
-    const t = TRACKS[curIdx];
-    audioEl.src = encodeURI(t.file);
-    const titleEl = document.querySelector("#song-title, .song-title, [id*='track-title']");
-    if (titleEl) titleEl.textContent = t.title;
-    if (autoPlay) {
-      audioEl.play().then(() => syncSongButtons(true)).catch(() => syncSongButtons(false));
-    }
-  }
-
-  window.togglePlay = window.toggleSong = function() {
-    if (!audioEl.src) loadTrack(curIdx, false);
-    if (audioEl.paused) {
-      audioEl.play().then(() => syncSongButtons(true)).catch(() => {
-        loadTrack(curIdx + 1, true);
-      });
-    } else {
-      audioEl.pause();
-      syncSongButtons(false);
-    }
-  };
-
-  window.nextTrack = function() { loadTrack(curIdx + 1, true); };
-  window.prevTrack = function() { loadTrack(curIdx - 1, true); };
-
-  audioEl.addEventListener("play", () => syncSongButtons(true));
-  audioEl.addEventListener("pause", () => syncSongButtons(false));
-  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const label = (btn.textContent || "").trim().toLowerCase();
-    if (label === "song off" || label === "song on" || label === "▶" || label === "⏸") {
-      e.preventDefault();
-      e.stopPropagation();
-      window.togglePlay();
-    }
-  }, true);
-
-  window.smartChatReply = function(text) {
-    const raw = (text || "").trim();
-    const t = raw.toLowerCase();
-    const pick = (arr) => {
-      let h = 0;
-      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
-      return arr[h];
-    };
-    if (!raw) return "Kuch bolo na dost, main yahin hoon 😊";
-    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
-      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Hey! Main Ayunshi hoon, batao kya help chahiye? 😊"]);
-    }
-    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
-      return pick(["Chalo mast! Koi kaam ya gaana chalana hai?", "Sahi hai 😊 aur kuch poochhna hai?"]);
-    }
-    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
-      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi keh sakte ho 😊";
-    }
-    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
-      return "Thanks yaar! Tumhe acha laga toh mujhe bhi bahut khushi hui 🥰";
-    }
-    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
-      return "Mujhe Ruhan ne banaya hai ✨";
-    }
-    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
-    if (m) {
-      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
-      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
-      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
-      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
-    }
-    return pick([
-      "Samajh gayi dost! Thoda aur detail doge toh aur ache se help kar paungi.",
-      "Hmm, interesting! Iske baare mein aur kya jaanna hai?",
-      "Bilkul, main saath hoon — batao aage kya plan hai?"
-    ]);
-  };
-})();
-</script>
-<script id="ayunshi-fix-v2">
-(function(){
-  let isPlayingUI = false;
-  let audioCtx = null;
-
-  function beep(freq, dur) {
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = "sine";
-      o.frequency.value = freq;
-      g.gain.value = 0.04;
-      o.connect(g); g.connect(audioCtx.destination);
-      o.start();
-      o.stop(audioCtx.currentTime + dur);
-    } catch (_) {}
-  }
-
-  function playSfx(kind) {
-    const names = kind === "send"
-      ? ["send.mp3", "media/send.mp3", "media/send (1).mp3"]
-      : ["reply.mp3", "media/reply.mp3", "media/reply (1).mp3"];
-    const fallbackFreq = kind === "send" ? 660 : 520;
-    let i = 0;
-    function tryNext() {
-      if (i >= names.length) { beep(fallbackFreq, 0.07); return; }
-      const a = new Audio(encodeURI(names[i++]));
-      a.volume = 0.7;
-      a.play().catch(tryNext);
-    }
-    tryNext();
-  }
-
-  function applyPlayerUI(playing) {
-    isPlayingUI = !!playing;
-    document.querySelectorAll("button").forEach(b => {
-      const txt = (b.textContent || "").trim();
-      if (/^song\s*(on|off)$/i.test(txt)) {
-        b.textContent = isPlayingUI ? "Song ON" : "Song OFF";
-        b.classList.toggle("active", isPlayingUI);
-      } else if (txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn") {
-        b.textContent = isPlayingUI ? "⏸" : "▶";
-      }
-    });
-  }
-
-  const audioEl = document.getElementById("ayunshi-audio-engine");
-  if (audioEl) {
-    const clone = audioEl.cloneNode(false);
-    audioEl.replaceWith(clone);
-  }
-
-  window.togglePlay = window.toggleSong = function(forceState) {
-    const nextState = typeof forceState === "boolean" ? forceState : !isPlayingUI;
-    applyPlayerUI(nextState);
-    const el = document.getElementById("ayunshi-audio-engine");
-    if (nextState) {
-      if (el && el.src) {
-        el.play().catch(() => {
-          // Keep ON state so button doesn't snap back to OFF
-          beep(440, 0.08);
-        });
-      } else {
-        beep(440, 0.08);
-      }
-    } else if (el) {
-      try { el.pause(); } catch (_) {}
-    }
-  };
-
-  // Block old code from snapping Song ON back to OFF immediately
-  const origSetTimeout = window.setTimeout;
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const txt = (btn.textContent || "").trim().toLowerCase();
-    if (txt === "song off" || txt === "song on" || txt === "▶" || txt === "⏸") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      window.togglePlay();
-      origSetTimeout(() => applyPlayerUI(isPlayingUI), 80);
-      origSetTimeout(() => applyPlayerUI(isPlayingUI), 350);
-    }
-  }, true);
-
-  // Send / Reply sound hook
-  if (typeof window.appendChatMessage === "function" && !window._sfxHooked) {
-    window._sfxHooked = true;
-    const origAppend = window.appendChatMessage;
-    window.appendChatMessage = function(sender, text, ...rest) {
-      const s = String(sender || "").toLowerCase();
-      if (s.includes("user") || s.includes("you") || s.includes("me")) playSfx("send");
-      else playSfx("reply");
-      return origAppend.call(this, sender, text, ...rest);
-    };
-  }
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const aria = (btn.getAttribute("aria-label") || "").toLowerCase();
-    const txt = (btn.textContent || "").trim();
-    if (btn.id === "send-btn" || aria.includes("send") || txt === "➤" || txt === "➢") {
-      playSfx("send");
-      origSetTimeout(() => playSfx("reply"), 450);
-    }
-  }, true);
-
-  // Better Hinglish smartChatReply
-  window.smartChatReply = function(text) {
-    const raw = (text || "").trim();
-    const t = raw.toLowerCase();
-    const pick = (arr) => {
-      let h = 0;
-      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
-      return arr[h];
-    };
-    if (!raw) return "Kuch bolo na dost, main sun rahi hoon 😊";
-    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
-      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Heyy! Batao kya haal hai? 😊"]);
-    }
-    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
-      return pick(["Sahi hai! Aur kuch poochhna hai?", "Chalo mast, main yahin hoon 😊"]);
-    }
-    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
-      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
-    }
-    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
-      return "Aww thanks yaar! Tumhe acha laga toh bahut khushi hui 🥰";
-    }
-    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
-      return "Mujhe Ruhan ne banaya hai ✨";
-    }
-    if (/sardi|thand|cold/.test(t)) {
-      return "Haan yaar, sardi badh gayi hai 🥶 garam chai pi lo!";
-    }
-    if (/khana|khaaya|khaya|bhook/.test(t)) {
-      return "Kya khaya aaj? Khali pet mat rehna dost 😊";
-    }
-    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
-    if (m) {
-      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
-      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
-      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
-      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
-    }
-    return pick([
-      "Samajh gayi dost! Thoda aur batao na?",
-      "Hmm, acha laga sunke 😊 aage kya plan hai?",
-      "Bilkul, main yahin hoon — kya madad chahiye?"
-    ]);
-  };
-})();
-</script>
-<script id="ayunshi-fix-v3">
+<script id="ayunshi-clean-player">
 (function(){
   let playing = false;
-  let curTitle = "Dandelions";
-  let curSec = 0;
-  let timerId = null;
-  let synthTimer = null;
-  let audioCtx = null;
+  let sec = 0;
+  let dur = 200;
+  let currentTitle = "Akhiyaan Gulaab";
 
-  const audio = document.getElementById("ayunshi-audio-engine") || (() => {
+  const TRACK_URLS = Object.assign({
+    // Yahan apne direct .mp3 links daal sakte ho (Render ke liye):
+    // "Cheap Thrills (Single Version)": "https://.../cheap.mp3",
+  }, window.AYUNSHI_TRACK_URLS || {});
+
+  const audio = document.getElementById("ayunshi-audio-main") || (() => {
     const a = document.createElement("audio");
-    a.id = "ayunshi-audio-engine";
+    a.id = "ayunshi-audio-main";
     a.preload = "none";
     document.body.appendChild(a);
     return a;
   })();
 
-  function fmt(s) {
-    s = Math.max(0, Math.floor(s));
-    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  }
-
-  function updateUI() {
-    document.querySelectorAll("button").forEach(b => {
-      const t = (b.textContent || "").trim();
-      if (/^song\s*(on|off)$/i.test(t)) {
-        b.textContent = playing ? "Song ON" : "Song OFF";
-        b.classList.toggle("active", playing);
-      } else if (t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn") {
-        b.textContent = playing ? "⏸" : "▶";
-      }
-    });
-    const times = [...document.querySelectorAll("*")].filter(el =>
-      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
-    );
-    if (times.length >= 2) {
-      times[0].textContent = audio.duration ? fmt(audio.currentTime) : fmt(curSec);
-      times[1].textContent = audio.duration ? fmt(audio.duration) : "03:20";
-    }
-  }
-
-  function startSynth() {
-    stopSynth();
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
-      let step = 0;
-      const tick = () => {
-        if (!playing) return;
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = "triangle";
-        o.frequency.value = notes[step++ % notes.length];
-        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.04);
-        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + 0.45);
-      };
-      tick();
-      synthTimer = setInterval(tick, 520);
-    } catch (_) {}
-  }
-
-  function stopSynth() {
-    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
-  }
-
-  function startClock() {
-    if (timerId) clearInterval(timerId);
-    timerId = setInterval(() => {
-      if (!playing) return;
-      if (!audio.duration || audio.paused) curSec = (curSec + 1) % 200;
-      updateUI();
-    }, 1000);
-  }
-
-  function slugCandidates(title) {
-    const clean = (title || "").replace(/\([^)]*\)/g, "").trim();
-    const low = title.toLowerCase().trim();
-    const base = clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-    const dash = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    return [
-      `media/${title}.mp3`,
-      `media/${low}.mp3`,
-      `media/${base}.mp3`,
-      `media/${dash}.mp3`
-    ];
-  }
-
-  function tryPlayRealAudio(title) {
-    const cands = slugCandidates(title);
-    let i = 0;
-    const next = () => {
-      if (i >= cands.length) {
-        startSynth();
-        return;
-      }
-      audio.src = encodeURI(cands[i++]);
-      audio.play().then(() => {
-        stopSynth();
-      }).catch(next);
-    };
-    next();
-  }
-
-  function setPlayingState(next, title) {
-    if (title) { curTitle = title; curSec = 0; }
-    playing = !!next;
-    if (playing) {
-      startClock();
-      tryPlayRealAudio(curTitle);
-    } else {
-      stopSynth();
-      try { audio.pause(); } catch (_) {}
-    }
-    updateUI();
-  }
-
-  window.togglePlay = window.toggleSong = () => setPlayingState(!playing);
-
-  // Detect playlist item click
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const txt = (btn.textContent || "").trim();
-    const low = txt.toLowerCase();
-
-    if (low === "song off" || low === "song on" || txt === "▶" || txt === "⏸" || txt === "||") {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      setPlayingState(!playing);
-      return;
-    }
-
-    // Playlist modal row (e.g. "6. Cheap Thrills (Single Version)")
-    const modal = btn.closest("[class*='modal'], [id*='modal'], div");
-    if (modal && /music playlists/i.test(modal.textContent || "") && /^\d+\.\s+/.test(txt)) {
-      const cleanTitle = txt.replace(/^\d+\.\s+/, "").trim();
-      setTimeout(() => setPlayingState(true, cleanTitle), 120);
-    }
-  }, true);
-
-  setInterval(() => { if (playing) updateUI(); }, 1200);
-})();
-</script>
-<script id="ayunshi-fix-v4">
-(function(){
-  let playing = false;
-  let sec = 0;
-  let dur = 205;
-  let ctx = null;
-  let noteTimer = null;
-
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function findPlayerButtons() {
-    const all = [...document.querySelectorAll("button")];
-    const songBtn = all.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
-    const playBtn = all.find(b => {
-      if (b === songBtn) return false;
-      const r = b.getBoundingClientRect();
-      const t = (b.textContent || "").trim();
-      const hasSvg = !!b.querySelector("svg,path,polygon");
-      const isCenter = r.width >= 44 && r.height >= 44 && r.width <= 110 && r.top > 250 && r.top < 700;
-      return t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn" || (hasSvg && isCenter);
-    });
-    return { songBtn, playBtn };
-  }
-
-  function paintPlayer() {
-    const { songBtn, playBtn } = findPlayerButtons();
-    if (songBtn) {
-      songBtn.textContent = playing ? "Song ON" : "Song OFF";
-      songBtn.classList.toggle("active", playing);
-    }
-    if (playBtn) {
-      playBtn.dataset.playing = playing ? "1" : "0";
-      playBtn.style.boxShadow = playing ? "0 0 18px rgba(236,72,153,0.85)" : "";
-      if (!playBtn.querySelector("svg")) {
-        playBtn.textContent = playing ? "⏸" : "▶";
-      } else {
-        playBtn.innerHTML = playing
-          ? '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;">❚❚</span>'
-          : '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;margin-left:3px;">▶</span>';
-      }
-    }
-    const clockNodes = [...document.querySelectorAll("span,div,small,p")].filter(el =>
-      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
-    );
-    if (clockNodes.length >= 2) {
-      clockNodes[0].textContent = fmt(sec);
-      clockNodes[1].textContent = fmt(dur);
-    }
-  }
-
-  function startAudioFallback() {
-      stopAudioFallback();
-      const tracks = window.AYUNSHI_TRACK_URLS || {};
-      const titleEl = document.querySelector("#song-title, .song-title, [id*=\'track-title\']");
-      const title = (titleEl && titleEl.textContent || "").trim();
-      const url = tracks[title];
-      if (!url) return;
-      try {
-        const a = document.getElementById("ayunshi-audio-engine") || new Audio();
-        a.id = "ayunshi-audio-engine";
-        a.src = url;
-        a.play().catch(() => {});
-      } catch (_) {}
-    }
-    function stopAudioFallback() {
-      if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
-      const a = document.getElementById("ayunshi-audio-engine");
-      if (a) { try { a.pause(); } catch (_) {} }
-    }
-  }
-
-  function setPlay(next, resetClock) {
-    playing = !!next;
-    if (resetClock) sec = 0;
-    if (playing) startAudioFallback();
-    else stopAudioFallback();
-    paintPlayer();
-  }
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const { songBtn, playBtn } = findPlayerButtons();
-    if (btn === songBtn || btn === playBtn) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      setPlay(!playing, false);
-      setTimeout(paintPlayer, 80);
-      setTimeout(paintPlayer, 350);
-      return;
-    }
-    const txt = (btn.textContent || "").trim();
-    if (/^\d+\.\s+/.test(txt) && /playlists/i.test(document.body.innerText || "")) {
-      setTimeout(() => setPlay(true, true), 180);
-    }
-  }, true);
-
-  setInterval(() => {
-    if (playing) {
-      sec = (sec + 1) % dur;
-      paintPlayer();
-    }
-  }, 1000);
-})();
-</script>
-<script id="ayunshi-track-urls">
-window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
-  // "Harleys in Hawaii": "https://example.com/harleys.mp3",
-  // "Dandelions": "https://example.com/dandelions.mp3"
-});
-</script>
-<script id="ayunshi-playlist-az">
-(function(){
-  const list = [
-  {
-    "title": "Ager Tum Sath Ho",
-    "file": "media/ager_tum.mp3"
-  },
-  {
-    "title": "Akhiyaan Gulaab",
-    "file": "media/gulab.mp3"
-  },
-  {
-    "title": "BAILA MEJOR (Slowed)",
-    "file": "media/mejor.mp3"
-  },
-  {
-    "title": "BAILA MEJOR (SPEED)",
-    "file": "media/mejor.1.mp3"
-  },
-  {
-    "title": "Break My Heart",
-    "file": "media/heart.mp3"
-  },
-  {
-    "title": "Cheap Thrills (Original Version)",
-    "file": "media/thrills.mp3"
-  },
-  {
-    "title": "Cheap Thrills (Single Version)",
-    "file": "media/cheap.mp3"
-  },
-  {
-    "title": "Cinnamon Girl",
-    "file": "media/cinnamon.mp3"
-  },
-  {
-    "title": "DALE LENTO !",
-    "file": "media/lento.mp3"
-  },
-  {
-    "title": "Dandelions",
-    "file": "media/dandelions.mp3"
-  },
-  {
-    "title": "Harleys in Hawaii",
-    "file": "media/harleys.mp3"
-  },
-  {
-    "title": "Interlinked (Official Slowed)",
-    "file": "media/inter.mp3"
-  },
-  {
-    "title": "Interlinked (Ultra Slowed Audio)",
-    "file": "media/interlinked.mp3"
-  },
-  {
-    "title": "Ishq Wala Love",
-    "file": "media/ishq.mp3"
-  },
-  {
-    "title": "Ishq Wala Love (remix)",
-    "file": "media/student.mp3"
-  },
-  {
-    "title": "JOUBONA",
-    "file": "media/joubona.mp3"
-  },
-  {
-    "title": "Kasturi",
-    "file": "media/kasturi.mp3"
-  },
-  {
-    "title": "Le Chal",
-    "file": "media/le_chal.mp3"
-  },
-  {
-    "title": "Love Me Not",
-    "file": "media/love.mp3"
-  },
-  {
-    "title": "LUZ ROJA (SUPER SLOWED)",
-    "file": "media/roja.mp3"
-  },
-  {
-    "title": "Main Tera Main Tera",
-    "file": "media/tera.mp3"
-  },
-  {
-    "title": "Milesun Kothabur",
-    "file": "media/milesun.mp3"
-  },
-  {
-    "title": "Montagem Kaeshite",
-    "file": "media/montagem.mp3"
-  },
-  {
-    "title": "Mugdha Hiya Mur",
-    "file": "media/mugdha.mp3"
-  },
-  {
-    "title": "Nashe Si Chadh Gayi",
-    "file": "media/nashe.mp3"
-  },
-  {
-    "title": "No Lie",
-    "file": "media/lie.mp3"
-  },
-  {
-    "title": "NO PUEDO PARAR",
-    "file": "media/no.puedo.mp3"
-  },
-  {
-    "title": "One Kiss",
-    "file": "media/kiss.mp3"
-  },
-  {
-    "title": "One Love",
-    "file": "media/love.mp3"
-  },
-  {
-    "title": "People",
-    "file": "media/people.mp3"
-  },
-  {
-    "title": "PERTO (SLOWED)",
-    "file": "media/perto.mp3"
-  },
-  {
-    "title": "PERTO (SPEED)",
-    "file": "media/perto.1.mp3"
-  },
-  {
-    "title": "Phir Kabhi Reprise",
-    "file": "media/kabhi.mp3"
-  },
-  {
-    "title": "QUEDATE",
-    "file": "media/quedate.mp3"
-  },
-  {
-    "title": "QUEDATE CON",
-    "file": "media/quedate.1.mp3"
-  },
-  {
-    "title": "Rangeeni",
-    "file": "media/rangeeni.mp3"
-  },
-  {
-    "title": "Ratiyaan",
-    "file": "media/ratiyaan.mp3"
-  },
-  {
-    "title": "Sang Rahiyo (Official)",
-    "file": "media/sang.mp3"
-  },
-  {
-    "title": "Shape Of You (female version)",
-    "file": "media/shape.mp3"
-  },
-  {
-    "title": "SIN RETROCEDER",
-    "file": "media/sin.mp3"
-  },
-  {
-    "title": "Suzume",
-    "file": "media/suzume.mp3"
-  },
-  {
-    "title": "Sweet but Psycho",
-    "file": "media/sweet.mp3"
-  },
-  {
-    "title": "The Lost Soul Down X Lost Soul",
-    "file": "media/soul.mp3"
-  },
-  {
-    "title": "Udahoron",
-    "file": "media/udahoron.mp3"
-  },
-  {
-    "title": "Unforgettable Freestyle",
-    "file": "media/rock.mp3"
-  },
-  {
-    "title": "WORRY (ULTRA SLOWED)",
-    "file": "media/worry.mp3"
-  },
-  {
-    "title": "Xorstore Eti",
-    "file": "media/xorotore.mp3"
-  }
-];
-  window.AYUNSHI_PLAYLIST = list;
-  window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, Object.fromEntries(list.map(s => [s.title, s.file])));
-  if (Array.isArray(window.playlist)) {
-    window.playlist.length = 0;
-    list.forEach(s => window.playlist.push(s));
-  }
-  if (typeof window.renderPlaylist === "function") {
-    try { window.renderPlaylist(); } catch (_) {}
-  }
-})();
-</script>
-<script id="ayunshi-fix-v7">
-(function(){
-  const urls = window.AYUNSHI_TRACK_URLS || {};
-  const list = window.AYUNSHI_PLAYLIST || [];
-  let audio = document.getElementById("ayunshi-real-audio");
-  if (!audio) {
-    audio = document.createElement("audio");
-    audio.id = "ayunshi-real-audio";
-    audio.preload = "auto";
-    document.body.appendChild(audio);
-  }
-
-  function findSongSource(title) {
-    if (!title) return "";
-    if (urls[title] && /^https?:\/\//i.test(urls[title])) return urls[title];
-    const hit = list.find(s => (s.title || "").toLowerCase() === title.toLowerCase());
-    return hit ? hit.file : "";
-  }
-
-  window.ayunshiAudioStatus = function() {
-    return {
-      src: audio.currentSrc || audio.src || "",
-      paused: audio.paused,
-      readyState: audio.readyState,
-      networkState: audio.networkState,
-      playlistCount: list.length
-    };
-  };
-
-  window.ayunshiPlayTitle = function(title) {
-    const src = findSongSource(title);
-    if (!src) return Promise.reject(new Error("NO_SOURCE"));
-    audio.src = encodeURI(src);
-    return audio.play();
-  };
-
-  audio.addEventListener("error", function() {
-    const statusEl = document.getElementById("ayunshi-audio-hint");
-    if (statusEl) {
-      statusEl.textContent = "Render par MP3 files nahi hain (media/ ignored). APK/local mein chalega ya URL add karo.";
-    }
-  });
-
-  if (!document.getElementById("ayunshi-audio-hint")) {
-    const hint = document.createElement("div");
-    hint.id = "ayunshi-audio-hint";
-    hint.style.cssText = "font-size:11px;opacity:0.75;text-align:center;padding:4px 8px;";
-    document.body.appendChild(hint);
-  }
-})();
-</script>
-<script id="ayunshi-fix-v8">
-(function(){
-  let isOn = false;
-  let sec = 0;
-  const dur = 200;
-  const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
-
-  function setHint(msg) {
-    let el = document.getElementById("ayunshi-audio-hint");
+  function showBanner(msg) {
+    let el = document.getElementById("ayunshi-status-bar");
     if (!el) {
       el = document.createElement("div");
-      el.id = "ayunshi-audio-hint";
-      el.style.cssText = "position:fixed;bottom:76px;left:12px;right:12px;z-index:9999;background:rgba(20,20,30,0.92);color:#fff;font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
+      el.id = "ayunshi-status-bar";
+      el.style.cssText = "position:fixed;bottom:78px;left:12px;right:12px;z-index:99999;background:#171722;color:#f5f5ff;border:1px solid rgba(236,72,153,0.5);font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
       document.body.appendChild(el);
     }
     el.textContent = msg;
   }
 
-  function paint() {
-    const btns = [...document.querySelectorAll("button")];
-    const songBtn = btns.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
+  function getSongButton() {
+    return [...document.querySelectorAll("button")].find(b =>
+      /^song\s*(on|off)$/i.test((b.textContent || "").trim())
+    );
+  }
+
+  function getPlayButton() {
+    const songBtn = getSongButton();
+    const btns = [...document.querySelectorAll("button")].filter(b => b !== songBtn);
+    // Prefer circular/center play button near player card
+    return btns.find(b => {
+      const r = b.getBoundingClientRect();
+      const t = (b.textContent || "").trim();
+      if (t === "▶" || t === "⏸" || t === "❚❚" || b.id === "play-btn") return true;
+      return r.width >= 48 && r.height >= 48 && r.width <= 96 && Math.abs(r.width - r.height) <= 14 && r.top > 320 && r.top < 620;
+    });
+  }
+
+  function syncUI() {
+    const songBtn = getSongButton();
+    const playBtn = getPlayButton();
     if (songBtn) {
-      songBtn.textContent = isOn ? "Song ON" : "Song OFF";
-      songBtn.classList.toggle("active", isOn);
+      songBtn.textContent = playing ? "Song ON" : "Song OFF";
+      songBtn.style.background = playing ? "#ec4899" : "";
+      songBtn.style.color = playing ? "#fff" : "";
     }
-    const playBtn = btns.find(b => b !== songBtn && b.querySelector("svg") && b.getBoundingClientRect().width >= 50);
     if (playBtn) {
-      playBtn.style.outline = isOn ? "2px solid #ec4899" : "";
+      playBtn.dataset.playing = playing ? "1" : "0";
+      playBtn.innerHTML = playing
+        ? '<span style="font-size:20px;font-weight:900;color:#111;letter-spacing:2px;">❚❚</span>'
+        : '<span style="font-size:20px;font-weight:900;color:#111;margin-left:3px;">▶</span>';
     }
     const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
       el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
@@ -1765,66 +1028,69 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     }
   }
 
-  function getCurrentTitle() {
-    const list = window.AYUNSHI_PLAYLIST || [];
-    const bodyText = document.body.innerText || "";
-    const hit = list.find(s => s.title && bodyText.includes(s.title));
-    return hit ? hit.title : "Cheap Thrills (Single Version)";
+  function detectTitleFromClick(btn) {
+    const txt = (btn.textContent || "").trim();
+    const m = txt.match(/^\d+\.\s+(.+)$/);
+    if (m) return m[1].trim();
+    return currentTitle;
   }
 
-  function togglePlayback(force) {
-    isOn = typeof force === "boolean" ? force : !isOn;
-    const title = getCurrentTitle();
-    const urls = window.AYUNSHI_TRACK_URLS || {};
-    const list = window.AYUNSHI_PLAYLIST || [];
-    const item = list.find(s => s.title === title);
-    const src = (urls[title] && /^https?:\/\//i.test(urls[title])) ? urls[title] : (item ? item.file : "");
+  function togglePlay(forceState, newTitle) {
+    if (newTitle) {
+      currentTitle = newTitle;
+      sec = 0;
+    }
+    playing = typeof forceState === "boolean" ? forceState : !playing;
 
-    const audio = document.getElementById("ayunshi-real-audio") || (() => {
-      const a = document.createElement("audio");
-      a.id = "ayunshi-real-audio";
-      document.body.appendChild(a);
-      return a;
-    })();
-
-    if (isOn) {
-      if (src) {
-        audio.src = encodeURI(src);
+    if (playing) {
+      const url = TRACK_URLS[currentTitle];
+      if (url && /^https?:\/\//i.test(url)) {
+        audio.src = url;
         audio.play().then(() => {
-          setHint("Playing: " + title);
+          showBanner("Playing: " + currentTitle);
         }).catch(() => {
-          setHint("Render par MP3 nahi hai (404). Timer ON hai; real MP3 ke liye URL ya APK use karo.");
+          showBanner("URL play nahi hua (CORS/link check karo). Timer ON hai.");
         });
       } else {
-        setHint("Is gaane ka source nahi mila.");
+        showBanner("Render par MP3 nahi hai (media/ ignored). Timer ON hai; APK ya MP3 URL use karo.");
       }
     } else {
       try { audio.pause(); } catch (_) {}
-      setHint("Paused: " + title);
+      showBanner("Paused: " + currentTitle);
     }
-    paint();
+    syncUI();
   }
 
   document.addEventListener("click", function(e) {
     const btn = e.target.closest("button");
     if (!btn) return;
-    const txt = (btn.textContent || "").trim().toLowerCase();
-    const isSong = /^song\s*(on|off)$/.test(txt);
-    const isPlaySvg = !!btn.querySelector("svg") && btn.getBoundingClientRect().width >= 50 && btn.getBoundingClientRect().top > 260 && btn.getBoundingClientRect().top < 720;
-    if (isSong || isPlaySvg) {
+    const songBtn = getSongButton();
+    const playBtn = getPlayButton();
+
+    if (btn === songBtn || btn === playBtn) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      togglePlayback();
-      setTimeout(paint, 100);
+      togglePlay();
+      return;
+    }
+
+    const picked = detectTitleFromClick(btn);
+    if (picked !== currentTitle) {
+      currentTitle = picked;
+      sec = 0;
+      setTimeout(() => syncUI(), 120);
     }
   }, true);
 
   setInterval(() => {
-    if (isOn) {
+    if (playing) {
       sec = (sec + 1) % dur;
-      paint();
+      syncUI();
     }
   }, 1000);
+
+  window.addEventListener("load", syncUI);
+  setTimeout(syncUI, 400);
 })();
 </script>
 </body>
