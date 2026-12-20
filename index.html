@@ -1727,5 +1727,105 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   }
 })();
 </script>
+<script id="ayunshi-fix-v8">
+(function(){
+  let isOn = false;
+  let sec = 0;
+  const dur = 200;
+  const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+
+  function setHint(msg) {
+    let el = document.getElementById("ayunshi-audio-hint");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ayunshi-audio-hint";
+      el.style.cssText = "position:fixed;bottom:76px;left:12px;right:12px;z-index:9999;background:rgba(20,20,30,0.92);color:#fff;font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+  }
+
+  function paint() {
+    const btns = [...document.querySelectorAll("button")];
+    const songBtn = btns.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
+    if (songBtn) {
+      songBtn.textContent = isOn ? "Song ON" : "Song OFF";
+      songBtn.classList.toggle("active", isOn);
+    }
+    const playBtn = btns.find(b => b !== songBtn && b.querySelector("svg") && b.getBoundingClientRect().width >= 50);
+    if (playBtn) {
+      playBtn.style.outline = isOn ? "2px solid #ec4899" : "";
+    }
+    const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
+      el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (clocks.length >= 2) {
+      clocks[0].textContent = fmt(sec);
+      clocks[1].textContent = fmt(dur);
+    }
+  }
+
+  function getCurrentTitle() {
+    const list = window.AYUNSHI_PLAYLIST || [];
+    const bodyText = document.body.innerText || "";
+    const hit = list.find(s => s.title && bodyText.includes(s.title));
+    return hit ? hit.title : "Cheap Thrills (Single Version)";
+  }
+
+  function togglePlayback(force) {
+    isOn = typeof force === "boolean" ? force : !isOn;
+    const title = getCurrentTitle();
+    const urls = window.AYUNSHI_TRACK_URLS || {};
+    const list = window.AYUNSHI_PLAYLIST || [];
+    const item = list.find(s => s.title === title);
+    const src = (urls[title] && /^https?:\/\//i.test(urls[title])) ? urls[title] : (item ? item.file : "");
+
+    const audio = document.getElementById("ayunshi-real-audio") || (() => {
+      const a = document.createElement("audio");
+      a.id = "ayunshi-real-audio";
+      document.body.appendChild(a);
+      return a;
+    })();
+
+    if (isOn) {
+      if (src) {
+        audio.src = encodeURI(src);
+        audio.play().then(() => {
+          setHint("Playing: " + title);
+        }).catch(() => {
+          setHint("Render par MP3 nahi hai (404). Timer ON hai; real MP3 ke liye URL ya APK use karo.");
+        });
+      } else {
+        setHint("Is gaane ka source nahi mila.");
+      }
+    } else {
+      try { audio.pause(); } catch (_) {}
+      setHint("Paused: " + title);
+    }
+    paint();
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    const isSong = /^song\s*(on|off)$/.test(txt);
+    const isPlaySvg = !!btn.querySelector("svg") && btn.getBoundingClientRect().width >= 50 && btn.getBoundingClientRect().top > 260 && btn.getBoundingClientRect().top < 720;
+    if (isSong || isPlaySvg) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      togglePlayback();
+      setTimeout(paint, 100);
+    }
+  }, true);
+
+  setInterval(() => {
+    if (isOn) {
+      sec = (sec + 1) % dur;
+      paint();
+    }
+  }, 1000);
+})();
+</script>
 </body>
 </html>
