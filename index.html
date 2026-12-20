@@ -1341,44 +1341,137 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
 </script>
 
 
+
 <script>
 (function(){
-  let busy = false;
+  let wasPlaying = false;
+  let manualOff = false;
 
-  function getAudios(){
-    return Array.from(document.querySelectorAll("audio"));
+  const sendSound = new Audio("media/send.mp3");
+  const replySound = new Audio("media/reply.mp3");
+  sendSound.preload = "auto";
+  replySound.preload = "auto";
+
+  function playSfx(audioObj){
+    try {
+      const clone = audioObj.cloneNode(true);
+      clone.volume = 0.85;
+      clone.play().catch(()=>{});
+    } catch(e){}
   }
 
-  function hardStopAll(){
+  function getAudios(){
+    return Array.from(document.querySelectorAll("audio")).filter(
+      a => !String(a.src || "").includes("send.mp3") && !String(a.src || "").includes("reply.mp3")
+    );
+  }
+
+  function hardStopSongs(){
+    manualOff = true;
+    wasPlaying = false;
     getAudios().forEach(a => {
       try {
         a.pause();
         a.currentTime = 0;
+        a.src = "";
+        a.removeAttribute("src");
+        a.load();
       } catch(e){}
     });
     if (window.currentAudio) {
-      try { window.currentAudio.pause(); } catch(e){}
+      try { window.currentAudio.pause(); window.currentAudio.currentTime = 0; } catch(e){}
+    }
+    if (typeof window.stopSong === "function") {
+      try { window.stopSong(); } catch(e){}
     }
   }
 
-  document.addEventListener("click", function(e){
-    const target = e.target.closest("button, a, [role='button'], .play-btn, #playBtn");
-    if (!target) return;
-    const label = (target.textContent || target.getAttribute("aria-label") || "").trim().toLowerCase();
+  function resumeSong(){
+    if (manualOff || !navigator.onLine) return;
+    const a = getAudios()[0] || window.currentAudio;
+    if (a) {
+      try {
+        if (!a.src && a.dataset && a.dataset.src) a.src = a.dataset.src;
+        a.load();
+        a.play().catch(()=>{});
+      } catch(e){}
+    }
+    if (typeof window.playCurrentSong === "function") {
+      try { window.playCurrentSong(); } catch(e){}
+    }
+  }
 
-    if (label.includes("song off") || label === "off") {
-      busy = true;
-      hardStopAll();
-      requestAnimationFrame(hardStopAll);
-      setTimeout(() => { hardStopAll(); busy = false; }, 150);
-      return;
+  window.addEventListener("offline", () => {
+    const playing = getAudios().some(a => !a.paused) || (window.currentAudio && !window.currentAudio.paused);
+    if (playing && !manualOff) wasPlaying = true;
+    getAudios().forEach(a => {
+      try {
+        if (a.currentSrc && !a.dataset.src) a.dataset.src = a.currentSrc;
+        a.pause();
+      } catch(e){}
+    });
+  });
+
+  window.addEventListener("online", () => {
+    if (wasPlaying && !manualOff) {
+      setTimeout(resumeSong, 900);
+      setTimeout(resumeSong, 2400);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a, [role='button']");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+
+    if (txt.includes("song off") || txt === "off") {
+      hardStopSongs();
+      setTimeout(hardStopSongs, 150);
+    } else if (txt.includes("song on") || txt === "on") {
+      manualOff = false;
+      wasPlaying = true;
+      setTimeout(resumeSong, 200);
+    } else if (txt.includes("verify connection")) {
+      setTimeout(resumeSong, 1200);
     }
 
-    if (busy) {
-      e.stopImmediatePropagation();
-      e.preventDefault();
-    }
+    // Send button sound
+    const isSend = btn.matches("[data-send], .send-btn, #sendBtn") ||
+      (btn.closest("form, .chat-input, .input-area, footer") && btn.querySelector("svg, i"));
+    if (isSend) playSfx(sendSound);
   }, true);
+
+  // Generic chat fallback ko natural banana + reply sound play karna
+  const origFetch = window.fetch;
+  if (origFetch && !window.__ayunshiPatchV3) {
+    window.__ayunshiPatchV3 = true;
+    window.fetch = async function(...args){
+      const res = await origFetch.apply(this, args);
+      try {
+        const url = String(args[0] || "");
+        if (/chat|reply|gemini|message|ask/i.test(url)) {
+          const clone = res.clone();
+          const data = await clone.json().catch(()=>null);
+          if (data) {
+            let replyText = data.reply || data.text || data.message || "";
+            if (/hmm, interesting! iske baare mein aur kya jaanna hai/i.test(replyText)) {
+              replyText = "Acha suno, main yahin hoon! Bolo aaj kya chal raha hai ya kuch aur puchhna hai?";
+              if ("reply" in data) data.reply = replyText;
+              if ("text" in data) data.text = replyText;
+              if ("message" in data) data.message = replyText;
+              playSfx(replySound);
+              return new Response(JSON.stringify(data), {
+                status: res.status,
+                headers: { "Content-Type": "application/json" }
+              });
+            }
+            if (replyText) playSfx(replySound);
+          }
+        }
+      } catch(e){}
+      return res;
+    };
+  }
 })();
 </script>
 
