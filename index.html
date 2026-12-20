@@ -1676,5 +1676,56 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   }
 })();
 </script>
+<script id="ayunshi-fix-v7">
+(function(){
+  const urls = window.AYUNSHI_TRACK_URLS || {};
+  const list = window.AYUNSHI_PLAYLIST || [];
+  let audio = document.getElementById("ayunshi-real-audio");
+  if (!audio) {
+    audio = document.createElement("audio");
+    audio.id = "ayunshi-real-audio";
+    audio.preload = "auto";
+    document.body.appendChild(audio);
+  }
+
+  function findSongSource(title) {
+    if (!title) return "";
+    if (urls[title] && /^https?:\/\//i.test(urls[title])) return urls[title];
+    const hit = list.find(s => (s.title || "").toLowerCase() === title.toLowerCase());
+    return hit ? hit.file : "";
+  }
+
+  window.ayunshiAudioStatus = function() {
+    return {
+      src: audio.currentSrc || audio.src || "",
+      paused: audio.paused,
+      readyState: audio.readyState,
+      networkState: audio.networkState,
+      playlistCount: list.length
+    };
+  };
+
+  window.ayunshiPlayTitle = function(title) {
+    const src = findSongSource(title);
+    if (!src) return Promise.reject(new Error("NO_SOURCE"));
+    audio.src = encodeURI(src);
+    return audio.play();
+  };
+
+  audio.addEventListener("error", function() {
+    const statusEl = document.getElementById("ayunshi-audio-hint");
+    if (statusEl) {
+      statusEl.textContent = "Render par MP3 files nahi hain (media/ ignored). APK/local mein chalega ya URL add karo.";
+    }
+  });
+
+  if (!document.getElementById("ayunshi-audio-hint")) {
+    const hint = document.createElement("div");
+    hint.id = "ayunshi-audio-hint";
+    hint.style.cssText = "font-size:11px;opacity:0.75;text-align:center;padding:4px 8px;";
+    document.body.appendChild(hint);
+  }
+})();
+</script>
 </body>
 </html>
