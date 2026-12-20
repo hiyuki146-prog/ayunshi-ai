@@ -1,0 +1,19 @@
+{
+  "rohitsonowal143@gmail.com": {
+    "name": "Ruhan",
+    "language": "Hinglish",
+    "password_hash": "6acff8df23792708d0c167e089225039$a9843513a91e21210759b284ea5e0a78366cb43b4271f1807175eb9672cb719d",
+    "provider": "email"
+  },
+  "ruhan.sonowal@gmail.com": {
+    "name": "Ruhan",
+    "language": "Japanese",
+    "provider": "google"
+  },
+  "hiyuki146@gmail.com": {
+    "name": "Ruhan",
+    "language": "Hinglish",
+    "password_hash": "0554e5696e611c7d2ba9214c80bd9a19$ab58866142d299dd14032c861b4101cb3a5e7981af2a5aea67bf1839f01c2f48",
+    "provider": "email"
+  }
+}

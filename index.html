@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, interactive-widget=resizes-content" />
+  <title>Ayunshi AI</title>
+  <style>
+    :root {
+      --bg:radial-gradient(circle at top,#38152e,#0d060b 74%);
+      --panel:rgba(44,18,36,0.72);
+      --card:rgba(255,255,255,0.14);
+      --border:rgba(255,255,255,0.28);
+      --text:#fff1f7; --muted:#f9a8d4; --accent:#ec4899; --accent-2:#a855f7; --user-bg:rgba(190,24,93,0.88);
+      --edge-opacity:1; --edge-boost:1.25; --edge-speed:3.5s; --edge-radius:28px; --edge-width:5px;
+      --edge-grad:linear-gradient(45deg,#ff2a85,#00e5ff,#a855f7,#facc15,#22c55e,#ff2a85);
+      --song-hue:205deg; --song-glow:18px;
+      --fluffy-glass:inset 0 1.5px 1px rgba(255,255,255,0.45), inset 0 -8px 16px rgba(0,0,0,0.25), 0 8px 20px rgba(0,0,0,0.25);
+      --modal-wp:linear-gradient(145deg,rgba(255,214,234,0.94),rgba(255,237,213,0.9),rgba(233,213,255,0.94));
+    }
+    [data-theme="cotton-pink"] { --bg:radial-gradient(circle at top,#ffd8ea,#f7eef6 68%); --panel:rgba(255,255,255,0.8); --card:rgba(255,255,255,0.75); --border:rgba(236,72,153,0.3); --text:#2b1022; --muted:#844a68; --user-bg:#db2777; }
+    [data-theme="cotton-white"] { --bg:linear-gradient(180deg,#f5f7fb,#eef2f7); --panel:rgba(255,255,255,0.92); --card:rgba(255,255,255,0.88); --border:rgba(15,23,42,0.14); --text:#0f172a; --muted:#475569; --user-bg:#008069; }
+    [data-theme="violet"] { --bg:radial-gradient(circle at top,#3b1d7a,#0d071a 74%); --panel:rgba(42,22,86,0.76); --card:rgba(168,85,247,0.2); --border:rgba(216,180,254,0.34); --text:#f7f4ff; --muted:#d8b4fe; --user-bg:#7e22ce; }
+    [data-theme="rose"] { --bg:radial-gradient(circle at top,#4c1737,#0d060b 74%); --panel:rgba(56,18,42,0.76); --card:rgba(244,114,182,0.18); --border:rgba(251,207,232,0.34); --text:#fff1f7; --muted:#f9a8d4; --user-bg:#be185d; }
+    [data-theme="cyber"] { --bg:radial-gradient(circle at top,#0c4a6e,#04101a 74%); --panel:rgba(12,56,82,0.76); --card:rgba(34,211,238,0.18); --border:rgba(103,232,249,0.34); --text:#ecfeff; --muted:#67e8f9; --user-bg:#0e7490; }
+    [data-theme="amoled"] { --bg:radial-gradient(circle at top,#1d1b2e,#000 72%); --panel:rgba(18,18,30,0.84); --card:rgba(255,255,255,0.14); --border:rgba(255,255,255,0.24); --text:#f7f4ff; --muted:#a1a1aa; --user-bg:#5b21b6; }
+    [data-theme="mint"] { --bg:radial-gradient(circle at top,#134e4a,#061815 74%); --panel:rgba(17,74,64,0.78); --card:rgba(52,211,153,0.2); --border:rgba(110,231,183,0.36); --text:#ecfdf5; --muted:#6ee7b7; --user-bg:#0d9488; }
+    [data-theme="gold"] { --bg:radial-gradient(circle at top,#713f12,#140d04 74%); --panel:rgba(78,46,14,0.78); --card:rgba(250,204,21,0.2); --border:rgba(253,224,71,0.36); --text:#fffbeb; --muted:#fde047; --user-bg:#b45309; }
+
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+
+    @keyframes edgeSpin { 0% { filter:hue-rotate(0deg) brightness(var(--edge-boost)); } 100% { filter:hue-rotate(360deg) brightness(var(--edge-boost)); } }
+    #edge-overlay {
+      position:fixed; inset:0; z-index:450; pointer-events:none;
+      border-radius:var(--edge-radius); opacity:var(--edge-opacity);
+      box-shadow:inset 0 0 24px calc(10px * var(--edge-boost)) rgba(255,255,255,0.45), inset 0 0 40px calc(14px * var(--edge-boost)) rgba(236,72,153,0.65);
+      border:var(--edge-width) solid transparent;
+      background:var(--edge-grad) border-box;
+      -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude;
+      animation:edgeSpin var(--edge-speed) linear infinite;
+    }
+    #edge-overlay.off { display:none; }
+    #edge-notch { position:fixed; top:6px; left:50%; transform:translateX(-50%); width:34px; height:34px; border-radius:50%; border:3px solid #38bdf8; box-shadow:0 0 14px #ec4899; pointer-events:none; z-index:451; }
+    #edge-notch.off { display:none; }
+
+    /* Stylish Offline & Online Verification Animated Clips */
+    @keyframes verifyClipIn { 0% { opacity:0; transform:scale(0.95); } 12%,84% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(1.04); } }
+    @keyframes orbitSpin { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+    @keyframes clipFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+    .net-clip { position:fixed; inset:0; z-index:950; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px; color:#fff; text-align:center; padding:26px; }
+    .net-clip.offline-lock { display:flex; pointer-events:auto; background:radial-gradient(circle at 50% 35%,rgba(220,38,38,0.92),rgba(15,23,42,0.98) 72%); backdrop-filter:blur(16px); }
+    .net-clip.verifying-clip { display:flex; pointer-events:auto; background:radial-gradient(circle at 50% 35%,rgba(168,85,247,0.92),rgba(6,182,212,0.75),rgba(15,23,42,0.96) 80%); backdrop-filter:blur(16px); animation:verifyClipIn 3.6s ease forwards; }
+    .clip-orbit { position:relative; width:112px; height:112px; display:grid; place-items:center; animation:clipFloat 2.2s ease-in-out infinite; }
+    .clip-orbit::before { content:""; position:absolute; inset:0; border-radius:50%; border:4px dashed rgba(255,255,255,0.85); animation:orbitSpin 2.4s linear infinite; }
+    .clip-core { width:82px; height:82px; border-radius:50%; background:rgba(255,255,255,0.18); display:grid; place-items:center; font-size:38px; box-shadow:0 0 28px rgba(255,255,255,0.45); }
+
+    header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:var(--panel); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); z-index:10; flex-shrink:0; }
+    .brand { display:flex; align-items:center; gap:10px; }
+    .avatar-wrap { position:relative; width:48px; height:48px; }
+    .avatar-img { width:48px; height:48px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid var(--accent); }
+    .status-dot { position:absolute; right:1px; bottom:1px; width:12px; height:12px; border-radius:50%; border:2px solid var(--panel); background:#22c55e; }
+    .status-dot.offline { background:#ef4444; box-shadow:0 0 10px #ef4444; }
+    .btn-glass { background:var(--card); backdrop-filter:blur(18px); border:1px solid var(--border); color:var(--text); padding:9px 14px; border-radius:999px; font-size:12px; font-weight:700; cursor:pointer; box-shadow:var(--fluffy-glass); text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-primary { background:linear-gradient(135deg,rgba(236,72,153,0.92),rgba(168,85,247,0.92)); color:#fff; border:1px solid rgba(255,255,255,0.55); }
+    .btn-danger { background:rgba(239,68,68,0.88); color:#fff; border:none; }
+
+    .section { display:none; flex:1; flex-direction:column; overflow:hidden; min-height:0; }
+    .section.active { display:flex; }
+    .scroll-page { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 14px 40px; display:flex; flex-direction:column; gap:12px; align-items:center; }
+
+    .hero-card { width:100%; max-width:440px; border-radius:30px; overflow:hidden; position:relative; box-shadow:var(--fluffy-glass); border:1px solid var(--border); }
+    .hero-card img { width:100%; height:205px; object-fit:cover; object-position:50% 18%; display:block; }
+    .hero-cap { position:absolute; inset:auto 0 0 0; padding:12px 14px; background:linear-gradient(transparent,rgba(0,0,0,0.82)); color:#fff; }
+
+    @keyframes clockSilkSlide { 0% { background-position:0% 50%; } 50% { background-position:100% 50%; } 100% { background-position:0% 50%; } }
+    .home-clock-widget {
+      width:100%; max-width:440px; display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:15px 18px; border-radius:28px; color:#fff; border:2px solid rgba(255,255,255,0.55);
+      background:linear-gradient(120deg,#ff2a85,#a855f7,#06b6d4,#ec4899,#f59e0b,#ff2a85);
+      background-size:400% 400%; animation:clockSilkSlide 14s ease-in-out infinite;
+    }
+    .hcw-badge { font-size:10px; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
+    .hcw-time { font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; text-shadow:0 2px 10px rgba(0,0,0,0.45); }
+    .hcw-sub { font-size:11px; font-weight:700; }
+
+    .rgb-song-card {
+      width:100%; max-width:440px; border-radius:32px; padding:14px; color:#fff;
+      background:radial-gradient(circle at 20% 15%,hsla(var(--song-hue),95%,42%,0.42),rgba(24,10,22,0.84) 72%);
+      border:2.5px solid hsla(var(--song-hue),100%,65%,0.95);
+      box-shadow:0 0 var(--song-glow) hsla(var(--song-hue),100%,60%,0.85), var(--fluffy-glass);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .rsc-top { display:flex; align-items:center; gap:10px; }
+    .rsc-cover { width:52px; height:52px; border-radius:18px; object-fit:cover; object-position:50% 18%; }
+    #mini-viz { width:84px; height:32px; border-radius:10px; background:rgba(255,255,255,0.08); }
+    @keyframes rgbBarSlide { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+    .rgb-seek-wrap { position:relative; width:100%; height:14px; display:flex; align-items:center; }
+    .rgb-seek-track { position:absolute; left:0; right:0; height:6px; border-radius:999px; background:rgba(255,255,255,0.16); overflow:hidden; }
+    .rgb-seek-fill { height:100%; width:0%; border-radius:999px; background:var(--edge-grad); background-size:200% 100%; animation:rgbBarSlide 2.6s linear infinite; }
+    .rsc-seek { position:relative; z-index:2; width:100%; opacity:0; cursor:pointer; height:18px; }
+    .rsc-time-row { display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-weight:700; font-variant-numeric:tabular-nums; }
+    .rsc-ctrl { display:flex; align-items:center; justify-content:space-around; }
+    .rsc-play { width:52px; height:52px; border-radius:50%; border:none; background:#fff; color:#2b1022; font-size:18px; font-weight:900; cursor:pointer; }
+
+    .home-inbox { width:100%; max-width:440px; display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; background:var(--panel); border:2px solid var(--accent); }
+    .home-inbox input { flex:1; background:transparent; border:none; color:var(--text); padding:6px 8px; outline:none; font-size:13px; }
+    .home-send { width:40px; height:40px; border-radius:50%; border:none; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-weight:900; cursor:pointer; }
+
+    .home-6-btns { width:100%; max-width:440px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .home-6-btn {
+      background:linear-gradient(145deg,rgba(255,228,242,0.28),rgba(168,85,247,0.2)),var(--card);
+      backdrop-filter:blur(20px); color:var(--text); border:1.5px solid rgba(251,207,232,0.42);
+      border-radius:999px; padding:14px 8px; font-size:12px; font-weight:800; cursor:pointer;
+      box-shadow:var(--fluffy-glass); text-align:center; display:flex; flex-direction:column; gap:4px; align-items:center;
+    }
+
+    .chat-topbar { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--border); flex-shrink:0; }
+    #chat-box { flex:1; overflow-y:auto; padding:12px 12px 16px; display:flex; flex-direction:column; gap:10px; min-height:0; }
+    .msg-row { display:flex; flex-direction:column; gap:4px; }
+    .msg-line { display:flex; align-items:flex-end; gap:8px; }
+    .msg-row.user .msg-line { justify-content:flex-end; }
+    .msg-avatar { width:32px; height:32px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:1.5px solid var(--accent); flex-shrink:0; }
+    .msg { max-width:82%; padding:11px 15px; border-radius:20px; border:1px solid var(--border); white-space:pre-wrap; }
+    .msg-row.user .msg { background:var(--user-bg); color:#fff; border-bottom-right-radius:6px; }
+    .msg-row.bot .msg { background:var(--card); border-bottom-left-radius:6px; }
+    @keyframes dotBounce { 0%,80%,100% { transform:translateY(0); opacity:0.45; } 40% { transform:translateY(-5px); opacity:1; } }
+    .typing-dots { display:inline-flex; gap:4px; align-items:center; height:18px; }
+    .typing-dots span { width:7px; height:7px; border-radius:50%; background:var(--accent); animation:dotBounce 1.1s infinite; }
+    .typing-dots span:nth-child(2) { animation-delay:0.18s; }
+    .typing-dots span:nth-child(3) { animation-delay:0.36s; }
+
+    #input-area { display:flex; gap:8px; padding:10px 10px 12px; background:var(--panel); border-top:1px solid var(--border); align-items:center; flex-shrink:0; width:100%; }
+    .wa-pill { flex:1; display:flex; align-items:center; gap:6px; background:#fff; color:#111827; border-radius:999px; padding:4px 12px; min-height:44px; }
+    .wa-pill input { flex:1; border:none; background:transparent; color:#111827; padding:6px 4px; outline:none; font-size:14px; }
+    .wa-send-btn { width:44px; height:44px; border-radius:50%; border:none; background:#00a884; color:#fff; font-size:18px; font-weight:900; cursor:pointer; display:grid; place-items:center; flex-shrink:0; }
+
+    .glass-card { width:100%; max-width:440px; background:var(--card); backdrop-filter:blur(20px); border:1px solid var(--border); border-radius:30px; padding:15px; display:flex; flex-direction:column; gap:10px; box-shadow:var(--fluffy-glass); }
+    .wp-modal-card { background:var(--modal-wp); color:#1f1629; border:1.5px solid rgba(251,207,232,0.7); }
+    .wp-modal-card .btn-glass { background:rgba(255,255,255,0.85); color:#1f1629; border-color:rgba(15,23,42,0.14); }
+    .wp-modal-card .btn-primary { background:linear-gradient(135deg,#ec4899,#a855f7); color:#fff; border:none; }
+    .wp-modal-card .btn-danger { background:rgba(239,68,68,0.92); color:#fff; border:none; }
+    .link-banner { width:100%; max-width:440px; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 16px; border-radius:999px; background:var(--card); border:1px solid var(--border); color:var(--text); text-decoration:none; }
+    .social-badge { width:34px; height:34px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:900; font-size:15px; flex-shrink:0; }
+    .social-tg { background:linear-gradient(135deg,#29b6f6,#0288d1); }
+    .social-fb { background:linear-gradient(135deg,#42a5f5,#1565c0); }
+    .theme-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+    .theme-btn { padding:12px; border-radius:999px; border:1px solid rgba(15,23,42,0.14); background:rgba(255,255,255,0.85); color:#1f1629; font-weight:700; font-size:12px; cursor:pointer; }
+    .theme-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; border:none; }
+    input[type="text"],input[type="time"],select,input[type="range"],textarea { width:100%; background:rgba(255,255,255,0.85); border:1px solid rgba(15,23,42,0.16); color:#1f1629; padding:10px 14px; border-radius:999px; outline:none; }
+    textarea { border-radius:22px; }
+    .playlist-row { width:100%; text-align:left; padding:12px 16px; border-radius:999px; border:1px solid rgba(255,255,255,0.65); background:rgba(255,255,255,0.85); color:#1f1629; font-weight:800; font-size:13px; cursor:pointer; }
+    .modal-backdrop { display:none; position:fixed; inset:0; z-index:520; background:rgba(13,6,11,0.76); backdrop-filter:blur(12px); flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:16px; }
+    .modal-backdrop.active { display:flex; }
+    .toast-note { font-size:12px; color:#166534; font-weight:800; min-height:16px; }
+
+    .clock-preview-box { width:100%; height:130px; border-radius:24px; display:grid; place-items:center; color:#fff; font-weight:900; border:2px solid rgba(255,255,255,0.6); }
+    .clock-style-galaxy { background:radial-gradient(circle,#06b6d4 0%,#7e22ce 55%,#09090b 100%); }
+    .clock-style-roman { background:radial-gradient(circle,#1d4ed8 0%,#9333ea 55%,#020617 100%); font-family:Georgia,serif; letter-spacing:2px; }
+    .clock-style-bunny { background:linear-gradient(135deg,#fbcfe8,#f472b6); color:#4a044e; }
+    .clock-style-neon { background:linear-gradient(135deg,#0f172a,#ec4899); box-shadow:0 0 20px #ec4899; }
+
+    nav.bottom-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:9px 10px 12px; background:var(--panel); border-top:1px solid var(--border); z-index:10; flex-shrink:0; }
+    .nav-btn { background:var(--card); border:1px solid var(--border); color:var(--text); padding:11px 4px; border-radius:999px; font-size:12px; font-weight:800; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .nav-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; border:none; }
+  
+    #pfp-viewer { display:none; position:fixed; inset:0; z-index:980; background:rgba(5,5,10,0.96); backdrop-filter:blur(14px); flex-direction:column; align-items:center; justify-content:center; touch-action:none; overflow:hidden; }
+    #pfp-viewer.active { display:flex; }
+    #pfp-close-btn { position:fixed; top:18px; right:18px; z-index:990; padding:10px 18px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); background:rgba(239,68,68,0.92); color:#fff; font-weight:800; font-size:13px; cursor:pointer; }
+    #pfp-stage { width:100%; height:100%; display:flex; align-items:center; justify-content:center; touch-action:none; }
+    #pfp-img { max-width:94vw; max-height:84dvh; border-radius:22px; object-fit:contain; transform-origin:center center; transition:transform 0.08s ease-out; user-select:none; -webkit-user-drag:none; }
+
+  
+    @keyframes ruhanCalRgb {
+      0% { color:#ff2e93; text-shadow:0 0 10px rgba(255,46,147,0.55); }
+      33% { color:#0ea5e9; text-shadow:0 0 10px rgba(14,165,233,0.55); }
+      66% { color:#eab308; text-shadow:0 0 10px rgba(234,179,8,0.55); }
+      100% { color:#ff2e93; text-shadow:0 0 10px rgba(255,46,147,0.55); }
+    }
+    .ruhan-cal-credit {
+      display:inline-block; font-weight:900; font-style:italic; font-size:13px;
+      letter-spacing:0.6px; animation:ruhanCalRgb 4s linear infinite;
+    }
+    #cal-strip {
+      display:grid !important; grid-template-columns:repeat(7,1fr) !important;
+      gap:6px !important; text-align:center !important; margin:10px 0 !important;
+    }
+    #holidays-modal {
+      display:none; position:fixed; inset:0; z-index:970;
+      align-items:center; justify-content:center; padding:16px;
+      background:rgba(0,0,0,0.62); backdrop-filter:blur(10px);
+    }
+    #holidays-modal.active { display:flex; }
+
+  </style>
+</head>
+<body>
+  <div id="edge-overlay"></div>
+  <div id="edge-notch"></div>
+
+  <!-- Full-Screen Offline Lock & Online Verification Clips -->
+  <div id="net-clip" class="net-clip">
+    <div class="clip-orbit"><div id="net-ring" class="clip-core">⚡</div></div>
+    <strong id="net-clip-title" style="font-size:24px;">Offline Mode</strong>
+    <span id="net-clip-sub" style="font-size:13px;max-width:300px;opacity:0.95;">Data off hai — song & alarm stop. Online aane par verification chalega.</span>
+    <button id="net-retry-btn" class="btn-glass" style="display:none;background:#fff;color:#111827;" onclick="startOnlineVerification()">Verify Connection</button>
+  </div>
+
+  <header>
+    <div class="brand">
+      <div class="avatar-wrap" style="cursor:pointer;" onclick="openProfileViewer('neha.jpg')"><img src="neha.jpg" class="avatar-img" onerror="this.src='ayunshii.jpg'" /><span id="net-dot" class="status-dot"></span></div>
+      <div><strong style="font-size:15px;">Ayunshi AI</strong><div id="net-sub" style="font-size:10px;color:var(--muted);">Online • Built by Ruhan</div></div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button id="header-song-btn" class="btn-glass" onclick="toggleSongPlay()">Song OFF</button>
+      <button id="ui-playlist-btn" class="btn-glass btn-primary" onclick="openPlaylistModal()">Playlist</button>
+    </div>
+  </header>
+
+  <section id="sec-home" class="section active">
+    <div class="scroll-page">
+      <div class="hero-card" style="cursor:pointer;" onclick="openProfileViewer('neha.jpg')"><img src="neha.jpg" onerror="this.src='ayunshii.jpg'" /><div class="hero-cap"><strong style="font-size:17px;display:block;">Ayunshi AI</strong><small>v3.3 • Made in India 🇮🇳 (Assam)</small></div></div>
+
+      <div class="home-clock-widget">
+        <div>
+          <div id="ui-clock-badge" class="hcw-badge">Live Clock • Silky RGB</div>
+          <div id="home-clock-time" class="hcw-time">00:00:00 AM</div>
+          <div id="home-clock-date" class="hcw-sub">Sunday, Dec 20, 2026</div>
+        </div>
+        <button id="home-fmt-btn" class="btn-glass" style="background:#fff;color:#1f1629;" onclick="toggleClockFormat()">12H</button>
+      </div>
+
+      <div class="rgb-song-card">
+        <div class="rsc-top">
+          <img src="ayunshii.jpg" class="rsc-cover" onerror="this.src='neha.jpg'" />
+          <div style="flex:1;min-width:0;"><strong id="rsc-title" style="display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Akhiyaan Gulaab</strong><small style="color:var(--muted);font-size:11px;">Resume Play • Full Duration</small></div>
+          <canvas id="mini-viz" width="84" height="32"></canvas>
+        </div>
+        <div class="rgb-seek-wrap"><div class="rgb-seek-track"><div id="rgb-seek-fill" class="rgb-seek-fill"></div></div><input type="range" id="rsc-seek" class="rsc-seek" min="0" max="100" value="0" oninput="seekSong(this.value)" /></div>
+        <div class="rsc-time-row"><span id="song-cur-time">00:00</span><span id="song-dur-time">00:00</span></div>
+        <div class="rsc-ctrl"><button class="btn-glass" onclick="prevSong()">⏮</button><button class="rsc-play" id="rsc-play-btn" onclick="toggleSongPlay()">▶</button><button class="btn-glass" onclick="nextSong()">⏭</button></div>
+      </div>
+
+      <div class="home-inbox"><input id="home-ask-input" type="text" placeholder="Ask Ayunshi anything..." onkeydown="if(event.key==='Enter')sendFromHome()" /><button class="home-send" onclick="sendFromHome()">➤</button></div>
+
+      <div class="home-6-btns">
+        <button class="home-6-btn" onclick="openModal('cal-modal')">📅<span id="ui-b-cal">Calendar</span></button>
+        <button class="home-6-btn" onclick="openPlaylistModal()">🎵<span id="ui-b-pl">Check Playlist</span></button>
+        <button class="home-6-btn" onclick="openModal('note-modal');loadNote();">📓<span id="ui-b-note">Save Note</span></button>
+        <button id="home-night-btn" class="home-6-btn" onclick="toggleNightMode()">🌙<span id="ui-b-night">Night Mode</span></button>
+        <button class="home-6-btn" onclick="openModal('alarm-modal')">⏰<span id="ui-b-alarm">Set Alarm</span></button>
+        <button class="home-6-btn" onclick="openModal('reminder-modal');renderReminders();">🔔<span id="ui-b-rem">Set Reminder</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-chat" class="section">
+    <div class="chat-topbar"><strong id="ui-chat-title" style="font-size:13px;">Ayunshi Chat (Smart)</strong><button class="btn-glass" onclick="newChat()">New</button></div>
+    <div id="chat-box"></div>
+    <div id="input-area">
+      <div class="wa-pill"><input type="text" id="user-input" placeholder="Message" onkeydown="if(event.key==='Enter'){event.preventDefault();sendMessage();}" /></div>
+      <button type="button" class="wa-send-btn" onclick="sendMessage()">➤</button>
+    </div>
+  </section>
+
+  <section id="sec-history" class="section">
+    <div class="scroll-page">
+      <div class="glass-card wp-modal-card"><strong id="ui-hist-title">Chat History</strong><button class="btn-glass btn-danger" onclick="clearHistory()">Delete All</button></div>
+      <div id="history-list" style="width:100%;max-width:440px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </section>
+
+  <section id="sec-settings" class="section">
+    <div class="scroll-page">
+      <div id="settings-profile-card" class="glass-card wp-modal-card" style="flex-direction:row;align-items:center;gap:12px;">
+        <img src="ayunshii.jpg" onerror="this.src='neha.jpg'" style="width:58px;height:58px;border-radius:18px;object-fit:cover;object-position:50% 18%;border:2px solid var(--accent);" />
+        <div><strong style="font-size:16px;display:block;">Ayunshi AI</strong><small style="color:#475569;font-weight:700;">v3.3 • Made in India 🇮🇳 (Assam)</small></div>
+      </div>
+      <div class="glass-card wp-modal-card">
+        <strong id="ui-lang-lbl">App Language</strong>
+        <select id="app-lang" onchange="applyLanguage(this.value)">
+          <option value="Hinglish">Hinglish</option>
+          <option value="English">English</option>
+          <option value="Hindi">Hindi</option>
+          <option value="Assamese">Assamese</option>
+          <option value="Bengali">Bengali</option>
+          <option value="Japanese">Japanese</option>
+        </select>
+      </div>
+      <a class="link-banner" href="https://t.me/+HE8C2FOzn4JkOWY9" target="_blank" rel="noopener">
+        <div style="display:flex;align-items:center;gap:10px;"><span class="social-badge social-tg">✈</span><div><strong>Join community</strong><div style="font-size:11px;color:var(--muted);">Telegram channel</div></div></div><span>›</span>
+      </a>
+      <a class="link-banner" href="https://www.facebook.com/share/1CfYmjhU6W/" target="_blank" rel="noopener">
+        <div style="display:flex;align-items:center;gap:10px;"><span class="social-badge social-fb">f</span><div><strong>Watch the setup videos</strong><div style="font-size:11px;color:var(--muted);">Setup video in Facebook</div></div></div><span>›</span>
+      </a>
+
+      <div class="glass-card wp-modal-card">
+        <strong id="ui-mode-lbl">Dark / Light Mode</strong>
+        <div style="display:flex;gap:8px;">
+          <button class="btn-glass btn-primary" onclick="setTheme('rose')">Dark Mode</button>
+          <button class="btn-glass" onclick="setTheme('cotton-pink')">Light Mode</button>
+        </div>
+      </div>
+
+      <div class="glass-card wp-modal-card">
+        <strong id="ui-snd-lbl">Sound & Tap Effects</strong>
+        <label style="font-size:12px;font-weight:700;">Volume: <span id="vol-lbl">100%</span></label>
+        <input type="range" id="vol-range" min="0" max="100" value="100" oninput="setVolume(this.value)" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="cute-snd-btn" class="btn-glass btn-primary" onclick="toggleCuteSound()">Cute Sound: ON</button>
+          <button class="btn-glass" onclick="playSfx('reply')">Test Chime</button>
+          <button class="btn-glass" onclick="startOnlineVerification()">Verify Online</button>
+        </div>
+      </div>
+
+      <div class="glass-card wp-modal-card">
+        <strong>Screen Border Size & Opacity</strong>
+        <label style="font-size:12px;font-weight:700;">Border Width: <span id="edge-w-lbl">5px</span></label>
+        <input type="range" id="edge-w" min="2" max="18" value="5" oninput="setEdgeWidth(this.value)" />
+        <label style="font-size:12px;font-weight:700;">Border Opacity: <span id="edge-op-lbl">100</span> / 200</label>
+        <input type="range" id="edge-op" min="0" max="200" value="100" oninput="setEdgeOpacity(this.value)" />
+        <label style="font-size:12px;font-weight:700;">Border Shape</label>
+        <select id="edge-shape" onchange="setEdgeShape(this.value)">
+          <option value="28px">Border Shape: Rounded</option>
+          <option value="44px">Border Shape: Ultra Curved</option>
+          <option value="10px">Border Shape: Sharp LED</option>
+          <option value="64px">Border Shape: Pill Frame</option>
+        </select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="edge-toggle-btn" class="btn-glass btn-primary" onclick="toggleEdge()">Edge: ON</button>
+          <button id="notch-toggle-btn" class="btn-glass" onclick="toggleNotch()">Notch Ring: ON</button>
+        </div>
+      </div>
+
+      <div class="glass-card wp-modal-card">
+        <strong>3D Fluffy Themes</strong>
+        <div class="theme-grid">
+          <button class="theme-btn" data-t="cotton-pink" onclick="setTheme('cotton-pink')">1. Pink Fluffy</button>
+          <button class="theme-btn" data-t="cotton-white" onclick="setTheme('cotton-white')">2. White Cotton</button>
+          <button class="theme-btn" data-t="violet" onclick="setTheme('violet')">3. Violet Cotton</button>
+          <button class="theme-btn active" data-t="rose" onclick="setTheme('rose')">4. Rose Velvet</button>
+          <button class="theme-btn" data-t="cyber" onclick="setTheme('cyber')">5. Cyber Cyan</button>
+          <button class="theme-btn" data-t="amoled" onclick="setTheme('amoled')">6. AMOLED</button>
+          <button class="theme-btn" data-t="mint" onclick="setTheme('mint')">7. Mint Cotton</button>
+          <button class="theme-btn" data-t="gold" onclick="setTheme('gold')">8. Warm Gold</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alarm Modal with Clock Style + Ringtone Volume (Max 150%) -->
+  <div id="alarm-modal" class="modal-backdrop">
+    <div class="glass-card wp-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>⏰ Set Alarm (alarm.mp3)</strong><button class="btn-glass btn-danger" onclick="closeModal('alarm-modal')">Close</button></div>
+      <div id="clock-preview" class="clock-preview-box clock-style-galaxy">
+        <div style="text-align:center;"><div id="alarm-preview-time" style="font-size:28px;">12:00:00</div><small id="alarm-preview-label">Galaxy Analog</small></div>
+      </div>
+      <select id="clock-style-select" onchange="applyClockStyle(this.value)">
+        <option value="galaxy">Choose Clock: Galaxy Analog</option>
+        <option value="roman">Choose Clock: Roman Cosmos</option>
+        <option value="bunny">Choose Clock: Bunny Digital</option>
+        <option value="neon">Choose Clock: Neon Glow</option>
+      </select>
+      <label style="font-size:12px;font-weight:700;">Alarm Ringtone Volume: <span id="alarm-vol-lbl">100%</span> (Max 150%)</label>
+      <input type="range" id="alarm-vol" min="0" max="150" value="100" oninput="setAlarmVolume(this.value)" />
+      <input type="time" id="alarm-time" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-glass btn-primary" onclick="saveAlarm()">Set Alarm</button>
+        <button class="btn-glass" onclick="triggerAlarmSound()">Test alarm.mp3</button>
+        <button class="btn-glass btn-danger" onclick="stopAlarmSound()">Stop Alarm</button>
+      </div>
+      <div id="alarm-status" class="toast-note"></div>
+    </div>
+  </div>
+
+  <div id="cal-modal" class="modal-backdrop">
+    <div class="glass-card wp-modal-card" style="max-width:440px;width:100%;padding:18px;border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,0.92),rgba(244,114,182,0.22),rgba(168,85,247,0.25));">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div style="display:flex;background:rgba(255,255,255,0.75);padding:4px;border-radius:999px;gap:4px;">
+          <button id="cal-tab-week" class="btn-glass btn-primary" onclick="setCalMode('week')">Weekly</button>
+          <button id="cal-tab-month" class="btn-glass" onclick="setCalMode('month')">Monthly</button>
+        </div>
+        <button class="btn-glass btn-danger" onclick="closeModal('cal-modal')">Close</button>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:6px;">
+        <strong id="cal-month-title" style="font-size:28px;font-weight:900;">December</strong>
+        <span id="cal-day-big" style="font-size:30px;font-weight:900;">20</span>
+      </div>
+      <div id="cal-strip" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin:6px 0;"></div>
+      <div id="cal-events" style="display:flex;flex-direction:column;gap:6px;max-height:130px;overflow-y:auto;"></div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <input type="text" id="cal-event-input" placeholder="Add a note / event..." />
+        <button class="btn-glass btn-primary" onclick="addCalEvent()">+ New Event</button>
+      </div>
+    </div>
+  </div></div>
+  <div id="note-modal" class="modal-backdrop">
+    <div class="glass-card wp-modal-card" style="max-width:440px;width:100%;min-height:430px;padding:18px;border-radius:26px;background:repeating-linear-gradient(#fffdf7,#fffdf7 28px,#e2e8f0 29px);border-left:6px solid #ec4899;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:17px;">📓 Notebook</strong>
+        <button class="btn-glass btn-danger" onclick="closeModal('note-modal')">Close</button>
+      </div>
+      <textarea id="note-area" rows="11" placeholder="Write your notebook notes here..." style="background:transparent;border:none;line-height:29px;font-size:14px;padding:6px;resize:none;"></textarea>
+      <button class="btn-glass btn-primary" onclick="saveNoteText()">Save Note</button>
+      <div id="note-saved-msg" class="toast-note"></div>
+    </div>
+  </div></div>
+  <div id="reminder-modal" class="modal-backdrop">
+    <div class="glass-card wp-modal-card" style="max-width:440px;width:100%;min-height:360px;padding:20px;border-radius:30px;justify-content:space-between;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:18px;">🔔 Reminders</strong>
+        <button class="btn-glass btn-danger" onclick="closeModal('reminder-modal')">Close</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin:10px 0;">
+        <input type="text" id="rem-text" placeholder="Reminder text..." style="padding:13px 16px;font-size:14px;" />
+        <button class="btn-glass btn-primary" style="padding:12px;font-size:14px;" onclick="addReminder()">+ Add Reminder</button>
+      </div>
+      <div id="rem-list" style="display:flex;flex-direction:column;gap:8px;flex:1;max-height:220px;overflow-y:auto;"></div>
+    </div>
+  </div></div>
+  <div id="playlist-modal" class="modal-backdrop"><div class="glass-card wp-modal-card" style="max-height:78dvh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;"><strong>🎵 Music Playlists (A–Z)</strong><button class="btn-glass btn-danger" onclick="closeModal('playlist-modal')">Close</button></div><div id="playlist-items" style="display:flex;flex-direction:column;gap:7px;"></div></div></div>
+
+  <nav class="bottom-nav">
+    <button id="nav-home" class="nav-btn active" onclick="switchSection('home')">🏠<span id="ui-n-home">Home</span></button>
+    <button id="nav-chat" class="nav-btn" onclick="switchSection('chat')">💬<span id="ui-n-chat">Chat</span></button>
+    <button id="nav-history" class="nav-btn" onclick="switchSection('history')">🕘<span id="ui-n-hist">History</span></button>
+    <button id="nav-settings" class="nav-btn" onclick="switchSection('settings')">⚙️<span id="ui-n-set">Settings</span></button>
+  </nav>
+
+  <audio id="bg-audio" preload="metadata"></audio>
+  <audio id="alarm-audio" src="/media/alarm.mp3" loop preload="auto"></audio>
+
+  <script>
+    const I18N = {
+      Hinglish: { home:"Home", chat:"Chat", hist:"History", set:"Settings", pl:"Playlist", checkPl:"Check Playlist", cal:"Calendar", note:"Save Note", by:"By Ruhan", alarm:"Set Alarm", rem:"Set Reminder", ask:"Ask Ayunshi anything...", msg:"Message", chatTitle:"Ayunshi Chat (Smart)", histTitle:"Chat History", langLbl:"App Language", modeLbl:"Dark / Light Mode", sndLbl:"Sound & Tap Effects", clockBadge:"Live Clock • Silky RGB" },
+      English:  { home:"Home", chat:"Chat", hist:"History", set:"Settings", pl:"Playlist", checkPl:"Check Playlist", cal:"Calendar", note:"Save Note", by:"By Ruhan", alarm:"Set Alarm", rem:"Set Reminder", ask:"Ask Ayunshi anything...", msg:"Message", chatTitle:"Ayunshi Chat (Smart)", histTitle:"Chat History", langLbl:"App Language", modeLbl:"Dark / Light Mode", sndLbl:"Sound & Tap Effects", clockBadge:"Live Clock • Silky RGB" },
+      Hindi:    { home:"होम", chat:"चैट", hist:"इतिहास", set:"सेटिंग्स", pl:"प्लेलिस्ट", checkPl:"प्लेलिस्ट देखें", cal:"कैलेंडर", note:"नोट सेव", by:"रूहान द्वारा", alarm:"अलार्म सेट", rem:"रिमाइंडर", ask:"आयुंशी से पूछो...", msg:"संदेश", chatTitle:"आयुंशी चैट (स्मार्ट)", histTitle:"चैट इतिहास", langLbl:"ऐप भाषा", modeLbl:"डार्क / लाइट मोड", sndLbl:"साउंड और टैप", clockBadge:"लाइव घड़ी • RGB" },
+      Assamese: { home:"হোম", chat:"চেট", hist:"ইতিহাস", set:"ছেটিংছ", pl:"প্লেলিষ্ট", checkPl:"প্লেলিষ্ট চাওক", cal:"কেলেণ্ডাৰ", note:"নোট ৰাখক", by:"ৰুহানৰ দ্বাৰা", alarm:"এলাৰ্ম", rem:"ৰিমাইণ্ডাৰ", ask:"আয়ুন্সীক সোধক...", msg:"বাৰ্তা", chatTitle:"আয়ুন্সী চেট", histTitle:"চেট ইতিহাস", langLbl:"এপ ভাষা", modeLbl:"ডাৰ্ক / লাইট", sndLbl:"শব্দ আৰু টেপ", clockBadge:"লাইভ ঘড়ী" },
+      Bengali:  { home:"হোম", chat:"চ্যাট", hist:"ইতিহাস", set:"সেটিংস", pl:"প্লেলিস্ট", checkPl:"প্লেলিস্ট দেখুন", cal:"ক্যালেন্ডার", note:"নোট সেভ", by:"রুহানের তৈরি", alarm:"অ্যালার্ম", rem:"রিমাইন্ডার", ask:"আয়ুংশীকে জিজ্ঞাসা করো...", msg:"বার্তা", chatTitle:"আয়ুংশী চ্যাট", histTitle:"চ্যাট ইতিহাস", langLbl:"অ্যাপ ভাষা", modeLbl:"ডার্ক / লাইট", sndLbl:"সাউন্ড ও ট্যাপ", clockBadge:"লাইভ ঘড়ি" },
+      Japanese: { home:"ホーム", chat:"チャット", hist:"履歴", set:"設定", pl:"リスト", checkPl:"リストを見る", cal:"カレンダー", note:"メモ保存", by:"ルハン作", alarm:"アラーム", rem:"リマインダー", ask:"アユンシに聞く...", msg:"メッセージ", chatTitle:"アユンシチャット", histTitle:"チャット履歴", langLbl:"アプリ言語", modeLbl:"ダーク/ライト", sndLbl:"サウンド設定", clockBadge:"ライブ時計" }
+    };
+    function applyLanguage(lang) {
+      localStorage.setItem("ayunshi_lang", lang);
+      const d = I18N[lang] || I18N.Hinglish;
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT("ui-n-home", d.home); setT("ui-n-chat", d.chat); setT("ui-n-hist", d.hist); setT("ui-n-set", d.set);
+      setT("ui-playlist-btn", d.pl); setT("ui-b-pl", d.checkPl); setT("ui-b-cal", d.cal);
+      setT("ui-b-note", d.note); setT("ui-b-creator", d.by); setT("ui-b-alarm", d.alarm); setT("ui-b-rem", d.rem);
+      setT("ui-chat-title", d.chatTitle); setT("ui-hist-title", d.histTitle); setT("ui-lang-lbl", d.langLbl);
+      setT("ui-mode-lbl", d.modeLbl); setT("ui-snd-lbl", d.sndLbl); setT("ui-clock-badge", d.clockBadge);
+      document.getElementById("home-ask-input").placeholder = d.ask;
+      document.getElementById("user-input").placeholder = d.msg;
+    }
+
+    const SONGS = [
+      {file:"ager_tum.mp3",title:"Ager Tum Sath Ho"},{file:"gulab.mp3",title:"Akhiyaan Gulaab"},
+      {file:"mejor.mp3",title:"BAILA MEJOR (Slowed)"},{file:"mejor.1.mp3",title:"BAILA MEJOR (SPEED)"},
+      {file:"heart.mp3",title:"Break My Heart"},{file:"thrills.mp3",title:"Cheap Thrills (Original Version)"},
+      {file:"cheap.mp3",title:"Cheap Thrills (Single Version)"},{file:"cinnamon.mp3",title:"Cinnamon Girl"},
+      {file:"lento.mp3",title:"DALE LENTO !"},{file:"dandelions.mp3",title:"Dandelions"},
+      {file:"harleys.mp3",title:"Harleys in Hawaii"},{file:"inter.mp3",title:"Interlinked (Official Slowed)"},
+      {file:"interlinked.mp3",title:"Interlinked (Ultra Slowed Audio)"},{file:"ishq.mp3",title:"Ishq Wala Love"},
+      {file:"student.mp3",title:"Ishq Wala Love (remix)"},{file:"joubona.mp3",title:"JOUBONA"},
+      {file:"kasturi.mp3",title:"Kasturi"},{file:"le_chal.mp3",title:"Le Chal"},
+      {file:"love.mp3",title:"Love Me Not"},{file:"roja.mp3",title:"LUZ ROJA (SUPER SLOWED)"},
+      {file:"tera.mp3",title:"Main Tera Main Tera"},{file:"milesun.mp3",title:"Milesun Kothabur"},
+      {file:"montagem.mp3",title:"Montagem Kaeshite"},{file:"mugdha.mp3",title:"Mugdha Hiya Mur"},
+      {file:"nashe.mp3",title:"Nashe Si Chadh Gayi"},{file:"no.puedo.mp3",title:"NO PUEDO PARAR"},
+      {file:"lie.mp3",title:"No Lie"},{file:"kiss.mp3",title:"One Kiss"},
+      {file:"love.mp3",title:"One Love"},{file:"people.mp3",title:"People"},
+      {file:"perto.mp3",title:"PERTO (SLOWED)"},{file:"perto.1.mp3",title:"PERTO (SPEED)"},
+      {file:"kabhi.mp3",title:"Phir Kabhi Reprise"},{file:"quedate.mp3",title:"QUEDATE"},
+      {file:"quedate.1.mp3",title:"QUEDATE CON"},{file:"rangeeni.mp3",title:"Rangeeni"},
+      {file:"ratiyaan.mp3",title:"Ratiyaan"},{file:"sang.mp3",title:"Sang Rahiyo (Official)"},
+      {file:"shape.mp3",title:"Shape Of You (female version)"},{file:"sin.mp3",title:"SIN RETROCEDER"},
+      {file:"suzume.mp3",title:"Suzume"},{file:"sweet.mp3",title:"Sweet but Psycho"},
+      {file:"soul.mp3",title:"The Lost Soul Down X Lost Soul"},{file:"udahoron.mp3",title:"Udahoron"},
+      {file:"rock.mp3",title:"Unforgettable Freestyle"},{file:"worry.mp3",title:"WORRY (ULTRA SLOWED)"},
+      {file:"xorotore.mp3",title:"Xorotore Eti"}
+    ].sort((a,b) => a.title.localeCompare(b.title, undefined, {sensitivity:"base"}));
+
+    const audioEl = document.getElementById("bg-audio");
+    const alarmEl = document.getElementById("alarm-audio");
+    let songIdx = 0, songHue = 205, is12Hour = true, edgeOn = true, notchOn = true, cuteSndOn = true;
+    let alarmTime = "", isOfflineLocked = false, verifyTimer = null, alarmGain = null, alarmCtx = null;
+    let chatHistory = JSON.parse(localStorage.getItem("ayunshi_chat") || "[]");
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const fmtTime = s => { if (!isFinite(s) || s < 0) return "00:00"; const m = Math.floor(s/60), sec = Math.floor(s%60); return `${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`; };
+
+    function setAlarmVolume(pct) {
+      const num = Math.max(0, Math.min(150, Number(pct)));
+      document.getElementById("alarm-vol-lbl").textContent = num + "%";
+      alarmEl.volume = Math.min(1, num / 100);
+      try {
+        if (!alarmCtx) {
+          alarmCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const src = alarmCtx.createMediaElementSource(alarmEl);
+          alarmGain = alarmCtx.createGain();
+          src.connect(alarmGain);
+          alarmGain.connect(alarmCtx.destination);
+        }
+        if (alarmGain) alarmGain.gain.value = num / 100;
+      } catch {}
+    }
+
+    function stopAllMedia() {
+      audioEl.pause();
+      alarmEl.pause();
+      document.getElementById("rsc-play-btn").textContent = "▶";
+      document.getElementById("header-song-btn").textContent = "Song OFF";
+    }
+    window.addEventListener("pagehide", stopAllMedia);
+    window.addEventListener("beforeunload", stopAllMedia);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) stopAllMedia(); });
+
+    function lockOfflineUI() {
+      isOfflineLocked = true;
+      stopAllMedia();
+      clearTimeout(verifyTimer);
+      document.getElementById("net-dot").classList.add("offline");
+      document.getElementById("net-sub").textContent = "Offline • Built by Ruhan";
+      const clip = document.getElementById("net-clip");
+      clip.className = "net-clip offline-lock";
+      document.getElementById("net-ring").textContent = "⚡";
+      document.getElementById("net-clip-title").textContent = "Offline Mode";
+      document.getElementById("net-clip-sub").textContent = "Data off hai — sab features locked. Online aane par verification chalega.";
+      document.getElementById("net-retry-btn").style.display = "inline-flex";
+    }
+    function startOnlineVerification() {
+      if (!navigator.onLine) { lockOfflineUI(); return; }
+      isOfflineLocked = false;
+      clearTimeout(verifyTimer);
+      document.getElementById("net-dot").classList.remove("offline");
+      document.getElementById("net-sub").textContent = "Verifying • Built by Ruhan";
+      const clip = document.getElementById("net-clip");
+      clip.className = "net-clip verifying-clip";
+      document.getElementById("net-ring").textContent = "✓";
+      document.getElementById("net-clip-title").textContent = "Verifying Online...";
+      document.getElementById("net-clip-sub").textContent = "Connection check ho raha hai (3.5s)";
+      document.getElementById("net-retry-btn").style.display = "none";
+      verifyTimer = setTimeout(() => {
+        if (navigator.onLine) {
+          clip.className = "net-clip";
+          document.getElementById("net-sub").textContent = "Online • Built by Ruhan";
+        }
+      }, 3500);
+    }
+    window.addEventListener("offline", lockOfflineUI);
+    window.addEventListener("online", startOnlineVerification);
+    if (!navigator.onLine) lockOfflineUI();
+
+    function openModal(id) { if (isOfflineLocked) return; if (id === "cal-modal") renderCalendarView(); document.getElementById(id).classList.add("active"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("active"); }
+    function applyClockStyle(style) { const box = document.getElementById("clock-preview"); box.className = "clock-preview-box clock-style-" + style; const map = {galaxy:"Galaxy Analog",roman:"Roman Cosmos",bunny:"Bunny Digital",neon:"Neon Glow"}; document.getElementById("alarm-preview-label").textContent = map[style] || style; }
+
+    function tickClocks() {
+      const n = new Date(), h24 = n.getHours(), mm = String(n.getMinutes()).padStart(2,"0"), ss = String(n.getSeconds()).padStart(2,"0"), hh = String(h24).padStart(2,"0");
+      const str = is12Hour ? `${String(h24%12||12).padStart(2,"0")}:${mm}:${ss} ${h24>=12?"PM":"AM"}` : `${hh}:${mm}:${ss}`;
+      document.getElementById("home-clock-time").textContent = str;
+      document.getElementById("alarm-preview-time").textContent = str;
+      document.getElementById("home-clock-date").textContent = n.toDateString();
+      if (!isOfflineLocked && alarmTime && `${hh}:${mm}` === alarmTime && ss === "00") triggerAlarmSound();
+    }
+    setInterval(tickClocks, 1000); tickClocks();
+    function toggleClockFormat() { is12Hour = !is12Hour; document.getElementById("home-fmt-btn").textContent = is12Hour ? "12H" : "24H"; tickClocks(); }
+
+    function saveAlarm() { alarmTime = document.getElementById("alarm-time").value; document.getElementById("alarm-status").textContent = alarmTime ? `Alarm set: ${alarmTime}` : "Time select karo"; }
+    function triggerAlarmSound() { if (isOfflineLocked) return; if (alarmCtx && alarmCtx.state === "suspended") alarmCtx.resume().catch(()=>{}); alarmEl.play().catch(()=>{}); document.getElementById("alarm-status").textContent = "⏰ alarm.mp3 Ringing!"; }
+    function stopAlarmSound() { alarmEl.pause(); alarmEl.currentTime = 0; document.getElementById("alarm-status").textContent = "Alarm stopped"; }
+
+    function playSongAt(i) { if (isOfflineLocked) return; songIdx = (i + SONGS.length) % SONGS.length; const s = SONGS[songIdx]; audioEl.src = `/media/${encodeURIComponent(s.file)}`; document.getElementById("rsc-title").textContent = s.title; audioEl.play().then(()=>{document.getElementById("rsc-play-btn").textContent="⏸";document.getElementById("header-song-btn").textContent="Song ON";}).catch(()=>{}); }
+    function toggleSongPlay() { if (isOfflineLocked) return; if (!audioEl.src) { playSongAt(0); return; } if (audioEl.paused) { audioEl.play().then(()=>{document.getElementById("rsc-play-btn").textContent="⏸";document.getElementById("header-song-btn").textContent="Song ON";}).catch(()=>{}); } else stopAllMedia(); }
+    function prevSong() { playSongAt(songIdx - 1); } function nextSong() { playSongAt(songIdx + 1); }
+    function seekSong(v) { if (audioEl.duration) audioEl.currentTime = (v / 100) * audioEl.duration; }
+    function syncAudioTimes() { const d = audioEl.duration || 0, c = audioEl.currentTime || 0, p = d ? (c/d)*100 : 0; document.getElementById("rsc-seek").value = p; document.getElementById("rgb-seek-fill").style.width = p + "%"; document.getElementById("song-cur-time").textContent = fmtTime(c); document.getElementById("song-dur-time").textContent = fmtTime(d); }
+    audioEl.addEventListener("loadedmetadata", syncAudioTimes); audioEl.addEventListener("durationchange", syncAudioTimes); audioEl.addEventListener("timeupdate", syncAudioTimes); audioEl.addEventListener("ended", () => { audioEl.currentTime = 0; stopAllMedia(); syncAudioTimes(); });
+
+    const vctx = document.getElementById("mini-viz").getContext("2d");
+    function drawViz() { songHue = (songHue + (audioEl.paused ? 0.5 : 1.6)) % 360; document.documentElement.style.setProperty("--song-hue", songHue.toFixed(1) + "deg"); vctx.clearRect(0,0,84,32); for (let i=0;i<10;i++) { const h = audioEl.paused ? 5 : (6 + 20*Math.abs(Math.sin(performance.now()*0.012+i))); vctx.fillStyle = `hsla(${(songHue+i*18)%360},100%,62%,0.95)`; vctx.fillRect(i*8+2,32-h,5,h); } requestAnimationFrame(drawViz); }
+    drawViz();
+
+    function openPlaylistModal() { if (isOfflineLocked) return; const b = document.getElementById("playlist-items"); b.innerHTML = ""; SONGS.forEach((s,i) => { const btn = document.createElement("button"); btn.className = "playlist-row"; btn.textContent = `${i+1}. ${s.title}`; btn.onclick = () => { playSongAt(i); closeModal("playlist-modal"); }; b.appendChild(btn); }); openModal("playlist-modal"); }
+
+    function playSfx(kind) { if (!cuteSndOn || isOfflineLocked) return; const a = new Audio(`/media/${kind}.mp3`); a.volume = audioEl.volume || 1; a.play().catch(()=>{}); }
+    function smartChatReply(text) {
+      const raw = (text || "").trim();
+      const t = raw.toLowerCase();
+      const pick = (arr) => {
+        let h = 0;
+        for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
+        return arr[h];
+      };
+      if (!raw) return "Kuch bol na dost 😊";
+      if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/.test(t)) {
+        return pick(["Heyy! Kaise ho dost? 😊", "Hii! Kya chal raha hai aaj?", "Yo! Sab badhiya na?"]);
+      }
+      if (/\b(sardi|thand|cold|freeze|shiver)\b/.test(t)) {
+        return pick(["Haan yaar, sardi toh kaafi badh gayi hai 🥶 hoodie pehen lo!", "Sardi mein garam chai ya coffee best hai ☕", "Thand lag rahi ho toh razai mein ghus jao 😄"]);
+      }
+      if (/\b(khana|khaaya|khaya|dinner|lunch|breakfast|bhook|bhukh)\b/.test(t)) {
+        return pick(["Kya khaya aaj? Mujhe bhi bhook lag rahi 😄", "Abhi kuch kha lo yaar, khali pet mat raho."]);
+      }
+      if (/\b(neend|soya|sona|sleep|tired|thak)\b/.test(t)) {
+        return pick(["Thak gaye ho toh thoda rest kar lo 😴", "Neend aa rahi hai toh phone side rakh do yaar."]);
+      }
+      if (/\b(age|umar|kitni\s*saal|old)\b/.test(t)) {
+        return pick(["Main AI hoon dost, age fix nahi — par vibe 19-20 wali hai 😄", "Age ka kya hai, bas dosti pakki honi chahiye ✨"]);
+      }
+      if (/(?:tumhara|tera|apka|aapka|your)\s+(?:na+m|name)\b|\bkaun\s+ho\b|\bwho\s+are\b/.test(t) && !/\b(cute|acha|accha|mast|nice|love|sweet|niche)\b/.test(t)) {
+        return "Main Ayunshi hoon, aur tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
+      }
+      if (/\b(cute|acha|accha|mast|nice|love|sweet|pasand|laga|dono)\b.*\b(name|naam)\b|\b(name|naam)\b.*\b(cute|acha|accha|mast|nice|love|sweet|dono)\b/.test(t)) {
+        return pick(["Haha shukriya yaar! Tumhe dono naam ache lage toh mast hai 🥰", "Aww thanks! Hiyuki Chan sunke acha laga 😊"]);
+      }
+      if (/\b(kus\s*khas\s*nahi|kuch\s*nahi|nothing|bore|boring)\b/.test(t)) {
+        return pick(["Chal koi gaana bajate hain ya thodi masti karte hain 🎵", "Bore ho rahe ho toh batao kya dekha aaj?"]);
+      }
+      if (/kisne\s*banaya|creator|bana\s*hai|built/.test(t)) {
+        return "Mujhe Ruhan ne banaya hai ✨";
+      }
+      if (/\b(thik|theek|badhiya|mast|kya\s*haal|kaise\s*ho)\b/.test(t)) {
+        return pick(["Ekdam mast! Tum batao aaj kya plan hai?", "Badhiya dost! Sab set chal raha hai?"]);
+      }
+      if (/^[\p{Emoji}\p{Extended_Pictographic}\s]+$/u.test(raw)) {
+        return pick(["Haha 😂 kya mood hai!", "😄 sahi reaction hai yaar", "✨ mast emoji"]);
+      }
+      return pick([
+        "Bilkul yaar, main sun rahi hoon 😊",
+        "Haha sahi kaha dost!",
+        "Acha aisa hai? Aur batao na.",
+        "Hmm makes sense! Aaj ka din kaisa ja raha?"
+      ]);
+    }
+    function toggleNightMode() {
+      const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
+      const lbl = document.getElementById("ui-b-night");
+      if (cur === "amoled") {
+        const prev = localStorage.getItem("ayunshi_prev_theme") || "cotton-pink";
+        const restoreTheme = prev === "amoled" ? "cotton-pink" : prev;
+        setTheme(restoreTheme);
+        if (lbl) lbl.textContent = "Night Mode";
+      } else {
+        if (cur !== "amoled") localStorage.setItem("ayunshi_prev_theme", cur);
+        setTheme("amoled");
+        if (lbl) lbl.textContent = "Night: ON";
+      }
+    }
+    let pfpScale = 1, pfpX = 0, pfpY = 0, pfpStartDist = 0, pfpStartScale = 1, pfpLastTap = 0, pfpPanStart = null;
+    function applyPfpTransform() {
+      const img = document.getElementById("pfp-img");
+      if (img) img.style.transform = `translate(${pfpX}px, ${pfpY}px) scale(${pfpScale})`;
+    }
+    function openProfileViewer(src) {
+      const v = document.getElementById("pfp-viewer");
+      const img = document.getElementById("pfp-img");
+      if (!v || !img) return;
+      pfpScale = 1; pfpX = 0; pfpY = 0;
+      img.src = src || "neha.jpg";
+      applyPfpTransform();
+      v.classList.add("active");
+    }
+    function closeProfileViewer() {
+      const v = document.getElementById("pfp-viewer");
+      if (v) v.classList.remove("active");
+    }
+    (function initPfpGestures() {
+      const stage = document.getElementById("pfp-stage");
+      if (!stage) return;
+      const dist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+      stage.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          pfpStartDist = dist(e.touches[0], e.touches[1]);
+          pfpStartScale = pfpScale;
+          pfpPanStart = null;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - pfpLastTap < 280) {
+            pfpScale = pfpScale > 1.2 ? 1 : 2.2;
+            if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
+            applyPfpTransform();
+          }
+          pfpLastTap = now;
+          if (pfpScale > 1) pfpPanStart = { x: e.touches[0].clientX - pfpX, y: e.touches[0].clientY - pfpY };
+        }
+      }, { passive: true });
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pfpStartDist > 0) {
+          e.preventDefault();
+          pfpScale = Math.max(1, Math.min(4, pfpStartScale * (dist(e.touches[0], e.touches[1]) / pfpStartDist)));
+          if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
+          applyPfpTransform();
+        } else if (e.touches.length === 1 && pfpPanStart && pfpScale > 1) {
+          e.preventDefault();
+          pfpX = e.touches[0].clientX - pfpPanStart.x;
+          pfpY = e.touches[0].clientY - pfpPanStart.y;
+          applyPfpTransform();
+        }
+      }, { passive: false });
+      stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
+    })();
+    function setEdgeShape(val) {
+      document.documentElement.style.setProperty("--edge-radius", val);
+      localStorage.setItem("ayunshi_edge_shape", val);
+    }
+    function toggleNightMode() {
+      const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
+      const isDark = cur === "amoled" || cur === "rose" || cur === "violet" || cur === "cyber" || cur === "mint" || cur === "gold";
+      const next = isDark ? "cotton-pink" : "amoled";
+      setTheme(next);
+      const lbl = document.getElementById("ui-b-night");
+      if (lbl) lbl.textContent = next === "amoled" ? "Night: ON" : "Day Mode";
+    }
+    let calMode = "week";
+    function setCalMode(m) {
+      calMode = m;
+      document.getElementById("cal-tab-week").className = "btn-glass " + (m==="week"?"btn-primary":"");
+      document.getElementById("cal-tab-month").className = "btn-glass " + (m==="month"?"btn-primary":"");
+      renderCalendarView();
+    }
+    function renderCalendarView() {
+      const now = new Date();
+      document.getElementById("cal-month-title").textContent = now.toLocaleString("en-US",{month:"long"});
+      document.getElementById("cal-day-big").textContent = String(now.getDate());
+      const strip = document.getElementById("cal-strip");
+      const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+      if (calMode === "week") {
+        strip.style.gridTemplateColumns = "repeat(7,1fr)";
+        const start = now.getDate() - now.getDay();
+        strip.innerHTML = days.map((d,i)=>{
+          const dt = start + i;
+          const active = dt === now.getDate();
+          return `<div style="padding:8px 2px;border-radius:16px;background:${active?"linear-gradient(135deg,#ec4899,#a855f7)":"rgba(255,255,255,0.65)"};color:${active?"#fff":"#1f1629"};font-weight:800;font-size:12px;"><div>${d}</div><div>${dt>0?dt:""}</div></div>`;
+        }).join("");
+      } else {
+        strip.style.gridTemplateColumns = "repeat(7,1fr)";
+        const total = new Date(now.getFullYear(), now.getMonth()+1, 0).getDate();
+        let out = days.map(d=>`<div style="font-size:10px;font-weight:900;opacity:0.7;">${d}</div>`).join("");
+        for (let d=1;d<=total;d++){
+          const active = d === now.getDate();
+          out += `<div style="padding:6px 0;border-radius:12px;background:${active?"#ec4899":"rgba(255,255,255,0.55)"};color:${active?"#fff":"#1f1629"};font-weight:800;font-size:11px;">${d}</div>`;
+        }
+        strip.innerHTML = out;
+      }
+      const evs = JSON.parse(localStorage.getItem("ayunshi_cal_events")||"[]");
+      document.getElementById("cal-events").innerHTML = evs.map((e,i)=>`<div class="playlist-row">${i+1}. ${e}</div>`).join("");
+    }
+    function addCalEvent() {
+      const inp = document.getElementById("cal-event-input");
+      const v = inp.value.trim(); if (!v) return;
+      const evs = JSON.parse(localStorage.getItem("ayunshi_cal_events")||"[]");
+      evs.push(v); localStorage.setItem("ayunshi_cal_events", JSON.stringify(evs));
+      inp.value = ""; renderCalendarView();
+    }
+    function setEdgeShape(val) {
+      document.documentElement.style.setProperty("--edge-radius", val);
+      localStorage.setItem("ayunshi_edge_shape", val);
+    }
+    function toggleNightMode() {
+      const cur = localStorage.getItem("ayunshi_theme") || "rose";
+      const next = cur === "amoled" ? "rose" : "amoled";
+      setTheme(next);
+      const lbl = document.getElementById("ui-b-night");
+      if (lbl) lbl.textContent = next === "amoled" ? "Night: ON" : "Night Mode";
+    }
+    function addBubble(role, text, isTyping=false) { const box = document.getElementById("chat-box"), row = document.createElement("div"); row.className = "msg-row " + (role === "user" ? "user" : "bot"); const line = document.createElement("div"); line.className = "msg-line"; if (role === "bot") { const av = document.createElement("img"); av.src = "ayunshii.jpg"; av.onerror = () => av.src = "neha.jpg"; av.className = "msg-avatar"; line.appendChild(av); } const m = document.createElement("div"); m.className = "msg"; m.innerHTML = isTyping ? '<div class="typing-dots"><span></span><span></span><span></span></div>' : ""; if (!isTyping) m.textContent = text; line.appendChild(m); row.appendChild(line); box.appendChild(row); box.scrollTop = box.scrollHeight; return row; }
+    function sendFromHome() { if (isOfflineLocked) return; const i = document.getElementById("home-ask-input"), t = i.value.trim(); if (!t) return; i.value = ""; switchSection("chat"); sendCustomPrompt(t); }
+    function showCreatorInfo() { if (isOfflineLocked) return; switchSection("chat"); sendCustomPrompt("Tumhe kisne banaya hai?"); }
+    async function sendCustomPrompt(text) { if (isOfflineLocked) return; playSfx("send"); addBubble("user", text); chatHistory.push({role:"user",text}); const row = addBubble("bot","",true); await sleep(3400); const reply = smartChatReply(text); row.querySelector(".msg").textContent = reply; playSfx("reply"); chatHistory.push({role:"model",text:reply}); localStorage.setItem("ayunshi_chat", JSON.stringify(chatHistory.slice(-40))); }
+    async function sendMessage() { if (isOfflineLocked) return; const inp = document.getElementById("user-input"), t = inp.value.trim(); if (!t) return; inp.value = ""; await sendCustomPrompt(t); }
+
+    function loadNote() { document.getElementById("note-area").value = localStorage.getItem("ayunshi_notebook") || ""; }
+    function saveNoteText() { localStorage.setItem("ayunshi_notebook", document.getElementById("note-area").value); document.getElementById("note-saved-msg").textContent = "Saved ✓"; }
+    function addReminder() { const inp = document.getElementById("rem-text"), v = inp.value.trim(); if (!v) return; const list = JSON.parse(localStorage.getItem("ayunshi_rem") || "[]"); list.push(v); localStorage.setItem("ayunshi_rem", JSON.stringify(list)); inp.value = ""; renderReminders(); }
+    function renderReminders() { const list = JSON.parse(localStorage.getItem("ayunshi_rem") || "[]"); document.getElementById("rem-list").innerHTML = list.map((r,i) => `<div class="playlist-row">${i+1}. ${r}</div>`).join(""); }
+    function renderHistory() { const b = document.getElementById("history-list"); b.innerHTML = ""; chatHistory.forEach((m,i) => b.innerHTML += `<div class="glass-card wp-modal-card"><strong>${m.role==="user"?"You":"Ayunshi"} #${i+1}</strong><div>${m.text}</div></div>`); }
+    function newChat() { chatHistory = []; localStorage.removeItem("ayunshi_chat"); document.getElementById("chat-box").innerHTML = ""; }
+    function clearHistory() { newChat(); renderHistory(); }
+    function setVolume(v) { audioEl.volume = Math.max(0, Math.min(1, v/100)); document.getElementById("vol-lbl").textContent = v + "%"; }
+    function toggleCuteSound() { cuteSndOn = !cuteSndOn; document.getElementById("cute-snd-btn").textContent = "Cute Sound: " + (cuteSndOn ? "ON" : "OFF"); }
+    function setEdgeWidth(v) { document.documentElement.style.setProperty("--edge-width", v + "px"); document.getElementById("edge-w-lbl").textContent = v + "px"; }
+    function setEdgeOpacity(v) { const num = Math.max(0, Math.min(200, Number(v))); document.getElementById("edge-op-lbl").textContent = String(num); document.documentElement.style.setProperty("--edge-opacity", Math.min(1, num/100).toFixed(2)); document.documentElement.style.setProperty("--edge-boost", (num<=100 ? (0.6+0.65*(num/100)) : (1.25+1.15*((num-100)/100))).toFixed(2)); }
+    function toggleEdge() { edgeOn = !edgeOn; document.getElementById("edge-overlay").classList.toggle("off", !edgeOn); document.getElementById("edge-toggle-btn").textContent = "Edge: " + (edgeOn ? "ON" : "OFF"); }
+    function toggleNotch() { notchOn = !notchOn; document.getElementById("edge-notch").classList.toggle("off", !notchOn); document.getElementById("notch-toggle-btn").textContent = "Notch Ring: " + (notchOn ? "ON" : "OFF"); }
+    function setTheme(t) { localStorage.setItem("ayunshi_theme", t); document.documentElement.setAttribute("data-theme", t); document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.t === t)); }
+    function switchSection(n) { if (isOfflineLocked) return; ["home","chat","history","settings"].forEach(s => { document.getElementById("sec-"+s).classList.toggle("active", s===n); document.getElementById("nav-"+s).classList.toggle("active", s===n); }); if (n==="history") renderHistory(); }
+
+    chatHistory.forEach(m => addBubble(m.role, m.text));
+    const savedLang = localStorage.getItem("ayunshi_lang") || "Hinglish";
+    document.getElementById("app-lang").value = savedLang;
+    applyLanguage(savedLang);
+    const initT = localStorage.getItem("ayunshi_theme") || "rose"; setTheme(initT); const nLbl = document.getElementById("ui-b-night"); if (nLbl) nLbl.textContent = initT === "amoled" ? "Night: ON" : "Night Mode";
+  </script>
+
+  <div id="pfp-viewer">
+    <button id="pfp-close-btn" onclick="closeProfileViewer()">✕ Close</button>
+    <div id="pfp-stage">
+      <img id="pfp-img" src="neha.jpg" onerror="this.src='ayunshii.jpg'" alt="Ayunshi Profile" />
+    </div>
+  </div>
+
+
+  <div id="holidays-modal" onclick="if(event.target===this)closeHolidaysModal()">
+    <div class="glass-card wp-modal-card" style="max-width:420px;width:100%;padding:18px;border-radius:28px;background:linear-gradient(145deg,rgba(255,244,250,0.96),rgba(244,114,182,0.35),rgba(192,132,252,0.35));color:#1f1629;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong style="font-size:17px;">🎉 Holidays</strong>
+        <button type="button" class="btn-glass btn-danger" onclick="closeHolidaysModal()">Close</button>
+      </div>
+      <div id="holidays-list" style="display:flex;flex-direction:column;gap:8px;margin-top:12px;font-size:13px;font-weight:700;"></div>
+    </div>
+  </div>
+
+<script id="ruhan-cal-exact-fix">
+(function(){
+  const HOLIDAYS = {
+    "01-01": "New Year's Day",
+    "01-14": "Magh Bihu / Makar Sankranti",
+    "01-26": "Republic Day",
+    "04-14": "Bohag Bihu / Rongali Bihu",
+    "05-01": "May Day",
+    "08-15": "Independence Day",
+    "10-02": "Gandhi Jayanti",
+    "12-25": "Christmas Day"
+  };
+  let mode = "month";
+  let viewYear = 2026, viewMonth = 11, selDay = 20;
+
+  window.openHolidaysModal = function() {
+    const box = document.getElementById("holidays-list");
+    if (box) {
+      box.innerHTML = Object.entries(HOLIDAYS).map(([k, name]) => {
+        const [mm, dd] = k.split("-");
+        const mLabel = new Date(viewYear, Number(mm) - 1, 1).toLocaleString("en-US", { month: "short" });
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.82);"><span>🎉 ${name}</span><span>${dd} ${mLabel}</span></div>`;
+      }).join("");
+    }
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.add("active");
+  };
+  window.closeHolidaysModal = function() {
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.remove("active");
+  };
+
+  function ensureCalHeaderExtras() {
+    const modal = document.getElementById("cal-modal");
+    if (!modal) return;
+    const card = modal.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal.firstElementChild;
+    if (!card) return;
+
+    if (!card.querySelector(".ruhan-cal-credit")) {
+      const topCredit = document.createElement("div");
+      topCredit.style.cssText = "text-align:center;margin-bottom:6px;";
+      topCredit.innerHTML = '<span class="ruhan-cal-credit">⚡ Created by Ruhan ⚡</span>';
+      card.prepend(topCredit);
+    }
+
+    const toggleRow = card.querySelector("#cal-tab-month")?.parentElement || card.querySelector("button")?.parentElement;
+    if (toggleRow && !card.querySelector("#cal-holiday-btn")) {
+      const hBtn = document.createElement("button");
+      hBtn.id = "cal-holiday-btn";
+      hBtn.type = "button";
+      hBtn.className = "btn-glass";
+      hBtn.textContent = "🎉 Holidays";
+      hBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.openHolidaysModal(); };
+      toggleRow.appendChild(hBtn);
+    }
+  }
+
+  window.setCalMode = function(m) {
+    mode = m === "week" ? "week" : "month";
+    const w = document.getElementById("cal-tab-week");
+    const mo = document.getElementById("cal-tab-month");
+    if (w) w.className = "btn-glass " + (mode === "week" ? "btn-primary" : "");
+    if (mo) mo.className = "btn-glass " + (mode === "month" ? "btn-primary" : "");
+    window.renderCalendarView();
+  };
+
+  window.selectCalDay = function(d) {
+    selDay = d;
+    window.renderCalendarView();
+  };
+
+  window.renderCalendarView = function() {
+    ensureCalHeaderExtras();
+    const now = new Date();
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
+    const mm = String(viewMonth + 1).padStart(2, "0");
+    const total = new Date(viewYear, viewMonth + 1, 0).getDate();
+    if (selDay > total) selDay = total;
+
+    const title = document.getElementById("cal-month-title");
+    const big = document.getElementById("cal-day-big");
+    if (title) title.textContent = now.toLocaleString("en-US", { month: "long" });
+    if (big) big.textContent = String(selDay);
+
+    let strip = document.getElementById("cal-strip");
+    if (!strip) {
+      const modal = document.getElementById("cal-modal");
+      const card = modal?.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal?.firstElementChild;
+      if (card) {
+        strip = document.createElement("div");
+        strip.id = "cal-strip";
+        const bigRow = big?.parentElement;
+        if (bigRow && bigRow.parentElement === card) bigRow.after(strip);
+        else card.appendChild(strip);
+      }
+    }
+    if (!strip) return;
+
+    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    let out = dow.map(d => `<div style="font-size:11px;font-weight:900;opacity:0.78;">${d}</div>`).join("");
+
+    const dayCell = (d) => {
+      const key = `${mm}-${String(d).padStart(2,"0")}`;
+      const isHol = !!HOLIDAYS[key];
+      const isSel = d === selDay;
+      const bg = isSel ? "linear-gradient(135deg,#ec4899,#a855f7)" : (isHol ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.78)");
+      const col = isSel ? "#fff" : "#1f1629";
+      const ring = isHol && !isSel ? "2px solid #eab308" : "none";
+      return `<button type="button" onclick="selectCalDay(${d})" style="border:${ring};padding:8px 0;border-radius:14px;background:${bg};color:${col};font-weight:800;font-size:12px;cursor:pointer;">${d}</button>`;
+    };
+
+    if (mode === "week") {
+      const selDow = new Date(viewYear, viewMonth, selDay).getDay();
+      const start = selDay - selDow;
+      for (let i = 0; i < 7; i++) {
+        const d = start + i;
+        out += (d >= 1 && d <= total) ? dayCell(d) : "<div></div>";
+      }
+    } else {
+      for (let b = 0; b < firstDow; b++) out += "<div></div>";
+      for (let d = 1; d <= total; d++) out += dayCell(d);
+    }
+    strip.innerHTML = out;
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+    if (t === "calendar" || t.startsWith("calendar")) {
+      setTimeout(() => { selDay = new Date().getDate(); window.renderCalendarView(); }, 30);
+    } else if (t === "weekly") {
+      e.preventDefault(); window.setCalMode("week");
+    } else if (t === "monthly") {
+      e.preventDefault(); window.setCalMode("month");
+    }
+  }, true);
+
+  if (document.getElementById("cal-modal")?.classList.contains("active")) {
+    window.renderCalendarView();
+  }
+})();
+</script>
+<script id="ayunshi-player-chat-fix">
+(function(){
+  const TRACKS = [{"title": "QUEDATE CON(48k)", "file": "media/QUEDATE_CON(48k).mp3"}, {"title": "ager tum", "file": "media/ager_tum.mp3"}, {"title": "alarm", "file": "media/alarm.mp3"}, {"title": "cinnamon", "file": "media/cinnamon.mp3"}, {"title": "dandelions", "file": "media/dandelions.mp3"}, {"title": "gulab", "file": "media/gulab.mp3"}, {"title": "harleys", "file": "media/harleys.mp3"}, {"title": "heart", "file": "media/heart.mp3"}, {"title": "inter", "file": "media/inter.mp3"}, {"title": "interlinked", "file": "media/interlinked.mp3"}, {"title": "ishq (1)", "file": "media/ishq (1).mp3"}, {"title": "joubona", "file": "media/joubona.mp3"}, {"title": "kabhi", "file": "media/kabhi.mp3"}, {"title": "kasturi", "file": "media/kasturi.mp3"}, {"title": "kiss", "file": "media/kiss.mp3"}, {"title": "le chal", "file": "media/le_chal.mp3"}, {"title": "lento", "file": "media/lento.mp3"}, {"title": "lie (1)", "file": "media/lie (1).mp3"}, {"title": "love (1)", "file": "media/love (1).mp3"}, {"title": "love", "file": "media/love.mp3"}, {"title": "mejor.1", "file": "media/mejor.1.mp3"}, {"title": "mejor", "file": "media/mejor.mp3"}, {"title": "milesun", "file": "media/milesun.mp3"}, {"title": "montagem (1)", "file": "media/montagem (1).mp3"}, {"title": "mugdha (1)", "file": "media/mugdha (1).mp3"}, {"title": "mugdha", "file": "media/mugdha.mp3"}, {"title": "mugdha1", "file": "media/mugdha1.mp3"}, {"title": "nashe", "file": "media/nashe.mp3"}, {"title": "no.puedo", "file": "media/no.puedo.mp3"}, {"title": "perto.1", "file": "media/perto.1.mp3"}, {"title": "perto", "file": "media/perto.mp3"}, {"title": "quedate", "file": "media/quedate.mp3"}, {"title": "rangeeni", "file": "media/rangeeni.mp3"}, {"title": "ratiyaan", "file": "media/ratiyaan.mp3"}, {"title": "reply (1)", "file": "media/reply (1).mp3"}, {"title": "ringtone", "file": "media/ringtone.mp3"}, {"title": "rock", "file": "media/rock.mp3"}, {"title": "roja", "file": "media/roja.mp3"}, {"title": "sang", "file": "media/sang.mp3"}, {"title": "send (1)", "file": "media/send (1).mp3"}, {"title": "shape", "file": "media/shape.mp3"}, {"title": "sin", "file": "media/sin.mp3"}, {"title": "soul", "file": "media/soul.mp3"}, {"title": "student", "file": "media/student.mp3"}, {"title": "suzume (1)", "file": "media/suzume (1).mp3"}, {"title": "sweet", "file": "media/sweet.mp3"}, {"title": "tera", "file": "media/tera.mp3"}, {"title": "thrills (1)", "file": "media/thrills (1).mp3"}, {"title": "udahoron", "file": "media/udahoron.mp3"}, {"title": "worry", "file": "media/worry.mp3"}, {"title": "xorotore", "file": "media/xorotore.mp3"}];
+  let curIdx = 0;
+  let audioEl = document.getElementById("ayunshi-audio-engine");
+  if (!audioEl) {
+    audioEl = document.createElement("audio");
+    audioEl.id = "ayunshi-audio-engine";
+    audioEl.preload = "metadata";
+    document.body.appendChild(audioEl);
+  }
+
+  function syncSongButtons(isPlaying) {
+    const topBtn = Array.from(document.querySelectorAll("button")).find(b =>
+      /song\s*(on|off)/i.test((b.textContent || "").trim())
+    );
+    if (topBtn) {
+      topBtn.textContent = isPlaying ? "Song ON" : "Song OFF";
+      topBtn.classList.toggle("active", isPlaying);
+    }
+    const playBtns = Array.from(document.querySelectorAll("button")).filter(b => {
+      const txt = (b.textContent || "").trim();
+      return txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn";
+    });
+    playBtns.forEach(b => { b.textContent = isPlaying ? "⏸" : "▶"; });
+  }
+
+  function loadTrack(idx, autoPlay) {
+    if (!TRACKS.length) return;
+    curIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[curIdx];
+    audioEl.src = encodeURI(t.file);
+    const titleEl = document.querySelector("#song-title, .song-title, [id*='track-title']");
+    if (titleEl) titleEl.textContent = t.title;
+    if (autoPlay) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => syncSongButtons(false));
+    }
+  }
+
+  window.togglePlay = window.toggleSong = function() {
+    if (!audioEl.src) loadTrack(curIdx, false);
+    if (audioEl.paused) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => {
+        loadTrack(curIdx + 1, true);
+      });
+    } else {
+      audioEl.pause();
+      syncSongButtons(false);
+    }
+  };
+
+  window.nextTrack = function() { loadTrack(curIdx + 1, true); };
+  window.prevTrack = function() { loadTrack(curIdx - 1, true); };
+
+  audioEl.addEventListener("play", () => syncSongButtons(true));
+  audioEl.addEventListener("pause", () => syncSongButtons(false));
+  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const label = (btn.textContent || "").trim().toLowerCase();
+    if (label === "song off" || label === "song on" || label === "▶" || label === "⏸") {
+      e.preventDefault();
+      e.stopPropagation();
+      window.togglePlay();
+    }
+  }, true);
+
+  window.smartChatReply = function(text) {
+    const raw = (text || "").trim();
+    const t = raw.toLowerCase();
+    const pick = (arr) => {
+      let h = 0;
+      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
+      return arr[h];
+    };
+    if (!raw) return "Kuch bolo na dost, main yahin hoon 😊";
+    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
+      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Hey! Main Ayunshi hoon, batao kya help chahiye? 😊"]);
+    }
+    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
+      return pick(["Chalo mast! Koi kaam ya gaana chalana hai?", "Sahi hai 😊 aur kuch poochhna hai?"]);
+    }
+    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
+      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi keh sakte ho 😊";
+    }
+    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
+      return "Thanks yaar! Tumhe acha laga toh mujhe bhi bahut khushi hui 🥰";
+    }
+    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
+      return "Mujhe Ruhan ne banaya hai ✨";
+    }
+    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
+    if (m) {
+      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
+      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
+      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
+      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
+    }
+    return pick([
+      "Samajh gayi dost! Thoda aur detail doge toh aur ache se help kar paungi.",
+      "Hmm, interesting! Iske baare mein aur kya jaanna hai?",
+      "Bilkul, main saath hoon — batao aage kya plan hai?"
+    ]);
+  };
+})();
+</script>
+</body>
+</html>
