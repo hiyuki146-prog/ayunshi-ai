@@ -698,73 +698,6 @@
       }, { passive: false });
       stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
     })();
-    function toggleNightMode() {
-      const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
-      const lbl = document.getElementById("ui-b-night");
-      if (cur === "amoled") {
-        const prev = localStorage.getItem("ayunshi_prev_theme") || "cotton-pink";
-        const restoreTheme = prev === "amoled" ? "cotton-pink" : prev;
-        setTheme(restoreTheme);
-        if (lbl) lbl.textContent = "Night Mode";
-      } else {
-        if (cur !== "amoled") localStorage.setItem("ayunshi_prev_theme", cur);
-        setTheme("amoled");
-        if (lbl) lbl.textContent = "Night: ON";
-      }
-    }
-    let pfpScale = 1, pfpX = 0, pfpY = 0, pfpStartDist = 0, pfpStartScale = 1, pfpLastTap = 0, pfpPanStart = null;
-    function applyPfpTransform() {
-      const img = document.getElementById("pfp-img");
-      if (img) img.style.transform = `translate(${pfpX}px, ${pfpY}px) scale(${pfpScale})`;
-    }
-    function openProfileViewer(src) {
-      const v = document.getElementById("pfp-viewer");
-      const img = document.getElementById("pfp-img");
-      if (!v || !img) return;
-      pfpScale = 1; pfpX = 0; pfpY = 0;
-      img.src = src || "neha.jpg";
-      applyPfpTransform();
-      v.classList.add("active");
-    }
-    function closeProfileViewer() {
-      const v = document.getElementById("pfp-viewer");
-      if (v) v.classList.remove("active");
-    }
-    (function initPfpGestures() {
-      const stage = document.getElementById("pfp-stage");
-      if (!stage) return;
-      const dist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-      stage.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 2) {
-          pfpStartDist = dist(e.touches[0], e.touches[1]);
-          pfpStartScale = pfpScale;
-          pfpPanStart = null;
-        } else if (e.touches.length === 1) {
-          const now = Date.now();
-          if (now - pfpLastTap < 280) {
-            pfpScale = pfpScale > 1.2 ? 1 : 2.2;
-            if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
-            applyPfpTransform();
-          }
-          pfpLastTap = now;
-          if (pfpScale > 1) pfpPanStart = { x: e.touches[0].clientX - pfpX, y: e.touches[0].clientY - pfpY };
-        }
-      }, { passive: true });
-      stage.addEventListener("touchmove", (e) => {
-        if (e.touches.length === 2 && pfpStartDist > 0) {
-          e.preventDefault();
-          pfpScale = Math.max(1, Math.min(4, pfpStartScale * (dist(e.touches[0], e.touches[1]) / pfpStartDist)));
-          if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
-          applyPfpTransform();
-        } else if (e.touches.length === 1 && pfpPanStart && pfpScale > 1) {
-          e.preventDefault();
-          pfpX = e.touches[0].clientX - pfpPanStart.x;
-          pfpY = e.touches[0].clientY - pfpPanStart.y;
-          applyPfpTransform();
-        }
-      }, { passive: false });
-      stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
-    })();
     function setEdgeShape(val) {
       document.documentElement.style.setProperty("--edge-radius", val);
       localStorage.setItem("ayunshi_edge_shape", val);
@@ -876,146 +809,669 @@
     </div>
   </div>
 
+<script id="ruhan-cal-exact-fix">
+(function(){
+  const HOLIDAYS = {
+    "01-01": "New Year's Day",
+    "01-14": "Magh Bihu / Makar Sankranti",
+    "01-26": "Republic Day",
+    "04-14": "Bohag Bihu / Rongali Bihu",
+    "05-01": "May Day",
+    "08-15": "Independence Day",
+    "10-02": "Gandhi Jayanti",
+    "12-25": "Christmas Day"
+  };
+  let mode = "month";
+  let viewYear = 2026, viewMonth = 11, selDay = 20;
 
-<script id="ayunshi-clean-player">
+  window.openHolidaysModal = function() {
+    const box = document.getElementById("holidays-list");
+    if (box) {
+      box.innerHTML = Object.entries(HOLIDAYS).map(([k, name]) => {
+        const [mm, dd] = k.split("-");
+        const mLabel = new Date(viewYear, Number(mm) - 1, 1).toLocaleString("en-US", { month: "short" });
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.82);"><span>🎉 ${name}</span><span>${dd} ${mLabel}</span></div>`;
+      }).join("");
+    }
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.add("active");
+  };
+  window.closeHolidaysModal = function() {
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.remove("active");
+  };
+
+  function ensureCalHeaderExtras() {
+    const modal = document.getElementById("cal-modal");
+    if (!modal) return;
+    const card = modal.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal.firstElementChild;
+    if (!card) return;
+
+    if (!card.querySelector(".ruhan-cal-credit")) {
+      const topCredit = document.createElement("div");
+      topCredit.style.cssText = "text-align:center;margin-bottom:6px;";
+      topCredit.innerHTML = '<span class="ruhan-cal-credit">⚡ Created by Ruhan ⚡</span>';
+      card.prepend(topCredit);
+    }
+
+    const toggleRow = card.querySelector("#cal-tab-month")?.parentElement || card.querySelector("button")?.parentElement;
+    if (toggleRow && !card.querySelector("#cal-holiday-btn")) {
+      const hBtn = document.createElement("button");
+      hBtn.id = "cal-holiday-btn";
+      hBtn.type = "button";
+      hBtn.className = "btn-glass";
+      hBtn.textContent = "🎉 Holidays";
+      hBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.openHolidaysModal(); };
+      toggleRow.appendChild(hBtn);
+    }
+  }
+
+  window.setCalMode = function(m) {
+    mode = m === "week" ? "week" : "month";
+    const w = document.getElementById("cal-tab-week");
+    const mo = document.getElementById("cal-tab-month");
+    if (w) w.className = "btn-glass " + (mode === "week" ? "btn-primary" : "");
+    if (mo) mo.className = "btn-glass " + (mode === "month" ? "btn-primary" : "");
+    window.renderCalendarView();
+  };
+
+  window.selectCalDay = function(d) {
+    selDay = d;
+    window.renderCalendarView();
+  };
+
+  window.renderCalendarView = function() {
+    ensureCalHeaderExtras();
+    const now = new Date();
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
+    const mm = String(viewMonth + 1).padStart(2, "0");
+    const total = new Date(viewYear, viewMonth + 1, 0).getDate();
+    if (selDay > total) selDay = total;
+
+    const title = document.getElementById("cal-month-title");
+    const big = document.getElementById("cal-day-big");
+    if (title) title.textContent = now.toLocaleString("en-US", { month: "long" });
+    if (big) big.textContent = String(selDay);
+
+    let strip = document.getElementById("cal-strip");
+    if (!strip) {
+      const modal = document.getElementById("cal-modal");
+      const card = modal?.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal?.firstElementChild;
+      if (card) {
+        strip = document.createElement("div");
+        strip.id = "cal-strip";
+        const bigRow = big?.parentElement;
+        if (bigRow && bigRow.parentElement === card) bigRow.after(strip);
+        else card.appendChild(strip);
+      }
+    }
+    if (!strip) return;
+
+    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    let out = dow.map(d => `<div style="font-size:11px;font-weight:900;opacity:0.78;">${d}</div>`).join("");
+
+    const dayCell = (d) => {
+      const key = `${mm}-${String(d).padStart(2,"0")}`;
+      const isHol = !!HOLIDAYS[key];
+      const isSel = d === selDay;
+      const bg = isSel ? "linear-gradient(135deg,#ec4899,#a855f7)" : (isHol ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.78)");
+      const col = isSel ? "#fff" : "#1f1629";
+      const ring = isHol && !isSel ? "2px solid #eab308" : "none";
+      return `<button type="button" onclick="selectCalDay(${d})" style="border:${ring};padding:8px 0;border-radius:14px;background:${bg};color:${col};font-weight:800;font-size:12px;cursor:pointer;">${d}</button>`;
+    };
+
+    if (mode === "week") {
+      const selDow = new Date(viewYear, viewMonth, selDay).getDay();
+      const start = selDay - selDow;
+      for (let i = 0; i < 7; i++) {
+        const d = start + i;
+        out += (d >= 1 && d <= total) ? dayCell(d) : "<div></div>";
+      }
+    } else {
+      for (let b = 0; b < firstDow; b++) out += "<div></div>";
+      for (let d = 1; d <= total; d++) out += dayCell(d);
+    }
+    strip.innerHTML = out;
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+    if (t === "calendar" || t.startsWith("calendar")) {
+      setTimeout(() => { selDay = new Date().getDate(); window.renderCalendarView(); }, 30);
+    } else if (t === "weekly") {
+      e.preventDefault(); window.setCalMode("week");
+    } else if (t === "monthly") {
+      e.preventDefault(); window.setCalMode("month");
+    }
+  }, true);
+
+  if (document.getElementById("cal-modal")?.classList.contains("active")) {
+    window.renderCalendarView();
+  }
+})();
+</script>
+<script id="ayunshi-player-chat-fix">
+(function(){
+  const TRACKS = [{"title": "QUEDATE CON(48k)", "file": "media/QUEDATE_CON(48k).mp3"}, {"title": "ager tum", "file": "media/ager_tum.mp3"}, {"title": "alarm", "file": "media/alarm.mp3"}, {"title": "cinnamon", "file": "media/cinnamon.mp3"}, {"title": "dandelions", "file": "media/dandelions.mp3"}, {"title": "gulab", "file": "media/gulab.mp3"}, {"title": "harleys", "file": "media/harleys.mp3"}, {"title": "heart", "file": "media/heart.mp3"}, {"title": "inter", "file": "media/inter.mp3"}, {"title": "interlinked", "file": "media/interlinked.mp3"}, {"title": "ishq (1)", "file": "media/ishq (1).mp3"}, {"title": "joubona", "file": "media/joubona.mp3"}, {"title": "kabhi", "file": "media/kabhi.mp3"}, {"title": "kasturi", "file": "media/kasturi.mp3"}, {"title": "kiss", "file": "media/kiss.mp3"}, {"title": "le chal", "file": "media/le_chal.mp3"}, {"title": "lento", "file": "media/lento.mp3"}, {"title": "lie (1)", "file": "media/lie (1).mp3"}, {"title": "love (1)", "file": "media/love (1).mp3"}, {"title": "love", "file": "media/love.mp3"}, {"title": "mejor.1", "file": "media/mejor.1.mp3"}, {"title": "mejor", "file": "media/mejor.mp3"}, {"title": "milesun", "file": "media/milesun.mp3"}, {"title": "montagem (1)", "file": "media/montagem (1).mp3"}, {"title": "mugdha (1)", "file": "media/mugdha (1).mp3"}, {"title": "mugdha", "file": "media/mugdha.mp3"}, {"title": "mugdha1", "file": "media/mugdha1.mp3"}, {"title": "nashe", "file": "media/nashe.mp3"}, {"title": "no.puedo", "file": "media/no.puedo.mp3"}, {"title": "perto.1", "file": "media/perto.1.mp3"}, {"title": "perto", "file": "media/perto.mp3"}, {"title": "quedate", "file": "media/quedate.mp3"}, {"title": "rangeeni", "file": "media/rangeeni.mp3"}, {"title": "ratiyaan", "file": "media/ratiyaan.mp3"}, {"title": "reply (1)", "file": "media/reply (1).mp3"}, {"title": "ringtone", "file": "media/ringtone.mp3"}, {"title": "rock", "file": "media/rock.mp3"}, {"title": "roja", "file": "media/roja.mp3"}, {"title": "sang", "file": "media/sang.mp3"}, {"title": "send (1)", "file": "media/send (1).mp3"}, {"title": "shape", "file": "media/shape.mp3"}, {"title": "sin", "file": "media/sin.mp3"}, {"title": "soul", "file": "media/soul.mp3"}, {"title": "student", "file": "media/student.mp3"}, {"title": "suzume (1)", "file": "media/suzume (1).mp3"}, {"title": "sweet", "file": "media/sweet.mp3"}, {"title": "tera", "file": "media/tera.mp3"}, {"title": "thrills (1)", "file": "media/thrills (1).mp3"}, {"title": "udahoron", "file": "media/udahoron.mp3"}, {"title": "worry", "file": "media/worry.mp3"}, {"title": "xorotore", "file": "media/xorotore.mp3"}];
+  let curIdx = 0;
+  let audioEl = document.getElementById("ayunshi-audio-engine");
+  if (!audioEl) {
+    audioEl = document.createElement("audio");
+    audioEl.id = "ayunshi-audio-engine";
+    audioEl.preload = "metadata";
+    document.body.appendChild(audioEl);
+  }
+
+  function syncSongButtons(isPlaying) {
+    const topBtn = Array.from(document.querySelectorAll("button")).find(b =>
+      /song\s*(on|off)/i.test((b.textContent || "").trim())
+    );
+    if (topBtn) {
+      topBtn.textContent = isPlaying ? "Song ON" : "Song OFF";
+      topBtn.classList.toggle("active", isPlaying);
+    }
+    const playBtns = Array.from(document.querySelectorAll("button")).filter(b => {
+      const txt = (b.textContent || "").trim();
+      return txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn";
+    });
+    playBtns.forEach(b => { b.textContent = isPlaying ? "⏸" : "▶"; });
+  }
+
+  function loadTrack(idx, autoPlay) {
+    if (!TRACKS.length) return;
+    curIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[curIdx];
+    audioEl.src = encodeURI(t.file);
+    const titleEl = document.querySelector("#song-title, .song-title, [id*='track-title']");
+    if (titleEl) titleEl.textContent = t.title;
+    if (autoPlay) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => syncSongButtons(false));
+    }
+  }
+
+  window.togglePlay = window.toggleSong = function() {
+    if (!audioEl.src) loadTrack(curIdx, false);
+    if (audioEl.paused) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => {
+        loadTrack(curIdx + 1, true);
+      });
+    } else {
+      audioEl.pause();
+      syncSongButtons(false);
+    }
+  };
+
+  window.nextTrack = function() { loadTrack(curIdx + 1, true); };
+  window.prevTrack = function() { loadTrack(curIdx - 1, true); };
+
+  audioEl.addEventListener("play", () => syncSongButtons(true));
+  audioEl.addEventListener("pause", () => syncSongButtons(false));
+  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const label = (btn.textContent || "").trim().toLowerCase();
+    if (label === "song off" || label === "song on" || label === "▶" || label === "⏸") {
+      e.preventDefault();
+      e.stopPropagation();
+      window.togglePlay();
+    }
+  }, true);
+
+  window.smartChatReply = function(text) {
+    const raw = (text || "").trim();
+    const t = raw.toLowerCase();
+    const pick = (arr) => {
+      let h = 0;
+      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
+      return arr[h];
+    };
+    if (!raw) return "Kuch bolo na dost, main yahin hoon 😊";
+    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
+      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Hey! Main Ayunshi hoon, batao kya help chahiye? 😊"]);
+    }
+    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
+      return pick(["Chalo mast! Koi kaam ya gaana chalana hai?", "Sahi hai 😊 aur kuch poochhna hai?"]);
+    }
+    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
+      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi keh sakte ho 😊";
+    }
+    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
+      return "Thanks yaar! Tumhe acha laga toh mujhe bhi bahut khushi hui 🥰";
+    }
+    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
+      return "Mujhe Ruhan ne banaya hai ✨";
+    }
+    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
+    if (m) {
+      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
+      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
+      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
+      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
+    }
+    return pick([
+      "Samajh gayi dost! Thoda aur detail doge toh aur ache se help kar paungi.",
+      "Hmm, interesting! Iske baare mein aur kya jaanna hai?",
+      "Bilkul, main saath hoon — batao aage kya plan hai?"
+    ]);
+  };
+})();
+</script>
+<script id="ayunshi-fix-v2">
+(function(){
+  let isPlayingUI = false;
+  let audioCtx = null;
+
+  function beep(freq, dur) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      g.gain.value = 0.04;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function playSfx(kind) {
+    const names = kind === "send"
+      ? ["send.mp3", "media/send.mp3", "media/send (1).mp3"]
+      : ["reply.mp3", "media/reply.mp3", "media/reply (1).mp3"];
+    const fallbackFreq = kind === "send" ? 660 : 520;
+    let i = 0;
+    function tryNext() {
+      if (i >= names.length) { beep(fallbackFreq, 0.07); return; }
+      const a = new Audio(encodeURI(names[i++]));
+      a.volume = 0.7;
+      a.play().catch(tryNext);
+    }
+    tryNext();
+  }
+
+  function applyPlayerUI(playing) {
+    isPlayingUI = !!playing;
+    document.querySelectorAll("button").forEach(b => {
+      const txt = (b.textContent || "").trim();
+      if (/^song\s*(on|off)$/i.test(txt)) {
+        b.textContent = isPlayingUI ? "Song ON" : "Song OFF";
+        b.classList.toggle("active", isPlayingUI);
+      } else if (txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn") {
+        b.textContent = isPlayingUI ? "⏸" : "▶";
+      }
+    });
+  }
+
+  const audioEl = document.getElementById("ayunshi-audio-engine");
+  if (audioEl) {
+    const clone = audioEl.cloneNode(false);
+    audioEl.replaceWith(clone);
+  }
+
+  window.togglePlay = window.toggleSong = function(forceState) {
+    const nextState = typeof forceState === "boolean" ? forceState : !isPlayingUI;
+    applyPlayerUI(nextState);
+    const el = document.getElementById("ayunshi-audio-engine");
+    if (nextState) {
+      if (el && el.src) {
+        el.play().catch(() => {
+          // Keep ON state so button doesn't snap back to OFF
+          beep(440, 0.08);
+        });
+      } else {
+        beep(440, 0.08);
+      }
+    } else if (el) {
+      try { el.pause(); } catch (_) {}
+    }
+  };
+
+  // Block old code from snapping Song ON back to OFF immediately
+  const origSetTimeout = window.setTimeout;
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    if (txt === "song off" || txt === "song on" || txt === "▶" || txt === "⏸") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.togglePlay();
+      origSetTimeout(() => applyPlayerUI(isPlayingUI), 80);
+      origSetTimeout(() => applyPlayerUI(isPlayingUI), 350);
+    }
+  }, true);
+
+  // Send / Reply sound hook
+  if (typeof window.appendChatMessage === "function" && !window._sfxHooked) {
+    window._sfxHooked = true;
+    const origAppend = window.appendChatMessage;
+    window.appendChatMessage = function(sender, text, ...rest) {
+      const s = String(sender || "").toLowerCase();
+      if (s.includes("user") || s.includes("you") || s.includes("me")) playSfx("send");
+      else playSfx("reply");
+      return origAppend.call(this, sender, text, ...rest);
+    };
+  }
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const aria = (btn.getAttribute("aria-label") || "").toLowerCase();
+    const txt = (btn.textContent || "").trim();
+    if (btn.id === "send-btn" || aria.includes("send") || txt === "➤" || txt === "➢") {
+      playSfx("send");
+      origSetTimeout(() => playSfx("reply"), 450);
+    }
+  }, true);
+
+  // Better Hinglish smartChatReply
+  window.smartChatReply = function(text) {
+    const raw = (text || "").trim();
+    const t = raw.toLowerCase();
+    const pick = (arr) => {
+      let h = 0;
+      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
+      return arr[h];
+    };
+    if (!raw) return "Kuch bolo na dost, main sun rahi hoon 😊";
+    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
+      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Heyy! Batao kya haal hai? 😊"]);
+    }
+    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
+      return pick(["Sahi hai! Aur kuch poochhna hai?", "Chalo mast, main yahin hoon 😊"]);
+    }
+    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
+      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
+    }
+    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
+      return "Aww thanks yaar! Tumhe acha laga toh bahut khushi hui 🥰";
+    }
+    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
+      return "Mujhe Ruhan ne banaya hai ✨";
+    }
+    if (/sardi|thand|cold/.test(t)) {
+      return "Haan yaar, sardi badh gayi hai 🥶 garam chai pi lo!";
+    }
+    if (/khana|khaaya|khaya|bhook/.test(t)) {
+      return "Kya khaya aaj? Khali pet mat rehna dost 😊";
+    }
+    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
+    if (m) {
+      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
+      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
+      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
+      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
+    }
+    return pick([
+      "Samajh gayi dost! Thoda aur batao na?",
+      "Hmm, acha laga sunke 😊 aage kya plan hai?",
+      "Bilkul, main yahin hoon — kya madad chahiye?"
+    ]);
+  };
+})();
+</script>
+<script id="ayunshi-fix-v3">
 (function(){
   let playing = false;
-  let sec = 0;
-  let dur = 200;
-  let currentTitle = "Akhiyaan Gulaab";
+  let curTitle = "Dandelions";
+  let curSec = 0;
+  let timerId = null;
+  let synthTimer = null;
+  let audioCtx = null;
 
-  const TRACK_URLS = Object.assign({
-    // Yahan apne direct .mp3 links daal sakte ho (Render ke liye):
-    // "Cheap Thrills (Single Version)": "https://.../cheap.mp3",
-    "Ishq Wala Love": "https://YOUR-DIRECT-LINK/ishq.mp3",
-  }, window.AYUNSHI_TRACK_URLS || {});
-
-  const audio = document.getElementById("ayunshi-audio-main") || (() => {
+  const audio = document.getElementById("ayunshi-audio-engine") || (() => {
     const a = document.createElement("audio");
-    a.id = "ayunshi-audio-main";
+    a.id = "ayunshi-audio-engine";
     a.preload = "none";
     document.body.appendChild(a);
     return a;
   })();
 
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function updateUI() {
+    document.querySelectorAll("button").forEach(b => {
+      const t = (b.textContent || "").trim();
+      if (/^song\s*(on|off)$/i.test(t)) {
+        b.textContent = playing ? "Song ON" : "Song OFF";
+        b.classList.toggle("active", playing);
+      } else if (t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn") {
+        b.textContent = playing ? "⏸" : "▶";
+      }
+    });
+    const times = [...document.querySelectorAll("*")].filter(el =>
+      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (times.length >= 2) {
+      times[0].textContent = audio.duration ? fmt(audio.currentTime) : fmt(curSec);
+      times[1].textContent = audio.duration ? fmt(audio.duration) : "03:20";
+    }
+  }
+
+  function startSynth() {
+    stopSynth();
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+      let step = 0;
+      const tick = () => {
+        if (!playing) return;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = notes[step++ % notes.length];
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.45);
+      };
+      tick();
+      synthTimer = setInterval(tick, 520);
+    } catch (_) {}
+  }
+
+  function stopSynth() {
+    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  }
+
+  function startClock() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => {
+      if (!playing) return;
+      if (!audio.duration || audio.paused) curSec = (curSec + 1) % 200;
+      updateUI();
+    }, 1000);
+  }
+
+  function slugCandidates(title) {
+    const clean = (title || "").replace(/\([^)]*\)/g, "").trim();
+    const low = title.toLowerCase().trim();
+    const base = clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    const dash = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return [
+      `media/${title}.mp3`,
+      `media/${low}.mp3`,
+      `media/${base}.mp3`,
+      `media/${dash}.mp3`
+    ];
+  }
+
+  function tryPlayRealAudio(title) {
+    const cands = slugCandidates(title);
+    let i = 0;
+    const next = () => {
+      if (i >= cands.length) {
+        startSynth();
+        return;
+      }
+      audio.src = encodeURI(cands[i++]);
+      audio.play().then(() => {
+        stopSynth();
+      }).catch(next);
+    };
+    next();
+  }
+
+  function setPlayingState(next, title) {
+    if (title) { curTitle = title; curSec = 0; }
+    playing = !!next;
+    if (playing) {
+      startClock();
+      tryPlayRealAudio(curTitle);
+    } else {
+      stopSynth();
+      try { audio.pause(); } catch (_) {}
+    }
+    updateUI();
+  }
+
+  window.togglePlay = window.toggleSong = () => setPlayingState(!playing);
+
+  // Detect playlist item click
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    const low = txt.toLowerCase();
+
+    if (low === "song off" || low === "song on" || txt === "▶" || txt === "⏸" || txt === "||") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setPlayingState(!playing);
+      return;
+    }
+
+    // Playlist modal row (e.g. "6. Cheap Thrills (Single Version)")
+    const modal = btn.closest("[class*='modal'], [id*='modal'], div");
+    if (modal && /music playlists/i.test(modal.textContent || "") && /^\d+\.\s+/.test(txt)) {
+      const cleanTitle = txt.replace(/^\d+\.\s+/, "").trim();
+      setTimeout(() => setPlayingState(true, cleanTitle), 120);
+    }
+  }, true);
+
+  setInterval(() => { if (playing) updateUI(); }, 1200);
+})();
+</script>
+<script id="ayunshi-fix-v4">
+(function(){
+  let playing = false;
+  let sec = 0;
+  let dur = 205;
+  let ctx = null;
+  let noteTimer = null;
+
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function showBanner(msg) {
-    let el = document.getElementById("ayunshi-status-bar");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "ayunshi-status-bar";
-      el.style.cssText = "position:fixed;bottom:78px;left:12px;right:12px;z-index:99999;background:#171722;color:#f5f5ff;border:1px solid rgba(236,72,153,0.5);font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-  }
-
-  function getSongButton() {
-    return [...document.querySelectorAll("button")].find(b =>
-      /^song\s*(on|off)$/i.test((b.textContent || "").trim())
-    );
-  }
-
-  function getPlayButton() {
-    const songBtn = getSongButton();
-    const btns = [...document.querySelectorAll("button")].filter(b => b !== songBtn);
-    // Prefer circular/center play button near player card
-    return btns.find(b => {
+  function findPlayerButtons() {
+    const all = [...document.querySelectorAll("button")];
+    const songBtn = all.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
+    const playBtn = all.find(b => {
+      if (b === songBtn) return false;
       const r = b.getBoundingClientRect();
       const t = (b.textContent || "").trim();
-      if (t === "▶" || t === "⏸" || t === "❚❚" || b.id === "play-btn") return true;
-      return r.width >= 48 && r.height >= 48 && r.width <= 96 && Math.abs(r.width - r.height) <= 14 && r.top > 320 && r.top < 620;
+      const hasSvg = !!b.querySelector("svg,path,polygon");
+      const isCenter = r.width >= 44 && r.height >= 44 && r.width <= 110 && r.top > 250 && r.top < 700;
+      return t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn" || (hasSvg && isCenter);
     });
+    return { songBtn, playBtn };
   }
 
-  function syncUI() {
-    const songBtn = getSongButton();
-    const playBtn = getPlayButton();
+  function paintPlayer() {
+    const { songBtn, playBtn } = findPlayerButtons();
     if (songBtn) {
       songBtn.textContent = playing ? "Song ON" : "Song OFF";
-      songBtn.style.background = playing ? "#ec4899" : "";
-      songBtn.style.color = playing ? "#fff" : "";
+      songBtn.classList.toggle("active", playing);
     }
     if (playBtn) {
       playBtn.dataset.playing = playing ? "1" : "0";
-      playBtn.innerHTML = playing
-        ? '<span style="font-size:20px;font-weight:900;color:#111;letter-spacing:2px;">❚❚</span>'
-        : '<span style="font-size:20px;font-weight:900;color:#111;margin-left:3px;">▶</span>';
-    }
-    const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
-      el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
-    );
-    if (clocks.length >= 2) {
-      clocks[0].textContent = fmt(sec);
-      clocks[1].textContent = fmt(dur);
-    }
-  }
-
-  function detectTitleFromClick(btn) {
-    const txt = (btn.textContent || "").trim();
-    const m = txt.match(/^\d+\.\s+(.+)$/);
-    if (m) return m[1].trim();
-    return currentTitle;
-  }
-
-  function togglePlay(forceState, newTitle) {
-    if (newTitle) {
-      currentTitle = newTitle;
-      sec = 0;
-    }
-    playing = typeof forceState === "boolean" ? forceState : !playing;
-
-    if (playing) {
-      const url = TRACK_URLS[currentTitle];
-      if (url && /^https?:\/\//i.test(url)) {
-        audio.src = url;
-        audio.play().then(() => {
-          showBanner("Playing: " + currentTitle);
-        }).catch(() => {
-          showBanner("URL play nahi hua (CORS/link check karo). Timer ON hai.");
-        });
+      playBtn.style.boxShadow = playing ? "0 0 18px rgba(236,72,153,0.85)" : "";
+      if (!playBtn.querySelector("svg")) {
+        playBtn.textContent = playing ? "⏸" : "▶";
       } else {
-        showBanner("Audio unavailable on Render (UI timer mode)");
+        playBtn.innerHTML = playing
+          ? '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;">❚❚</span>'
+          : '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;margin-left:3px;">▶</span>';
       }
-    } else {
-      try { audio.pause(); } catch (_) {}
-      showBanner("Paused: " + currentTitle);
     }
-    syncUI();
+    const clockNodes = [...document.querySelectorAll("span,div,small,p")].filter(el =>
+      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (clockNodes.length >= 2) {
+      clockNodes[0].textContent = fmt(sec);
+      clockNodes[1].textContent = fmt(dur);
+    }
+  }
+
+  function startAudioFallback() {
+      stopAudioFallback();
+      const tracks = window.AYUNSHI_TRACK_URLS || {};
+      const titleEl = document.querySelector("#song-title, .song-title, [id*=\'track-title\']");
+      const title = (titleEl && titleEl.textContent || "").trim();
+      const url = tracks[title];
+      if (!url) return;
+      try {
+        const a = document.getElementById("ayunshi-audio-engine") || new Audio();
+        a.id = "ayunshi-audio-engine";
+        a.src = url;
+        a.play().catch(() => {});
+      } catch (_) {}
+    }
+    function stopAudioFallback() {
+      if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+      const a = document.getElementById("ayunshi-audio-engine");
+      if (a) { try { a.pause(); } catch (_) {} }
+    }
+  }
+
+  function setPlay(next, resetClock) {
+    playing = !!next;
+    if (resetClock) sec = 0;
+    if (playing) startAudioFallback();
+    else stopAudioFallback();
+    paintPlayer();
   }
 
   document.addEventListener("click", function(e) {
     const btn = e.target.closest("button");
     if (!btn) return;
-    const songBtn = getSongButton();
-    const playBtn = getPlayButton();
-
+    const { songBtn, playBtn } = findPlayerButtons();
     if (btn === songBtn || btn === playBtn) {
       e.preventDefault();
       e.stopImmediatePropagation();
-      togglePlay();
+      setPlay(!playing, false);
+      setTimeout(paintPlayer, 80);
+      setTimeout(paintPlayer, 350);
       return;
     }
-
-    const picked = detectTitleFromClick(btn);
-    if (picked !== currentTitle) {
-      currentTitle = picked;
-      sec = 0;
-      setTimeout(() => syncUI(), 120);
+    const txt = (btn.textContent || "").trim();
+    if (/^\d+\.\s+/.test(txt) && /playlists/i.test(document.body.innerText || "")) {
+      setTimeout(() => setPlay(true, true), 180);
     }
   }, true);
 
   setInterval(() => {
     if (playing) {
       sec = (sec + 1) % dur;
-      syncUI();
+      paintPlayer();
     }
   }, 1000);
-
-  window.addEventListener("load", syncUI);
-  setTimeout(syncUI, 400);
 })();
+</script>
+<script id="ayunshi-track-urls">
+window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
+  // "Harleys in Hawaii": "https://example.com/harleys.mp3",
+  // "Dandelions": "https://example.com/dandelions.mp3"
+});
 </script>
 <script id="ayunshi-playlist-az">
 (function(){
@@ -1220,207 +1676,153 @@
   }
 })();
 </script>
-
-<script id="ruhan-cal-exact-fix">
+<script id="ayunshi-fix-v7">
 (function(){
-  const HOLIDAYS = {
-    "01-01": "New Year's Day",
-    "01-14": "Magh Bihu / Makar Sankranti",
-    "01-26": "Republic Day",
-    "04-14": "Bohag Bihu / Rongali Bihu",
-    "05-01": "May Day",
-    "08-15": "Independence Day",
-    "10-02": "Gandhi Jayanti",
-    "12-25": "Christmas Day"
-  };
-  let mode = "month";
-  let viewYear = 2026, viewMonth = 11, selDay = 20;
-
-  window.openHolidaysModal = function() {
-    const box = document.getElementById("holidays-list");
-    if (box) {
-      box.innerHTML = Object.entries(HOLIDAYS).map(([k, name]) => {
-        const [mm, dd] = k.split("-");
-        const mLabel = new Date(viewYear, Number(mm) - 1, 1).toLocaleString("en-US", { month: "short" });
-        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.82);"><span>🎉 ${name}</span><span>${dd} ${mLabel}</span></div>`;
-      }).join("");
-    }
-    const hm = document.getElementById("holidays-modal");
-    if (hm) hm.classList.add("active");
-  };
-  window.closeHolidaysModal = function() {
-    const hm = document.getElementById("holidays-modal");
-    if (hm) hm.classList.remove("active");
-  };
-
-  function ensureCalHeaderExtras() {
-    const modal = document.getElementById("cal-modal");
-    if (!modal) return;
-    const card = modal.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal.firstElementChild;
-    if (!card) return;
-
-    if (!card.querySelector(".ruhan-cal-credit")) {
-      const topCredit = document.createElement("div");
-      topCredit.style.cssText = "text-align:center;margin-bottom:6px;";
-      topCredit.innerHTML = '<span class="ruhan-cal-credit">⚡ Created by Ruhan ⚡</span>';
-      card.prepend(topCredit);
-    }
-
-    const toggleRow = card.querySelector("#cal-tab-month")?.parentElement || card.querySelector("button")?.parentElement;
-    if (toggleRow && !card.querySelector("#cal-holiday-btn")) {
-      const hBtn = document.createElement("button");
-      hBtn.id = "cal-holiday-btn";
-      hBtn.type = "button";
-      hBtn.className = "btn-glass";
-      hBtn.textContent = "🎉 Holidays";
-      hBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.openHolidaysModal(); };
-      toggleRow.appendChild(hBtn);
-    }
+  const urls = window.AYUNSHI_TRACK_URLS || {};
+  const list = window.AYUNSHI_PLAYLIST || [];
+  let audio = document.getElementById("ayunshi-real-audio");
+  if (!audio) {
+    audio = document.createElement("audio");
+    audio.id = "ayunshi-real-audio";
+    audio.preload = "auto";
+    document.body.appendChild(audio);
   }
 
-  window.setCalMode = function(m) {
-    mode = m === "week" ? "week" : "month";
-    const w = document.getElementById("cal-tab-week");
-    const mo = document.getElementById("cal-tab-month");
-    if (w) w.className = "btn-glass " + (mode === "week" ? "btn-primary" : "");
-    if (mo) mo.className = "btn-glass " + (mode === "month" ? "btn-primary" : "");
-    window.renderCalendarView();
-  };
+  function findSongSource(title) {
+    if (!title) return "";
+    if (urls[title] && /^https?:\/\//i.test(urls[title])) return urls[title];
+    const hit = list.find(s => (s.title || "").toLowerCase() === title.toLowerCase());
+    return hit ? hit.file : "";
+  }
 
-  window.selectCalDay = function(d) {
-    selDay = d;
-    window.renderCalendarView();
-  };
-
-  window.renderCalendarView = function() {
-    ensureCalHeaderExtras();
-    const now = new Date();
-    viewYear = now.getFullYear();
-    viewMonth = now.getMonth();
-    const mm = String(viewMonth + 1).padStart(2, "0");
-    const total = new Date(viewYear, viewMonth + 1, 0).getDate();
-    if (selDay > total) selDay = total;
-
-    const title = document.getElementById("cal-month-title");
-    const big = document.getElementById("cal-day-big");
-    if (title) title.textContent = now.toLocaleString("en-US", { month: "long" });
-    if (big) big.textContent = String(selDay);
-
-    let strip = document.getElementById("cal-strip");
-    if (!strip) {
-      const modal = document.getElementById("cal-modal");
-      const card = modal?.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal?.firstElementChild;
-      if (card) {
-        strip = document.createElement("div");
-        strip.id = "cal-strip";
-        const bigRow = big?.parentElement;
-        if (bigRow && bigRow.parentElement === card) bigRow.after(strip);
-        else card.appendChild(strip);
-      }
-    }
-    if (!strip) return;
-
-    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
-    let out = dow.map(d => `<div style="font-size:11px;font-weight:900;opacity:0.78;">${d}</div>`).join("");
-
-    const dayCell = (d) => {
-      const key = `${mm}-${String(d).padStart(2,"0")}`;
-      const isHol = !!HOLIDAYS[key];
-      const isSel = d === selDay;
-      const bg = isSel ? "linear-gradient(135deg,#ec4899,#a855f7)" : (isHol ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.78)");
-      const col = isSel ? "#fff" : "#1f1629";
-      const ring = isHol && !isSel ? "2px solid #eab308" : "none";
-      return `<button type="button" onclick="selectCalDay(${d})" style="border:${ring};padding:8px 0;border-radius:14px;background:${bg};color:${col};font-weight:800;font-size:12px;cursor:pointer;">${d}</button>`;
+  window.ayunshiAudioStatus = function() {
+    return {
+      src: audio.currentSrc || audio.src || "",
+      paused: audio.paused,
+      readyState: audio.readyState,
+      networkState: audio.networkState,
+      playlistCount: list.length
     };
-
-    if (mode === "week") {
-      const selDow = new Date(viewYear, viewMonth, selDay).getDay();
-      const start = selDay - selDow;
-      for (let i = 0; i < 7; i++) {
-        const d = start + i;
-        out += (d >= 1 && d <= total) ? dayCell(d) : "<div></div>";
-      }
-    } else {
-      for (let b = 0; b < firstDow; b++) out += "<div></div>";
-      for (let d = 1; d <= total; d++) out += dayCell(d);
-    }
-    strip.innerHTML = out;
   };
 
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const t = (btn.innerText || btn.textContent || "").trim().toLowerCase();
-    if (t === "calendar" || t.startsWith("calendar")) {
-      setTimeout(() => { selDay = new Date().getDate(); window.renderCalendarView(); }, 30);
-    } else if (t === "weekly") {
-      e.preventDefault(); window.setCalMode("week");
-    } else if (t === "monthly") {
-      e.preventDefault(); window.setCalMode("month");
-    }
-  }, true);
+  window.ayunshiPlayTitle = function(title) {
+    const src = findSongSource(title);
+    if (!src) return Promise.reject(new Error("NO_SOURCE"));
+    audio.src = encodeURI(src);
+    return audio.play();
+  };
 
-  if (document.getElementById("cal-modal")?.classList.contains("active")) {
-    window.renderCalendarView();
+  audio.addEventListener("error", function() {
+    const statusEl = document.getElementById("ayunshi-audio-hint");
+    if (statusEl) {
+      statusEl.textContent = "Render par MP3 files nahi hain (media/ ignored). APK/local mein chalega ya URL add karo.";
+    }
+  });
+
+  if (!document.getElementById("ayunshi-audio-hint")) {
+    const hint = document.createElement("div");
+    hint.id = "ayunshi-audio-hint";
+    hint.style.cssText = "font-size:11px;opacity:0.75;text-align:center;padding:4px 8px;";
+    document.body.appendChild(hint);
   }
 })();
 </script>
-<script id="ayunshi-unfreeze-safe">
+<script id="ayunshi-fix-v8">
 (function(){
-  try {
-    document.documentElement.style.pointerEvents = "auto";
-    document.body.style.pointerEvents = "auto";
-    document.querySelectorAll("[data-modal-open], .modal-backdrop, .overlay").forEach(el => {
-      const cs = getComputedStyle(el);
-      if (cs.position === "fixed" && cs.display === "none") el.style.pointerEvents = "none";
-    });
-  } catch (_) {}
-
-  window.addEventListener("error", function(e){
-    try { console.warn("Ayunshi safe guard:", e.message || e); } catch (_) {}
-  });
-  window.addEventListener("unhandledrejection", function(){});
-
-  let playing = false;
+  let isOn = false;
   let sec = 0;
   const dur = 200;
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function syncButtonsAndClock() {
-    try {
-      const btns = [...document.querySelectorAll("button")];
-      const songBtn = btns.find(b => /^song\s*(on|off)$/i.test((b.textContent || "").trim()));
-      if (songBtn) {
-        songBtn.textContent = playing ? "Song ON" : "Song OFF";
-        songBtn.style.pointerEvents = "auto";
-      }
-      const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
-        el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
-      );
-      if (clocks.length >= 2 && playing) {
-        clocks[0].textContent = fmt(sec);
-        clocks[1].textContent = fmt(dur);
-      }
-    } catch (_) {}
+  function setHint(msg) {
+    let el = document.getElementById("ayunshi-audio-hint");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ayunshi-audio-hint";
+      el.style.cssText = "position:fixed;bottom:76px;left:12px;right:12px;z-index:9999;background:rgba(20,20,30,0.92);color:#fff;font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
   }
 
-  document.addEventListener("click", function(e){
-    try {
-      const btn = e.target.closest("button");
-      if (!btn) return;
-      const txt = (btn.textContent || "").trim().toLowerCase();
-      if (/^song\s*(on|off)$/.test(txt)) {
-        playing = !playing;
-        syncButtonsAndClock();
-      }
-    } catch (_) {}
-  }, false);
+  function paint() {
+    const btns = [...document.querySelectorAll("button")];
+    const songBtn = btns.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
+    if (songBtn) {
+      songBtn.textContent = isOn ? "Song ON" : "Song OFF";
+      songBtn.classList.toggle("active", isOn);
+    }
+    const playBtn = btns.find(b => b !== songBtn && b.querySelector("svg") && b.getBoundingClientRect().width >= 50);
+    if (playBtn) {
+      playBtn.style.outline = isOn ? "2px solid #ec4899" : "";
+    }
+    const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
+      el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (clocks.length >= 2) {
+      clocks[0].textContent = fmt(sec);
+      clocks[1].textContent = fmt(dur);
+    }
+  }
 
-  setInterval(function(){
-    if (playing) {
+  function getCurrentTitle() {
+    const list = window.AYUNSHI_PLAYLIST || [];
+    const bodyText = document.body.innerText || "";
+    const hit = list.find(s => s.title && bodyText.includes(s.title));
+    return hit ? hit.title : "Cheap Thrills (Single Version)";
+  }
+
+  function togglePlayback(force) {
+    isOn = typeof force === "boolean" ? force : !isOn;
+    const title = getCurrentTitle();
+    const urls = window.AYUNSHI_TRACK_URLS || {};
+    const list = window.AYUNSHI_PLAYLIST || [];
+    const item = list.find(s => s.title === title);
+    const src = (urls[title] && /^https?:\/\//i.test(urls[title])) ? urls[title] : (item ? item.file : "");
+
+    const audio = document.getElementById("ayunshi-real-audio") || (() => {
+      const a = document.createElement("audio");
+      a.id = "ayunshi-real-audio";
+      document.body.appendChild(a);
+      return a;
+    })();
+
+    if (isOn) {
+      if (src) {
+        audio.src = encodeURI(src);
+        audio.play().then(() => {
+          setHint("Playing: " + title);
+        }).catch(() => {
+          setHint("Render par MP3 nahi hai (404). Timer ON hai; real MP3 ke liye URL ya APK use karo.");
+        });
+      } else {
+        setHint("Is gaane ka source nahi mila.");
+      }
+    } else {
+      try { audio.pause(); } catch (_) {}
+      setHint("Paused: " + title);
+    }
+    paint();
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    const isSong = /^song\s*(on|off)$/.test(txt);
+    const isPlaySvg = !!btn.querySelector("svg") && btn.getBoundingClientRect().width >= 50 && btn.getBoundingClientRect().top > 260 && btn.getBoundingClientRect().top < 720;
+    if (isSong || isPlaySvg) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      togglePlayback();
+      setTimeout(paint, 100);
+    }
+  }, true);
+
+  setInterval(() => {
+    if (isOn) {
       sec = (sec + 1) % dur;
-      syncButtonsAndClock();
+      paint();
     }
   }, 1000);
 })();
