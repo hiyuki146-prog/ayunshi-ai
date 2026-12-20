@@ -1068,9 +1068,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   // "Dandelions": "https://example.com/dandelions.mp3"
 });
 </script>
-<script id="ayunshi-playlist-az">
-(function(){
-  const list = [
+<script id="ayunshi-playlist-az">window.AYUNSHI_PLAYLIST = [
   {
     "title": "Ager Tum Sath Ho",
     "file": "media/ager_tum.mp3"
@@ -1080,12 +1078,12 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     "file": "media/gulab.mp3"
   },
   {
-    "title": "BAILA MEJOR (Slowed)",
-    "file": "media/mejor.mp3"
-  },
-  {
     "title": "BAILA MEJOR (SPEED)",
     "file": "media/mejor.1.mp3"
+  },
+  {
+    "title": "BAILA MEJOR (Slowed)",
+    "file": "media/mejor.mp3"
   },
   {
     "title": "Break My Heart",
@@ -1172,12 +1170,12 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     "file": "media/nashe.mp3"
   },
   {
-    "title": "No Lie",
-    "file": "media/lie.mp3"
-  },
-  {
     "title": "NO PUEDO PARAR",
     "file": "media/no.puedo.mp3"
+  },
+  {
+    "title": "No Lie",
+    "file": "media/lie.mp3"
   },
   {
     "title": "One Kiss",
@@ -1185,7 +1183,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   },
   {
     "title": "One Love",
-    "file": "media/love.mp3"
+    "file": "media/love.1.mp3"
   },
   {
     "title": "People",
@@ -1259,18 +1257,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     "title": "Xorstore Eti",
     "file": "media/xorotore.mp3"
   }
-];
-  window.AYUNSHI_PLAYLIST = list;
-  window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, Object.fromEntries(list.map(s => [s.title, s.file])));
-  if (Array.isArray(window.playlist)) {
-    window.playlist.length = 0;
-    list.forEach(s => window.playlist.push(s));
-  }
-  if (typeof window.renderPlaylist === "function") {
-    try { window.renderPlaylist(); } catch (_) {}
-  }
-})();
-</script>
+];</script>
 <script id="ayunshi-play-unlock-v2">
 (function(){
   let isPlaying = false;
