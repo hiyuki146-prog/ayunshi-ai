@@ -698,6 +698,73 @@
       }, { passive: false });
       stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
     })();
+    function toggleNightMode() {
+      const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
+      const lbl = document.getElementById("ui-b-night");
+      if (cur === "amoled") {
+        const prev = localStorage.getItem("ayunshi_prev_theme") || "cotton-pink";
+        const restoreTheme = prev === "amoled" ? "cotton-pink" : prev;
+        setTheme(restoreTheme);
+        if (lbl) lbl.textContent = "Night Mode";
+      } else {
+        if (cur !== "amoled") localStorage.setItem("ayunshi_prev_theme", cur);
+        setTheme("amoled");
+        if (lbl) lbl.textContent = "Night: ON";
+      }
+    }
+    let pfpScale = 1, pfpX = 0, pfpY = 0, pfpStartDist = 0, pfpStartScale = 1, pfpLastTap = 0, pfpPanStart = null;
+    function applyPfpTransform() {
+      const img = document.getElementById("pfp-img");
+      if (img) img.style.transform = `translate(${pfpX}px, ${pfpY}px) scale(${pfpScale})`;
+    }
+    function openProfileViewer(src) {
+      const v = document.getElementById("pfp-viewer");
+      const img = document.getElementById("pfp-img");
+      if (!v || !img) return;
+      pfpScale = 1; pfpX = 0; pfpY = 0;
+      img.src = src || "neha.jpg";
+      applyPfpTransform();
+      v.classList.add("active");
+    }
+    function closeProfileViewer() {
+      const v = document.getElementById("pfp-viewer");
+      if (v) v.classList.remove("active");
+    }
+    (function initPfpGestures() {
+      const stage = document.getElementById("pfp-stage");
+      if (!stage) return;
+      const dist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+      stage.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 2) {
+          pfpStartDist = dist(e.touches[0], e.touches[1]);
+          pfpStartScale = pfpScale;
+          pfpPanStart = null;
+        } else if (e.touches.length === 1) {
+          const now = Date.now();
+          if (now - pfpLastTap < 280) {
+            pfpScale = pfpScale > 1.2 ? 1 : 2.2;
+            if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
+            applyPfpTransform();
+          }
+          pfpLastTap = now;
+          if (pfpScale > 1) pfpPanStart = { x: e.touches[0].clientX - pfpX, y: e.touches[0].clientY - pfpY };
+        }
+      }, { passive: true });
+      stage.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2 && pfpStartDist > 0) {
+          e.preventDefault();
+          pfpScale = Math.max(1, Math.min(4, pfpStartScale * (dist(e.touches[0], e.touches[1]) / pfpStartDist)));
+          if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
+          applyPfpTransform();
+        } else if (e.touches.length === 1 && pfpPanStart && pfpScale > 1) {
+          e.preventDefault();
+          pfpX = e.touches[0].clientX - pfpPanStart.x;
+          pfpY = e.touches[0].clientY - pfpPanStart.y;
+          applyPfpTransform();
+        }
+      }, { passive: false });
+      stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
+    })();
     function setEdgeShape(val) {
       document.documentElement.style.setProperty("--edge-radius", val);
       localStorage.setItem("ayunshi_edge_shape", val);
@@ -809,151 +876,7 @@
     </div>
   </div>
 
-<script id="ruhan-cal-exact-fix">
-(function(){
-  const HOLIDAYS = {
-    "01-01": "New Year's Day",
-    "01-14": "Magh Bihu / Makar Sankranti",
-    "01-26": "Republic Day",
-    "04-14": "Bohag Bihu / Rongali Bihu",
-    "05-01": "May Day",
-    "08-15": "Independence Day",
-    "10-02": "Gandhi Jayanti",
-    "12-25": "Christmas Day"
-  };
-  let mode = "month";
-  let viewYear = 2026, viewMonth = 11, selDay = 20;
 
-  window.openHolidaysModal = function() {
-    const box = document.getElementById("holidays-list");
-    if (box) {
-      box.innerHTML = Object.entries(HOLIDAYS).map(([k, name]) => {
-        const [mm, dd] = k.split("-");
-        const mLabel = new Date(viewYear, Number(mm) - 1, 1).toLocaleString("en-US", { month: "short" });
-        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.82);"><span>🎉 ${name}</span><span>${dd} ${mLabel}</span></div>`;
-      }).join("");
-    }
-    const hm = document.getElementById("holidays-modal");
-    if (hm) hm.classList.add("active");
-  };
-  window.closeHolidaysModal = function() {
-    const hm = document.getElementById("holidays-modal");
-    if (hm) hm.classList.remove("active");
-  };
-
-  function ensureCalHeaderExtras() {
-    const modal = document.getElementById("cal-modal");
-    if (!modal) return;
-    const card = modal.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal.firstElementChild;
-    if (!card) return;
-
-    if (!card.querySelector(".ruhan-cal-credit")) {
-      const topCredit = document.createElement("div");
-      topCredit.style.cssText = "text-align:center;margin-bottom:6px;";
-      topCredit.innerHTML = '<span class="ruhan-cal-credit">⚡ Created by Ruhan ⚡</span>';
-      card.prepend(topCredit);
-    }
-
-    const toggleRow = card.querySelector("#cal-tab-month")?.parentElement || card.querySelector("button")?.parentElement;
-    if (toggleRow && !card.querySelector("#cal-holiday-btn")) {
-      const hBtn = document.createElement("button");
-      hBtn.id = "cal-holiday-btn";
-      hBtn.type = "button";
-      hBtn.className = "btn-glass";
-      hBtn.textContent = "🎉 Holidays";
-      hBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.openHolidaysModal(); };
-      toggleRow.appendChild(hBtn);
-    }
-  }
-
-  window.setCalMode = function(m) {
-    mode = m === "week" ? "week" : "month";
-    const w = document.getElementById("cal-tab-week");
-    const mo = document.getElementById("cal-tab-month");
-    if (w) w.className = "btn-glass " + (mode === "week" ? "btn-primary" : "");
-    if (mo) mo.className = "btn-glass " + (mode === "month" ? "btn-primary" : "");
-    window.renderCalendarView();
-  };
-
-  window.selectCalDay = function(d) {
-    selDay = d;
-    window.renderCalendarView();
-  };
-
-  window.renderCalendarView = function() {
-    ensureCalHeaderExtras();
-    const now = new Date();
-    viewYear = now.getFullYear();
-    viewMonth = now.getMonth();
-    const mm = String(viewMonth + 1).padStart(2, "0");
-    const total = new Date(viewYear, viewMonth + 1, 0).getDate();
-    if (selDay > total) selDay = total;
-
-    const title = document.getElementById("cal-month-title");
-    const big = document.getElementById("cal-day-big");
-    if (title) title.textContent = now.toLocaleString("en-US", { month: "long" });
-    if (big) big.textContent = String(selDay);
-
-    let strip = document.getElementById("cal-strip");
-    if (!strip) {
-      const modal = document.getElementById("cal-modal");
-      const card = modal?.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal?.firstElementChild;
-      if (card) {
-        strip = document.createElement("div");
-        strip.id = "cal-strip";
-        const bigRow = big?.parentElement;
-        if (bigRow && bigRow.parentElement === card) bigRow.after(strip);
-        else card.appendChild(strip);
-      }
-    }
-    if (!strip) return;
-
-    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
-    let out = dow.map(d => `<div style="font-size:11px;font-weight:900;opacity:0.78;">${d}</div>`).join("");
-
-    const dayCell = (d) => {
-      const key = `${mm}-${String(d).padStart(2,"0")}`;
-      const isHol = !!HOLIDAYS[key];
-      const isSel = d === selDay;
-      const bg = isSel ? "linear-gradient(135deg,#ec4899,#a855f7)" : (isHol ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.78)");
-      const col = isSel ? "#fff" : "#1f1629";
-      const ring = isHol && !isSel ? "2px solid #eab308" : "none";
-      return `<button type="button" onclick="selectCalDay(${d})" style="border:${ring};padding:8px 0;border-radius:14px;background:${bg};color:${col};font-weight:800;font-size:12px;cursor:pointer;">${d}</button>`;
-    };
-
-    if (mode === "week") {
-      const selDow = new Date(viewYear, viewMonth, selDay).getDay();
-      const start = selDay - selDow;
-      for (let i = 0; i < 7; i++) {
-        const d = start + i;
-        out += (d >= 1 && d <= total) ? dayCell(d) : "<div></div>";
-      }
-    } else {
-      for (let b = 0; b < firstDow; b++) out += "<div></div>";
-      for (let d = 1; d <= total; d++) out += dayCell(d);
-    }
-    strip.innerHTML = out;
-  };
-
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const t = (btn.innerText || btn.textContent || "").trim().toLowerCase();
-    if (t === "calendar" || t.startsWith("calendar")) {
-      setTimeout(() => { selDay = new Date().getDate(); window.renderCalendarView(); }, 30);
-    } else if (t === "weekly") {
-      e.preventDefault(); window.setCalMode("week");
-    } else if (t === "monthly") {
-      e.preventDefault(); window.setCalMode("month");
-    }
-  }, true);
-
-  if (document.getElementById("cal-modal")?.classList.contains("active")) {
-    window.renderCalendarView();
-  }
-})();
-</script>
 <script id="ayunshi-clean-player">
 (function(){
   let playing = false;
@@ -977,16 +900,7 @@
 
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function showBanner(msg) {
-    let el = document.getElementById("ayunshi-status-bar");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "ayunshi-status-bar";
-      el.style.cssText = "position:fixed;bottom:78px;left:12px;right:12px;z-index:99999;background:#171722;color:#f5f5ff;border:1px solid rgba(236,72,153,0.5);font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-  }
+  function showBanner(msg) { const el = document.getElementById("ayunshi-status-bar"); if (el) el.remove(); }
 
   function getSongButton() {
     return [...document.querySelectorAll("button")].find(b =>
@@ -1294,6 +1208,152 @@
   }
   if (typeof window.renderPlaylist === "function") {
     try { window.renderPlaylist(); } catch (_) {}
+  }
+})();
+</script>
+
+<script id="ruhan-cal-exact-fix">
+(function(){
+  const HOLIDAYS = {
+    "01-01": "New Year's Day",
+    "01-14": "Magh Bihu / Makar Sankranti",
+    "01-26": "Republic Day",
+    "04-14": "Bohag Bihu / Rongali Bihu",
+    "05-01": "May Day",
+    "08-15": "Independence Day",
+    "10-02": "Gandhi Jayanti",
+    "12-25": "Christmas Day"
+  };
+  let mode = "month";
+  let viewYear = 2026, viewMonth = 11, selDay = 20;
+
+  window.openHolidaysModal = function() {
+    const box = document.getElementById("holidays-list");
+    if (box) {
+      box.innerHTML = Object.entries(HOLIDAYS).map(([k, name]) => {
+        const [mm, dd] = k.split("-");
+        const mLabel = new Date(viewYear, Number(mm) - 1, 1).toLocaleString("en-US", { month: "short" });
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,0.82);"><span>🎉 ${name}</span><span>${dd} ${mLabel}</span></div>`;
+      }).join("");
+    }
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.add("active");
+  };
+  window.closeHolidaysModal = function() {
+    const hm = document.getElementById("holidays-modal");
+    if (hm) hm.classList.remove("active");
+  };
+
+  function ensureCalHeaderExtras() {
+    const modal = document.getElementById("cal-modal");
+    if (!modal) return;
+    const card = modal.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal.firstElementChild;
+    if (!card) return;
+
+    if (!card.querySelector(".ruhan-cal-credit")) {
+      const topCredit = document.createElement("div");
+      topCredit.style.cssText = "text-align:center;margin-bottom:6px;";
+      topCredit.innerHTML = '<span class="ruhan-cal-credit">⚡ Created by Ruhan ⚡</span>';
+      card.prepend(topCredit);
+    }
+
+    const toggleRow = card.querySelector("#cal-tab-month")?.parentElement || card.querySelector("button")?.parentElement;
+    if (toggleRow && !card.querySelector("#cal-holiday-btn")) {
+      const hBtn = document.createElement("button");
+      hBtn.id = "cal-holiday-btn";
+      hBtn.type = "button";
+      hBtn.className = "btn-glass";
+      hBtn.textContent = "🎉 Holidays";
+      hBtn.onclick = (e) => { e.preventDefault(); e.stopPropagation(); window.openHolidaysModal(); };
+      toggleRow.appendChild(hBtn);
+    }
+  }
+
+  window.setCalMode = function(m) {
+    mode = m === "week" ? "week" : "month";
+    const w = document.getElementById("cal-tab-week");
+    const mo = document.getElementById("cal-tab-month");
+    if (w) w.className = "btn-glass " + (mode === "week" ? "btn-primary" : "");
+    if (mo) mo.className = "btn-glass " + (mode === "month" ? "btn-primary" : "");
+    window.renderCalendarView();
+  };
+
+  window.selectCalDay = function(d) {
+    selDay = d;
+    window.renderCalendarView();
+  };
+
+  window.renderCalendarView = function() {
+    ensureCalHeaderExtras();
+    const now = new Date();
+    viewYear = now.getFullYear();
+    viewMonth = now.getMonth();
+    const mm = String(viewMonth + 1).padStart(2, "0");
+    const total = new Date(viewYear, viewMonth + 1, 0).getDate();
+    if (selDay > total) selDay = total;
+
+    const title = document.getElementById("cal-month-title");
+    const big = document.getElementById("cal-day-big");
+    if (title) title.textContent = now.toLocaleString("en-US", { month: "long" });
+    if (big) big.textContent = String(selDay);
+
+    let strip = document.getElementById("cal-strip");
+    if (!strip) {
+      const modal = document.getElementById("cal-modal");
+      const card = modal?.querySelector(".glass-card, .wp-modal-card, .pink-blur") || modal?.firstElementChild;
+      if (card) {
+        strip = document.createElement("div");
+        strip.id = "cal-strip";
+        const bigRow = big?.parentElement;
+        if (bigRow && bigRow.parentElement === card) bigRow.after(strip);
+        else card.appendChild(strip);
+      }
+    }
+    if (!strip) return;
+
+    const dow = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+    const firstDow = new Date(viewYear, viewMonth, 1).getDay();
+    let out = dow.map(d => `<div style="font-size:11px;font-weight:900;opacity:0.78;">${d}</div>`).join("");
+
+    const dayCell = (d) => {
+      const key = `${mm}-${String(d).padStart(2,"0")}`;
+      const isHol = !!HOLIDAYS[key];
+      const isSel = d === selDay;
+      const bg = isSel ? "linear-gradient(135deg,#ec4899,#a855f7)" : (isHol ? "rgba(250,204,21,0.55)" : "rgba(255,255,255,0.78)");
+      const col = isSel ? "#fff" : "#1f1629";
+      const ring = isHol && !isSel ? "2px solid #eab308" : "none";
+      return `<button type="button" onclick="selectCalDay(${d})" style="border:${ring};padding:8px 0;border-radius:14px;background:${bg};color:${col};font-weight:800;font-size:12px;cursor:pointer;">${d}</button>`;
+    };
+
+    if (mode === "week") {
+      const selDow = new Date(viewYear, viewMonth, selDay).getDay();
+      const start = selDay - selDow;
+      for (let i = 0; i < 7; i++) {
+        const d = start + i;
+        out += (d >= 1 && d <= total) ? dayCell(d) : "<div></div>";
+      }
+    } else {
+      for (let b = 0; b < firstDow; b++) out += "<div></div>";
+      for (let d = 1; d <= total; d++) out += dayCell(d);
+    }
+    strip.innerHTML = out;
+  };
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const t = (btn.innerText || btn.textContent || "").trim().toLowerCase();
+    if (t === "calendar" || t.startsWith("calendar")) {
+      setTimeout(() => { selDay = new Date().getDate(); window.renderCalendarView(); }, 30);
+    } else if (t === "weekly") {
+      e.preventDefault(); window.setCalMode("week");
+    } else if (t === "monthly") {
+      e.preventDefault(); window.setCalMode("month");
+    }
+  }, true);
+
+  if (document.getElementById("cal-modal")?.classList.contains("active")) {
+    window.renderCalendarView();
   }
 })();
 </script>
