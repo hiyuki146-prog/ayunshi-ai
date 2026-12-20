@@ -1362,5 +1362,117 @@
   setInterval(() => { if (playing) updateUI(); }, 1200);
 })();
 </script>
+<script id="ayunshi-fix-v4">
+(function(){
+  let playing = false;
+  let sec = 0;
+  let dur = 205;
+  let ctx = null;
+  let noteTimer = null;
+
+  const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+
+  function findPlayerButtons() {
+    const all = [...document.querySelectorAll("button")];
+    const songBtn = all.find(b => /song\s*(on|off)/i.test((b.textContent || "").trim()));
+    const playBtn = all.find(b => {
+      if (b === songBtn) return false;
+      const r = b.getBoundingClientRect();
+      const t = (b.textContent || "").trim();
+      const hasSvg = !!b.querySelector("svg,path,polygon");
+      const isCenter = r.width >= 44 && r.height >= 44 && r.width <= 110 && r.top > 250 && r.top < 700;
+      return t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn" || (hasSvg && isCenter);
+    });
+    return { songBtn, playBtn };
+  }
+
+  function paintPlayer() {
+    const { songBtn, playBtn } = findPlayerButtons();
+    if (songBtn) {
+      songBtn.textContent = playing ? "Song ON" : "Song OFF";
+      songBtn.classList.toggle("active", playing);
+    }
+    if (playBtn) {
+      playBtn.dataset.playing = playing ? "1" : "0";
+      playBtn.style.boxShadow = playing ? "0 0 18px rgba(236,72,153,0.85)" : "";
+      if (!playBtn.querySelector("svg")) {
+        playBtn.textContent = playing ? "⏸" : "▶";
+      } else {
+        playBtn.innerHTML = playing
+          ? '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;">❚❚</span>'
+          : '<span style="font-size:22px;font-weight:900;line-height:1;color:#111;margin-left:3px;">▶</span>';
+      }
+    }
+    const clockNodes = [...document.querySelectorAll("span,div,small,p")].filter(el =>
+      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (clockNodes.length >= 2) {
+      clockNodes[0].textContent = fmt(sec);
+      clockNodes[1].textContent = fmt(dur);
+    }
+  }
+
+  function startAudioFallback() {
+    stopAudioFallback();
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") ctx.resume().catch(() => {});
+      const seq = [220, 277.18, 329.63, 440, 329.63, 277.18];
+      let i = 0;
+      const pulse = () => {
+        if (!playing) return;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = seq[i++ % seq.length];
+        g.gain.setValueAtTime(0.0008, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.58);
+      };
+      pulse();
+      noteTimer = setInterval(pulse, 650);
+    } catch (_) {}
+  }
+
+  function stopAudioFallback() {
+    if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+  }
+
+  function setPlay(next, resetClock) {
+    playing = !!next;
+    if (resetClock) sec = 0;
+    if (playing) startAudioFallback();
+    else stopAudioFallback();
+    paintPlayer();
+  }
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const { songBtn, playBtn } = findPlayerButtons();
+    if (btn === songBtn || btn === playBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setPlay(!playing, false);
+      setTimeout(paintPlayer, 80);
+      setTimeout(paintPlayer, 350);
+      return;
+    }
+    const txt = (btn.textContent || "").trim();
+    if (/^\d+\.\s+/.test(txt) && /playlists/i.test(document.body.innerText || "")) {
+      setTimeout(() => setPlay(true, true), 180);
+    }
+  }, true);
+
+  setInterval(() => {
+    if (playing) {
+      sec = (sec + 1) % dur;
+      paintPlayer();
+    }
+  }, 1000);
+})();
+</script>
 </body>
 </html>
