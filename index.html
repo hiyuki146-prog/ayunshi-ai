@@ -1062,5 +1062,159 @@
   };
 })();
 </script>
+<script id="ayunshi-fix-v2">
+(function(){
+  let isPlayingUI = false;
+  let audioCtx = null;
+
+  function beep(freq, dur) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      g.gain.value = 0.04;
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+
+  function playSfx(kind) {
+    const names = kind === "send"
+      ? ["send.mp3", "media/send.mp3", "media/send (1).mp3"]
+      : ["reply.mp3", "media/reply.mp3", "media/reply (1).mp3"];
+    const fallbackFreq = kind === "send" ? 660 : 520;
+    let i = 0;
+    function tryNext() {
+      if (i >= names.length) { beep(fallbackFreq, 0.07); return; }
+      const a = new Audio(encodeURI(names[i++]));
+      a.volume = 0.7;
+      a.play().catch(tryNext);
+    }
+    tryNext();
+  }
+
+  function applyPlayerUI(playing) {
+    isPlayingUI = !!playing;
+    document.querySelectorAll("button").forEach(b => {
+      const txt = (b.textContent || "").trim();
+      if (/^song\s*(on|off)$/i.test(txt)) {
+        b.textContent = isPlayingUI ? "Song ON" : "Song OFF";
+        b.classList.toggle("active", isPlayingUI);
+      } else if (txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn") {
+        b.textContent = isPlayingUI ? "⏸" : "▶";
+      }
+    });
+  }
+
+  const audioEl = document.getElementById("ayunshi-audio-engine");
+  if (audioEl) {
+    const clone = audioEl.cloneNode(false);
+    audioEl.replaceWith(clone);
+  }
+
+  window.togglePlay = window.toggleSong = function(forceState) {
+    const nextState = typeof forceState === "boolean" ? forceState : !isPlayingUI;
+    applyPlayerUI(nextState);
+    const el = document.getElementById("ayunshi-audio-engine");
+    if (nextState) {
+      if (el && el.src) {
+        el.play().catch(() => {
+          // Keep ON state so button doesn't snap back to OFF
+          beep(440, 0.08);
+        });
+      } else {
+        beep(440, 0.08);
+      }
+    } else if (el) {
+      try { el.pause(); } catch (_) {}
+    }
+  };
+
+  // Block old code from snapping Song ON back to OFF immediately
+  const origSetTimeout = window.setTimeout;
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim().toLowerCase();
+    if (txt === "song off" || txt === "song on" || txt === "▶" || txt === "⏸") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      window.togglePlay();
+      origSetTimeout(() => applyPlayerUI(isPlayingUI), 80);
+      origSetTimeout(() => applyPlayerUI(isPlayingUI), 350);
+    }
+  }, true);
+
+  // Send / Reply sound hook
+  if (typeof window.appendChatMessage === "function" && !window._sfxHooked) {
+    window._sfxHooked = true;
+    const origAppend = window.appendChatMessage;
+    window.appendChatMessage = function(sender, text, ...rest) {
+      const s = String(sender || "").toLowerCase();
+      if (s.includes("user") || s.includes("you") || s.includes("me")) playSfx("send");
+      else playSfx("reply");
+      return origAppend.call(this, sender, text, ...rest);
+    };
+  }
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const aria = (btn.getAttribute("aria-label") || "").toLowerCase();
+    const txt = (btn.textContent || "").trim();
+    if (btn.id === "send-btn" || aria.includes("send") || txt === "➤" || txt === "➢") {
+      playSfx("send");
+      origSetTimeout(() => playSfx("reply"), 450);
+    }
+  }, true);
+
+  // Better Hinglish smartChatReply
+  window.smartChatReply = function(text) {
+    const raw = (text || "").trim();
+    const t = raw.toLowerCase();
+    const pick = (arr) => {
+      let h = 0;
+      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
+      return arr[h];
+    };
+    if (!raw) return "Kuch bolo na dost, main sun rahi hoon 😊";
+    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
+      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Heyy! Batao kya haal hai? 😊"]);
+    }
+    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
+      return pick(["Sahi hai! Aur kuch poochhna hai?", "Chalo mast, main yahin hoon 😊"]);
+    }
+    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
+      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
+    }
+    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
+      return "Aww thanks yaar! Tumhe acha laga toh bahut khushi hui 🥰";
+    }
+    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
+      return "Mujhe Ruhan ne banaya hai ✨";
+    }
+    if (/sardi|thand|cold/.test(t)) {
+      return "Haan yaar, sardi badh gayi hai 🥶 garam chai pi lo!";
+    }
+    if (/khana|khaaya|khaya|bhook/.test(t)) {
+      return "Kya khaya aaj? Khali pet mat rehna dost 😊";
+    }
+    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
+    if (m) {
+      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
+      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
+      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
+      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
+    }
+    return pick([
+      "Samajh gayi dost! Thoda aur batao na?",
+      "Hmm, acha laga sunke 😊 aage kya plan hai?",
+      "Bilkul, main yahin hoon — kya madad chahiye?"
+    ]);
+  };
+})();
+</script>
 </body>
 </html>
