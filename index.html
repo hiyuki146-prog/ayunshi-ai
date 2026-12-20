@@ -1216,5 +1216,151 @@
   };
 })();
 </script>
+<script id="ayunshi-fix-v3">
+(function(){
+  let playing = false;
+  let curTitle = "Dandelions";
+  let curSec = 0;
+  let timerId = null;
+  let synthTimer = null;
+  let audioCtx = null;
+
+  const audio = document.getElementById("ayunshi-audio-engine") || (() => {
+    const a = document.createElement("audio");
+    a.id = "ayunshi-audio-engine";
+    a.preload = "none";
+    document.body.appendChild(a);
+    return a;
+  })();
+
+  function fmt(s) {
+    s = Math.max(0, Math.floor(s));
+    return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  }
+
+  function updateUI() {
+    document.querySelectorAll("button").forEach(b => {
+      const t = (b.textContent || "").trim();
+      if (/^song\s*(on|off)$/i.test(t)) {
+        b.textContent = playing ? "Song ON" : "Song OFF";
+        b.classList.toggle("active", playing);
+      } else if (t === "▶" || t === "⏸" || t === "||" || b.id === "play-btn") {
+        b.textContent = playing ? "⏸" : "▶";
+      }
+    });
+    const times = [...document.querySelectorAll("*")].filter(el =>
+      el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+    );
+    if (times.length >= 2) {
+      times[0].textContent = audio.duration ? fmt(audio.currentTime) : fmt(curSec);
+      times[1].textContent = audio.duration ? fmt(audio.duration) : "03:20";
+    }
+  }
+
+  function startSynth() {
+    stopSynth();
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.0, 523.25, 392.0, 329.63];
+      let step = 0;
+      const tick = () => {
+        if (!playing) return;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.value = notes[step++ % notes.length];
+        g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.03, audioCtx.currentTime + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + 0.45);
+      };
+      tick();
+      synthTimer = setInterval(tick, 520);
+    } catch (_) {}
+  }
+
+  function stopSynth() {
+    if (synthTimer) { clearInterval(synthTimer); synthTimer = null; }
+  }
+
+  function startClock() {
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(() => {
+      if (!playing) return;
+      if (!audio.duration || audio.paused) curSec = (curSec + 1) % 200;
+      updateUI();
+    }, 1000);
+  }
+
+  function slugCandidates(title) {
+    const clean = (title || "").replace(/\([^)]*\)/g, "").trim();
+    const low = title.toLowerCase().trim();
+    const base = clean.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+    const dash = clean.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return [
+      `media/${title}.mp3`,
+      `media/${low}.mp3`,
+      `media/${base}.mp3`,
+      `media/${dash}.mp3`
+    ];
+  }
+
+  function tryPlayRealAudio(title) {
+    const cands = slugCandidates(title);
+    let i = 0;
+    const next = () => {
+      if (i >= cands.length) {
+        startSynth();
+        return;
+      }
+      audio.src = encodeURI(cands[i++]);
+      audio.play().then(() => {
+        stopSynth();
+      }).catch(next);
+    };
+    next();
+  }
+
+  function setPlayingState(next, title) {
+    if (title) { curTitle = title; curSec = 0; }
+    playing = !!next;
+    if (playing) {
+      startClock();
+      tryPlayRealAudio(curTitle);
+    } else {
+      stopSynth();
+      try { audio.pause(); } catch (_) {}
+    }
+    updateUI();
+  }
+
+  window.togglePlay = window.toggleSong = () => setPlayingState(!playing);
+
+  // Detect playlist item click
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    const low = txt.toLowerCase();
+
+    if (low === "song off" || low === "song on" || txt === "▶" || txt === "⏸" || txt === "||") {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setPlayingState(!playing);
+      return;
+    }
+
+    // Playlist modal row (e.g. "6. Cheap Thrills (Single Version)")
+    const modal = btn.closest("[class*='modal'], [id*='modal'], div");
+    if (modal && /music playlists/i.test(modal.textContent || "") && /^\d+\.\s+/.test(txt)) {
+      const cleanTitle = txt.replace(/^\d+\.\s+/, "").trim();
+      setTimeout(() => setPlayingState(true, cleanTitle), 120);
+    }
+  }, true);
+
+  setInterval(() => { if (playing) updateUI(); }, 1200);
+})();
+</script>
 </body>
 </html>
