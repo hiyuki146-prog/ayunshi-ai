@@ -900,7 +900,16 @@
 
   const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
 
-  function showBanner(msg) { const el = document.getElementById("ayunshi-status-bar"); if (el) el.remove(); }
+  function showBanner(msg) {
+    let el = document.getElementById("ayunshi-status-bar");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "ayunshi-status-bar";
+      el.style.cssText = "position:fixed;bottom:78px;left:12px;right:12px;z-index:99999;background:#171722;color:#f5f5ff;border:1px solid rgba(236,72,153,0.5);font-size:11px;padding:6px 10px;border-radius:10px;text-align:center;";
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+  }
 
   function getSongButton() {
     return [...document.querySelectorAll("button")].find(b =>
@@ -1355,6 +1364,65 @@
   if (document.getElementById("cal-modal")?.classList.contains("active")) {
     window.renderCalendarView();
   }
+})();
+</script>
+<script id="ayunshi-unfreeze-safe">
+(function(){
+  try {
+    document.documentElement.style.pointerEvents = "auto";
+    document.body.style.pointerEvents = "auto";
+    document.querySelectorAll("[data-modal-open], .modal-backdrop, .overlay").forEach(el => {
+      const cs = getComputedStyle(el);
+      if (cs.position === "fixed" && cs.display === "none") el.style.pointerEvents = "none";
+    });
+  } catch (_) {}
+
+  window.addEventListener("error", function(e){
+    try { console.warn("Ayunshi safe guard:", e.message || e); } catch (_) {}
+  });
+  window.addEventListener("unhandledrejection", function(){});
+
+  let playing = false;
+  let sec = 0;
+  const dur = 200;
+  const fmt = (n) => String(Math.floor(n/60)).padStart(2,"0") + ":" + String(n%60).padStart(2,"0");
+
+  function syncButtonsAndClock() {
+    try {
+      const btns = [...document.querySelectorAll("button")];
+      const songBtn = btns.find(b => /^song\s*(on|off)$/i.test((b.textContent || "").trim()));
+      if (songBtn) {
+        songBtn.textContent = playing ? "Song ON" : "Song OFF";
+        songBtn.style.pointerEvents = "auto";
+      }
+      const clocks = [...document.querySelectorAll("span,div,small,p")].filter(
+        el => el.children.length === 0 && /^\d{2}:\d{2}$/.test((el.textContent || "").trim())
+      );
+      if (clocks.length >= 2 && playing) {
+        clocks[0].textContent = fmt(sec);
+        clocks[1].textContent = fmt(dur);
+      }
+    } catch (_) {}
+  }
+
+  document.addEventListener("click", function(e){
+    try {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const txt = (btn.textContent || "").trim().toLowerCase();
+      if (/^song\s*(on|off)$/.test(txt)) {
+        playing = !playing;
+        syncButtonsAndClock();
+      }
+    } catch (_) {}
+  }, false);
+
+  setInterval(function(){
+    if (playing) {
+      sec = (sec + 1) % dur;
+      syncButtonsAndClock();
+    }
+  }, 1000);
 })();
 </script>
 </body>
