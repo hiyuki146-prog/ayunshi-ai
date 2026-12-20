@@ -1413,31 +1413,24 @@
   }
 
   function startAudioFallback() {
-    stopAudioFallback();
-    try {
-      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
-      if (ctx.state === "suspended") ctx.resume().catch(() => {});
-      const seq = [220, 277.18, 329.63, 440, 329.63, 277.18];
-      let i = 0;
-      const pulse = () => {
-        if (!playing) return;
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = "sine";
-        o.frequency.value = seq[i++ % seq.length];
-        g.gain.setValueAtTime(0.0008, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.035, ctx.currentTime + 0.05);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.55);
-        o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + 0.58);
-      };
-      pulse();
-      noteTimer = setInterval(pulse, 650);
-    } catch (_) {}
-  }
-
-  function stopAudioFallback() {
-    if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+      stopAudioFallback();
+      const tracks = window.AYUNSHI_TRACK_URLS || {};
+      const titleEl = document.querySelector("#song-title, .song-title, [id*=\'track-title\']");
+      const title = (titleEl && titleEl.textContent || "").trim();
+      const url = tracks[title];
+      if (!url) return;
+      try {
+        const a = document.getElementById("ayunshi-audio-engine") || new Audio();
+        a.id = "ayunshi-audio-engine";
+        a.src = url;
+        a.play().catch(() => {});
+      } catch (_) {}
+    }
+    function stopAudioFallback() {
+      if (noteTimer) { clearInterval(noteTimer); noteTimer = null; }
+      const a = document.getElementById("ayunshi-audio-engine");
+      if (a) { try { a.pause(); } catch (_) {} }
+    }
   }
 
   function setPlay(next, resetClock) {
