@@ -484,6 +484,26 @@
     let songIdx = 0, songHue = 205, is12Hour = true, edgeOn = true, notchOn = true, cuteSndOn = true;
     let alarmTime = "", isOfflineLocked = false, verifyTimer = null, alarmGain = null, alarmCtx = null;
     let chatHistory = JSON.parse(localStorage.getItem("ayunshi_chat") || "[]");
+
+// Ayunshi personal memory
+let ayunshiMemory = {};
+try {
+  ayunshiMemory = JSON.parse(localStorage.getItem("ayunshi_memory") || "{}") || {};
+} catch (e) {
+  ayunshiMemory = {};
+}
+
+function rememberUserDetails(text) {
+  const raw = (text || "").trim();
+  const match = raw.match(/(?:mera naam|mera nam|my name is|call me)\s+([\p{L}][\p{L}'-]{1,24})/iu);
+  if (!match) return;
+
+  const name = match[1].trim();
+  if (/^(kya|kaun|who|what|hai|ho|huh|same)$/i.test(name)) return;
+
+  ayunshiMemory.userName = name;
+  localStorage.setItem("ayunshi_memory", JSON.stringify(ayunshiMemory));
+}
     const sleep = ms => new Promise(r => setTimeout(r, ms));
     const fmtTime = s => { if (!isFinite(s) || s < 0) return "00:00"; const m = Math.floor(s/60), sec = Math.floor(s%60); return `${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`; };
 
@@ -677,7 +697,7 @@
           : "Achha theek haii 😊 Aur sunao, kya chal raha hai?";
       }
 
-      if (/^(haan|han|ha|yes|yup|yeah)[.! ]*$/i.test(t)) {
+      if (/^(haan|haa+|han|ha|yes|yup|yeah)[.! ]*$/i.test(t)) {
         return botAskedQuestion
           ? "Achhaaa 😊 Samajh gayi. Phir batao na."
           : "Achha ji 😄 Kya baat hai?";
@@ -749,8 +769,13 @@
       if (has(/\b(kaise ho|kya haal|how are you|sab thik|how r u)\b/))
         return "Main badhiya hoon! Tum kaise ho? 😊";
 
-      if (has(/\b(tumhara naam|tumhara nam|tera naam|tera nam|your name|who are you|what is your name)\b/))
+      if (has(/\b(tumhara naam|tumhara nam|tera naam|tera nam|tum kaun ho|aap kaun ho|apna naam batao|naam kya hai|your name|who are you|what is your name|what\'s your name|tell me your name)\b/))
         return "Main Ayunshi hoon! 😊 Tum mujhse Hindi, English, Assamese, Bengali ya Japanese mein baat kar sakte ho.";
+
+      if (has(/\b(mera naam kya hai|mera nam kya hai|what is my name|do you remember my name)\b/))
+        return ayunshiMemory.userName
+          ? `Tumhara naam ${ayunshiMemory.userName} hai! 😊`
+          : "Abhi tumne mujhe apna naam nahi bataya dost 😊";
 
       if (has(/\b(kisne banaya|creator|who made you|tumhe kisne)\b/))
         return "Mujhe Ruhan ne banaya hai! ✨";
@@ -886,7 +911,7 @@
     function addBubble(role, text, isTyping=false) { const box = document.getElementById("chat-box"), row = document.createElement("div"); row.className = "msg-row " + (role === "user" ? "user" : "bot"); const line = document.createElement("div"); line.className = "msg-line"; if (role === "bot") { const av = document.createElement("img"); av.src = "ayunshii.jpg"; av.onerror = () => av.src = "neha.jpg"; av.className = "msg-avatar"; line.appendChild(av); } const m = document.createElement("div"); m.className = "msg"; m.innerHTML = isTyping ? '<div class="typing-dots"><span></span><span></span><span></span></div>' : ""; if (!isTyping) m.textContent = text; line.appendChild(m); row.appendChild(line); box.appendChild(row); box.scrollTop = box.scrollHeight; return row; }
     function sendFromHome() { if (isOfflineLocked) return; const i = document.getElementById("home-ask-input"), t = i.value.trim(); if (!t) return; i.value = ""; switchSection("chat"); sendCustomPrompt(t); }
     function showCreatorInfo() { if (isOfflineLocked) return; switchSection("chat"); sendCustomPrompt("Tumhe kisne banaya hai?"); }
-    async function sendCustomPrompt(text) { if (isOfflineLocked) return; playSfx("send"); addBubble("user", text); chatHistory.push({role:"user",text}); const row = addBubble("bot","",true); await sleep(3400); const reply = smartChatReply(text); row.querySelector(".msg").textContent = reply; playSfx("reply"); chatHistory.push({role:"model",text:reply}); localStorage.setItem("ayunshi_chat", JSON.stringify(chatHistory.slice(-40))); }
+    async function sendCustomPrompt(text) { if (isOfflineLocked) return; rememberUserDetails(text); playSfx("send"); addBubble("user", text); chatHistory.push({role:"user",text}); const row = addBubble("bot","",true); await sleep(3400); const reply = smartChatReply(text); row.querySelector(".msg").textContent = reply; playSfx("reply"); chatHistory.push({role:"model",text:reply}); localStorage.setItem("ayunshi_chat", JSON.stringify(chatHistory.slice(-40))); }
     async function sendMessage() { if (isOfflineLocked) return; const inp = document.getElementById("user-input"), t = inp.value.trim(); if (!t) return; inp.value = ""; await sendCustomPrompt(t); }
 
     function loadNote() { document.getElementById("note-area").value = localStorage.getItem("ayunshi_notebook") || ""; }
