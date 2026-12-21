@@ -872,7 +872,31 @@ function rememberUserDetails(text) {
     function addBubble(role, text, isTyping=false) { const box = document.getElementById("chat-box"), row = document.createElement("div"); row.className = "msg-row " + (role === "user" ? "user" : "bot"); const line = document.createElement("div"); line.className = "msg-line"; if (role === "bot") { const av = document.createElement("img"); av.src = "ayunshii.jpg"; av.onerror = () => av.src = "neha.jpg"; av.className = "msg-avatar"; line.appendChild(av); } const m = document.createElement("div"); m.className = "msg"; m.innerHTML = isTyping ? '<div class="typing-dots"><span></span><span></span><span></span></div>' : ""; if (!isTyping) m.textContent = text; line.appendChild(m); row.appendChild(line); box.appendChild(row); box.scrollTop = box.scrollHeight; return row; }
     function sendFromHome() { if (isOfflineLocked) return; const i = document.getElementById("home-ask-input"), t = i.value.trim(); if (!t) return; i.value = ""; switchSection("chat"); sendCustomPrompt(t); }
     function showCreatorInfo() { if (isOfflineLocked) return; switchSection("chat"); sendCustomPrompt("Tumhe kisne banaya hai?"); }
-    async function sendCustomPrompt(text) { if (isOfflineLocked) return; rememberUserDetails(text); playSfx("send"); addBubble("user", text); chatHistory.push({role:"user",text}); const row = addBubble("bot","",true); await sleep(3400); const reply = smartChatReply(text); row.querySelector(".msg").textContent = reply; playSfx("reply"); chatHistory.push({role:"model",text:reply}); localStorage.setItem("ayunshi_chat", JSON.stringify(chatHistory.slice(-40))); }
+    async function sendCustomPrompt(text) {
+      if (isOfflineLocked) return;
+      rememberUserDetails(text);
+      playSfx("send");
+      addBubble("user", text);
+      chatHistory.push({role:"user",text});
+      const row = addBubble("bot","",true);
+      let reply = null;
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({ message: text, history: chatHistory.slice(-10) })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.reply) reply = String(data.reply).trim();
+        }
+      } catch (e) {}
+      if (!reply) reply = smartChatReply(text);
+      row.querySelector(".msg").textContent = reply;
+      playSfx("reply");
+      chatHistory.push({role:"model",text:reply});
+      localStorage.setItem("ayunshi_chat", JSON.stringify(chatHistory.slice(-40)));
+    }
     async function sendMessage() { if (isOfflineLocked) return; const inp = document.getElementById("user-input"), t = inp.value.trim(); if (!t) return; inp.value = ""; await sendCustomPrompt(t); }
 
     function loadNote() { document.getElementById("note-area").value = localStorage.getItem("ayunshi_notebook") || ""; }
