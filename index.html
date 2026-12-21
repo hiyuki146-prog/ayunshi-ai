@@ -647,56 +647,90 @@
     function openPlaylistModal() { if (isOfflineLocked) return; const b = document.getElementById("playlist-items"); b.innerHTML = ""; SONGS.forEach((s,i) => { const btn = document.createElement("button"); btn.className = "playlist-row"; btn.textContent = `${i+1}. ${s.title}`; btn.onclick = () => { playSongAt(i); closeModal("playlist-modal"); }; b.appendChild(btn); }); openModal("playlist-modal"); }
 
     function playSfx(kind) { if (!cuteSndOn || isOfflineLocked) return; const a = new Audio(`/media/${kind}.mp3`); a.volume = audioEl.volume || 1; a.play().catch(()=>{}); }
+
     function smartChatReply(text) {
       const raw = (text || "").trim();
       const t = raw.toLowerCase();
-      const pick = (arr) => {
-        let h = 0;
-        for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
-        return arr[h];
-      };
-      if (!raw) return "Kuch bol na dost 😊";
-      if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/.test(t)) {
-        return pick(["Heyy! Kaise ho dost? 😊", "Hii! Kya chal raha hai aaj?", "Yo! Sab badhiya na?"]);
-      }
-      if (/\b(sardi|thand|cold|freeze|shiver)\b/.test(t)) {
-        return pick(["Haan yaar, sardi toh kaafi badh gayi hai 🥶 hoodie pehen lo!", "Sardi mein garam chai ya coffee best hai ☕", "Thand lag rahi ho toh razai mein ghus jao 😄"]);
-      }
-      if (/\b(khana|khaaya|khaya|dinner|lunch|breakfast|bhook|bhukh)\b/.test(t)) {
-        return pick(["Kya khaya aaj? Mujhe bhi bhook lag rahi 😄", "Abhi kuch kha lo yaar, khali pet mat raho."]);
-      }
-      if (/\b(neend|soya|sona|sleep|tired|thak)\b/.test(t)) {
-        return pick(["Thak gaye ho toh thoda rest kar lo 😴", "Neend aa rahi hai toh phone side rakh do yaar."]);
-      }
-      if (/\b(age|umar|kitni\s*saal|old)\b/.test(t)) {
-        return pick(["Main AI hoon dost, age fix nahi — par vibe 19-20 wali hai 😄", "Age ka kya hai, bas dosti pakki honi chahiye ✨"]);
-      }
-      if (/(?:tumhara|tera|apka|aapka|your)\s+(?:na+m|name)\b|\bkaun\s+ho\b|\bwho\s+are\b/.test(t) && !/\b(cute|acha|accha|mast|nice|love|sweet|niche)\b/.test(t)) {
-        return "Main Ayunshi hoon, aur tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
-      }
-      if (/\b(cute|acha|accha|mast|nice|love|sweet|pasand|laga|dono)\b.*\b(name|naam)\b|\b(name|naam)\b.*\b(cute|acha|accha|mast|nice|love|sweet|dono)\b/.test(t)) {
-        return pick(["Haha shukriya yaar! Tumhe dono naam ache lage toh mast hai 🥰", "Aww thanks! Hiyuki Chan sunke acha laga 😊"]);
-      }
-      if (/\b(kus\s*khas\s*nahi|kuch\s*nahi|nothing|bore|boring)\b/.test(t)) {
-        return pick(["Chal koi gaana bajate hain ya thodi masti karte hain 🎵", "Bore ho rahe ho toh batao kya dekha aaj?"]);
-      }
-      if (/kisne\s*banaya|creator|bana\s*hai|built/.test(t)) {
-        return "Mujhe Ruhan ne banaya hai ✨";
-      }
-      if (/\b(thik|theek|badhiya|mast|kya\s*haal|kaise\s*ho)\b/.test(t)) {
-        return pick(["Ekdam mast! Tum batao aaj kya plan hai?", "Badhiya dost! Sab set chal raha hai?"]);
-      }
-      if (/^[\p{Emoji}\p{Extended_Pictographic}\s]+$/u.test(raw)) {
-        return pick(["Haha 😂 kya mood hai!", "😄 sahi reaction hai yaar", "✨ mast emoji"]);
-      }
+      const history = chatHistory.slice(-8);
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+      if (!raw) return "Kuch bolo na dost 😊";
+
+      const has = pattern => pattern.test(t);
+
+      if (/^(hi+|hii+|hello+|hey+|helo+|yo)[!.? ]*$/.test(t))
+        return pick(["Heyy dost! 😊 Kya haal hai?", "Hii! Aaj kya chal raha hai?", "Hello dost! Bolo, kya baat karein?"]);
+
+      if (has(/\b(kaise ho|kya haal|how are you|sab thik)\b/))
+        return pick(["Main badhiya hoon! Tum kaise ho? 😊", "Ekdam mast! Tum sunao, sab kaisa chal raha hai?"]);
+
+      if (has(/\b(thanks|thank you|shukriya|dhanyawad)\b/))
+        return pick(["Arey, welcome dost! 😊", "Koi baat nahi! Khushi hui help karke."]);
+
+      if (has(/\b(sorry|maaf|galti)\b/))
+        return "Koi baat nahi dost, sabse galti hoti hai. 😊";
+
+      if (has(/\b(tumhara naam|tera naam|your name|who are you|kaun ho)\b/))
+        return "Main Ayunshi hoon! Tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
+
+      if (has(/\b(kisne banaya|creator|who made you|tumhe kisne)\b/))
+        return "Mujhe Ruhan ne banaya hai! ✨";
+
+      if (has(/\b(kya kar rahi|what are you doing|kya karte ho)\b/))
+        return "Abhi tumse baat kar rahi hoon dost! 😄 Tum kya kar rahe ho?";
+
+      if (has(/\b(love you|i love you|pyaar karta|pyar karta)\b/))
+        return "Aww, tumhari baat sweet hai! ❤️ Main AI hoon, aur tumhari help aur baatein sunne ke liye yahan hoon.";
+
+      if (has(/\b(udaas|sad|lonely|akela|tension|pareshan)\b/))
+        return "Kya hua dost? Agar kuch pareshani hai toh bata sakte ho. Main sun rahi hoon. ❤️";
+
+      if (has(/\b(khana|khaya|khaaya|dinner|lunch|breakfast|bhook)\b/))
+        return "Aaj kya khaya dost? 😊";
+
+      if (has(/\b(neend|sleep|soya|sona|tired|thak)\b/))
+        return "Thoda rest kar lo dost. Apna khayal rakhna! 😴";
+
+      if (has(/\b(weather|mausam|barish|rain|garmi|thand|sardi)\b/))
+        return "Mausam ki baat ho rahi hai! 🌦️ Tumhare yahan aaj mausam kaisa hai?";
+
+      if (has(/\b(song|music|gaana|gana|singer)\b/))
+        return "Music ka mood hai! 🎵 Tumhe sad songs pasand hain ya romantic?";
+
+      if (has(/\b(instagram|reel|photo|picture|dp|wallpaper)\b/))
+        return "Achha! Photo ya Instagram ke baare mein kya plan hai? 😊";
+
+      if (has(/\b(phone|mobile|android|iphone|charging)\b/))
+        return "Phone ke baare mein batao, kya problem aa rahi hai? 📱";
+
+      if (has(/\b(study|school|college|exam|homework|padhai)\b/))
+        return "Padhai kaisi chal rahi hai dost? Kis subject mein help chahiye? 📚";
+
+      if (has(/\b(code|coding|website|html|javascript|termux|programming)\b/))
+        return "Coding mode on! 💻 Kya banana ya fix karna chahte ho?";
+
+      if (has(/\b(bye|goodbye|see you|good night|good morning)\b/))
+        return pick(["Achha dost, phir baat karte hain! 😊", "Take care dost! ❤️", "Good night! Achhe se rest karna 🌙"]);
+
+      if (has(/\b(kyu|kyun|why|kaise|how|kya|what|kab|when|kahan|where|who|kaun)\b/))
+        return "Achha question hai! Thoda aur detail mein batao, tum exactly kya jaana chahte ho? 😊";
+
+      if (/^[\p{Emoji}\p{Extended_Pictographic}\s]+$/u.test(raw))
+        return pick(["Haha 😂", "Mast emoji dost! 😄", "✨❤️"]);
+
+      const previous = history.filter(m => m.role === "user").slice(-2);
+      if (previous.length && previous[previous.length - 1].text !== raw)
+        return pick(["Achha, iske baare mein aur batao na 😊", "Samajhne ki koshish kar rahi hoon. Thoda aur explain karo.", "Hmm, phir aage kya hua?"]);
+
       return pick([
-        "Bilkul yaar, main sun rahi hoon 😊",
-        "Haha sahi kaha dost!",
-        "Acha aisa hai? Aur batao na.",
-        "Hmm makes sense! Aaj ka din kaisa ja raha?"
+        "Interesting! Thoda aur batao na 😊",
+        "Achha dost, main sun rahi hoon.",
+        "Hmm, tumhari baat samajhna chahti hoon. Aur detail batao.",
+        "Aisa kya! Phir kya hua? 😄"
       ]);
     }
-    function toggleNightMode() {
+
+function toggleNightMode() {
       const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
       const lbl = document.getElementById("ui-b-night");
       if (cur === "amoled") {
