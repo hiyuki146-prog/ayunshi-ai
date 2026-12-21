@@ -857,6 +857,103 @@
     function saveNoteText() { localStorage.setItem("ayunshi_notebook", document.getElementById("note-area").value); document.getElementById("note-saved-msg").textContent = "Saved ✓"; }
     function addReminder() { const inp = document.getElementById("rem-text"), v = inp.value.trim(); if (!v) return; const list = JSON.parse(localStorage.getItem("ayunshi_rem") || "[]"); list.push(v); localStorage.setItem("ayunshi_rem", JSON.stringify(list)); inp.value = ""; renderReminders(); }
     function renderReminders() { const list = JSON.parse(localStorage.getItem("ayunshi_rem") || "[]"); document.getElementById("rem-list").innerHTML = list.map((r,i) => `<div class="playlist-row">${i+1}. ${r}</div>`).join(""); }
+    function openProfileViewer(src) {
+      const viewer = document.getElementById("pfp-viewer");
+      const img = document.getElementById("pfp-img");
+      img.src = src;
+      initProfileZoom();
+      resetProfileZoom();
+      viewer.classList.add("active");
+      viewer.style.display = "flex";
+    }
+
+    function closeProfileViewer() {
+      const viewer = document.getElementById("pfp-viewer");
+      viewer.classList.remove("active");
+      viewer.style.display = "none";
+    }
+
+
+    let pfpZoomReady = false;
+    let pfpPointers = new Map();
+    let pfpScale = 1, pfpX = 0, pfpY = 0;
+    let pfpStartDistance = 0, pfpStartScale = 1;
+    let pfpLastPoint = null;
+
+    function updateProfileZoom() {
+      const img = document.getElementById("pfp-img");
+      img.style.transform = `translate(${pfpX}px, ${pfpY}px) scale(${pfpScale})`;
+    }
+
+    function resetProfileZoom() {
+      pfpScale = 1;
+      pfpX = 0;
+      pfpY = 0;
+      pfpPointers.clear();
+      updateProfileZoom();
+    }
+
+    function initProfileZoom() {
+      if (pfpZoomReady) return;
+      const stage = document.getElementById("pfp-stage");
+      const img = document.getElementById("pfp-img");
+
+      stage.addEventListener("pointerdown", e => {
+        e.preventDefault();
+        stage.setPointerCapture(e.pointerId);
+        pfpPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+        if (pfpPointers.size === 2) {
+          const pts = [...pfpPointers.values()];
+          pfpStartDistance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+          pfpStartScale = pfpScale;
+        } else if (pfpPointers.size === 1) {
+          pfpLastPoint = {x:e.clientX, y:e.clientY};
+        }
+      });
+
+      stage.addEventListener("pointermove", e => {
+        if (!pfpPointers.has(e.pointerId)) return;
+        e.preventDefault();
+        const old = pfpPointers.get(e.pointerId);
+        pfpPointers.set(e.pointerId, {x:e.clientX, y:e.clientY});
+
+        if (pfpPointers.size === 2) {
+          const pts = [...pfpPointers.values()];
+          const distance = Math.hypot(pts[0].x-pts[1].x, pts[0].y-pts[1].y);
+          if (pfpStartDistance > 0) {
+            pfpScale = Math.max(1, Math.min(5, pfpStartScale * distance / pfpStartDistance));
+            updateProfileZoom();
+          }
+        } else if (pfpScale > 1 && pfpLastPoint) {
+          pfpX += e.clientX - pfpLastPoint.x;
+          pfpY += e.clientY - pfpLastPoint.y;
+          pfpLastPoint = {x:e.clientX, y:e.clientY};
+          updateProfileZoom();
+        }
+      });
+
+      const endPointer = e => {
+        pfpPointers.delete(e.pointerId);
+        pfpLastPoint = null;
+        if (pfpPointers.size === 1) {
+          const point = [...pfpPointers.values()][0];
+          pfpLastPoint = {x:point.x, y:point.y};
+        }
+      };
+      stage.addEventListener("pointerup", endPointer);
+      stage.addEventListener("pointercancel", endPointer);
+
+      img.addEventListener("dblclick", e => {
+        e.preventDefault();
+        if (pfpScale > 1) resetProfileZoom();
+        else {
+          pfpScale = 2;
+          updateProfileZoom();
+        }
+      });
+      pfpZoomReady = true;
+    }
+
     function renderHistory() { const b = document.getElementById("history-list"); b.innerHTML = ""; chatHistory.forEach((m,i) => b.innerHTML += `<div class="glass-card wp-modal-card"><strong>${m.role==="user"?"You":"Ayunshi"} #${i+1}</strong><div>${m.text}</div></div>`); }
     function newChat() { chatHistory = []; localStorage.removeItem("ayunshi_chat"); document.getElementById("chat-box").innerHTML = ""; }
     function clearHistory() { newChat(); renderHistory(); }
@@ -876,7 +973,7 @@
     const initT = localStorage.getItem("ayunshi_theme") || "rose"; setTheme(initT); const nLbl = document.getElementById("ui-b-night"); if (nLbl) nLbl.textContent = initT === "amoled" ? "Night: ON" : "Night Mode";
   </script>
 
-  <div id="pfp-viewer">
+  <div id="pfp-viewer" onclick="if(event.target===this)closeProfileViewer()">
     <button id="pfp-close-btn" onclick="closeProfileViewer()">✕ Close</button>
     <div id="pfp-stage">
       <img id="pfp-img" src="neha.jpg" onerror="this.src='ayunshii.jpg'" alt="Ayunshi Profile" />
