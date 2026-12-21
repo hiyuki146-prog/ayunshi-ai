@@ -503,21 +503,36 @@
       } catch {}
     }
 
-    function syncSongButtons() {
+    // One source of truth: the real audio element controls both player buttons.
+    function syncSongUI() {
       const playing = !audioEl.paused && !audioEl.ended;
       const playBtn = document.getElementById("rsc-play-btn");
       const headerBtn = document.getElementById("header-song-btn");
-      if (playBtn) playBtn.textContent = playing ? "⏸" : "▶";
-      if (headerBtn) headerBtn.textContent = playing ? "Song ON" : "Song OFF";
+      if (playBtn) {
+        playBtn.textContent = playing ? "⏸" : "▶";
+        playBtn.setAttribute("aria-label", playing ? "Pause song" : "Play song");
+        playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
+      if (headerBtn) {
+        headerBtn.textContent = playing ? "Song ON" : "Song OFF";
+        headerBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+      }
     }
 
     function stopAllMedia() {
-      document.querySelectorAll("audio").forEach((el) => {
-        try { el.pause(); el.currentTime = 0; } catch (_) {}
-      });
+      audioEl.pause();
       alarmEl.pause();
-      syncSongButtons();
+      syncSongUI();
     }
+
+    // Keep the icons correct even when playback is changed by the browser,
+    // audio controls, playlist, network interruption, or the media ending.
+    audioEl.addEventListener("play", syncSongUI);
+    audioEl.addEventListener("playing", syncSongUI);
+    audioEl.addEventListener("pause", syncSongUI);
+    audioEl.addEventListener("ended", syncSongUI);
+    audioEl.addEventListener("emptied", syncSongUI);
+    audioEl.addEventListener("error", syncSongUI);
     window.addEventListener("pagehide", stopAllMedia);
     window.addEventListener("beforeunload", stopAllMedia);
     document.addEventListener("visibilitychange", () => { if (document.hidden) stopAllMedia(); });
@@ -580,43 +595,50 @@
     async function playSongAt(i) {
       if (isOfflineLocked) return;
       songIdx = (i + SONGS.length) % SONGS.length;
-      const s = SONGS[songIdx];
-      audioEl.src = `/media/${encodeURIComponent(s.file)}`;
-      document.getElementById("rsc-title").textContent = s.title;
+      const song = SONGS[songIdx];
+      audioEl.pause();
+      audioEl.src = `/media/${encodeURIComponent(song.file)}`;
+      audioEl.load();
+      document.getElementById("rsc-title").textContent = song.title;
+      syncSongUI();
       try {
         await audioEl.play();
       } catch (err) {
-        syncSongButtons();
-        console.warn("Song playback failed:", err);
+        // Autoplay/network/file errors leave the UI in the real paused state.
+        syncSongUI();
+        console.warn("Song could not be played:", err);
       }
     }
 
     async function toggleSongPlay() {
       if (isOfflineLocked) return;
-      if (audioEl.paused) {
-        if (!audioEl.src) {
-          await playSongAt(0);
-        } else {
-          try {
-            await audioEl.play();
-          } catch (err) {
-            syncSongButtons();
-            console.warn("Song playback failed:", err);
-          }
+      if (!audioEl.currentSrc && !audioEl.getAttribute("src")) {
+        await playSongAt(songIdx);
+        return;
+      }
+      if (audioEl.paused || audioEl.ended) {
+        try {
+          await audioEl.play();
+        } catch (err) {
+          syncSongUI();
+          console.warn("Song could not be resumed:", err);
         }
       } else {
         audioEl.pause();
       }
-      syncSongButtons();
+      syncSongUI();
     }
     function prevSong() { playSongAt(songIdx - 1); } function nextSong() { playSongAt(songIdx + 1); }
     function seekSong(v) { if (audioEl.duration) audioEl.currentTime = (v / 100) * audioEl.duration; }
     function syncAudioTimes() { const d = audioEl.duration || 0, c = audioEl.currentTime || 0, p = d ? (c/d)*100 : 0; document.getElementById("rsc-seek").value = p; document.getElementById("rgb-seek-fill").style.width = p + "%"; document.getElementById("song-cur-time").textContent = fmtTime(c); document.getElementById("song-dur-time").textContent = fmtTime(d); }
-    audioEl.addEventListener("play", syncSongButtons);
-    audioEl.addEventListener("pause", syncSongButtons);
-    audioEl.addEventListener("ended", syncSongButtons);
-    audioEl.addEventListener("error", syncSongButtons);
-    audioEl.addEventListener("loadedmetadata", syncAudioTimes); audioEl.addEventListener("durationchange", syncAudioTimes); audioEl.addEventListener("timeupdate", syncAudioTimes); audioEl.addEventListener("ended", () => { audioEl.currentTime = 0; stopAllMedia(); syncAudioTimes(); });
+    audioEl.addEventListener("loadedmetadata", syncAudioTimes);
+    audioEl.addEventListener("durationchange", syncAudioTimes);
+    audioEl.addEventListener("timeupdate", syncAudioTimes);
+    audioEl.addEventListener("ended", () => {
+      audioEl.currentTime = 0;
+      syncAudioTimes();
+      syncSongUI();
+    });
 
     const vctx = document.getElementById("mini-viz").getContext("2d");
     function drawViz() { songHue = (songHue + (audioEl.paused ? 0.5 : 1.6)) % 360; document.documentElement.style.setProperty("--song-hue", songHue.toFixed(1) + "deg"); vctx.clearRect(0,0,84,32); for (let i=0;i<10;i++) { const h = audioEl.paused ? 5 : (6 + 20*Math.abs(Math.sin(performance.now()*0.012+i))); vctx.fillStyle = `hsla(${(songHue+i*18)%360},100%,62%,0.95)`; vctx.fillRect(i*8+2,32-h,5,h); } requestAnimationFrame(drawViz); }
@@ -997,8 +1019,75 @@
   }
 })();
 </script>
-<script id="ayunshi-chat-reply-only">
+<script id="ayunshi-player-chat-fix">
 (function(){
+  const TRACKS = [{"title": "QUEDATE CON(48k)", "file": "media/quedate.1.mp3"}, {"title": "ager tum", "file": "media/ager_tum.mp3"}, {"title": "alarm", "file": "media/alarm.mp3"}, {"title": "cinnamon", "file": "media/cinnamon.mp3"}, {"title": "dandelions", "file": "media/dandelions.mp3"}, {"title": "gulab", "file": "media/gulab.mp3"}, {"title": "harleys", "file": "media/harleys.mp3"}, {"title": "heart", "file": "media/heart.mp3"}, {"title": "inter", "file": "media/inter.mp3"}, {"title": "interlinked", "file": "media/interlinked.mp3"}, {"title": "ishq (1)", "file": "media/ishq.mp3"}, {"title": "joubona", "file": "media/joubona.mp3"}, {"title": "kabhi", "file": "media/kabhi.mp3"}, {"title": "kasturi", "file": "media/kasturi.mp3"}, {"title": "kiss", "file": "media/kiss.mp3"}, {"title": "le chal", "file": "media/le_chal.mp3"}, {"title": "lento", "file": "media/lento.mp3"}, {"title": "lie (1)", "file": "media/lie (1).mp3"}, {"title": "One Love", "file": "media/love.1.mp3"}, {"title": "love", "file": "media/love.1.mp3"}, {"title": "mejor.1", "file": "media/mejor.1.mp3"}, {"title": "mejor", "file": "media/mejor.mp3"}, {"title": "milesun", "file": "media/milesun.mp3"}, {"title": "montagem (1)", "file": "media/montagem.mp3"}, {"title": "mugdha (1)", "file": "media/mugdha (1).mp3"}, {"title": "mugdha", "file": "media/mugdha.mp3"}, {"title": "mugdha1", "file": "media/mugdha1.mp3"}, {"title": "nashe", "file": "media/nashe.mp3"}, {"title": "no.puedo", "file": "media/no.puedo.mp3"}, {"title": "perto.1", "file": "media/perto.1.mp3"}, {"title": "perto", "file": "media/perto.mp3"}, {"title": "quedate", "file": "media/quedate.mp3"}, {"title": "rangeeni", "file": "media/rangeeni.mp3"}, {"title": "ratiyaan", "file": "media/ratiyaan.mp3"}, {"title": "reply (1)", "file": "media/reply (1).mp3"}, {"title": "ringtone", "file": "media/ringtone.mp3"}, {"title": "rock", "file": "media/rock.mp3"}, {"title": "roja", "file": "media/roja.mp3"}, {"title": "sang", "file": "media/sang.mp3"}, {"title": "send (1)", "file": "media/send (1).mp3"}, {"title": "shape", "file": "media/shape.mp3"}, {"title": "sin", "file": "media/sin.mp3"}, {"title": "soul", "file": "media/soul.mp3"}, {"title": "student", "file": "media/student.mp3"}, {"title": "suzume (1)", "file": "media/suzume.mp3"}, {"title": "sweet", "file": "media/sweet.mp3"}, {"title": "tera", "file": "media/tera.mp3"}, {"title": "thrills (1)", "file": "media/thrills.mp3"}, {"title": "udahoron", "file": "media/udahoron.mp3"}, {"title": "worry", "file": "media/worry.mp3"}, {"title": "xorotore", "file": "media/xorotore.mp3"}];
+  let curIdx = 0;
+  let audioEl = document.getElementById("ayunshi-audio-engine");
+  if (!audioEl) {
+    audioEl = document.createElement("audio");
+    audioEl.id = "ayunshi-audio-engine";
+    audioEl.preload = "metadata";
+    document.body.appendChild(audioEl);
+  }
+
+  function syncSongButtons(isPlaying) {
+    const topBtn = Array.from(document.querySelectorAll("button")).find(b =>
+      /song\s*(on|off)/i.test((b.textContent || "").trim())
+    );
+    if (topBtn) {
+      topBtn.textContent = isPlaying ? "Song ON" : "Song OFF";
+      topBtn.classList.toggle("active", isPlaying);
+    }
+    const playBtns = Array.from(document.querySelectorAll("button")).filter(b => {
+      const txt = (b.textContent || "").trim();
+      return txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn";
+    });
+    playBtns.forEach(b => { b.textContent = isPlaying ? "⏸" : "▶"; });
+  }
+
+  function loadTrack(idx, autoPlay) {
+    if (!TRACKS.length) return;
+    curIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
+    const t = TRACKS[curIdx];
+    audioEl.src = encodeURI(t.file);
+    const titleEl = document.querySelector("#song-title, .song-title, [id*='track-title']");
+    if (titleEl) titleEl.textContent = t.title;
+    if (autoPlay) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => syncSongButtons(false));
+    }
+  }
+
+  window.togglePlay = window.toggleSong = function() {
+    if (!audioEl.src) loadTrack(curIdx, false);
+    if (audioEl.paused) {
+      audioEl.play().then(() => syncSongButtons(true)).catch(() => {
+        loadTrack(curIdx + 1, true);
+      });
+    } else {
+      audioEl.pause();
+      syncSongButtons(false);
+    }
+  };
+
+  window.nextTrack = function() { loadTrack(curIdx + 1, true); };
+  window.prevTrack = function() { loadTrack(curIdx - 1, true); };
+
+  audioEl.addEventListener("play", () => syncSongButtons(true));
+  audioEl.addEventListener("pause", () => syncSongButtons(false));
+  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
+
+  document.addEventListener("click", function(e) {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const label = (btn.textContent || "").trim().toLowerCase();
+    if (label === "song off" || label === "song on" || label === "▶" || label === "⏸") {
+      e.preventDefault();
+      e.stopPropagation();
+      window.togglePlay();
+    }
+  }, true);
+
   window.smartChatReply = function(text) {
     const raw = (text || "").trim();
     const t = raw.toLowerCase();
@@ -1263,6 +1352,26 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
       c.volume = 0.85;
       c.play().catch(()=>{});
     } catch(_) {}
+  }
+
+  function songAudios(){
+    return Array.from(document.querySelectorAll("audio")).filter(a => {
+      const s = String(a.currentSrc || a.src || "");
+      return !s.endsWith("send.mp3") && !s.endsWith("reply.mp3");
+    });
+  }
+
+  function forcePause(){
+    songAudios().forEach(a => { try { a.pause(); } catch(_){} });
+    if (window.currentAudio) { try { window.currentAudio.pause(); } catch(_){} }
+  }
+
+  function forcePlay(){
+    manualOff = false;
+    const a = songAudios().find(el => el.src || el.currentSrc) || window.currentAudio;
+    if (a) {
+      try { a.play().catch(()=>{}); } catch(_){}
+    }
   }
 
   // Send sound + prompt capture (keyboard ko force-blur nahi)
