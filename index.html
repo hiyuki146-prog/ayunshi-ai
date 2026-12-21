@@ -466,11 +466,11 @@
       {file:"tera.mp3",title:"Main Tera Main Tera"},{file:"milesun.mp3",title:"Milesun Kothabur"},
       {file:"montagem.mp3",title:"Montagem Kaeshite"},{file:"mugdha.mp3",title:"Mugdha Hiya Mur"},
       {file:"nashe.mp3",title:"Nashe Si Chadh Gayi"},{file:"no.puedo.mp3",title:"NO PUEDO PARAR"},
-      {file:"lie.mp3",title:"No Lie"},{file:"kiss.mp3",title:"One Kiss"},
+      {file:"lie (1).mp3",title:"No Lie"},{file:"kiss.mp3",title:"One Kiss"},
       {file:"love.1.mp3",title:"One Love"},{file:"people.mp3",title:"People"},
       {file:"perto.mp3",title:"PERTO (SLOWED)"},{file:"perto.1.mp3",title:"PERTO (SPEED)"},
       {file:"kabhi.mp3",title:"Phir Kabhi Reprise"},{file:"quedate.mp3",title:"QUEDATE"},
-      {file:"quedate.1.mp3",title:"QUEDATE CON"},{file:"rangeeni.mp3",title:"Rangeeni"},
+      {file:"QUEDATE_CON(48k).mp3",title:"QUEDATE CON"},{file:"rangeeni.mp3",title:"Rangeeni"},
       {file:"ratiyaan.mp3",title:"Ratiyaan"},{file:"sang.mp3",title:"Sang Rahiyo (Official)"},
       {file:"shape.mp3",title:"Shape Of You (female version)"},{file:"sin.mp3",title:"SIN RETROCEDER"},
       {file:"suzume.mp3",title:"Suzume"},{file:"sweet.mp3",title:"Sweet but Psycho"},
@@ -1019,114 +1019,7 @@
   }
 })();
 </script>
-<script id="ayunshi-player-chat-fix">
-(function(){
-  const TRACKS = [{"title": "QUEDATE CON(48k)", "file": "media/quedate.1.mp3"}, {"title": "ager tum", "file": "media/ager_tum.mp3"}, {"title": "alarm", "file": "media/alarm.mp3"}, {"title": "cinnamon", "file": "media/cinnamon.mp3"}, {"title": "dandelions", "file": "media/dandelions.mp3"}, {"title": "gulab", "file": "media/gulab.mp3"}, {"title": "harleys", "file": "media/harleys.mp3"}, {"title": "heart", "file": "media/heart.mp3"}, {"title": "inter", "file": "media/inter.mp3"}, {"title": "interlinked", "file": "media/interlinked.mp3"}, {"title": "ishq (1)", "file": "media/ishq.mp3"}, {"title": "joubona", "file": "media/joubona.mp3"}, {"title": "kabhi", "file": "media/kabhi.mp3"}, {"title": "kasturi", "file": "media/kasturi.mp3"}, {"title": "kiss", "file": "media/kiss.mp3"}, {"title": "le chal", "file": "media/le_chal.mp3"}, {"title": "lento", "file": "media/lento.mp3"}, {"title": "lie (1)", "file": "media/lie (1).mp3"}, {"title": "One Love", "file": "media/love.1.mp3"}, {"title": "love", "file": "media/love.1.mp3"}, {"title": "mejor.1", "file": "media/mejor.1.mp3"}, {"title": "mejor", "file": "media/mejor.mp3"}, {"title": "milesun", "file": "media/milesun.mp3"}, {"title": "montagem (1)", "file": "media/montagem.mp3"}, {"title": "mugdha (1)", "file": "media/mugdha (1).mp3"}, {"title": "mugdha", "file": "media/mugdha.mp3"}, {"title": "mugdha1", "file": "media/mugdha1.mp3"}, {"title": "nashe", "file": "media/nashe.mp3"}, {"title": "no.puedo", "file": "media/no.puedo.mp3"}, {"title": "perto.1", "file": "media/perto.1.mp3"}, {"title": "perto", "file": "media/perto.mp3"}, {"title": "quedate", "file": "media/quedate.mp3"}, {"title": "rangeeni", "file": "media/rangeeni.mp3"}, {"title": "ratiyaan", "file": "media/ratiyaan.mp3"}, {"title": "reply (1)", "file": "media/reply (1).mp3"}, {"title": "ringtone", "file": "media/ringtone.mp3"}, {"title": "rock", "file": "media/rock.mp3"}, {"title": "roja", "file": "media/roja.mp3"}, {"title": "sang", "file": "media/sang.mp3"}, {"title": "send (1)", "file": "media/send (1).mp3"}, {"title": "shape", "file": "media/shape.mp3"}, {"title": "sin", "file": "media/sin.mp3"}, {"title": "soul", "file": "media/soul.mp3"}, {"title": "student", "file": "media/student.mp3"}, {"title": "suzume (1)", "file": "media/suzume.mp3"}, {"title": "sweet", "file": "media/sweet.mp3"}, {"title": "tera", "file": "media/tera.mp3"}, {"title": "thrills (1)", "file": "media/thrills.mp3"}, {"title": "udahoron", "file": "media/udahoron.mp3"}, {"title": "worry", "file": "media/worry.mp3"}, {"title": "xorotore", "file": "media/xorotore.mp3"}];
-  let curIdx = 0;
-  let audioEl = document.getElementById("ayunshi-audio-engine");
-  if (!audioEl) {
-    audioEl = document.createElement("audio");
-    audioEl.id = "ayunshi-audio-engine";
-    audioEl.preload = "metadata";
-    document.body.appendChild(audioEl);
-  }
 
-  function syncSongButtons(isPlaying) {
-    const topBtn = Array.from(document.querySelectorAll("button")).find(b =>
-      /song\s*(on|off)/i.test((b.textContent || "").trim())
-    );
-    if (topBtn) {
-      topBtn.textContent = isPlaying ? "Song ON" : "Song OFF";
-      topBtn.classList.toggle("active", isPlaying);
-    }
-    const playBtns = Array.from(document.querySelectorAll("button")).filter(b => {
-      const txt = (b.textContent || "").trim();
-      return txt === "▶" || txt === "⏸" || txt === "||" || b.id === "play-btn";
-    });
-    playBtns.forEach(b => { b.textContent = isPlaying ? "⏸" : "▶"; });
-  }
-
-  function loadTrack(idx, autoPlay) {
-    if (!TRACKS.length) return;
-    curIdx = ((idx % TRACKS.length) + TRACKS.length) % TRACKS.length;
-    const t = TRACKS[curIdx];
-    audioEl.src = encodeURI(t.file);
-    const titleEl = document.querySelector("#song-title, .song-title, [id*='track-title']");
-    if (titleEl) titleEl.textContent = t.title;
-    if (autoPlay) {
-      audioEl.play().then(() => syncSongButtons(true)).catch(() => syncSongButtons(false));
-    }
-  }
-
-  window.togglePlay = window.toggleSong = function() {
-    if (!audioEl.src) loadTrack(curIdx, false);
-    if (audioEl.paused) {
-      audioEl.play().then(() => syncSongButtons(true)).catch(() => {
-        loadTrack(curIdx + 1, true);
-      });
-    } else {
-      audioEl.pause();
-      syncSongButtons(false);
-    }
-  };
-
-  window.nextTrack = function() { loadTrack(curIdx + 1, true); };
-  window.prevTrack = function() { loadTrack(curIdx - 1, true); };
-
-  audioEl.addEventListener("play", () => syncSongButtons(true));
-  audioEl.addEventListener("pause", () => syncSongButtons(false));
-  audioEl.addEventListener("ended", () => loadTrack(curIdx + 1, true));
-
-  document.addEventListener("click", function(e) {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const label = (btn.textContent || "").trim().toLowerCase();
-    if (label === "song off" || label === "song on" || label === "▶" || label === "⏸") {
-      e.preventDefault();
-      e.stopPropagation();
-      window.togglePlay();
-    }
-  }, true);
-
-  window.smartChatReply = function(text) {
-    const raw = (text || "").trim();
-    const t = raw.toLowerCase();
-    const pick = (arr) => {
-      let h = 0;
-      for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) % arr.length;
-      return arr[h];
-    };
-    if (!raw) return "Kuch bolo na dost, main yahin hoon 😊";
-    if (/^(hi+|hii+|hello+|hey+|yo)[!.?]*$/i.test(t)) {
-      return pick(["Hii dost! Kaise ho? Aaj kya chal raha hai?", "Hey! Main Ayunshi hoon, batao kya help chahiye? 😊"]);
-    }
-    if (/^(haa+|haan+|hmm+|ok+|okay+|acha+|accha+)[!.?]*$/i.test(t)) {
-      return pick(["Chalo mast! Koi kaam ya gaana chalana hai?", "Sahi hai 😊 aur kuch poochhna hai?"]);
-    }
-    if (/(tumhara|tera|apka|aapka|your)\s*(na+m|name)|kaun\s*ho/.test(t)) {
-      return "Mera naam Ayunshi hai, aur tum mujhe Hiyuki Chan bhi keh sakte ho 😊";
-    }
-    if (/cute|acha|accha|mast|nice|sweet|pasand/.test(t) && /name|naam/.test(t)) {
-      return "Thanks yaar! Tumhe acha laga toh mujhe bhi bahut khushi hui 🥰";
-    }
-    if (/kisne\s*banaya|creator|bana\s*hai/.test(t)) {
-      return "Mujhe Ruhan ne banaya hai ✨";
-    }
-    const m = t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-*/x])\s*(-?\d+(?:\.\d+)?)$/);
-    if (m) {
-      const a = parseFloat(m[1]), b = parseFloat(m[3]), op = m[2];
-      if (op === "/" && b === 0) return "0 se divide nahi ho sakta.";
-      const res = op === "+" ? a+b : op === "-" ? a-b : (op === "/" ? a/b : a*b);
-      return `${a} ${op} ${b} = ${+res.toFixed(4)}`;
-    }
-    return pick([
-      "Samajh gayi dost! Thoda aur detail doge toh aur ache se help kar paungi.",
-      "Hmm, interesting! Iske baare mein aur kya jaanna hai?",
-      "Bilkul, main saath hoon — batao aage kya plan hai?"
-    ]);
-  };
-})();
-</script>
 <script id="ayunshi-track-urls">
 window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   // "Harleys in Hawaii": "https://example.com/harleys.mp3",
@@ -1272,7 +1165,7 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
   },
   {
     "title": "QUEDATE CON",
-    "file": "media/quedate.1.mp3"
+    "file": "media/QUEDATE_CON(48k).mp3"
   },
   {
     "title": "Rangeeni",
@@ -1374,16 +1267,6 @@ window.AYUNSHI_TRACK_URLS = Object.assign(window.AYUNSHI_TRACK_URLS || {}, {
     }
   }
 
-  // Send sound + prompt capture (keyboard ko force-blur nahi)
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button, [role='button']");
-    if (!btn) return;
-    const inp = document.querySelector("input[placeholder*='Message' i], textarea[placeholder*='Message' i], #chatInput");
-    if (inp && (btn.closest("form") === inp.closest("form") || btn.parentElement === inp.parentElement)) {
-      if (inp.value && inp.value.trim()) lastPrompt = inp.value.trim().toLowerCase();
-      playSfx(sfxSend);
-    }
-  }, true);
 
   // Reply sound + generic fallback replacement
   const origFetch = window.fetch;
