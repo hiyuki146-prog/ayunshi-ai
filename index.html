@@ -651,36 +651,85 @@
     function smartChatReply(text) {
       const raw = (text || "").trim();
       const t = raw.toLowerCase();
-      const history = chatHistory.slice(-8);
-      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const history = chatHistory.slice(0, -1).filter(m => m.role === "user").slice(-5);
+      const pick = a => a[Math.floor(Math.random() * a.length)];
+      const has = p => p.test(t);
 
       if (!raw) return "Kuch bolo na dost 😊";
 
-      const has = pattern => pattern.test(t);
+      // Japanese
+      if (/[\u3040-\u30ff]/.test(raw)) {
+        if (/こんにちは|こんばんは|おはよう/.test(raw)) return "こんにちは！今日はどんな気分ですか？ 😊";
+        if (/名前|なまえ/.test(raw)) return "私はAyunshiです！よろしくね 😊";
+        if (/ありがとう/.test(raw)) return "どういたしまして！いつでも話してくださいね 😊";
+        if (/元気/.test(raw)) return "元気ですよ！あなたは元気ですか？";
+        return "そうなんですね！もう少し教えてください 😊";
+      }
 
+      // Assamese
+      if (/[ৰৱয়]/.test(raw) || /মই|মোৰ|কেনে|আছোঁ|ক'বাচোন|কৰিছোঁ|ভালেই/.test(raw)) {
+        if (/নমস্কাৰ|হেল্লো|হাই/.test(raw)) return "নমস্কাৰ! তোমাৰ আজি কেনে লাগিছে? 😊";
+        if (/নাম/.test(raw)) return "মোৰ নাম Ayunshi। তোমাৰ সৈতে কথা পাতি ভাল লাগিছে!";
+        if (/ভাল আছো|ভালে আছো/.test(raw)) return "মইও ভালেই আছোঁ! আজি কি কৰি আছা?";
+        if (/ধন্যবাদ/.test(raw)) return "তোমাকো ধন্যবাদ! 😊";
+        return "বুজিবলৈ চেষ্টা কৰিছোঁ। অলপ বেছিকৈ ক'বাচোন।";
+      }
+
+      // Bengali
+      if (/[অআইঈউঊএঐওঔকখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযলশষসহ]/.test(raw) && !/[ৰৱয়]/.test(raw)) {
+        if (/হ্যালো|হ্যালো|নমস্কার|হাই/.test(raw)) return "হ্যালো! আজ তোমার দিন কেমন যাচ্ছে? 😊";
+        if (/নাম/.test(raw)) return "আমার নাম Ayunshi! তোমার সঙ্গে কথা বলে ভালো লাগছে।";
+        if (/ভালো আছি/.test(raw)) return "আমিও ভালো আছি! আজ কী করছো?";
+        if (/ধন্যবাদ/.test(raw)) return "স্বাগতম! 😊";
+        return "বুঝতে চেষ্টা করছি। আরেকটু বুঝিয়ে বলবে?";
+      }
+
+      // Hindi in Devanagari
+      if (/[\u0900-\u097F]/.test(raw)) {
+        if (/नमस्ते|नमस्कार|हैलो|हाय/.test(raw)) return "नमस्ते! आज कैसे हो? 😊";
+        if (/नाम/.test(raw)) return "मेरा नाम Ayunshi है! 😊";
+        if (/ठीक हूं|अच्छा हूं|अच्छी हूं|बढ़िया हूं/.test(raw)) return "यह सुनकर अच्छा लगा! मैं भी ठीक हूँ। 😊";
+        if (/धन्यवाद|शुक्रिया/.test(raw)) return "आपका स्वागत है! 😊";
+        if (/उदास|परेशान|अकेला/.test(raw)) return "क्या हुआ? चाहो तो मुझे बता सकते हो। मैं सुन रही हूँ।";
+        return "अच्छा! थोड़ा और समझाओ, ताकि मैं सही जवाब दे सकूँ।";
+      }
+
+      // Simple arithmetic: no eval
+      const math = raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*([+\-*/])\s*(-?\d+(?:\.\d+)?)\s*[?।]?\s*$/);
+      if (math) {
+        const a = Number(math[1]), b = Number(math[3]), op = math[2];
+        if (op === "/" && b === 0) return "Zero se divide nahi kar sakte dost.";
+        const result = op === "+" ? a+b : op === "-" ? a-b : op === "*" ? a*b : a/b;
+        return "Answer: " + Number(result.toFixed(8)) + " 😊";
+      }
+
+      // Greetings and conversation
       if (/^(hi+|hii+|hello+|hey+|helo+|yo)[!.? ]*$/.test(t))
         return pick(["Heyy dost! 😊 Kya haal hai?", "Hii! Aaj kya chal raha hai?", "Hello dost! Bolo, kya baat karein?"]);
 
-      if (has(/\b(kaise ho|kya haal|how are you|sab thik)\b/))
-        return pick(["Main badhiya hoon! Tum kaise ho? 😊", "Ekdam mast! Tum sunao, sab kaisa chal raha hai?"]);
+      if (has(/\b(main|mai|mein|i am|i'm)\s*(bilkul\s*)?(thik|theek|fine|good|badhiya|accha|achha)\b/))
+        return "Ye sunkar achha laga! Main bhi badhiya hoon 😊 Aaj kya chal raha hai?";
 
-      if (has(/\b(thanks|thank you|shukriya|dhanyawad)\b/))
-        return pick(["Arey, welcome dost! 😊", "Koi baat nahi! Khushi hui help karke."]);
+      if (has(/\b(kaise ho|kya haal|how are you|sab thik|how r u)\b/))
+        return "Main badhiya hoon! Tum kaise ho? 😊";
 
-      if (has(/\b(sorry|maaf|galti)\b/))
-        return "Koi baat nahi dost, sabse galti hoti hai. 😊";
-
-      if (has(/\b(tumhara naam|tera naam|your name|who are you|kaun ho)\b/))
-        return "Main Ayunshi hoon! Tum mujhe Hiyuki Chan bhi bula sakte ho 😊";
+      if (has(/\b(tumhara naam|tumhara nam|tera naam|tera nam|your name|who are you|what is your name)\b/))
+        return "Main Ayunshi hoon! 😊 Tum mujhse Hindi, English, Assamese, Bengali ya Japanese mein baat kar sakte ho.";
 
       if (has(/\b(kisne banaya|creator|who made you|tumhe kisne)\b/))
         return "Mujhe Ruhan ne banaya hai! ✨";
 
+      if (has(/\b(thanks|thank you|shukriya|dhanyawad|dhanyabad)\b/))
+        return "Arey, welcome dost! 😊";
+
+      if (has(/\b(sorry|maaf|galti)\b/))
+        return "Koi baat nahi dost, sabse galti hoti hai. 😊";
+
       if (has(/\b(kya kar rahi|what are you doing|kya karte ho)\b/))
-        return "Abhi tumse baat kar rahi hoon dost! 😄 Tum kya kar rahe ho?";
+        return "Abhi tumhare message ka jawab de rahi hoon! 😄 Tum kya kar rahe ho?";
 
       if (has(/\b(love you|i love you|pyaar karta|pyar karta)\b/))
-        return "Aww, tumhari baat sweet hai! ❤️ Main AI hoon, aur tumhari help aur baatein sunne ke liye yahan hoon.";
+        return "Tumhari baat sweet hai! ❤️ Main AI hoon, aur friendly conversation aur help ke liye yahan hoon.";
 
       if (has(/\b(udaas|sad|lonely|akela|tension|pareshan)\b/))
         return "Kya hua dost? Agar kuch pareshani hai toh bata sakte ho. Main sun rahi hoon. ❤️";
@@ -691,11 +740,8 @@
       if (has(/\b(neend|sleep|soya|sona|tired|thak)\b/))
         return "Thoda rest kar lo dost. Apna khayal rakhna! 😴";
 
-      if (has(/\b(weather|mausam|barish|rain|garmi|thand|sardi)\b/))
-        return "Mausam ki baat ho rahi hai! 🌦️ Tumhare yahan aaj mausam kaisa hai?";
-
       if (has(/\b(song|music|gaana|gana|singer)\b/))
-        return "Music ka mood hai! 🎵 Tumhe sad songs pasand hain ya romantic?";
+        return "Music ka mood hai! 🎵 Tumhe kis type ke songs pasand hain?";
 
       if (has(/\b(instagram|reel|photo|picture|dp|wallpaper)\b/))
         return "Achha! Photo ya Instagram ke baare mein kya plan hai? 😊";
@@ -709,98 +755,38 @@
       if (has(/\b(code|coding|website|html|javascript|termux|programming)\b/))
         return "Coding mode on! 💻 Kya banana ya fix karna chahte ho?";
 
-      if (has(/\b(bye|goodbye|see you|good night|good morning)\b/))
-        return pick(["Achha dost, phir baat karte hain! 😊", "Take care dost! ❤️", "Good night! Achhe se rest karna 🌙"]);
+      if (has(/\b(capital of india|india ki rajdhani|bharat ki rajdhani)\b/))
+        return "India ki capital New Delhi hai. 🇮🇳";
 
-      if (has(/\b(kyu|kyun|why|kaise|how|kya|what|kab|when|kahan|where|who|kaun)\b/))
-        return "Achha question hai! Thoda aur detail mein batao, tum exactly kya jaana chahte ho? 😊";
+      if (has(/\b(capital of japan|japan ki rajdhani)\b/))
+        return "Japan ki capital Tokyo hai. 🇯🇵";
+
+      if (has(/\b(capital of bangladesh|bangladesh ki rajdhani)\b/))
+        return "Bangladesh ki capital Dhaka hai. 🇧🇩";
+
+      if (has(/\b(planet|grah|solar system)\b/))
+        return "Hamare Solar System mein 8 planets hain. 😊";
+
+      if (has(/\b(bye|goodbye|see you|good night|good morning)\b/))
+        return pick(["Phir baat karte hain dost! 😊", "Take care! ❤️", "Good night! Achhe se rest karna 🌙"]);
 
       if (/^[\p{Emoji}\p{Extended_Pictographic}\s]+$/u.test(raw))
         return pick(["Haha 😂", "Mast emoji dost! 😄", "✨❤️"]);
 
-      const previous = history.filter(m => m.role === "user").slice(-2);
-      if (previous.length && previous[previous.length - 1].text !== raw)
-        return pick(["Achha, iske baare mein aur batao na 😊", "Samajhne ki koshish kar rahi hoon. Thoda aur explain karo.", "Hmm, phir aage kya hua?"]);
+      if (history.length) {
+        const previous = history[history.length - 1].text.toLowerCase();
+        if (/\b(kaise ho|how are you|kya haal)\b/.test(previous) && /\b(thik|theek|fine|badhiya|good)\b/.test(t))
+          return "Achha laga sunkar! 😊 Ab batao, aaj kya naya hai?";
+      }
 
       return pick([
-        "Interesting! Thoda aur batao na 😊",
-        "Achha dost, main sun rahi hoon.",
-        "Hmm, tumhari baat samajhna chahti hoon. Aur detail batao.",
-        "Aisa kya! Phir kya hua? 😄"
+        "Achha dost, iske baare mein thoda aur batao 😊",
+        "Hmm, main samajhne ki koshish kar rahi hoon. Thoda aur explain karo.",
+        "Interesting! Iske baare mein aur batao na.",
+        "Ye baat interesting hai! Tum aur kya sochte ho?"
       ]);
     }
 
-function toggleNightMode() {
-      const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
-      const lbl = document.getElementById("ui-b-night");
-      if (cur === "amoled") {
-        const prev = localStorage.getItem("ayunshi_prev_theme") || "cotton-pink";
-        const restoreTheme = prev === "amoled" ? "cotton-pink" : prev;
-        setTheme(restoreTheme);
-        if (lbl) lbl.textContent = "Night Mode";
-      } else {
-        if (cur !== "amoled") localStorage.setItem("ayunshi_prev_theme", cur);
-        setTheme("amoled");
-        if (lbl) lbl.textContent = "Night: ON";
-      }
-    }
-    let pfpScale = 1, pfpX = 0, pfpY = 0, pfpStartDist = 0, pfpStartScale = 1, pfpLastTap = 0, pfpPanStart = null;
-    function applyPfpTransform() {
-      const img = document.getElementById("pfp-img");
-      if (img) img.style.transform = `translate(${pfpX}px, ${pfpY}px) scale(${pfpScale})`;
-    }
-    function openProfileViewer(src) {
-      const v = document.getElementById("pfp-viewer");
-      const img = document.getElementById("pfp-img");
-      if (!v || !img) return;
-      pfpScale = 1; pfpX = 0; pfpY = 0;
-      img.src = src || "neha.jpg";
-      applyPfpTransform();
-      v.classList.add("active");
-    }
-    function closeProfileViewer() {
-      const v = document.getElementById("pfp-viewer");
-      if (v) v.classList.remove("active");
-    }
-    (function initPfpGestures() {
-      const stage = document.getElementById("pfp-stage");
-      if (!stage) return;
-      const dist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-      stage.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 2) {
-          pfpStartDist = dist(e.touches[0], e.touches[1]);
-          pfpStartScale = pfpScale;
-          pfpPanStart = null;
-        } else if (e.touches.length === 1) {
-          const now = Date.now();
-          if (now - pfpLastTap < 280) {
-            pfpScale = pfpScale > 1.2 ? 1 : 2.2;
-            if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
-            applyPfpTransform();
-          }
-          pfpLastTap = now;
-          if (pfpScale > 1) pfpPanStart = { x: e.touches[0].clientX - pfpX, y: e.touches[0].clientY - pfpY };
-        }
-      }, { passive: true });
-      stage.addEventListener("touchmove", (e) => {
-        if (e.touches.length === 2 && pfpStartDist > 0) {
-          e.preventDefault();
-          pfpScale = Math.max(1, Math.min(4, pfpStartScale * (dist(e.touches[0], e.touches[1]) / pfpStartDist)));
-          if (pfpScale === 1) { pfpX = 0; pfpY = 0; }
-          applyPfpTransform();
-        } else if (e.touches.length === 1 && pfpPanStart && pfpScale > 1) {
-          e.preventDefault();
-          pfpX = e.touches[0].clientX - pfpPanStart.x;
-          pfpY = e.touches[0].clientY - pfpPanStart.y;
-          applyPfpTransform();
-        }
-      }, { passive: false });
-      stage.addEventListener("touchend", () => { pfpStartDist = 0; pfpPanStart = null; });
-    })();
-    function setEdgeShape(val) {
-      document.documentElement.style.setProperty("--edge-radius", val);
-      localStorage.setItem("ayunshi_edge_shape", val);
-    }
     function toggleNightMode() {
       const cur = localStorage.getItem("ayunshi_theme") || "cotton-pink";
       const isDark = cur === "amoled" || cur === "rose" || cur === "violet" || cur === "cyber" || cur === "mint" || cur === "gold";
