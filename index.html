@@ -682,6 +682,15 @@ function rememberUserDetails(text) {
         .find(m => m.role === "model")?.text || "";
       const botAskedQuestion = /\?/.test(previousBot);
 
+      // Understand short clarification questions from conversation context
+      if (/^(matlab|matlab kya|matlab kis bare me|matlab kis baare mein|kis bare me|kis baare mein|kya matlab|what do you mean|about what)[?!. ]*$/i.test(t)) {
+        if (previousBot && botAskedQuestion) {
+          const cleanQuestion = previousBot.replace(/[😊😄🙂❤️✨]+/g, "").trim();
+          return `Mera matlab tha: ${cleanQuestion} 😊`;
+        }
+        return "Mera matlab tha ki hum aaram se kisi bhi topic par baat kar sakte hain dost 😊";
+      }
+
       // Short replies should follow the conversation naturally
       if (/^(achha|acha|accha|hmm+|hmmm+|ohh+|okay|ok|theek hai|thik hai|accha thik hai|acha thik hai)[.! ]*$/i.test(t)) {
         if (/^(hmm+|hmmm+)$/i.test(t))
@@ -710,7 +719,7 @@ function rememberUserDetails(text) {
       }
 
       if (/^(kuch nahi|kuch nhi|nothing|bas aise hi)[.! ]*$/i.test(t))
-        return "Hehe achha 😄 Kabhi kabhi aise hi baatein karna bhi achha lagta hai.";
+        return "Achha 😄 Koi baat nahi. Aaj tumhara din kaisa raha? Kuch interesting hua ya normal tha?";
 
 
       // Japanese
