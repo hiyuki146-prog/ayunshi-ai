@@ -921,7 +921,7 @@ function toggleNightMode() {
     "12-25": "Christmas Day"
   };
   let mode = "month";
-  let viewYear = 2026, viewMonth = 11, selDay = 20;
+  let viewYear = new Date().getFullYear(), viewMonth = new Date().getMonth(), selDay = new Date().getDate();
 
   window.openHolidaysModal = function() {
     const box = document.getElementById("holidays-list");
