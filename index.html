@@ -66,7 +66,7 @@
     .btn-danger { background:rgba(239,68,68,0.88); color:#fff; border:none; }
 
     .section { display:none; flex:1; flex-direction:column; overflow:hidden; min-height:0; }
-    .section.active { display:flex; }
+    .section.active { display:flex; min-height:0; }
     .scroll-page { flex:1; overflow-y:auto; -webkit-overflow-scrolling:touch; padding:14px 14px 40px; display:flex; flex-direction:column; gap:12px; align-items:center; }
 
     .hero-card { width:100%; max-width:440px; border-radius:30px; overflow:hidden; position:relative; box-shadow:var(--fluffy-glass); border:1px solid var(--border); }
@@ -259,7 +259,7 @@
     <div id="chat-box"></div>
     <div id="input-area">
       <div class="wa-pill"><input type="text" id="user-input" placeholder="Message" onkeydown="if(event.key==='Enter'){event.preventDefault();sendMessage();}" /></div>
-      <button type="button" class="wa-send-btn" onclick="sendMessage()">➤</button>
+      <button type="button" class="wa-send-btn" onpointerdown="event.preventDefault()" onclick="sendMessage()">➤</button>
     </div>
   </section>
 
@@ -656,6 +656,42 @@
       const has = p => p.test(t);
 
       if (!raw) return "Kuch bolo na dost 😊";
+
+      // Smart Brain V4: natural conversation context
+      const previousBot = [...chatHistory].reverse()
+        .find(m => m.role === "model")?.text || "";
+      const botAskedQuestion = /\?/.test(previousBot);
+
+      // Short replies should follow the conversation naturally
+      if (/^(achha|acha|accha|hmm+|hmmm+|ohh+|okay|ok|theek hai|thik hai|accha thik hai|acha thik hai)[.! ]*$/i.test(t)) {
+        if (/^(hmm+|hmmm+)$/i.test(t))
+          return botAskedQuestion
+            ? "Hmm, bolo na 😊 Main sun rahi hoon."
+            : "Hmm 😊 Kya soch rahe ho?";
+
+        if (/^(achha|acha|accha|ohh+)$/i.test(t))
+          return "Achha ji 😄 Phir aage batao na.";
+
+        return botAskedQuestion
+          ? "Hehe, achha ji 😊"
+          : "Achha theek haii 😊 Aur sunao, kya chal raha hai?";
+      }
+
+      if (/^(haan|han|ha|yes|yup|yeah)[.! ]*$/i.test(t)) {
+        return botAskedQuestion
+          ? "Achhaaa 😊 Samajh gayi. Phir batao na."
+          : "Achha ji 😄 Kya baat hai?";
+      }
+
+      if (/^(nahi|nahin|na|no|nope)[.! ]*$/i.test(t)) {
+        return botAskedQuestion
+          ? "Ohh achha, koi baat nahi 😊 Phir tum batao."
+          : "Achha, koi baat nahi 😊";
+      }
+
+      if (/^(kuch nahi|kuch nhi|nothing|bas aise hi)[.! ]*$/i.test(t))
+        return "Hehe achha 😄 Kabhi kabhi aise hi baatein karna bhi achha lagta hai.";
+
 
       // Japanese
       if (/[\u3040-\u30ff]/.test(raw)) {
